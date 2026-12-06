@@ -6234,6 +6234,16 @@ function ghandle(D){
 .aksaq .wer small{font-weight:600;opacity:.65;margin-left:4px}.aksrc{display:block;font-size:.7rem;opacity:.6;margin-top:3px}
 .aksadisk{background:#F3EEFF;border-radius:10px;padding:8px 10px;margin:8px 0}
 .aksat{font-weight:800;margin:14px 0 4px}.aksavs{display:block;text-align:center;font-weight:800;opacity:.5;margin:2px 0}
+.dbqgr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.dbqgr>div{background:#FFF8EE;border-radius:12px;padding:8px 12px}
+.dbqgr h4{margin:4px 0 6px;font-size:.95em}
+.dbqgr ul{margin:0;padding-left:18px}
+.dbqgr li{margin:4px 0}
+@media(max-width:600px){.dbqgr{grid-template-columns:1fr}}
+.aksagr{margin:8px 0 12px}
+.aksagr>summary{font-weight:700}
+.aksagr ul,.aksagr ol{padding-left:20px}
+.aksagr li{margin:4px 0}
 .fxbox{background:#FFF7EE;border:2px solid var(--or);border-radius:14px;padding:10px 12px;margin:8px 0}
 .fxbox ul{margin:6px 0;padding-left:4px;list-style:none}.fxbox li{margin:4px 0}
 .fxhd{margin:0}.fxft{font-size:.75rem;opacity:.7;margin:4px 0 0}
@@ -8129,6 +8139,95 @@ AKTSA.akt_fw=[
 try{render();}catch(e){}
 
 /* =====================================================================
+   🏛️ AKTUELLE RUNDE EU: Rückblick Griechenland-Krise (Stand 6.12.2026)
+   Passend zur ZDF-Doku „Die Griechenland-Lüge“ (Menschen & Mächte, 2012).
+   Rückblick-Panel, 4. Streitpaar (Schäuble 2010 / Varoufakis 2015),
+   2 Quizfragen, Debattenfrage mit Argumenten für beide Seiten.
+   ===================================================================== */
+(function(){
+ AKTQ.eu.push({q:"Welches Haushaltsdefizit meldete Griechenland für 2001, das Jahr seines Euro-Beitritts, und wie hoch war es wirklich?",o:["Gemeldet 1,4 %, tatsächlich 3,7 %","Gemeldet 3,7 %, tatsächlich 1,4 %","Beides 2,5 %, also alles korrekt"],r:0,e:"Erlaubt waren höchstens 3 %. Mit den echten Zahlen hätte Griechenland die Regel gerissen. Herausgekommen ist das erst Jahre später (Quelle: Statista, nach Eurostat)."});
+ AKTQ.eu.push({q:"Wie hoch war Griechenlands Defizit 2009 laut Eurostat, nachdem die neue Regierung die Zahlen offengelegt hatte?",o:["13,6 % der Wirtschaftsleistung","3,6 % der Wirtschaftsleistung","0,6 % der Wirtschaftsleistung"],r:0,e:"Mehr als viermal so viel wie erlaubt. Die Schulden lagen bei rund 115 % der Wirtschaftsleistung, erlaubt sind 60 % (Eurostat, April 2010)."});
+ EUD.push("Gemeinsame EU-Schulden nur, wenn die EU auch die Haushalte der Länder kontrollieren darf: Ist das die Lehre aus Griechenland?");
+ EUN.push(["No-Bail-out-Klausel","Artikel 125 des EU-Vertrags (AEUV): Kein EU-Staat haftet für die Schulden eines anderen. In der Griechenland-Krise halfen die Euro-Staaten trotzdem, und zwar mit Krediten statt mit Geschenken. Ob das mit der Klausel vereinbar war, ist bis heute umstritten."]);
+ EUN.push(["Troika","Die drei Geldgeber in der Griechenland-Krise: EU-Kommission, Europäische Zentralbank (EZB) und Internationaler Währungsfonds (IWF). Sie gaben Kredite und verlangten dafür Sparmaßnahmen und Reformen."]);
+ AKTSA.akt_eu.push(
+ {t:"Die Lehre aus Griechenland: selbst schuld oder kaputtgespart?",
+  a:{w:"Wolfgang Schäuble",r:"damals Bundesfinanzminister (CDU)",q:"Griechenland muss sich selbst helfen. Darin wollen wir Griechenland unterstützen.",src:"Interview mit der Frankfurter Rundschau, 13.2.2010, laut Abendzeitung"},
+  b:{w:"Yanis Varoufakis",r:"Ökonom, 2015 Finanzminister Griechenlands",q:"Europa hat beschlossen, diese Pleite zu bewältigen, indem es den größten Kredit der Menschheitsgeschichte auf die schwächsten Schultern lud. Seitdem erleben wir eine Art fiskalisches Waterboarding.",src:"laut Guardian-Porträt, Januar 2015 (übersetzt, leicht gekürzt)"},
+  o:[["Schäuble, weil wer jahrelang falsche Zahlen meldet, nicht erwarten kann, dass die Steuerzahler anderer Länder dafür haften. Erst Ordnung, dann Hilfe.",1,"Begründet: Du verbindest Haftung und Verantwortung. Varoufakis würde antworten: Die harten Sparauflagen ließen die Wirtschaft so stark schrumpfen, dass die Schulden im Verhältnis sogar noch wuchsen."],
+     ["Varoufakis, weil die Sparauflagen die Wirtschaft abgewürgt haben und am Ende die einfachen Leute mit Armut bezahlt haben, nicht die Verantwortlichen.",1,"Begründet: Du schaust auf die Folgen für die Menschen. Schäuble würde antworten: Ohne Reformen wäre jedes geliehene Geld schnell wieder weg gewesen, und die Regeln des Euro gelten für alle."],
+     ["Schäuble, weil die Griechen eben faul sind.",0,"Da ging mehr: Das ist ein Vorurteil über ein ganzes Volk, kein Argument. Laut OECD arbeiteten Beschäftigte in Griechenland sogar besonders viele Stunden im Jahr. Das Problem lag bei Staat, Zahlen und Steuern."]]});
+})();
+
+var AKTGR='<details class="gl aksamore aksagr"><summary>🏛️ Rückblick: Was lehrt die Griechenland-Krise? (passt zur ZDF-Doku)</summary>'
+ +'<p>Wer heute über gemeinsame Schulden streitet, denkt fast immer an Griechenland. Die Kurzfassung:</p>'
+ +'<ul>'
+ +'<li><b>2001:</b> Griechenland wird das zwölfte Euro-Land, mit geschönten Zahlen. Gemeldet wurde ein Defizit von 1,4 %, tatsächlich waren es 3,7 %. Erlaubt sind höchstens 3 %.</li>'
+ +'<li><b>Hilfe von Banken:</b> Mit komplizierten Finanzgeschäften (Währungs-Swaps) der Investmentbank Goldman Sachs ließen sich Schulden kleiner aussehen, als sie waren.</li>'
+ +'<li><b>Herbst 2009:</b> Eine neue Regierung legt die echten Zahlen offen. Laut Eurostat lag das Defizit 2009 bei <b>13,6 %</b>, die Schulden bei rund <b>115 %</b> der Wirtschaftsleistung. Erlaubt sind 60 %.</li>'
+ +'<li><b>2010 bis 2015:</b> Drei Rettungspakete von Euro-Staaten und IWF, als Kredite. Dafür verlangten die Geldgeber harte Sparmaßnahmen: Löhne und Renten wurden gekürzt, viele Menschen verarmten.</li>'
+ +'<li><b>Eigentlich</b> verbietet der EU-Vertrag, dass Staaten füreinander haften (No-Bail-out-Klausel). In der Krise wurde trotzdem geholfen.</li>'
+ +'</ul>'
+ +'<p><b>Warum das heute zählt:</b> Wer gemeinsame Schulden will, muss erklären, wie geschönte Zahlen künftig verhindert werden. Wer dagegen ist, muss erklären, was passiert, wenn ein Land in Not gerät.</p>'
+ +'<details class="gl"><summary>📺 Zur Doku „Die Griechenland-Lüge“ (ZDF, 2012)</summary>'
+ +'<p>Die Doku lief am Abend der griechischen Schicksalswahl im Juni 2012. Sie zeigt, wie es zur Krise kam: geschönte Zahlen, ein schwacher Staat, Reiche, die keine Steuern zahlen, und wachsende Armut in Athen.</p>'
+ +'<p><b>Schau mit diesen Fragen:</b></p><ol>'
+ +'<li>Wer erzählt hier? Wer kommt zu Wort, und wer nicht?</li>'
+ +'<li>Was behauptet schon der Titel? Wer hat gelogen, und wer hat weggeschaut?</li>'
+ +'<li>Welche Rolle spielen die Banken und die anderen Euro-Staaten im Film?</li></ol>'
+ +'<p class="muted small">Es gibt auch eine andere Sicht: Kritiker sagen, das Bild „Die Griechen sind selbst schuld“ sei zu einfach. Griechenland sei durch die Sparauflagen kaputtgespart worden, und auch deutsche und französische Banken hätten an den Krediten verdient. Eine Doku ist immer auch eine Perspektive.</p></details>'
+ +'<p class="muted small">Quellen: Statista nach Eurostat (gemeldete und tatsächliche Defizite), Eurostat April 2010, Falter-Chronologie 2010, ZDF „Menschen & Mächte“ 2012. Stand: 6.12.2026.</p></details>';
+
+var AKTDEBQ='<details class="gl aksamore aksagr"><summary>🎤 Debattenfrage für die Klasse: Gemeinsame Schulden nur mit Kontrolle?</summary>'
+ +'<p class="aksaq"><b>Soll es gemeinsame EU-Schulden nur geben, wenn die EU auch die Haushalte der Länder kontrollieren darf?</b></p>'
+ +'<div class="dbqgr"><div><h4>👍 Pro: ja, nur mit Kontrolle</h4><ul>'
+ +'<li><b>Wer haftet, muss mitreden.</b> Griechenland zeigt: Ohne Kontrolle bleiben falsche Zahlen jahrelang unentdeckt.</li>'
+ +'<li><b>Regeln allein reichen nicht.</b> Die 3-Prozent-Grenze gab es schon, gehalten hat sich kaum jemand daran.</li>'
+ +'<li><b>Vertrauen der Steuerzahler.</b> Gemeinsame Schulden finden nur Zustimmung, wenn klar ist, dass das Geld gut verwendet wird.</li></ul></div>'
+ +'<div><h4>👎 Kontra: nein, keine Kontrolle von außen</h4><ul>'
+ +'<li><b>Der Haushalt ist das Herz der Demokratie.</b> Über Steuern und Ausgaben entscheiden gewählte Parlamente, nicht Brüssel.</li>'
+ +'<li><b>Die Troika-Erfahrung.</b> Kontrolle von außen hat in Griechenland zu Armut und Wut auf Europa geführt.</li>'
+ +'<li><b>Zwei Dinge trennen.</b> Gemeinsame Projekte wie Verteidigung kann man gemeinsam bezahlen, ohne den Ländern in ihre Haushalte zu reden.</li></ul></div></div>'
+ +'<p class="muted small">Tipp: Teilt die Klasse in Pro und Kontra. Im 🏛️ Debattenraum findet ihr den Ablauf mit Eröffnungsrede, freier Aussprache und Schlussrunde.</p></details>';
+
+viewAktEU=(function(old){return function(){return old.apply(this,arguments).replace("🇪🇺 EU · Stand 5.12.2026","🇪🇺 EU · Stand 6.12.2026");};})(viewAktEU);
+aktSaHTML=(function(old){return function(id){var h=old.apply(this,arguments).replace("⚡ Pro und Kontra: 3 echte Streitpaare","⚡ Pro und Kontra: "+AKTSA[id].length+" echte Streitpaare");return id==="akt_eu"?AKTGR+h+AKTDEBQ:h;};})(aktSaHTML);
+(function(){var A=AKTUAL.filter(function(x){return x.id==="akt:eu";})[0];if(A){A.stand="2026-12-06";A.q+="; Rückblick Griechenland (Eurostat, Statista)";}})();
+try{render();}catch(e){}
+
+/* ===== Aufreger der Woche ab 6.12.2026: „Ein Witz“: Streit um die Frührente ===== */
+AUF.push({id:"fruehrente-witz",ab:"2026-12-06",feld:"Sozialpolitik und Generationen",tags:["Rente","Frührente","Junge Union","Koalition","Generationengerechtigkeit"],
+ schlag:"„Ein Witz“: Junge Union gegen den Rentenkompromiss der eigenen Regierung",
+ zeit:"ca. 3 Min.",
+ einordnung:"Wer 45 Jahre Beiträge gezahlt hat, darf heute zwei Jahre vor dem regulären Rentenalter ohne Abschläge in Rente gehen. Eine Rentenkommission hatte empfohlen, das abzuschaffen. Union und SPD haben sich nun auf einen Kompromiss geeinigt: Die Frührente bleibt, aber nach einer Übergangszeit bis 2047 nur noch ein Jahr früher. Die großen Reformpunkte sollen erst in einem zweiten Gesetzespaket im nächsten Jahr kommen. Darüber empört sich ausgerechnet der Nachwuchs der Union: JU-Chef Johannes Winkel nennt das „einen Witz“.",
+ fakten:[
+  ["f","Die Rentenkommission empfahl, die abschlagsfreie Frührente nach 45 Beitragsjahren (je nach Jahrgang mit 64 oder 65) ganz abzuschaffen.","dpa, Yahoo Nachrichten","06.12.2026"],
+  ["f","Laut Kompromiss bleibt sie, ist aber nach einer Übergangszeit bis 2047 nur noch ein Jahr statt zwei Jahre vor dem regulären Rentenalter möglich.","dpa-AFX","06.12.2026"],
+  ["f","Laut Entwurf sollen Zeiten, in denen jemand Arbeitslosen- oder Krankengeld bezog, nicht mehr als Beitragsjahre zählen.","ARD, laut Yahoo Nachrichten","27.11.2026"],
+  ["f","Die Union vermisst im Entwurf die verpflichtende Kapitalrente und einen stärkeren Nachhaltigkeitsfaktor. Beides soll die Rente auch für Jüngere bezahlbar halten.","dpa-AFX","06.12.2026"]],
+ stimmen:[
+  {wer:"Johannes Winkel (CDU)",rolle:"Chef der Jungen Union",txt:"Die Union muss endlich aufhören, sich von der SPD treiben zu lassen.",datum:"06.12.2026",quelle:"Bild am Sonntag, laut dpa-AFX"},
+  {wer:"Pascal Reddig (CDU)",rolle:"Chef der Jungen Gruppe im Bundestag",txt:"Wir streichen ein einsturzgefährdetes Haus neu, statt die Chance auf eine Kernsanierung zu nutzen.",datum:"06.12.2026",quelle:"dpa-AFX"},
+  {wer:"Alexander Schweitzer (SPD)",rolle:"Bundesarbeitsminister",txt:"sinngemäß: Laut Koalitionsvertrag bleibt die abschlagsfreie Rente nach 45 Beitragsjahren grundsätzlich erhalten. Er strebe einen „guten Kompromiss“ an.",datum:"Oktober 2026",quelle:"t-online"}],
+ these:"Wer 45 Jahre gearbeitet hat, soll auch künftig zwei Jahre früher ohne Abschläge in Rente gehen dürfen.",
+ imp:{
+  P:["Wer mit 16 eine Ausbildung begonnen hat, hat oft körperlich hart gearbeitet. Mit Mitte 60 ist der Körper verbraucht.","45 Jahre Beiträge sind eine riesige Leistung. Wer so lange eingezahlt hat, hat sich einen früheren Ruhestand verdient.","Versprechen müssen gelten: Wer sein Leben lang auf diese Regel vertraut hat, darf nicht kurz vorher enttäuscht werden.","Wer studiert hat, fängt später an und arbeitet automatisch länger. Die Regel gleicht das für Nichtakademiker aus."],
+  C:["Jeder frühe Rentner kostet Geld, das die Jüngeren über ihre Beiträge zahlen. Das ist ungerecht gegenüber der nächsten Generation.","Es fehlen Fachkräfte. Gerade erfahrene Leute werden gebraucht, nicht früher in Rente geschickt.","Nicht jeder mit 45 Beitragsjahren ist körperlich erschöpft. Viele haben im Büro gearbeitet.","Wenn man die Rente nur ein bisschen ändert und das Wichtige verschiebt, bleibt das eigentliche Problem ungelöst."],
+  M:["Frührente nur für körperlich harte Berufe, zum Beispiel auf dem Bau oder in der Pflege.","Der Kompromiss: weiter früher in Rente, aber nur ein Jahr statt zwei.","Alle Reformen gleichzeitig beschließen, damit klar ist, wer was beiträgt."]},
+ stufe:{
+  s4:{eigen:["P0","P1","P2"],gegen:["C0","C1","C3"]},
+  s3:{eigen:["P0","P3","M1"],gegen:["C0","C1","C2"]},
+  s1:{eigen:["C0","C2","M0"],gegen:["P0","P1","P2"]},
+  s0:{eigen:["C0","C1","C3"],gegen:["P0","P1","P3"]}},
+ fuchs:{
+  s4:["Wer bezahlt das, und fragst du die, die es bezahlen?","Gilt das auch für jemanden, der 45 Jahre im Büro saß?","Was sagst du einer Pflegekraft, die heute 20 ist und das später mitfinanziert?"],
+  s3:["Was müsste passieren, damit du voll zustimmst?","Wäre dir der Kompromiss mit einem Jahr genug?","Sollte es nach Berufen unterschiedlich sein?"],
+  s2:["Welches Argument zieht dich am ehesten auf eine Seite?","Welche Information fehlt dir noch?","Was ist auf jeder Seite das stärkste Argument?"],
+  s1:["Was sagst du einem Dachdecker, der mit 16 angefangen hat?","Reicht dir der Kompromiss als Mittelweg?","Unter welcher Bedingung würdest du die Frührente behalten?"],
+  s0:["Was soll mit Menschen passieren, die körperlich nicht mehr können?","Ist dein Einwand gegen die Frührente oder gegen die Kosten?","Und noch etwas zur Sprache: Ist „ein Witz“ ein Argument oder nur ein Urteil?"]}
+});
+
+/* =====================================================================
    „DER FUCHS SCHÄTZT VOR, DU BESTÄTIGST“
    Statt leerer Selbstcheck-Häkchen: Vorschätzung nach erkennbaren Signalen,
    mit Begründung. Jede Vorschätzung lässt sich mit einem Tipp umstellen.
@@ -8562,6 +8661,136 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-zs]"
 /* Wegweiser, Kursweg, Training-Kachel */
 (function(){if(typeof WW!=="undefined")WW.forEach(function(g){(g.s||[]).forEach(function(r){if(r&&r[1]==="Schopenhauer in Frankfurt"){r[2]="Ist Streit angeboren? Eine flotte Partie in vier Zügen gegen einen grantigen Philosophen.";r[3]='data-zr="go:sch"';}});});})();
 viewTraining=(function(old){return function(){return old.apply(this,arguments).replace("Neu: Sokrates in Athen","Sokrates in Athen, neu: Schopenhauer in Frankfurt");};})(viewTraining);
+try{render();}catch(e){}
+
+/* =====================================================================
+   ⏳ ZEITREISE: Sokrates, zweite Partie „Beweist das Tun das Können?“
+   Anlass: Ebner-Eschenbach im Zitatraum. Szenen sind Neuschöpfungen,
+   der Bezug auf Platons Apologie ist als sinngemäß gekennzeichnet.
+   ===================================================================== */
+ZRST.splice(1,0,{k:"sokk",ic:"🏛️",ort:"Athen",zeit:"um 420 v. Chr.",n:"Sokrates: Beweist das Tun das Können?",open:1});
+trSVG=(function(old){return function(k){var a=Array.prototype.slice.call(arguments);if(a[0]==="sokk")a[0]="sok";return old.apply(this,a);};})(trSVG);
+var ZSOKK=[
+ {s:"Sag mir, Freund: Du hast deinem Lehrer einen glänzenden Aufsatz abgegeben. Also kannst du schreiben?",p:"denk",
+  o:[["Ja, der Aufsatz ist doch der Beweis.",0,"Und wenn ihn dir ein anderer geschrieben hätte? Oder eine dieser Maschinen, von denen ihr heute erzählt? Der Aufsatz wäre derselbe. Wäre dein Können dann auch dasselbe?","skep"],
+     ["Nicht unbedingt. Vielleicht habe ich nur abgeschrieben.",1,"Du bist ehrlich. Also zeigt das Werk allein noch nicht, wer es kann. Was müsste noch dazukommen?","anerk"],
+     ["Kommt darauf an, was du mit „können“ meinst.",1,"Ha, du fragst zurück wie ich! Gut. Sagen wir: Können heißt, etwas aus eigenem Verstehen tun, und zwar wann immer man will. Einverstanden?","triumph"]],
+  tr:"Vom fertigen Werk allein kann man nicht sicher auf das Können schließen."},
+ {s:"Ein Bogenschütze trifft einmal ins Schwarze. Ist er nun ein Meister?",p:"interv",
+  o:[["Ja, Treffer ist Treffer.",0,"Dann bin ich auch einer: Ich habe als Junge einmal mit geschlossenen Augen einen Apfel getroffen. Soll man mich deshalb zum Heer schicken?","skep"],
+     ["Erst wenn er immer wieder trifft.",1,"Also beweist nicht das einzelne Tun das Können, sondern eher das wiederholte. Merk dir das.","anerk"],
+     ["Vielleicht hatte er einfach Glück.",1,"Genau. Ihr sagt heute: Auch ein blindes Huhn findet mal ein Korn, nicht wahr?","triumph"]],
+  tr:"Ein Treffer kann Zufall sein. Erst Wiederholung macht ihn zum Zeichen für Können."},
+ {s:"Und umgekehrt: Ein guter Flötenspieler hat Lampenfieber und spielt beim Fest schief. Kann er nun nicht Flöte spielen?",p:"denk",
+  o:[["Doch, er kann es. Er hat es heute nur nicht gezeigt.",1,"So gibt es also Können ohne gelungenes Tun. Dann ist das Tun kein Beweis, höchstens ein Zeichen.","anerk"],
+     ["Nein. Wer schief spielt, kann es eben nicht.",0,"Dann hätte auch der beste Läufer das Laufen verlernt, sobald er einmal stolpert? So streng kann es nicht gemeint sein.","skep"],
+     ["Er kann es, aber nicht unter Druck. Auch das gehört zum Können.",1,"Ein feiner Gedanke! Vielleicht gehört zum vollen Können auch, es zu zeigen, wenn es darauf ankommt.","triumph"]],
+  tr:"Ein misslungenes Tun beweist auch nicht, dass jemand etwas nicht kann."},
+ {s:"Was also zeigt das Können, wenn nicht ein einzelnes Tun?",p:"interv",
+  o:[["Wenn man erklären kann, warum man es so macht.",1,"Das gefällt mir am besten. Wer versteht, was er tut, kann es auch dann, wenn sich die Lage ändert. Das kann kein Abschreiber.","anerk"],
+     ["Viel Übung und immer wieder gelungenes Tun.",1,"Ja, wiederholtes Tun ist ein gutes Zeichen. Ein Beweis? Ich bin nicht sicher, ob es den hier überhaupt gibt.","denk"],
+     ["Ein Zeugnis oder eine Urkunde.",0,"Ein Zeugnis sagt, dass andere es geglaubt haben. Aber haben die nicht auch nur auf dein Tun geschaut?","skep"]],
+  tr:"Wer etwas wirklich kann, kann es erklären, wiederholen und auf Neues übertragen."}];
+function viewZeitSokk(S){var Z=S.sokk=S.sokk||{m:[]},h='<button class="back" data-zr="home">‹ Zeitreise</button><div class="zrhead"><span>🏛️ Athen · um 420 v. Chr.</span><b>Sokrates: Beweist das Tun das Können?</b></div>';
+  h+='<p class="zrscene">Wieder auf dem Marktplatz. Sokrates hat gehört, dass du eine Schriftstellerin zitiert hast: „Für das Können gibt es nur einen Beweis: das Tun.“ Er lächelt und kommt näher.</p>';
+  if(!Z.in)return h+'<div class="sxcol">'+sxBtn('data-zk="in"','🏛️ Gespräch beginnen','big')+'</div>';
+  for(var i=0;i<ZSOKK.length;i++){var X=ZSOKK[i],m=Z.m[i];
+    h+=sxSay("sok",esc(X.s),X.p);
+    if(m===undefined)return h+'<div class="sxcol">'+rfMix(X.o.length,i+2).map(function(j){return sxBtn('data-zk="m:'+i+':'+j+'"',esc(X.o[j][0]));}).join("")+'</div>';
+    var O=X.o[m];h+=zrMe(O)+sxSay("sok",esc(O[2]),O[3])+'<p class="muted small">💡 '+esc(X.tr)+'</p>';}
+  h+=sxSay("sok","Wir haben also gefunden: Ohne Tun bleibt das Können unsichtbar. Aber vom Tun allein auf das Können zu schließen, ist voreilig. Und weißt du, was mich wundert? Ich selbst weiß nicht einmal sicher, was Können ist. Aber jetzt weiß ich wenigstens, dass ich es nicht weiß.","triumph");
+  h+='<p class="muted small">📖 Sinngemäß nach Platons „Apologie“: Sokrates prüfte die Handwerker. Sie verstanden wirklich etwas von ihrem Handwerk, hielten sich deshalb aber auch in anderen Dingen für weise, und das waren sie nicht.</p>';
+  h+='<div class="panel zrtake"><h3>🎒 Nimm die Methode mit</h3><p>Wenn jemand sagt „Ich kann das, ich hab’s doch gemacht“, frag wie Sokrates:</p><ul><li><b>Kannst du es erklären?</b> Warum hast du es so gemacht?</li><li><b>Kannst du es wiederholen?</b> Auch morgen, ohne Hilfe?</li><li><b>Kannst du es übertragen?</b> Auf eine neue Aufgabe?</li></ul><p class="muted small">Gerade bei KI-Texten hilft dieser Test: Getan ist schnell, gekonnt ist etwas anderes.</p></div>';
+  if(!ZRP.sokk){ZRP.sokk=new Date().toISOString().slice(0,10);zrSave();addPts("zeit:sokk",3);setTimeout(function(){toast("🎟️ Zeitreise-Stempel: Athen, zweite Partie");},400);}
+  h+='<div class="sxrow"><button class="btn" data-zrsolo="ebner-koennen">💬 Zurück zum Zitat</button><button class="btn alt" data-zk="again">↺ Nochmal</button><button class="btn alt" data-zr="home">⏳ Zur Zeitreise</button></div>';
+  return h;}
+viewZeit=(function(old){return function(){var S=ST.zr=ST.zr||{st:null};if(S.st==="sokk")return viewZeitSokk(S);return old.apply(this,arguments);};})(viewZeit);
+document.addEventListener("click",function(e){var b=e.target.closest("[data-zk]");if(!b)return;var S=ST.zr=ST.zr||{st:null},Z=S.sokk=S.sokk||{m:[]},p=b.dataset.zk.split(":");
+  if(p[0]==="in")Z.in=1;else if(p[0]==="m")Z.m[+p[1]]=+p[2];else if(p[0]==="again")S.sokk={m:[],in:1};
+  render();setTimeout(function(){var m=document.querySelectorAll(".zrme");if(m.length)m[m.length-1].scrollIntoView({behavior:"smooth",block:"start"});},40);});
+try{render();}catch(e){}
+
+/* =====================================================================
+   💬 ZITATRAUM: Voltaire (Gott erfinden) und Ebner-Eschenbach (Können/Tun)
+   Gleiches Format wie Pavese: Begriff klären, Satz prüfen, was steckt drin,
+   Was sagt die Welt (dafür/dagegen), Wahl, Zitat-Detektiv, Redeanfang.
+   Allgemeiner Typ "pc2" mit eigenen Beschriftungen.
+   ===================================================================== */
+ZDW.push({id:"voltaire-gott",t:"Wenn Gott nicht existierte, müsste man ihn erfinden.",wer:"Voltaire",quelle:"der französische Philosoph Voltaire",typ:"pc2",
+  orig:["Si Dieu n'existait pas, il faudrait l'inventer.","Voltaire, Brief an den Verfasser des Buches „Die drei Betrüger“, 1769"],
+  lab:{h1:"1 · Drei Lesarten",h2:"2 · Wofür bräuchte man Gott?",ph:"Gott braucht man, damit …",autor:"Voltaire",
+   orig:"Voltaire also. Dann frag dich diese Woche: Was hält eure Klasse eigentlich zusammen?",con:"Du hältst dagegen! Das hätte Voltaire gefallen, er liebte den Streit. Aber prüfe: Was würde fehlen, wenn niemand mehr an etwas Gemeinsames glaubt?",pro:"Eine Stimme an Voltaires Seite. Er hätte sich über die Gesellschaft gefreut."},
+  feder:{q:"Bevor wir deuten: Was verrät die Form „Wenn Gott nicht existierte, …“?",o:[
+   ["Es ist ein Gedankenspiel: Was wäre, wenn …",1,"Genau. Das ist der Konjunktiv II, der Irrealis. Der Satz spielt eine Welt ohne Gott durch. Spannend: Er tut dabei so, als wäre Gottes Existenz der Normalfall."],
+   ["Voltaire stellt fest, dass es Gott nicht gibt",0,"Vorsicht! Der Konjunktiv sagt das gerade nicht. Er spielt nur durch, was wäre, wenn. Voltaire selbst glaubte an einen Gott, aber nicht an die Kirche."],
+   ["Voltaire beweist, dass es Gott gibt",0,"Ein Beweis ist das nicht. Der Satz sagt nur: Man bräuchte die Idee von Gott, selbst wenn es ihn nicht gäbe."]]},
+  kreis:{q:"Warum müsste man Gott erfinden? Welche Lesart überzeugt dich am meisten?",o:[
+   ["Gott als Liebe und Verbindung: Er gibt Hoffnung, schafft Wertschätzung und hält Menschen zusammen, statt sie zu spalten.","Eine warme Lesart. Dann wäre das Göttliche in der Verbindung selbst zu finden. Prüf aber: Haben sich Menschen im Namen Gottes nicht auch gespalten?"],
+   ["Gott als Ordnung und Struktur: Gemeinsame Werte und Regeln geben einer Gesellschaft Halt.","Nüchtern und klug. So ähnlich dachte Voltaire selbst: Moral braucht ein Fundament. Aber geht Ordnung nicht auch ohne Gott, etwa durch Gesetze?"],
+   ["Gott als Machtinstrument: Wer an einen strafenden Gott glaubt, lässt sich über Angst lenken.","Die kritische Lesart. Der Satz verrät dann etwas Unheimliches: Herrscher hätten Gott nötig, um zu herrschen. Voltaire war scharfer Kirchenkritiker, ganz fern lag ihm das nicht."]]},
+  steckt:["Hoffnung","Moral","Zusammenhalt","Trost","Ordnung","Angst vor Strafe"],
+  mit:"Eine Mitdenkerin sagt: Es geht um Verbindung statt Spaltung. Wenn Gott das moralisch Gute und die Liebe verkörpert, dann existiert das Göttliche in dieser Verbindung. Ordnung und Struktur gehören dazu. Aber derselbe Glaube kann auch missbraucht werden, um Menschen über Angst zu lenken.",
+  dafur:[["⚖️","Kant","Moral führt notwendig zur Religion.","Sinngemäß, aus „Die Religion innerhalb der Grenzen der bloßen Vernunft“, 1793. Gott ist für Kant ein Postulat der praktischen Vernunft."],["📚","Dostojewski","Wenn es keinen Gott gibt, ist alles erlaubt.","Sinngemäß, so denkt die Figur Iwan in „Die Brüder Karamasow“, 1880. Wörtlich steht der Satz so nicht im Roman."],["🇩🇪","Deutschland","Not lehrt beten.","Sprichwort: In der Krise suchen Menschen Halt."]],
+  dagegen:[["⚡","Nietzsche","Gott ist tot.","Aus „Die fröhliche Wissenschaft“, 1882. Der „tolle Mensch“ fügt hinzu: Wir haben ihn getötet."],["✊","Bakunin","Wenn Gott wirklich existierte, müsste man ihn abschaffen.","Der Anarchist dreht Voltaires Satz um, in „Gott und der Staat“, 1882."],["🏭","Karl Marx","Die Religion ist das Opium des Volkes.","Aus der Einleitung „Zur Kritik der Hegelschen Rechtsphilosophie“, 1844."]],
+  wahl:["d0","d2","g0","g1","g2"],
+  det:"Den Satz gibt es wirklich. Voltaire schrieb ihn 1769 in einem Gedicht, dem „Brief an den Verfasser des Buches ‚Die drei Betrüger‘“. Das Buch behauptete, Moses, Jesus und Mohammed seien Betrüger gewesen. Voltaire widerspricht: Gott sei nötig, damit Moral und Ordnung halten. Gleich danach schreibt er sinngemäß, die ganze Natur rufe uns zu, dass es ihn gibt. Voltaire war Deist: Er glaubte an einen Schöpfer, aber er kämpfte gegen die Macht der Kirche. Auf diesen Vers war er übrigens sehr stolz.",
+  aha:"Ein Satz, drei Lesarten: Liebe, Ordnung oder Macht. Wer zitiert, sollte wissen, in welcher Lesart er es tut, sonst sagt das Zitat etwas anderes, als man meint.",
+  rede:{muster:"„Wenn Gott nicht existierte, müsste man ihn erfinden.“ Das schrieb der französische Philosoph Voltaire vor über 250 Jahren. Er meinte: Menschen brauchen etwas, das sie verbindet und ihnen Halt gibt. Doch was verbindet uns heute? Vielleicht ist es weniger der Glaube an Gott als die Frage, ob wir einander zuhören. Davon möchte ich heute sprechen.",kw:/(gott|voltaire|erfind|glaub)/i}});
+
+ZDW.push({id:"ebner-koennen",t:"Für das Können gibt es nur einen Beweis: das Tun.",wer:"Marie von Ebner-Eschenbach",quelle:"die österreichische Schriftstellerin Marie von Ebner-Eschenbach",typ:"pc2",sok:1,
+  lab:{h1:"1 · Den Satz umdrehen",h2:"2 · Was steckt im Können?",ph:"Können heißt für mich …",autor:"Ebner-Eschenbach",
+   orig:"Ebner-Eschenbach also. Dann probier es diese Woche aus: Was kannst du wirklich, und woran würde man es merken?",con:"Du hältst dagegen! Gut so: Gerade heute kann man viel tun, ohne es zu können. Aber prüfe: Wie willst du Können sonst zeigen, wenn nicht durch Tun?",pro:"Eine Stimme für das Tun. Ebner-Eschenbach hätte genickt."},
+  feder:{q:"Bevor wir deuten: Was ist eigentlich ein Beweis?",o:[
+   ["Etwas, das eine Behauptung sicher macht",1,"Genau. Ein Beweis lässt keinen Zweifel. Halte das fest, denn gleich prüfen wir, ob das Tun wirklich so sicher ist."],
+   ["Ein Hinweis, der etwas wahrscheinlich macht",0,"Das wäre ein Indiz. Ein Beweis ist stärker: Er macht sicher. Genau da wird der Satz spannend."],
+   ["Eine gute Note",0,"Eine Note zeigt nur, dass jemand dein Tun bewertet hat. Ein Beweis macht etwas sicher, ohne Zweifel."]]},
+  kreis:{q:"Wer etwas kann, muss es tun, damit man es sieht. Gilt es auch andersherum: Wer etwas tut, kann es auch?",o:[
+   ["Ja, wer es tut, kann es auch.","Wirklich? Ein Glückstreffer, ein abgeschriebener Text, ein Aufsatz von der KI: Getan ist es, aber gekonnt? Vom Tun auf das Können zu schließen, ist ein Fehlschluss."],
+   ["Nein: Man kann viel tun, ohne es zu können, etwa kopieren, nachahmen oder KI schreiben lassen.","Scharf gesehen. Das Tun ist dann höchstens ein Indiz, kein Beweis. Gerade heute ist Output nicht gleich Verstehen."],
+   ["Teilweise: Ohne Tun bleibt Können unsichtbar, aber Tun allein beweist es nicht.","Sehr genau. Das Tun ist notwendig, aber nicht hinreichend. So gelesen hat der Satz recht und unrecht zugleich."]]},
+  steckt:["Übung","Verstehen","Wissen","Handwerk","Ausdauer","Mut, es zu zeigen"],
+  mit:"Eine Mitdenkerin sagt: Tun kann immer nur ein Indiz sein. Ich kann etwas tun, ohne es durchdrungen zu haben, zum Beispiel wenn ich kopiere oder fremde Texte übernehme. Gerade heute kann man ganz viel tun, ohne es zu können. Umgekehrt muss ich etwas tun, um mein Können sichtbar zu machen.",
+  dafur:[["📖","Goethe","Es ist nicht genug zu wissen, man muss auch anwenden; es ist nicht genug zu wollen, man muss auch tun.","Aus „Wilhelm Meisters Wanderjahre“, 1829."],["🇩🇪","Deutschland","Übung macht den Meister.","Sprichwort: Können wächst durch Tun."],["🇬🇧","England","Taten sagen mehr als Worte.","„Actions speak louder than words.“"]],
+  dagegen:[["🐔","Deutschland","Auch ein blindes Huhn findet mal ein Korn.","Sprichwort: Ein Treffer kann Glück sein."],["✨","Deutschland","Es ist nicht alles Gold, was glänzt.","Sprichwort: Der Schein kann trügen."],["🎨","Redensart","Käme Kunst von Können, hieße sie Kunne.","Freche Antwort auf „Kunst kommt von Können“: Kunst ist mehr als Handwerk."]],
+  wahl:["d0","d1","g0","g1","g2"],
+  det:"Der Satz stammt aus den „Aphorismen“ von Marie von Ebner-Eschenbach, erschienen 1880. Sie lebte von 1830 bis 1916 in Mähren und Wien und gilt als eine der wichtigsten Erzählerinnen ihrer Zeit. Ihre Aphorismen sind kurz, scharf und oft ironisch. Sie wollte selbst schreiben, obwohl ihr Stand das für eine Frau kaum vorsah. Ihr Können musste sie also wirklich durch Tun beweisen.",
+  aha:"Ohne Tun bleibt Können unsichtbar. Aber vom Tun allein auf das Können zu schließen, ist voreilig. Wer etwas wirklich kann, kann es erklären, wiederholen und auf Neues übertragen.",
+  rede:{muster:"„Für das Können gibt es nur einen Beweis: das Tun.“ Das schrieb Marie von Ebner-Eschenbach vor fast 150 Jahren. Heute schreibt eine KI in Sekunden einen ganzen Aufsatz. Getan ist er dann. Aber gekonnt? Ich meine: Tun zeigt Können nur, wenn man auch erklären kann, was man getan hat.",kw:/(können|tun|beweis|ebner)/i}});
+
+function viewZdwPc2(Z){
+  var S=ST.zdw,L=Z.lab,h='<button class="back" data-go="zitate">‹ Zitatraum</button><div class="zdwbig pc"><span class="zdwk">💬 Zitat</span><p class="zdwt">„'+esc(Z.t)+'“</p><p class="zdww">'+esc(Z.wer)+'</p></div>';
+  if(Z.orig)h+=zrOrig(Z.orig[0],Z.orig[1]);
+  var F=Z.feder;h+=sxSay("sok",esc(F.q),"denk");
+  if(S.fed===undefined)return h+'<div class="sxcol">'+rfMix(F.o.length,Z.id.length).map(function(i){return sxBtn('data-zpfed="'+i+'"',esc(F.o[i][0]));}).join("")+'</div>';
+  h+='<p class="muted small">Du: '+esc(F.o[S.fed][0])+'</p><div class="sxfb '+(F.o[S.fed][1]?'ok':'hm')+'">'+esc(F.o[S.fed][2])+'</div>';
+  var K=Z.kreis;h+='<h3>'+esc(L.h1)+'</h3>'+sxSay("sok",esc(K.q),"interv");
+  if(S.kr===undefined)return h+'<div class="sxcol">'+K.o.map(function(o,i){return sxBtn('data-zpkr="'+i+'"',esc(o[0]));}).join("")+'</div>';
+  h+='<p class="muted small">Du: '+esc(K.o[S.kr][0])+'</p>'+sxSay("sok",esc(K.o[S.kr][1]),"anerk");
+  if(Z.sok)h+='<div class="sxrow"><button class="btn alt" data-zr="go:sokk">🏛️ Frag Sokrates dazu: Beweist das Tun das Können?</button></div>';
+  h+='<h3>'+esc(L.h2)+'</h3><p>Tippe an, was für dich dazugehört. Oder schreib es selbst.</p>';
+  S.st=S.st||[];
+  if(!S.stok)return h+'<div class="sxrow">'+Z.steckt.map(function(x,i){return '<button class="sxb'+(S.st.indexOf(i)>=0?' on':'')+'" data-zpst="'+i+'">'+esc(x)+'</button>';}).join("")+'</div><textarea class="msta" id="zpta" rows="2" placeholder="'+esc(L.ph)+'">'+esc(S.stx||"")+'</textarea><div class="sxrow">'+sxBtn('data-zpstok="1"','Fertig','big')+'</div>';
+  var my=S.st.map(function(i){return Z.steckt[i];});if(S.stx)my.push("„"+S.stx+"“");
+  h+='<div class="sxdu"><span>🦊 Deine Antwort</span>'+esc(my.join(" · ")||"(nichts gewählt)")+'</div>';
+  var hit=S.st.filter(function(i){return i<4;}).length;
+  h+=sxSay("hab",esc(Z.mit)+' '+(hit>=2?'Ihr seid euch in '+hit+' Punkten einig.':hit===1?'Einen Punkt teilt ihr.':'Ihr seht es ganz verschieden. Das ist kein Fehler, sondern Stoff für ein Gespräch.'),"anerk");
+  h+='<h3>3 · Was sagt die Welt dazu?</h3>';
+  h+=(S.pro?'<p class="zbhd">👍 Dafür</p><div class="zbwelt">'+Z.dafur.map(function(w){return '<div><span>'+w[0]+' '+esc(w[1])+'</span><b>„'+esc(w[2])+'“</b><small>'+esc(w[3])+'</small></div>';}).join("")+'</div>':'<p>'+sxBtn('data-zppro="1"','👍 Wer spricht dafür?','big')+'</p>');
+  h+=(S.con?'<p class="zbhd">😏 Dagegen</p><div class="zbwelt con">'+Z.dagegen.map(function(w){return '<div><span>'+w[0]+' '+esc(w[1])+'</span><b>„'+esc(w[2])+'“</b><small>'+esc(w[3])+'</small></div>';}).join("")+'</div>':'<p>'+sxBtn('data-zpcon="1"','😏 Wer hält dagegen?',S.pro?'big':'alt')+'</p>');
+  if(!S.pro||!S.con)return h;
+  h+='<h3>4 · Deine Wahl</h3><p>Fünf Stimmen und '+esc(L.autor)+'. <b>Welchem Satz würdest du am ehesten folgen?</b></p>';
+  var opts=[["orig","„"+Z.t+"“ ("+L.autor+")"]].concat(Z.wahl.map(function(k){var w=zdwPcItem(Z,k);return [k,"„"+w[2]+"“ ("+w[1]+")"];}));
+  h+='<div class="sxcol">'+opts.map(function(o){return '<button class="sxb'+(S.wahl===o[0]?' on':'')+'" data-zpwahl="'+o[0]+'">'+esc(o[1])+'</button>';}).join("")+'</div>';
+  if(!S.wahl)return h;
+  var con=S.wahl[0]==="g";
+  h+=sxSay(con?"sch":"sok",esc(con?L.con:S.wahl==="orig"?L.orig:L.pro),"anerk");
+  h+='<p class="sxrefl">💡 '+esc(Z.aha)+'</p><p class="muted small">Deine Wahl wird nicht ausgewertet und fließt in kein Profil ein.</p>';
+  h+='<h3>5 · Zitat-Detektiv</h3>';
+  if(!S.det)h+='<p>Stammt der Satz wirklich von '+esc(L.autor)+'?</p><p>'+sxBtn('data-zpdet="1"','🔎 Nachforschen','big')+'</p>';
+  else{h+=sxSay("ari",esc(Z.det),"denk");
+    if(!S.rede)h+='<div class="sxrow">'+sxBtn('data-zrede="1"','🎤 Mach daraus einen Redeanfang','big')+sxBtn('data-go="zitate"','Fertig','alt')+'</div>';else h+=zdwRedeHTML(Z,S)+'<p>'+sxBtn('data-go="zitate"','Fertig ›','big')+'</p>';}
+  return h;}
+viewZdw=(function(old){return function(){var Z=zdwCur();if(Z&&Z.typ==="pc2"){if(!ST.zdw||ST.zdw.id!==Z.id)ST.zdw={id:Z.id};return viewZdwPc2(Z);}return old.apply(this,arguments);};})(viewZdw);
 try{render();}catch(e){}
 
 /* Urheberschaft sichtbar: Konzept und Entwicklung */
