@@ -2,12 +2,23 @@
   {
     "id": "002",
     "rubrik": "Aufreger",
-    "ueberschrift": "„Ein Witz“: Junge Union gegen den Rentenkompromiss",
-    "hintergrund": "Wer 45 Jahre gearbeitet hat, soll künftig nur noch ein Jahr statt zwei früher ohne Abschläge in Rente gehen dürfen. Der Chef der Jungen Union nennt den Kompromiss der eigenen Regierung „einen Witz“.",
+    "ueberschrift": "„Ein Witz“ und „Murks“: Junge Union attackiert die eigene Regierung",
+    "hintergrund": "Union und SPD haben sich auf einen Rentenkompromiss geeinigt, doch der Nachwuchs der Union schießt dagegen. JU-Chef Johannes Winkel nennt es „einen Witz“, dass die großen Reformpunkte erst nächstes Jahr kommen sollen, und wirft der eigenen Partei vor, sich von der SPD treiben zu lassen. Die Reform könnte platzen.",
     "pro": "Wer 45 Jahre eingezahlt hat, hat sich einen früheren Ruhestand verdient.",
     "contra": "Die Kosten tragen die Jüngeren über ihre Beiträge.",
     "ab": "2026-12-06",
-    "bis": "2026-12-13",
+    "bis": "2026-12-07",
+    "status": "aktiv"
+  },
+  {
+    "id": "003",
+    "rubrik": "Aufreger",
+    "ueberschrift": "Wahlkrimi in Magdeburg: Wird ein AfD-Politiker Ministerpräsident?",
+    "hintergrund": "Am Dienstag wählt der Landtag von Sachsen-Anhalt. Der AfD fehlen drei Stimmen für Ulrich Siegmund. Die Wahl ist geheim, und die CDU-Führung verlangt, dass keiner ihrer Abgeordneten ihn wählt. Darf eine Partei das verlangen?",
+    "pro": "Abgeordnete haben ein freies Mandat und sind nur ihrem Gewissen verpflichtet.",
+    "contra": "Wer gewählt wurde, muss sich an die Versprechen seiner Partei halten.",
+    "ab": "2026-12-08",
+    "bis": "2026-12-14",
     "status": "aktiv"
   }
 ]

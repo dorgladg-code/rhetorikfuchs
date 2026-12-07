@@ -6244,6 +6244,9 @@ function ghandle(D){
 .aksagr>summary{font-weight:700}
 .aksagr ul,.aksagr ol{padding-left:20px}
 .aksagr li{margin:4px 0}
+.aufrech{display:block;background:#FFF1E2;border-radius:12px;padding:10px 14px;margin:8px 0}
+.aufrech .big{color:#C65F22;font-weight:800;flex:none}
+.aufask2{background:#FFF8EE;border-left:4px solid #C65F22;padding:8px 12px;border-radius:6px}
 .fxbox{background:#FFF7EE;border:2px solid var(--or);border-radius:14px;padding:10px 12px;margin:8px 0}
 .fxbox ul{margin:6px 0;padding-left:4px;list-style:none}.fxbox li{margin:4px 0}
 .fxhd{margin:0}.fxft{font-size:.75rem;opacity:.7;margin:4px 0 0}
@@ -8197,18 +8200,20 @@ try{render();}catch(e){}
 
 /* ===== Aufreger der Woche ab 6.12.2026: „Ein Witz“: Streit um die Frührente ===== */
 AUF.push({id:"fruehrente-witz",ab:"2026-12-06",feld:"Sozialpolitik und Generationen",tags:["Rente","Frührente","Junge Union","Koalition","Generationengerechtigkeit"],
- schlag:"„Ein Witz“: Junge Union gegen den Rentenkompromiss der eigenen Regierung",
+ schlag:"„Ein Witz“ und „Murks“: Der Nachwuchs der Kanzlerpartei attackiert die eigene Regierung",
  zeit:"ca. 3 Min.",
- einordnung:"Wer 45 Jahre Beiträge gezahlt hat, darf heute zwei Jahre vor dem regulären Rentenalter ohne Abschläge in Rente gehen. Eine Rentenkommission hatte empfohlen, das abzuschaffen. Union und SPD haben sich nun auf einen Kompromiss geeinigt: Die Frührente bleibt, aber nach einer Übergangszeit bis 2047 nur noch ein Jahr früher. Die großen Reformpunkte sollen erst in einem zweiten Gesetzespaket im nächsten Jahr kommen. Darüber empört sich ausgerechnet der Nachwuchs der Union: JU-Chef Johannes Winkel nennt das „einen Witz“.",
+ einordnung:"Ein Krach mitten in der Regierung: Union und SPD haben sich gerade auf einen Rentenkompromiss geeinigt. Und ausgerechnet die eigenen Leute von CDU und CSU schießen dagegen. Johannes Winkel, Chef der Jungen Union und selbst Fraktionsvize der Union im Bundestag, nennt den Kompromiss „einen Witz“ und „Murks“. Er wirft der eigenen Partei vor, sich von der SPD treiben zu lassen. Laut „Bild am Sonntag“ hat der Gesetzentwurf von Arbeitsminister Schweitzer (SPD) in der Unionsfraktion derzeit keine Mehrheit. Die Reform könnte also platzen.",
+
  fakten:[
+  ["f","Laut „Bild am Sonntag“ hat der Gesetzentwurf von Arbeitsminister Schweitzer in der Unionsfraktion derzeit keine Mehrheit.","t-online","06.12.2026"],
   ["f","Die Rentenkommission empfahl, die abschlagsfreie Frührente nach 45 Beitragsjahren (je nach Jahrgang mit 64 oder 65) ganz abzuschaffen.","dpa, Yahoo Nachrichten","06.12.2026"],
   ["f","Laut Kompromiss bleibt sie, ist aber nach einer Übergangszeit bis 2047 nur noch ein Jahr statt zwei Jahre vor dem regulären Rentenalter möglich.","dpa-AFX","06.12.2026"],
   ["f","Laut Entwurf sollen Zeiten, in denen jemand Arbeitslosen- oder Krankengeld bezog, nicht mehr als Beitragsjahre zählen.","ARD, laut Yahoo Nachrichten","27.11.2026"],
   ["f","Die Union vermisst im Entwurf die verpflichtende Kapitalrente und einen stärkeren Nachhaltigkeitsfaktor. Beides soll die Rente auch für Jüngere bezahlbar halten.","dpa-AFX","06.12.2026"]],
  stimmen:[
-  {wer:"Johannes Winkel (CDU)",rolle:"Chef der Jungen Union",txt:"Die Union muss endlich aufhören, sich von der SPD treiben zu lassen.",datum:"06.12.2026",quelle:"Bild am Sonntag, laut dpa-AFX"},
+  {wer:"Johannes Winkel (CDU)",rolle:"Chef der Jungen Union",txt:"Die Union muss endlich aufhören, sich von der SPD treiben zu lassen. (Den Aufschub der großen Reformpunkte ins nächste Jahr nennt er „einen Witz“.)",datum:"06.12.2026",quelle:"Bild am Sonntag, laut dpa-AFX"},
   {wer:"Pascal Reddig (CDU)",rolle:"Chef der Jungen Gruppe im Bundestag",txt:"Wir streichen ein einsturzgefährdetes Haus neu, statt die Chance auf eine Kernsanierung zu nutzen.",datum:"06.12.2026",quelle:"dpa-AFX"},
-  {wer:"Alexander Schweitzer (SPD)",rolle:"Bundesarbeitsminister",txt:"sinngemäß: Laut Koalitionsvertrag bleibt die abschlagsfreie Rente nach 45 Beitragsjahren grundsätzlich erhalten. Er strebe einen „guten Kompromiss“ an.",datum:"Oktober 2026",quelle:"t-online"}],
+  {wer:"Alexander Schweitzer (SPD)",rolle:"Bundesarbeitsminister",txt:"Die abschlagsfreie Rente nach 45 Beitragsjahren bleibt laut Koalitionsvertrag grundsätzlich erhalten. Ziel ist ein ‚guter Kompromiss‘.",datum:"Oktober 2026",quelle:"sinngemäß nach t-online"}],
  these:"Wer 45 Jahre gearbeitet hat, soll auch künftig zwei Jahre früher ohne Abschläge in Rente gehen dürfen.",
  imp:{
   P:["Wer mit 16 eine Ausbildung begonnen hat, hat oft körperlich hart gearbeitet. Mit Mitte 60 ist der Körper verbraucht.","45 Jahre Beiträge sind eine riesige Leistung. Wer so lange eingezahlt hat, hat sich einen früheren Ruhestand verdient.","Versprechen müssen gelten: Wer sein Leben lang auf diese Regel vertraut hat, darf nicht kurz vorher enttäuscht werden.","Wer studiert hat, fängt später an und arbeitet automatisch länger. Die Regel gleicht das für Nichtakademiker aus."],
@@ -8225,6 +8230,82 @@ AUF.push({id:"fruehrente-witz",ab:"2026-12-06",feld:"Sozialpolitik und Generatio
   s2:["Welches Argument zieht dich am ehesten auf eine Seite?","Welche Information fehlt dir noch?","Was ist auf jeder Seite das stärkste Argument?"],
   s1:["Was sagst du einem Dachdecker, der mit 16 angefangen hat?","Reicht dir der Kompromiss als Mittelweg?","Unter welcher Bedingung würdest du die Frührente behalten?"],
   s0:["Was soll mit Menschen passieren, die körperlich nicht mehr können?","Ist dein Einwand gegen die Frührente oder gegen die Kosten?","Und noch etwas zur Sprache: Ist „ein Witz“ ein Argument oder nur ein Urteil?"]}
+});
+/* ---------- Aufreger Rente: zwei echte Streitpaare (wie in der Aktuellen Runde) ---------- */
+AKTSA.auf_rente=[
+ {t:"Jetzt ein erster Schritt oder alles auf einmal?",
+  a:{w:"Johannes Winkel",r:"Chef der Jungen Union (CDU)",q:"Es bringt dem Land doch nichts, jetzt kurzfristigen Murks zu beschließen, obwohl langfristige Lösungen auf dem Tisch liegen.",src:"Bild am Sonntag, 6.12.2026, laut t-online"},
+  b:{w:"Alexander Schweitzer",r:"Bundesarbeitsminister (SPD)",sg:1,q:"Er strebt einen „guten Kompromiss“ an. Laut Koalitionsvertrag soll die Rente nach 45 Beitragsjahren grundsätzlich erhalten bleiben.",src:"Oktober 2026, laut t-online"},
+  o:[["Winkel, weil man eine Reform als Ganzes beschließen sollte. Sonst wird das Schwierige immer weiter verschoben.",1,"Begründet. Schweitzer würde antworten: Ein erster Schritt ist besser als gar keiner, und ein Kompromiss heißt eben, dass jede Seite etwas aufgibt."],
+     ["Schweitzer, weil ein Kompromiss heißt, dass beide Seiten nachgeben. Lieber jetzt ein Teil als gar nichts.",1,"Begründet. Winkel würde antworten: Wenn die schwierigen Teile vertagt werden, kommen sie vielleicht nie."],
+     ["Winkel, weil „ein Witz“ halt lustiger klingt.",0,"Da ging mehr: Ein starkes Wort ist noch kein Argument. Was genau kritisiert er? Lies seine Begründung."]]},
+ {t:"Frührente nach 45 Jahren: behalten oder abschaffen?",
+  a:{w:"Peer Steinbrück",r:"früherer Finanzminister (SPD)",q:"Ich kenne keinen Rentenexperten, der für die Beibehaltung der Rente mit 63 ist.",src:"Tagesspiegel, Dezember 2026, laut t-online"},
+  b:{w:"Union und SPD",r:"Koalitionsvertrag",sg:1,q:"Die abschlagsfreie Rente nach 45 Beitragsjahren soll grundsätzlich bleiben. Der Kompromiss schränkt sie ein, statt sie abzuschaffen.",src:"laut t-online und dpa"},
+  o:[["Steinbrück, weil die Rente sonst für die Jüngeren zu teuer wird. Wenn sogar Experten aus seiner eigenen Partei das sagen, sollte man zuhören.",1,"Begründet. Die Gegenseite würde antworten: Wer mit 16 auf dem Bau angefangen hat, ist mit Mitte 60 körperlich am Ende. Für diese Menschen ist die Frührente gedacht."],
+     ["Behalten, weil Menschen, die 45 Jahre hart gearbeitet haben, sich auf dieses Versprechen verlassen haben.",1,"Begründet. Steinbrück würde antworten: Versprechen müssen auch bezahlbar bleiben, sonst zahlen die Jungen die Rechnung."],
+     ["Abschaffen, weil Rentner eh genug Geld haben.",0,"Da ging mehr: Das ist eine Verallgemeinerung. Viele Rentner haben sehr wenig Geld. Worum geht es eigentlich, um Gerechtigkeit zwischen den Generationen?"]]}];
+viewAufreger=(function(old){return function(){var h=old.apply(this,arguments),S=ST.auf||{},a=aufFind(S.id)||aufNeu();if(!a||a.id!=="fruehrente-witz"||S.v==="archiv")return h;
+  if(!ST.aksa||ST.aksa.id!=="auf_rente")ST.aksa={id:"auf_rente",m:[]};
+  var sa=aktSaHTML("auf_rente").replace(/<p class="aksadisk">[\s\S]*?<\/p>/,'<p class="aksadisk">🗣️ <b>Mit in die Diskussion:</b> Ist es mutig oder unfair, die eigene Regierung so scharf zu kritisieren?</p>');
+  var i=h.indexOf('<details class="gl"><summary>📌 Fakten');return i>=0?h.slice(0,i)+sa+h.slice(i):h+sa;};})(viewAufreger);
+try{render();}catch(e){}
+/* ---------- Aufreger Rente: Kasten „Was genau ist der Witz?“ ---------- */
+var AUFWITZ='<div class="panel aufwitz"><h3>😤 Was genau findet Winkel „einen Witz“?</h3>'
+ +'<div class="dbqgr"><div><h4>✅ Was jetzt beschlossen werden soll (Paket 1)</h4><ul>'
+ +'<li><b>Frührente bleibt, aber kürzer:</b> Wer 45 Jahre eingezahlt hat, darf künftig nur noch <b>ein Jahr</b> statt zwei früher ohne Abschläge in Rente (nach einer Übergangszeit bis 2047).</li>'
+ +'<li><b>Strengere Zählung:</b> Zeiten mit Arbeitslosen- oder Krankengeld zählen nicht mehr als Beitragsjahre.</li></ul></div>'
+ +'<div><h4>⏳ Was erst nächstes Jahr kommen soll (Paket 2)</h4><ul>'
+ +'<li><b>Kapitalrente:</b> Ein Teil des Rentengeldes wird an den Finanzmärkten angelegt und soll dort wachsen.</li>'
+ +'<li><b>Nachhaltigkeitsfaktor:</b> Er bremst die Rentenerhöhungen, wenn es mehr Rentner und weniger Beitragszahler gibt.</li></ul></div></div>'
+ +'<p><b>Der Vorwurf der Jungen Union:</b> Das Bequeme wird jetzt beschlossen, das Unbequeme und für die Jungen Wichtige auf später verschoben, vielleicht für immer. Darum will sie <b>alles zusammen</b> oder gar nichts. Pascal Reddig von der Jungen Gruppe spitzt es zu: Die SPD verweigere die Vorschläge der Rentenkommission. „Wir streichen ein einsturzgefährdetes Haus neu, statt die Chance auf eine Kernsanierung zu nutzen.“</p>'
+ +'<p class="muted small">Warum ist das ein Aufreger? Weil hier nicht die Opposition kritisiert, sondern die eigene Partei. Das ist selten, und es kann die Regierung ins Wanken bringen. Quellen: dpa-AFX, t-online, 6.12.2026.</p></div>';
+viewAufreger=(function(old){return function(){var h=old.apply(this,arguments),S=ST.auf||{},a=aufFind(S.id)||aufNeu();if(!a||a.id!=="fruehrente-witz"||S.v==="archiv")return h;
+  var i=h.indexOf('<div class="aufstim2">');return i>=0?h.slice(0,i)+AUFWITZ+h.slice(i):h;};})(viewAufreger);
+try{render();}catch(e){}
+/* ---------- Aufreger Rente: Kasten „Wer bezahlt das?“ (Generationenfrage) ---------- */
+var AUFGEN='<div class="panel aufgen"><h3>💸 Und was hat das mit dir zu tun? Wer bezahlt die Frührente?</h3>'
+ +'<p><b>So funktioniert die Rente in Deutschland:</b> Es gibt keinen Sparstrumpf. Wer heute arbeitet, zahlt mit seinen Beiträgen die Renten von heute. Das nennt man <b>Umlageverfahren</b>. Später zahlen dann eure Kinder eure Rente.</p>'
+ +'<p><b>Das Problem:</b> Es gehen immer mehr Menschen in Rente, die geburtenstarken Jahrgänge der „Babyboomer“. Gleichzeitig kommen weniger junge Beitragszahler nach. Und die Menschen leben länger, beziehen also länger Rente.</p>'
+ +'<div class="aufrech"><p class="big" style="font-size:44px;margin:0">26 Jahre</p><p><b>Ein Rechenbeispiel:</b> Wer mit 64 in Rente geht und 90 Jahre alt wird, bekommt 26 Jahre lang Rente. Jedes Jahr früher heißt: ein Jahr länger Rente bezahlen, ein Jahr weniger Beiträge einzahlen.</p></div>'
+ +'<p><b>Was das für euch heißt:</b> Bezahlen müssen das die, die dann arbeiten, also eure Generation. Entweder durch höhere Beiträge vom Lohn, durch Steuergeld oder durch niedrigere Renten, wenn ihr selbst alt seid. Genau das meint die Junge Union: Die Jungen tragen die Rechnung, und die Reformen, die das ändern sollen, werden verschoben.</p>'
+ +'<p class="muted"><b>Die andere Seite:</b> Wer mit 16 eine Lehre begonnen und 45 Jahre auf dem Bau, in der Pflege oder am Fließband gearbeitet hat, hat auch 45 Jahre lang die Renten anderer bezahlt. Viele sind mit Mitte 60 körperlich am Ende. Für sie ist die Frührente gedacht.</p>'
+ +'<p class="aufask2">🦊 <b>Der Fuchs fragt:</b> Ist es gerecht, wenn die Jungen für eine Regel zahlen, die sie selbst vielleicht nie nutzen können? Und ist es gerecht, einem Dachdecker nach 45 Jahren zu sagen: Du musst noch länger?</p></div>';
+viewAufreger=(function(old){return function(){var h=old.apply(this,arguments),S=ST.auf||{},a=aufFind(S.id)||aufNeu();if(!a||a.id!=="fruehrente-witz"||S.v==="archiv")return h;
+  var i=h.indexOf('<div class="aufstim2">');return i>=0?h.slice(0,i)+AUFGEN+h.slice(i):h;};})(viewAufreger);
+try{render();}catch(e){}
+
+/* ===== Aufreger der Woche ab 8.12.2026: Ministerpräsidentenwahl Sachsen-Anhalt ===== */
+AUF.push({id:"sachsen-anhalt-mp",ab:"2026-12-08",feld:"Demokratie und Parlamente",tags:["Sachsen-Anhalt","Ministerpräsident","AfD","CDU","Siegmund","Landtag","freies Mandat","Brandmauer"],
+ schlag:"Wird in Sachsen-Anhalt zum ersten Mal ein AfD-Politiker Ministerpräsident?",
+ zeit:"ca. 4 Min.",
+ einordnung:"Am Dienstag, 8. Dezember, wählt der Landtag in Magdeburg einen neuen Ministerpräsidenten. Die AfD hat die Landtagswahl im September gewonnen, doch drei Monate später gibt es noch immer keine neue Regierung. Die AfD schlägt Ulrich Siegmund vor, die Linke Eva von Angern. Die AfD hat 39 von 83 Sitzen. Für die ersten beiden Wahlgänge braucht Siegmund 42 Stimmen, ihm fehlen also mindestens drei Stimmen aus anderen Fraktionen. Die Wahl ist geheim. Niemand erfährt, wer wie gestimmt hat. Genau das macht sie so spannend: Die CDU-Führung will, dass keiner ihrer Abgeordneten Siegmund wählt. Ob sich alle daran halten, weiß man erst nach der Auszählung.",
+ fakten:[
+  ["f","Der Landtag von Sachsen-Anhalt hat 83 Mitglieder, die AfD 39. Im ersten und zweiten Wahlgang sind 42 Ja-Stimmen nötig, die Mehrheit der Mitglieder.","systemische-politikberatung.de, nach Landeswahlleiterin","05.12.2026"],
+  ["f","Vorgeschlagen sind Ulrich Siegmund (AfD) und Eva von Angern (Linke).","systemische-politikberatung.de","05.12.2026"],
+  ["f","Der neu gewählte CDU-Landesvorstand hat der CDU-Fraktion erlaubt, kurzfristig einen eigenen Kandidaten aufzustellen.","dpa, laut PZ-News","06.12.2026"],
+  ["f","CDU-Generalsekretärin Franziska Hoppermann hat die CDU-Landtagsabgeordneten davor gewarnt, Siegmund zu wählen.","dpa, laut Tagesspiegel","06.12.2026"],
+  ["f","Abgeordnete haben ein freies Mandat: Sie sind an Aufträge und Weisungen nicht gebunden, nur an ihr Gewissen. So steht es für den Bundestag in Artikel 38 des Grundgesetzes, ähnlich in den Landesverfassungen.","Grundgesetz","geltendes Recht"]],
+ stimmen:[
+  {wer:"Ulrich Siegmund (AfD)",rolle:"Fraktionschef und Kandidat",txt:"Ich gehe davon aus, dass es nur einen Wahlgang geben wird.",datum:"03.12.2026",quelle:"dpa"},
+  {wer:"CDU Sachsen-Anhalt",rolle:"Landesvorstand",txt:"Es bleibt dabei, dass sowohl Ulrich Siegmund als auch Eva von Angern ohne Stimmen unserer CDU auskommen müssen.",datum:"06.12.2026",quelle:"dpa, laut Yahoo Nachrichten (leicht angepasst)"},
+  {wer:"Ines Schwerdtner (Linke)",rolle:"Parteivorsitzende",txt:"Beenden Sie das gefährliche Chaos in Ihrer Landtagsfraktion.",datum:"06.12.2026",quelle:"an Friedrich Merz gerichtet, laut Tagesspiegel"}],
+ these:"Bei einer geheimen Wahl soll jeder Abgeordnete allein nach seinem Gewissen entscheiden, auch gegen die Linie seiner Partei.",
+ imp:{
+  P:["Das freie Mandat steht in der Verfassung: Abgeordnete sind ihrem Gewissen verpflichtet, nicht ihrer Parteiführung.","Die Wahl ist geheim, damit niemand unter Druck gesetzt werden kann. Druck von oben widerspricht dem Sinn dieser Regel.","Eine Ansage aus Berlin über eine Wahl in Magdeburg kann man auch als Einmischung von außen sehen.","Wenn jeder nur der Parteilinie folgt, wozu braucht man dann noch einzelne Abgeordnete?"],
+  C:["Die Wähler haben die CDU auch wegen ihres Versprechens gewählt, nicht mit der AfD zusammenzuarbeiten. Daran sind die Abgeordneten gebunden.","Eine Partei muss sich darauf verlassen können, dass ihre Leute zu gemeinsamen Beschlüssen stehen. Sonst kann sie nichts versprechen.","Wenige Abweichler könnten in geheimer Wahl über ein ganzes Land entscheiden, ohne dafür Verantwortung zu übernehmen.","Gewissen heißt nicht Beliebigkeit. Auch eine Gewissensentscheidung muss man vor den eigenen Wählern begründen können."],
+  M:["Die Partei darf werben und warnen, aber nicht drohen oder bestrafen.","Wer anders abstimmen will, sagt es vorher offen, statt sich hinter der geheimen Wahl zu verstecken.","Eigene Kandidaten aufstellen, damit es eine echte Auswahl gibt."]},
+ stufe:{
+  s4:{eigen:["P0","P1","P3"],gegen:["C0","C1","C2"]},
+  s3:{eigen:["P0","P1","M1"],gegen:["C0","C2","C3"]},
+  s1:{eigen:["C0","C3","M0"],gegen:["P0","P1","P2"]},
+  s0:{eigen:["C0","C1","C2"],gegen:["P0","P1","P3"]}},
+ fuchs:{
+  s4:["Und wenn ein Abgeordneter sein Wahlversprechen bricht: Ist das auch Gewissen?","Woran erkennt man, ob jemand nach Gewissen oder aus Taktik abstimmt?","Darf eine Partei dann gar nichts mehr erwarten?"],
+  s3:["Wo endet für dich das Werben einer Partei, und wo beginnt Zwang?","Würde es für dich einen Unterschied machen, wer der Kandidat ist?","Was müsste passieren, damit du voll zustimmst?"],
+  s2:["Welches Argument zieht dich am ehesten auf eine Seite?","Was ist wichtiger: das Gewissen des Einzelnen oder das Versprechen an die Wähler?","Unentschieden ist ehrlich. Was ist auf jeder Seite das stärkste Argument?"],
+  s1:["Was sagst du einem Abgeordneten, der sagt: Mein Gewissen verlangt etwas anderes als meine Partei?","Ist eine Warnung der Parteiführung schon Druck?","Unter welcher Bedingung wäre eine abweichende Stimme für dich in Ordnung?"],
+  s0:["Und wenn die Parteiführung einmal etwas verlangt, das du falsch findest?","Wofür gibt es dann die geheime Wahl?","Was bleibt vom freien Mandat, wenn die Partei alles vorgibt?"]}
 });
 
 /* =====================================================================
@@ -8816,12 +8897,12 @@ function frAktiv(){var t=new Date();t.setHours(12,0,0,0);return FR.filter(functi
 function frLaden(){if(!FR_URL)return;try{fetch(FR_URL+"?t="+Math.floor(Date.now()/300000),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j)return;var n=frNorm(j);if(JSON.stringify(n)!==JSON.stringify(FR)){FR=n;sv("fred",FR);if(ST.tab==="start")render();}}).catch(function(){});}catch(e){}}
 var FRSK=["Klar dafür","Eher dafür","Weiß nicht","Eher dagegen","Klar dagegen"];
 function frCardHTML(e,aufreger){var S=FRSTAND[e.id]=FRSTAND[e.id]||{};
-  var h='<div class="frcard'+(aufreger?' auf':'')+'"><span class="frk">'+(aufreger?'🔥 Der Aufreger':'🦊 Aus der Fuchs-Redaktion')+(e.rubrik&&!aufreger?' · '+esc(e.rubrik):'')+'</span><h3>'+esc(e.ueberschrift)+'</h3>'+(e.hintergrund?'<p>'+esc(e.hintergrund)+'</p>':'');
+  var h='<div class="frcard'+(aufreger?' auf':'')+'"><span class="frk">'+(aufreger?'🔥 Der Aufreger':'🦊 Aus der Fuchs-Redaktion')+(e.rubrik&&!aufreger?' · '+esc(e.rubrik):'')+'</span><h3>'+esc(e.ueberschrift)+'</h3>'+(e.hintergrund?'<p>'+esc(e.hintergrund)+'</p>':'')+(aufreger?'<p><button class="lnk" data-go="aufreger">📖 Ganze Geschichte, Stimmen und Fakten lesen ›</button></p>':'');
   if(S.v===undefined)h+='<p class="frq"><b>Wo stehst du?</b> <span class="muted small">Wird nicht gespeichert und nicht bewertet.</span></p><div class="aktskala">'+FRSK.map(function(t,i){return '<button data-fr="'+esc(e.id)+':'+i+'">'+t+'</button>';}).join("")+'</div>';
   else{h+='<p class="frq">Du: <b>'+FRSK[S.v]+'</b> · <button class="lnk" data-fr="'+esc(e.id)+':x">ändern</button></p>';
     h+='<div class="frpc">'+(e.pro?'<div class="pro"><b>👍 Dafür</b><p>'+esc(e.pro)+'</p></div>':'')+(e.contra?'<div class="con"><b>👎 Dagegen</b><p>'+esc(e.contra)+'</p></div>':'')+'</div>';
     h+=sxSay(S.v<=1?"sch":S.v>=3?"sok":"hab",S.v===2?"Unentschieden ist ehrlich. Lies beide Seiten: Welches Argument wiegt für dich schwerer, und warum?":"Dann prüf mal das stärkste Argument der <b>anderen</b> Seite. Was ist daran berechtigt?","denk");
-    var deb=/strafm/i.test(e.ueberschrift+" "+e.hintergrund)?'<button class="btn" data-go="aufreger">🔥 Zum ganzen Aufreger</button><button class="btn alt" data-wlink="deb:2">🏛️ Debattieren</button>':'<button class="btn" data-go="thesen">🎯 In die Thesenarena</button>';
+    var deb=/aufreger/i.test(e.rubrik||"")?'<button class="btn" data-go="aufreger">🔥 Zum ganzen Aufreger</button>'+(/strafm/i.test(e.ueberschrift+" "+e.hintergrund)?'<button class="btn alt" data-wlink="deb:2">🏛️ Debattieren</button>':''):'<button class="btn" data-go="thesen">🎯 In die Thesenarena</button>';
     h+='<div class="sxrow">'+deb+'</div>';}
   return h+'</div>';}
 viewStart=(function(old){return function(){var h=old.apply(this,arguments),A=frAktiv();if(!A.length)return h;
