@@ -9569,11 +9569,11 @@ try{render();}catch(e){}
    ===================================================================== */
 function rlHTML(){var cur=(typeof rfCurRoom==="function"&&rfCurRoom())||null,C=(typeof kCats==="function")?kCats():[];
   var h='<div class="rlsheet" role="dialog" aria-label="Alle Räume"><div class="rlhead"><b>🗺️ Wohin willst du?</b><button class="rlx" data-rlx="1" aria-label="Schließen">✕</button></div>';
-  h+='<div class="rlbody">'+C.map(function(c){return '<div class="rlcat"><div class="rlct">'+c.ic+' '+esc(c.n)+'</div><div class="rlgrid">'+c.r.map(function(id){var r=rfRoom(id);if(!r)return "";var x=(typeof KTX!=="undefined"&&KTX[id])||{};var here=cur&&cur.id===id;
+  h+='<div class="rlbody">'+C.map(function(c){return '<div class="rlcat" id="rlc_'+c.k+'"><div class="rlct">'+c.ic+' '+esc(c.n)+'</div><div class="rlgrid">'+c.r.map(function(id){var r=rfRoom(id);if(!r)return "";var x=(typeof KTX!=="undefined"&&KTX[id])||{};var here=cur&&cur.id===id;
       return '<button class="rlroom'+(here?' here':'')+'" '+r.go+'><span class="rlic">'+r.ic+'</span><span><b>'+esc(r.n)+'</b>'+(here?'<small>📍 Hier bist du</small>':x.g?'<small>'+esc(x.g)+'</small>':'')+'</span></button>';}).join("")+'</div></div>';}).join("")
-   +'<p class="rlfoot"><button class="lnk" data-go="karte">Ausführlich: zur Landkarte ›</button></p></div></div>';
+   +'<p class="rlfoot"><button class="lnk" data-go="karte">🧭 Ausführlich: Landkarte mit Kompass und Wegen ›</button></p></div></div>';
   return h;}
-function rlOpen(){var o=document.getElementById("rlov");if(!o){o=document.createElement("div");o.id="rlov";document.body.appendChild(o);}o.innerHTML=rlHTML();o.className="on";document.body.classList.add("rlnoscroll");}
+function rlOpen(cat){var o=document.getElementById("rlov");if(!o){o=document.createElement("div");o.id="rlov";document.body.appendChild(o);}o.innerHTML=rlHTML();o.className="on";document.body.classList.add("rlnoscroll");if(cat){var t=document.getElementById("rlc_"+cat),sh=o.querySelector(".rlsheet");if(t&&sh)sh.scrollTop=t.offsetTop-60;}}
 function rlClose(){var o=document.getElementById("rlov");if(o){o.className="";o.innerHTML="";}document.body.classList.remove("rlnoscroll");}
 (function(){var inn=document.querySelector("header.top .in"),pts=document.getElementById("pts");if(inn&&!document.getElementById("rlbtn")){var b=document.createElement("button");b.id="rlbtn";b.className="pts rlbtn";b.setAttribute("data-rlopen","1");b.innerHTML="🗺️ Räume";inn.insertBefore(b,pts||null);}})();
 document.addEventListener("click",function(e){
