@@ -6441,6 +6441,25 @@ html body header.top.top .pts{background:rgba(255,255,255,.18)!important;color:#
 .sxb.sxut{text-align:left}
 .sxb.sxut small{font-weight:500;font-style:italic}
 .sxuq li,.sxuw li{margin:5px 0}
+/* 🎨 Klare Farben in den Räumen (7.12.2026): Trainer, Aufgabe, Wissen, Rückmeldung */
+.trsay .trbub{border-width:2.5px;border-left-width:7px}
+.trsay.sch .trbub{background:#F3EEFA;border-color:#5B3E8C;box-shadow:3px 3px 0 rgba(91,62,140,.22)}.trsay.sch .trbub .wer{color:#5B3E8C}
+.trsay.sok .trbub{background:#EAF2FC;border-color:#2F6DB5;box-shadow:3px 3px 0 rgba(47,109,181,.22)}.trsay.sok .trbub .wer{color:#2F6DB5}
+.trsay.cic .trbub{background:#FDEDEA;border-color:#B8402F;box-shadow:3px 3px 0 rgba(184,64,47,.22)}.trsay.cic .trbub .wer{color:#B8402F}
+.trsay.hab .trbub{background:#EAF6EF;border-color:#2E7D4F;box-shadow:3px 3px 0 rgba(46,125,79,.22)}.trsay.hab .trbub .wer{color:#2E7D4F}
+.trsay.ari .trbub{background:#FFF6DD;border-color:#B7871A;box-shadow:3px 3px 0 rgba(183,135,26,.22)}.trsay.ari .trbub .wer{color:#9A6F0E}
+.trsay.fuchs .trbub{background:#FFF1E3;border-color:#E07B2E}.trsay.fuchs .trbub .wer{color:#C25E14}
+.trbub .wer{font-size:.85rem!important;letter-spacing:.02em}
+/* 👉 Deine Aufgabe: jedes Feld zum Schreiben */
+.panel:has(> textarea):not(:has(.trsay)){background:#FFF6EC;border:2.5px solid #E07B2E;position:relative;padding-top:30px}
+.panel:has(> textarea):not(:has(.trsay))::before{content:"👉 Deine Aufgabe";position:absolute;top:-1px;left:14px;background:#E07B2E;color:#fff;font:800 .75rem Nunito,system-ui,sans-serif;padding:3px 10px;border-radius:0 0 10px 10px}
+/* ✔️ Rückmeldung */
+.panel:has(> ul.zdwfb){background:#F1FAF4;border:2.5px solid #5FA97A;position:relative;padding-top:30px}
+.panel:has(> ul.zdwfb)::before{content:"✔️ Rückmeldung";position:absolute;top:-1px;left:14px;background:#2E7D4F;color:#fff;font:800 .75rem Nunito,system-ui,sans-serif;padding:3px 10px;border-radius:0 0 10px 10px}
+/* 💡 Wissen */
+.gmform{background:#EEF5FF!important;border:2.5px solid #7FA9DE!important}
+/* 🗣️ Jetzt ihr */
+.rzaus{background:#FFF7D6!important;border:2.5px solid #E2BC3A!important}
 header.top .in .pts.rlbtn{background:#fff!important;color:#C25E14!important;font-weight:800;white-space:nowrap}
 #rlov{display:none}
 #rlov.on{display:block;position:fixed;inset:0;z-index:9999;background:rgba(43,42,76,.45)}
@@ -6455,6 +6474,9 @@ body.rlnoscroll{overflow:hidden}
 .rlroom.here{border-color:#E07B2E;background:#FFF1E3}
 .rlic{font-size:1.4rem}
 .rlfoot{text-align:center;margin:6px 0 0}
+.rlprog{margin:0 0 12px}.rlbar{height:8px;background:#F1E4D3;border-radius:99px;overflow:hidden;margin:0 0 4px}.rlbar i{display:block;height:100%;background:#2E7D4F;border-radius:99px}
+.rlprog small{color:#6b6880}
+.rlroom.seen{background:#F3FAF5;border-color:#B9DEC6}
 .rfdrm{display:block;font-size:.75rem;color:#2E7D4F;margin:2px 0 6px;min-height:1em}
 .dbquick,.rfquick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .rfquick span{font-weight:800;color:#A84E18}
@@ -8352,18 +8374,23 @@ try{render();}catch(e){}
 
 /* ===== Aufreger der Woche ab 8.12.2026: Ministerpräsidentenwahl Sachsen-Anhalt ===== */
 AUF.push({id:"sachsen-anhalt-mp",ab:"2026-12-08",feld:"Demokratie und Parlamente",tags:["Sachsen-Anhalt","Ministerpräsident","AfD","CDU","Siegmund","Landtag","freies Mandat","Brandmauer"],
- schlag:"Wird in Sachsen-Anhalt zum ersten Mal ein AfD-Politiker Ministerpräsident?",
+ schlag:"Wahlkrimi in Magdeburg: Siegmund (AfD) gegen Zieschang (CDU) und von Angern (Linke)",
  zeit:"ca. 4 Min.",
- einordnung:"Am Dienstag, 8. Dezember, wählt der Landtag in Magdeburg einen neuen Ministerpräsidenten. Die AfD hat die Landtagswahl im September gewonnen, doch drei Monate später gibt es noch immer keine neue Regierung. Die AfD schlägt Ulrich Siegmund vor, die Linke Eva von Angern. Die AfD hat 39 von 83 Sitzen. Für die ersten beiden Wahlgänge braucht Siegmund 42 Stimmen, ihm fehlen also mindestens drei Stimmen aus anderen Fraktionen. Die Wahl ist geheim. Niemand erfährt, wer wie gestimmt hat. Genau das macht sie so spannend: Die CDU-Führung will, dass keiner ihrer Abgeordneten Siegmund wählt. Ob sich alle daran halten, weiß man erst nach der Auszählung.",
+ einordnung:"Am Dienstag, 8. Dezember, wählt der Landtag in Magdeburg einen neuen Ministerpräsidenten. Die AfD hat die Landtagswahl im September gewonnen, doch drei Monate später gibt es noch immer keine neue Regierung. Die AfD schlägt Ulrich Siegmund vor. Am Montag hat die CDU doch noch eine eigene Kandidatin aufgestellt: die geschäftsführende Innenministerin Tamara Zieschang. SPD und Grüne unterstützen sie, ihre bisherige Kandidatin Petra Grimm-Benne hat sich deshalb zurückgezogen. Die Linke hält trotzdem an ihrer eigenen Kandidatin Eva von Angern fest, sie tritt im ersten Wahlgang an. Im ersten Wahlgang stehen also drei Namen auf dem Stimmzettel: Siegmund, Zieschang und von Angern. Die AfD hat 39 von 83 Sitzen. In den ersten beiden Wahlgängen braucht man 42 Stimmen. Im dritten Wahlgang reicht eine einfache Mehrheit. Das Landesverfassungsgericht hat angeordnet, dass man dann auch mit Nein stimmen kann. Die Wahl ist geheim. Niemand erfährt, wer wie gestimmt hat. Genau das macht sie so spannend: Ob alle Abgeordneten der Linie ihrer Partei folgen, weiß man erst nach der Auszählung.",
  fakten:[
   ["f","Der Landtag von Sachsen-Anhalt hat 83 Mitglieder, die AfD 39. Im ersten und zweiten Wahlgang sind 42 Ja-Stimmen nötig, die Mehrheit der Mitglieder.","systemische-politikberatung.de, nach Landeswahlleiterin","05.12.2026"],
-  ["f","Vorgeschlagen sind Ulrich Siegmund (AfD) und Eva von Angern (Linke).","systemische-politikberatung.de","05.12.2026"],
-  ["f","Der neu gewählte CDU-Landesvorstand hat der CDU-Fraktion erlaubt, kurzfristig einen eigenen Kandidaten aufzustellen.","dpa, laut PZ-News","06.12.2026"],
+  ["f","Die CDU schickt die geschäftsführende Innenministerin Tamara Zieschang gegen Ulrich Siegmund (AfD) ins Rennen. SPD und Grüne unterstützen sie. Ihre eigene Kandidatin Petra Grimm-Benne (SPD) hat ihre Kandidatur zurückgezogen.","dpa; t-online; ZDFheute","07.12.2026"],
+  ["f","Für einen möglichen dritten Wahlgang hat das Landesverfassungsgericht angeordnet, dass auf dem Stimmzettel auch ein Nein möglich sein muss. Im dritten Wahlgang reicht eine einfache Mehrheit.","t-online","07.12.2026"],
+  ["f","Die Linke hält an Eva von Angern fest: Sie tritt im ersten Wahlgang an, teilte die Linken-Fraktion am Montag mit.","Volksstimme; tagesschau","07.12.2026"],
+  ["f","Das BSW will sich bei der Wahl enthalten.","t-online","07.12.2026"],
+  ["f","Möglich wurde die CDU-Kandidatur, weil der neu gewählte CDU-Landesvorstand um Sepp Müller der Fraktion am Wochenende erlaubt hatte, einen eigenen Bewerber aufzustellen.","dpa, laut Tagesspiegel und ZDFheute","07.12.2026"],
   ["f","CDU-Generalsekretärin Franziska Hoppermann hat die CDU-Landtagsabgeordneten davor gewarnt, Siegmund zu wählen.","dpa, laut Tagesspiegel","06.12.2026"],
   ["f","Abgeordnete haben ein freies Mandat: Sie sind an Aufträge und Weisungen nicht gebunden, nur an ihr Gewissen. So steht es für den Bundestag in Artikel 38 des Grundgesetzes, ähnlich in den Landesverfassungen.","Grundgesetz","geltendes Recht"]],
  stimmen:[
   {wer:"Ulrich Siegmund (AfD)",rolle:"Fraktionschef und Kandidat",txt:"Ich gehe davon aus, dass es nur einen Wahlgang geben wird.",datum:"03.12.2026",quelle:"dpa"},
   {wer:"CDU Sachsen-Anhalt",rolle:"Landesvorstand",txt:"Es bleibt dabei, dass sowohl Ulrich Siegmund als auch Eva von Angern ohne Stimmen unserer CDU auskommen müssen.",datum:"06.12.2026",quelle:"dpa, laut Yahoo Nachrichten (leicht angepasst)"},
+  {wer:"Franziska Hoppermann (CDU)",rolle:"Generalsekretärin",txt:"Wir führen keine Gespräche mit der Linksfraktion, sondern wir machen ein Angebot.",datum:"07.12.2026",quelle:"laut t-online"},
+  {wer:"Luigi Pantisano (Linke)",rolle:"Parteivorsitzender, zu möglichen Stimmen für Zieschang",txt:"Es ist eine mathematische Aufgabe.",datum:"07.12.2026",quelle:"laut t-online"},
   {wer:"Ines Schwerdtner (Linke)",rolle:"Parteivorsitzende",txt:"Beenden Sie das gefährliche Chaos in Ihrer Landtagsfraktion.",datum:"06.12.2026",quelle:"an Friedrich Merz gerichtet, laut Tagesspiegel"}],
  these:"Bei einer geheimen Wahl soll jeder Abgeordnete allein nach seinem Gewissen entscheiden, auch gegen die Linie seiner Partei.",
  imp:{
@@ -9562,6 +9589,8 @@ viewRaum=(function(old){return function(){if(ST.raum==="sch"&&ST.sxu&&!ST.schx)r
   var i=h.indexOf('<div class="sxentry">');if(i<0)return card+h;var j=h.indexOf('</div></div>',i);return j<0?card+h:h.slice(0,j+12)+card+h.slice(j+12);};})(viewRaum);
 try{render();}catch(e){}
 
+/* 🎨 Farben für Übersicht (CSS) */
+
 /* =====================================================================
    🗺️ RAUMVERZEICHNIS (7.12.2026): Oben immer ein Knopf „Räume“.
    Ein Tipp zeigt alle Räume nach Kategorien, ein zweiter Tipp öffnet
@@ -9582,6 +9611,13 @@ document.addEventListener("click",function(e){
   if(e.target.closest("[data-rlx]")||e.target===ov){rlClose();return;}
   if(e.target.closest(".rlsheet button"))setTimeout(function(){rlClose();try{jump();}catch(x){}},0);});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")rlClose();});
+/* ✔️ Besuchte Räume merken (nur auf diesem Gerät) */
+var RLV=(function(){try{return ld("rvisit",{})||{};}catch(e){return {};}})();
+render=(function(old){return function(){var r=old.apply(this,arguments);try{var c=rfCurRoom();if(c&&!RLV[c.id]){RLV[c.id]=1;sv("rvisit",RLV);}}catch(e){}return r;};})(render);
+rlHTML=(function(old){return function(){var h=old.apply(this,arguments),C=(typeof kCats==="function")?kCats():[],all={};C.forEach(function(c){c.r.forEach(function(id){if(rfRoom(id))all[id]=1;});});
+  var n=Object.keys(all).length,v=Object.keys(all).filter(function(id){return RLV[id];}).length;
+  h=h.replace('<div class="rlbody">','<div class="rlbody"><div class="rlprog"><div class="rlbar"><i style="width:'+Math.round(v/Math.max(1,n)*100)+'%"></i></div><small>Du warst schon in <b>'+v+' von '+n+'</b> Räumen. ✔️ = schon besucht</small></div>');
+  return h.replace(/<button class="rlroom( here)?" ([^>]*?)><span class="rlic">([^<]*)<\/span><span><b>([^<]*)<\/b>/g,function(m,here,attrs,ic,name){var id=null;RFR.forEach(function(r){if(r.n===name.replace(/&amp;/g,"&"))id=r.id;});var ok=id&&RLV[id];return '<button class="rlroom'+(here||"")+(ok?' seen':'')+'" '+attrs+'><span class="rlic">'+ic+'</span><span><b>'+(ok?'✔️ ':'')+name+'</b>';});};})(rlHTML);
 try{render();}catch(e){}
 
 /* =====================================================================
