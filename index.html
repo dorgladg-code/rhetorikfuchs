@@ -6563,6 +6563,34 @@ html body header.top .hword{font-size:1.85rem!important}
 html body header.top .fox.hlogo{width:68px!important;height:68px!important}
 @media(max-width:480px){html body header.top .hword{font-size:1.5rem!important}html body header.top .fox.hlogo{width:58px!important;height:58px!important}}
 @media(max-width:370px){html body header.top .hword{font-size:1.3rem!important}html body .rfweg b{font-size:.86rem!important}html body .rfweg{padding:10px 5px!important}}
+.rlct small{display:block;font-weight:600;font-size:.78rem;opacity:.75;margin-top:1px}
+.rlroom.rlstar{border-color:#E07B2E!important;background:#FFF4E6!important}
+.rlst{display:block;font-style:normal;font-size:.68rem;font-weight:800;color:#C25E14;letter-spacing:.2px}
+.kber{font-style:normal;font-size:.74rem;font-weight:800;padding:2px 8px;border-radius:999px;margin-right:4px;white-space:nowrap;background:#FFE7CF;color:#9A4A12}
+.kb_entk{background:#F3E8FF;color:#6B3FA0}.kb_streit{background:#FFE3E3;color:#A3172A}.kb_ueber{background:#FFF1D6;color:#8A5A00}.kb_akt{background:#E3F0FF;color:#1F5A9A}.kb_entd{background:#E2F6E9;color:#1E7A45}
+.kwdip{border-top:2px dashed #F0DCC2;padding-top:6px}
+.dipin{display:flex;gap:8px;flex-wrap:wrap}.dipin input{flex:1 1 200px;padding:10px 12px;border-radius:12px;border:1.5px solid #E5D3BC;font:inherit}
+.dipl{position:relative;background:#FFFDF8;border:3px double #E07B2E;border-radius:18px;padding:22px 18px 16px;text-align:center;margin:12px 0;box-shadow:0 4px 0 rgba(0,0,0,.06)}
+.dipfox svg{width:84px;height:84px}
+.dipk{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:1.3rem;color:#2B2A4C}.dipk span{color:#E0742A}
+.dipt{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:2rem;color:#C25E14;margin:2px 0 8px;letter-spacing:.5px}
+.dipn{font-size:1.5rem;font-weight:800;border-bottom:2px solid #E5D3BC;display:inline-block;min-width:60%;padding:0 10px 2px}
+.dipx{margin:8px 0 6px;color:#5d4a3a}
+.dipl7{list-style:none;padding:0;margin:0 auto 8px;max-width:420px;text-align:left;font-size:.9rem}
+.dipl7 li{display:flex;gap:8px;padding:3px 0;color:#9a8a7a}.dipl7 li.ok{color:#2B2A4C}
+.dips{font-weight:800;color:#E07B2E;margin:8px 0 4px}
+.dipsig{display:flex;justify-content:space-between;gap:10px;font-size:.72rem;color:#7a6a5a;border-top:1px solid #EBDDCB;padding-top:6px;flex-wrap:wrap}
+.diplock{filter:grayscale(.55);opacity:.75}
+.diplk{position:absolute;top:10px;right:12px;background:#2B2A4C;color:#fff;font-size:.75rem;font-weight:800;padding:3px 9px;border-radius:999px}
+@media print{body.dipprint *{visibility:hidden!important}body.dipprint .dipl,body.dipprint .dipl *{visibility:visible!important}body.dipprint .dipl{position:fixed;left:0;top:0;width:100%;border-width:5px;filter:none;opacity:1}body.dipprint .diplk{display:none}}
+.dipm{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:1.35rem;color:#2B2A4C;margin:0 0 10px}
+.kkap{font-weight:700;color:#7a6a5a}
+.kapbar{display:flex;gap:6px;overflow-x:auto;margin:-2px 0 10px;padding:2px 0 4px;scrollbar-width:none}
+.kapbar::-webkit-scrollbar{display:none}
+.kapb{flex:none;border:1.5px solid #F0DCC2;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;font-size:.85rem;color:#5d4a3a;cursor:pointer;white-space:nowrap}
+.kapb.on{background:#E07B2E;border-color:#E07B2E;color:#fff}
+.krk{display:block;font-size:.75rem;color:#9A4A12;font-weight:700}
+.rlb_extra{opacity:.9}
 .dbquick,.rfquick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .rfquick span{font-weight:800;color:#A84E18}
 .dbovw ol{padding-left:20px;margin:6px 0}
@@ -10001,6 +10029,86 @@ try{render();}catch(e){}
 rfLosBtn=(function(old){return function(){return old.apply(this,arguments)
   .replace(/<small>Der Fuchs führt dich Schritt für Schritt\.<br>(Station \d+ von \d+):[^<]*<\/small>/,'<small>$1</small>')
   .replace('<small>Such dir selbst einen Raum aus.<br>Alle Räume auf einen Blick</small>','<small>Alle Räume</small>');};})(rfLosBtn);
+try{render();}catch(e){}
+
+/* 🧱 STRUKTUR (8.12.2026): fünf Bereiche nach dem Slogan, „⭐ Hier starten“, Bereich im Raum,
+   Geführter Weg mit 🎓 Fuchs-Diplom am Ziel (Name nur zum Drucken, wird nicht gespeichert) */
+var RFB=[
+ {k:"entk",ic:"🪤",n:"Entkräften",t:"Tricks durchschauen, schwache Argumente entlarven, ruhig kontern.",r:["sch","mc","stamm2","duel","stat","zahl"],s:["mc","sch"]},
+ {k:"streit",ic:"⚔️",n:"Streiten",t:"Position beziehen, begründen und fair debattieren.",r:["thesen","deb","welten","lw_m8","lw_mst"],s:["thesen","lw_m8"]},
+ {k:"ueber",ic:"🎤",n:"Überzeugen",t:"Treffend formulieren, wirkungsvoll reden, Zitate nutzen.",r:["treff","stil","cic","rede","zitate"],s:["treff","zitate"]},
+ {k:"akt",ic:"🗞️",n:"Aktuell",t:"Was gerade los ist, und wo du stehst.",r:["akt","aufreger","news"],s:["akt","aufreger"]},
+ {k:"entd",ic:"🌍",n:"Entdecken",t:"Reisen durch Zeit, Welt und Staat, und dabei ins Gespräch kommen.",r:["zeit","insel","urteil","wirt","reise","gemein"],s:["zeit","reise"]}];
+if(typeof KCAT!=="undefined"){KCAT.length=0;RFB.forEach(function(c){KCAT.push(c);});}
+function rfBer(id){for(var i=0;i<RFB.length;i++)if(RFB[i].r.indexOf(id)>=0)return RFB[i];return null;}
+/* Räume-Liste: Satz zum Bereich + ⭐ Hier starten */
+if(typeof rlHTML==="function")rlHTML=(function(old){return function(){var h=old.apply(this,arguments);
+  RFB.forEach(function(c){h=h.replace('<div class="rlct">'+c.ic+' '+esc(c.n)+'</div>','<div class="rlct rlb_'+c.k+'">'+c.ic+' '+esc(c.n)+'<small>'+esc(c.t)+'</small></div>');
+    c.s.forEach(function(id){var r=rfRoom(id);if(!r)return;var a='" '+r.go+'><span class="rlic">'+r.ic+'</span><span><b>'+esc(r.n)+'</b>';h=h.replace(a,' rlstar'+a.replace('<b>','<em class="rlst">⭐ Hier starten</em><b>'));});});
+  return h;};})(rlHTML);
+/* Im Raum: Bereich vor dem Raumnamen */
+if(typeof rfStripHTML==="function")rfStripHTML=(function(old){return function(){var h=old.apply(this,arguments),r=rfCurRoom();if(!h||!r)return h;var c=rfBer(r.id);if(!c)return h;
+  return h.replace('<span>📍 <b>','<span><em class="kber kb_'+c.k+'">'+c.ic+' '+esc(c.n)+'</em> 📍 <b>');};})(rfStripHTML);
+/* Geführter Weg → Diplom */
+function rfDipDone(){return typeof KW!=="undefined"&&KW.every(function(s){return s.ok();});}
+if(typeof rfLosBtn==="function")rfLosBtn=(function(old){return function(){var h=old.apply(this,arguments);
+  if(rfDipDone())return h.replace(/<button class="rfweg rfgef"[^>]*>[\s\S]*?<\/button>/,'<button class="rfweg rfgef" data-go="diplom"><b>Dein Fuchs-Diplom</b><small>Alle 7 Stationen geschafft!</small></button>');
+  return h.replace(/<small>Station (\d+) von (\d+)<\/small>/,'<small>Station $1/$2 · 🎓 Diplom</small>');};})(rfLosBtn);
+if(typeof kwHTML==="function")kwHTML=(function(old){return function(){var h=old.apply(this,arguments),d=rfDipDone();
+  return h.replace('</ol>','<li class="'+(d?'ok':'')+' kwdip"><span class="kwnr">🎓</span><span class="kwtx"><b>Fuchs-Diplom</b><small>'+(d?'Geschafft! Hol dir dein Diplom.':'Am Ziel des Geführten Wegs wartet dein Diplom.')+'</small></span><span class="kwgo"><button data-go="diplom">'+(d?'Ansehen ›':'Vorschau')+'</button></span></li></ol>');};})(kwHTML);
+function viewDiplom(){var st=KW.map(function(s){return s.ok();}),n=st.filter(Boolean).length,d=n===KW.length,nx=st.indexOf(false);
+  var h='<button class="back" data-go="start">‹ Start</button><h1>🎓 Fuchs-Diplom</h1>';
+  h+=d?'<p class="muted">Du hast alle sieben Stationen des Geführten Wegs gemeistert. Trag deinen Namen ein und drucke dein Diplom aus. Der Name wird nirgends gespeichert.</p><p class="dipin"><input id="dipname" placeholder="Dein Name (nur für den Ausdruck)" autocomplete="off"><button class="btn" id="dipprint">🖨️ Drucken</button></p>'
+     :'<p class="muted">Am Ende des Geführten Wegs bekommst du dieses Diplom. Du hast <b>'+n+' von '+KW.length+'</b> Stationen geschafft.</p><p><button class="btn" '+KW[nx].go+'>Weiter mit Station '+(nx+1)+': '+KW[nx].ic+' '+esc(KW[nx].n)+' ›</button></p>';
+  h+='<div class="dipl'+(d?'':' diplock')+'"><div class="dipfox">'+(typeof RFLOGO!=="undefined"?RFLOGO.replace('class="fox hlogo" ',''):'🦊')+'</div><div class="dipk">Rhetorik<span>fuchs</span></div><div class="dipt">Fuchs-Diplom</div>'
+   +'<div class="dipn" id="dipshow">'+(d?'&nbsp;':'Dein Name')+'</div><p class="dipx">hat alle sieben Stationen des Geführten Wegs gemeistert und ist jetzt</p><div class="dipm">🏆 Meisterfuchs</div>'
+   +'<ul class="dipl7">'+KW.map(function(s,i){return '<li class="'+(st[i]?'ok':'')+'"><span>'+(st[i]?'✔️':'○')+'</span>'+s.ic+' '+esc(s.n)+'</li>';}).join("")+'</ul>'
+   +'<p class="dips">Entkräften · Streiten · Überzeugen</p><div class="dipsig"><span>Sokrates · Aristoteles · Cicero · Schopenhauer · Habermas</span><span>'+new Date().toLocaleDateString("de-DE")+'</span></div>'+(d?'':'<div class="diplk">🔒 '+(KW.length-n)+' Stationen noch</div>')+'</div>';
+  return h;}
+viewInfo=(function(old){return function(){if(ST.tab==="diplom")return viewDiplom();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="dipname"){var s=document.getElementById("dipshow");if(s)s.textContent=e.target.value||" ";}});
+document.addEventListener("click",function(e){if(e.target.closest("#dipprint")){document.body.classList.add("dipprint");setTimeout(function(){try{window.print();}catch(x){}setTimeout(function(){document.body.classList.remove("dipprint");},500);},50);}});
+try{render();}catch(e){}
+
+/* 🧩 ZUSAMMENGELEGTE RÄUME (8.12.2026): 12 Räume mit Kapiteln + 🎁 Extras.
+   Die alten Räume bleiben als Kapitel erhalten (keine Inhalte gelöscht, alle Links funktionieren). */
+var RFG=[
+ {id:"sch",n:"Konterarena",ic:"🪤",m:["sch"]},
+ {id:"mc",n:"Schlagfertig",ic:"⚡",m:["mc","stamm2"],kn:{mc:"Provokationen",stamm2:"Stammtisch"}},
+ {id:"stat",n:"Zahlen & Statistik",ic:"📊",m:["stat","zahl"],kn:{stat:"Statistik-Duell",zahl:"Zahlenwerkstatt"}},
+ {id:"duel",n:"Autorenduell",ic:"🥊",m:["duel"]},
+ {id:"thesen",n:"Thesenarena",ic:"🎯",m:["thesen","welten"],kn:{thesen:"Thesen",welten:"Themenwelten"}},
+ {id:"deb",n:"Debattenraum",ic:"🏛️",m:["deb","lw_m8","lw_mst"],kn:{deb:"Debatte",lw_m8:"Übung: Handyverbot",lw_mst:"Übung: Strafmündigkeit"}},
+ {id:"treff",n:"Wortwerkstatt",ic:"✍️",m:["treff","stil"],kn:{treff:"Treffende Worte",stil:"Stilmittel"}},
+ {id:"rede",n:"Redeschule",ic:"🎤",m:["rede","cic"],kn:{rede:"Redeschule",cic:"Ciceros Bühne"}},
+ {id:"zitate",n:"Zitatraum",ic:"💬",m:["zitate"]},
+ {id:"akt",n:"Aktuelle Runde",ic:"🗞️",m:["akt","news","aufreger"],kn:{akt:"Aktuelle Runde",news:"Nachrichten",aufreger:"Aufreger"}},
+ {id:"zeit",n:"Zeitreise",ic:"⏳",m:["zeit"]},
+ {id:"insel",n:"Staat, Recht & Welt",ic:"⚖️",m:["insel","urteil","wirt"],kn:{insel:"Die Insel",urteil:"Du bist Richterin",wirt:"Wirtschaft"}}];
+var RFX=["reise","gemein"];
+function rfGrp(id){for(var i=0;i<RFG.length;i++)if(RFG[i].m.indexOf(id)>=0)return RFG[i];return null;}
+(function(){var B={entk:["sch","mc","stat","duel"],streit:["thesen","deb"],ueber:["treff","rede","zitate"],akt:["akt"],entd:["zeit","insel"]},S={entk:["mc","sch"],streit:["thesen","deb"],ueber:["treff","zitate"],akt:["akt"],entd:["zeit"]};
+  if(typeof RFB!=="undefined")RFB.forEach(function(c){if(B[c.k]){c.r=B[c.k];c.s=S[c.k];}});
+  if(typeof RFB!=="undefined"&&!RFB.some(function(c){return c.k==="extra";})){var x={k:"extra",ic:"🎁",n:"Extras",t:"Zum Stöbern und Weiterdenken, ganz ohne Urkunde.",r:RFX.slice(),s:[]};RFB.push(x);if(typeof KCAT!=="undefined")KCAT.push(x);}
+  var en=RFB&&RFB.filter(function(c){return c.k==="entd";})[0];if(en)en.t="Zeitreise zu den großen Denkern, eigener Staat, Gericht und Wirtschaft.";var ak=RFB&&RFB.filter(function(c){return c.k==="akt";})[0];if(ak)ak.t="Was gerade los ist, und wo du stehst. Mit Nachrichten und dem Aufreger der Woche.";})();
+kCats=function(){return KCAT;};
+if(typeof rfBer==="function")rfBer=(function(old){return function(id){var g=rfGrp(id);return old(g?g.id:id)||old(id);};})(rfBer);
+/* Räume-Liste und Landkarte: Gruppenname + Kapitel */
+function rfGrpSub(g){return g.m.length>1?"Kapitel: "+g.m.map(function(id){return g.kn[id];}).join(" · "):"";}
+function rfGrpPatch(h){RFG.forEach(function(g){var r=rfRoom(g.id);if(!r)return;
+    var re=new RegExp('(<span class="rlic">)'+r.ic.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(</span><span>(?:<em class="rlst">[^<]*</em>)?<b>)'+esc(r.n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'</b>(<small>[^<]*</small>)?');
+    h=h.replace(re,function(all,a,b){var sub=rfGrpSub(g);return a+g.ic+b+esc(g.n)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':(arguments[3]||''));});});return h;}
+if(typeof rlHTML==="function")rlHTML=(function(old){return function(){return rfGrpPatch(old.apply(this,arguments));};})(rlHTML);
+if(typeof kRoomHTML==="function")kRoomHTML=(function(old){return function(id){var h=old.apply(this,arguments),g=rfGrp(id),r=rfRoom(id);if(!g||!r||g.id!==id)return h;
+  return h.replace('<span class="kric">'+r.ic+'</span>','<span class="kric">'+g.ic+'</span>').replace('<b>'+esc(r.n)+'</b>','<b>'+esc(g.n)+'</b>').replace('<span class="krgo">','<span class="krk">'+esc(rfGrpSub(g))+'</span><span class="krgo">');};})(kRoomHTML);
+/* Im Raum: Gruppe › Kapitel + Kapitelleiste */
+if(typeof rfStripHTML==="function")rfStripHTML=(function(old){return function(){var h=old.apply(this,arguments),r=rfCurRoom();if(!h||!r)return h;var g=rfGrp(r.id);if(!g)return h;
+  h=h.replace('📍 <b>'+esc(r.n)+'</b>','📍 <b>'+esc(g.n)+(g.m.length>1?'</b><span class="kkap"> › '+esc(g.kn[r.id])+'</span>':'</b>'));
+  if(g.m.length>1){h+='<div class="kapbar">'+g.m.map(function(id){var x=rfRoom(id);return x?'<button class="kapb'+(id===r.id?' on':'')+'" '+x.go+'>'+x.ic+' '+esc(g.kn[id])+'</button>':'';}).join("")+'</div>';}
+  return h;};})(rfStripHTML);
+/* besucht: Kapitel zählt für den ganzen Raum */
+render=(function(old){return function(){var res=old.apply(this,arguments);try{var c=rfCurRoom(),g=c&&rfGrp(c.id);if(g&&typeof RLV!=="undefined"&&!RLV[g.id]){RLV[g.id]=1;sv("rvisit",RLV);}}catch(e){}return res;};})(render);
+try{if(typeof rlBtnUpd==="function")rlBtnUpd();}catch(e){}
 try{render();}catch(e){}
 
 /* 🔗 DIREKTLINKS (8.12.2026): …/rhetorikfuchs/#r=zitate öffnet direkt den Raum, z. B. von der Seite rhetorikuebungen.html */
