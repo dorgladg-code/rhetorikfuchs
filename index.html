@@ -6550,6 +6550,19 @@ html body .stage .stagebtns:empty{display:none!important}
 @media(max-height:700px){html body .stage .lectern{zoom:.82}}
 html body .stage .foxw{translate:0 16px}
 @keyframes rfbob2{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-3deg)}}html body .stage .lectern .foxw{animation:rfbob2 3s ease-in-out infinite;translate:0 18px}
+html body .rfwege{gap:10px!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+html body .rfweg{display:flex!important;flex-direction:column;align-items:center;text-align:center!important;gap:2px!important;padding:11px 8px!important;border-radius:16px!important}
+html body .rfweg .rfwic{display:none!important}
+html body .rfweg b{font-size:.98rem!important;line-height:1.2;white-space:nowrap}
+html body .rfgef b::before{content:"🧭 "}
+html body .rffrei b::before{content:"🗺️ "}
+html body .rfweg small{font-size:.8rem!important;line-height:1.25;opacity:.92}
+html body .stage .lectern{zoom:1.18}
+@media(max-height:700px){html body .stage .lectern{zoom:.95}}
+html body header.top .hword{font-size:1.85rem!important}
+html body header.top .fox.hlogo{width:68px!important;height:68px!important}
+@media(max-width:480px){html body header.top .hword{font-size:1.5rem!important}html body header.top .fox.hlogo{width:58px!important;height:58px!important}}
+@media(max-width:370px){html body header.top .hword{font-size:1.3rem!important}html body .rfweg b{font-size:.86rem!important}html body .rfweg{padding:10px 5px!important}}
 .dbquick,.rfquick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .rfquick span{font-weight:800;color:#A84E18}
 .dbovw ol{padding-left:20px;margin:6px 0}
@@ -9982,6 +9995,12 @@ var RFLOGO='<svg class="fox hlogo" aria-hidden="true" xmlns="http://www.w3.org/2
 (function(){var h=document.querySelector("header.top .in");if(!h)return;var f=h.querySelector("svg.fox");if(f){var d=document.createElement("div");d.innerHTML=RFLOGO;f.parentNode.replaceChild(d.firstChild,f);}
   var b=h.querySelector("div > b");if(b&&b.textContent.trim()==="Rhetorikfuchs"){b.className="hword";b.innerHTML='Rhetorik<span>fuchs</span>';}
   try{var ic=document.querySelector('link[rel~="icon"]')||document.createElement("link");ic.rel="icon";ic.type="image/svg+xml";ic.href="data:image/svg+xml,"+encodeURIComponent(RFLOGO.replace('class="fox hlogo" aria-hidden="true" ',''));document.head.appendChild(ic);}catch(e){}})();
+try{render();}catch(e){}
+
+/* 📐 START-PROPORTIONEN (8.12.2026): schlanke Wege-Knöpfe, größerer Bühnenfuchs */
+rfLosBtn=(function(old){return function(){return old.apply(this,arguments)
+  .replace(/<small>Der Fuchs führt dich Schritt für Schritt\.<br>(Station \d+ von \d+):[^<]*<\/small>/,'<small>$1</small>')
+  .replace('<small>Such dir selbst einen Raum aus.<br>Alle Räume auf einen Blick</small>','<small>Alle Räume</small>');};})(rfLosBtn);
 try{render();}catch(e){}
 
 /* 🔗 DIREKTLINKS (8.12.2026): …/rhetorikfuchs/#r=zitate öffnet direkt den Raum, z. B. von der Seite rhetorikuebungen.html */
