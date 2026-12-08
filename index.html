@@ -6319,6 +6319,19 @@ function ghandle(D){
 .zsmove{margin-bottom:10px}.zsnr{display:inline-block;font-size:.72rem;font-weight:800;opacity:.6;margin:4px 0}
 .zsreveal{background:#F6EBD3;border-radius:10px;padding:6px 10px;margin:6px 0}.zsreveal summary{font-weight:700;cursor:pointer}.zsreveal p{margin:6px 0}
 .zsbil{text-align:center}
+.zlentry{margin:12px 0 16px;border-color:#7FA9DE;background:#EEF5FF}
+.zlsearch{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:12px 14px;border:2px solid var(--line);border-radius:14px;margin:4px 0 10px;background:#fff}
+.zlrow{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;align-items:center;margin:0 0 8px;padding-bottom:4px;-webkit-overflow-scrolling:touch}.zlrow .chip{flex:0 0 auto;white-space:nowrap}.zlrow small{color:#6b6880;font-weight:700;margin-right:2px}
+.chip.on{background:#E07B2E;color:#fff;border-color:#E07B2E}
+.zlcard{background:#fff;border:2px solid var(--line);border-left:7px solid #7FA9DE;border-radius:14px;padding:10px 14px;margin:10px 0}
+.zlcard.fal{border-left-color:#C9A227;background:#FFFBEA}
+.zlcat{font-size:.72rem;font-weight:800;color:#6b6880;text-transform:uppercase;letter-spacing:.04em}
+.zlt{font-size:1.12rem;font-style:italic;font-weight:600;margin:4px 0 6px;color:#2b2950}
+.zlw{margin:0 0 4px}.zlq{margin:0 0 6px;font-size:.85rem;color:#6b6880}
+.zlu{margin:0 0 6px;font-size:.92rem;background:#FFF6EC;border-radius:10px;padding:6px 9px}
+.zlp{margin:0 0 6px;font-size:.92rem;background:#F3EEFA;border-radius:10px;padding:6px 9px}
+.zltags{display:flex;flex-wrap:wrap;gap:5px}.zltags .chip{font-size:.78rem;padding:3px 9px}
+.zlcp{margin-left:auto}
 .rfcredit{background:#FFF7EE;border:2px solid var(--or);border-radius:12px;padding:10px 12px;margin:8px 0 12px;font-size:.95rem}
 .frcard{border:2px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;background:#fff}
 .frcard.auf{border-color:#B3261E;background:#FFF8F6}
@@ -9009,6 +9022,87 @@ zdwRedeFb=(function(old){return function(t,Z){var R=old.apply(this,arguments),pt
   return {pts:pts,good:Math.min(good,4),head:kopf};};})(zdwRedeFb);
 try{render();}catch(e){}
 
+/* =====================================================================
+   📚 ZITATE-LEXIKON im Zitatraum (8.12.2026)
+   Suchen nach Herkunft, Thema oder Stichwort. Jedes Zitat mit Wer, Wann,
+   Quelle und „So kannst du es einsetzen“. Dazu: ⚠️ Falsch zugeschrieben.
+   ===================================================================== */
+var ZLK={pol:["🏛️","Politik und Geschichte"],lit:["📖","Literatur"],phi:["🤔","Philosophie"],rel:["🙏","Religion und Weisheit"],spr:["🗓️","Sprichwörter"],fal:["⚠️","Falsch zugeschrieben"]};
+var ZLT=["Freiheit","Demokratie","Gerechtigkeit","Mut","Bildung","Wahrheit","Streit","Verantwortung","Zukunft","Gemeinschaft","Menschlichkeit","Medien"];
+var ZLX=[
+ /* Politik und Geschichte */
+ {k:"pol",t:"Freiheit ist immer Freiheit der Andersdenkenden.",w:"Rosa Luxemburg",j:"1918",q:"„Zur russischen Revolution“, Manuskript, veröffentlicht 1922",th:["Freiheit","Streit","Demokratie"],u:"Stark in Debatten über Meinungsfreiheit: Freiheit misst sich daran, ob auch die Gegenseite reden darf."},
+ {k:"pol",t:"Wir wollen mehr Demokratie wagen.",w:"Willy Brandt",j:"1969",q:"Regierungserklärung im Bundestag, 28. Oktober 1969",th:["Demokratie","Mut","Zukunft"],u:"Guter Schlusssatz, wenn du für mehr Mitbestimmung wirbst, etwa in der Schule."},
+ {k:"pol",t:"Jetzt wächst zusammen, was zusammengehört.",w:"Willy Brandt",j:"1989",q:"Am Tag nach dem Mauerfall, November 1989",th:["Zukunft","Gemeinschaft"],u:"Passt, wenn du zeigen willst, dass zwei Seiten eigentlich eins sind."},
+ {k:"pol",t:"Der 8. Mai war ein Tag der Befreiung.",w:"Richard von Weizsäcker",j:"1985",q:"Rede zum 40. Jahrestag des Kriegsendes, 8. Mai 1985",th:["Wahrheit","Verantwortung"],u:"Beispiel dafür, wie ein einziger Satz den Blick auf Geschichte verändern kann."},
+ {k:"pol",t:"Die Würde des Menschen ist unantastbar.",w:"Grundgesetz, Artikel 1",j:"1949",q:"Grundgesetz für die Bundesrepublik Deutschland",th:["Menschlichkeit","Gerechtigkeit","Demokratie"],u:"Das stärkste Wertargument im deutschen Recht. Ideal, wenn es um den Umgang mit Menschen geht."},
+ {k:"pol",t:"Regierung des Volkes, durch das Volk, für das Volk.",w:"Abraham Lincoln",j:"1863",q:"Gettysburg Address, 19. November 1863 (übersetzt)",th:["Demokratie"],u:"Die kürzeste Definition von Demokratie, die es gibt. Gut für Einstieg oder Schluss."},
+ {k:"pol",t:"Die Demokratie ist die schlechteste aller Regierungsformen, abgesehen von all den anderen, die man ausprobiert hat.",w:"Winston Churchill",j:"1947",q:"Rede im britischen Unterhaus, 11. November 1947 (übersetzt). Churchill zitierte dabei selbst einen Gedanken, den „man gesagt“ habe.",th:["Demokratie"],u:"Humorvoller Einstieg, wenn du Schwächen der Demokratie zugibst und sie trotzdem verteidigst."},
+ {k:"pol",t:"Ich habe einen Traum.",w:"Martin Luther King",j:"1963",q:"Rede beim Marsch auf Washington, 28. August 1963 (übersetzt)",th:["Zukunft","Gerechtigkeit","Mut"],u:"Das berühmteste Beispiel für eine Anapher: King wiederholt den Satz immer wieder. Probier es selbst!"},
+ {k:"pol",t:"Fragt nicht, was euer Land für euch tun kann. Fragt, was ihr für euer Land tun könnt.",w:"John F. Kennedy",j:"1961",q:"Antrittsrede, 20. Januar 1961 (übersetzt)",th:["Verantwortung","Gemeinschaft"],u:"Ein Chiasmus: Die Satzteile werden über Kreuz gestellt. Stark als Appell am Schluss."},
+ {k:"pol",t:"Bildung ist die mächtigste Waffe, um die Welt zu verändern.",w:"Nelson Mandela",j:"2003",q:"Rede in Johannesburg, 16. Juli 2003 (übersetzt)",th:["Bildung","Zukunft"],u:"Passt in jede Rede über Schule und Chancen."},
+ /* Literatur */
+ {k:"lit",t:"Kein Mensch muss müssen.",w:"Gotthold Ephraim Lessing",j:"1779",q:"„Nathan der Weise“, 1. Akt, 3. Auftritt",th:["Freiheit"],u:"Kurz und frech. Gut gegen das Argument „Das muss man halt so machen“."},
+ {k:"lit",t:"Der Starke ist am mächtigsten allein.",w:"Friedrich Schiller",j:"1804",q:"„Wilhelm Tell“, 1. Akt, 3. Szene (Tell)",th:["Mut","Gemeinschaft"],u:"Zusammen mit dem Gegenzitat ein perfektes Streitpaar.",p:"Verbunden werden auch die Schwachen mächtig."},
+ {k:"lit",t:"Verbunden werden auch die Schwachen mächtig.",w:"Friedrich Schiller",j:"1804",q:"„Wilhelm Tell“, 1. Akt, 3. Szene (Stauffacher)",th:["Gemeinschaft"],u:"Antwort auf Einzelkämpfer: Gemeinsam ist man stark.",p:"Der Starke ist am mächtigsten allein."},
+ {k:"lit",t:"Grau, teurer Freund, ist alle Theorie, und grün des Lebens goldner Baum.",w:"Johann Wolfgang von Goethe",j:"1808",q:"„Faust I“, Studierzimmer (Mephisto)",th:["Bildung"],u:"Für Praxis statt Theorie. Achtung: Es sagt der Teufel, nicht Faust. Das kannst du gegen den Satz wenden!"},
+ {k:"lit",t:"Edel sei der Mensch, hilfreich und gut!",w:"Johann Wolfgang von Goethe",j:"1783",q:"Gedicht „Das Göttliche“",th:["Menschlichkeit"],u:"Feierlicher Einstieg für Reden über Hilfsbereitschaft."},
+ {k:"lit",t:"Wo aber Gefahr ist, wächst das Rettende auch.",w:"Friedrich Hölderlin",j:"1803",q:"Gedicht „Patmos“",th:["Zukunft","Mut"],u:"Hoffnungsvoller Schluss, wenn deine Rede ein Problem beschreibt."},
+ {k:"lit",t:"Denk ich an Deutschland in der Nacht, dann bin ich um den Schlaf gebracht.",w:"Heinrich Heine",j:"1844",q:"Gedicht „Nachtgedanken“",th:["Verantwortung"],u:"Klingt nach Sorge um das Land. Heine meinte aber vor allem die Sehnsucht nach seiner Mutter. Ein schöner Aha-Effekt!"},
+ {k:"lit",t:"Ein Buch muss die Axt sein für das gefrorene Meer in uns.",w:"Franz Kafka",j:"1904",q:"Brief an Oskar Pollak, 27. Januar 1904",th:["Bildung"],u:"Starkes Bild für eine Rede übers Lesen."},
+ {k:"lit",t:"Es gibt nichts Gutes, außer: Man tut es.",w:"Erich Kästner",j:"1950",q:"Epigramm „Moral“",th:["Verantwortung"],u:"Ideal gegen reine Absichtserklärungen: Reden allein reicht nicht."},
+ {k:"lit",t:"Unglücklich das Land, das Helden nötig hat.",w:"Bertolt Brecht",j:"1939",q:"„Leben des Galilei“, 13. Bild (Galilei)",th:["Mut","Gemeinschaft"],u:"Überraschender Konter, wenn jemand nach starken Führern ruft."},
+ {k:"lit",t:"Wer A sagt, der muss nicht B sagen. Er kann auch erkennen, dass A falsch war.",w:"Bertolt Brecht",j:"1930",q:"„Der Jasager und der Neinsager“",th:["Wahrheit","Streit"],u:"Der perfekte Konter zum Sprichwort. Und ein Plädoyer dafür, Fehler zuzugeben.",p:"Wer A sagt, muss auch B sagen."},
+ /* Philosophie */
+ {k:"phi",t:"Habe Mut, dich deines eigenen Verstandes zu bedienen!",w:"Immanuel Kant",j:"1784",q:"„Beantwortung der Frage: Was ist Aufklärung?“",th:["Mut","Bildung","Freiheit"],u:"Das Motto der Aufklärung. Passt immer, wenn es ums Selbstdenken geht."},
+ {k:"phi",t:"Ein Leben ohne Selbstprüfung ist nicht lebenswert.",w:"Sokrates",j:"399 v. Chr.",q:"überliefert von Platon, „Apologie“ 38a (übersetzt)",th:["Wahrheit","Bildung"],u:"Gut, wenn du zum Nachdenken über eigene Gewohnheiten aufrufst."},
+ {k:"phi",t:"Der Mensch ist von Natur aus ein politisches Lebewesen.",w:"Aristoteles",j:"4. Jh. v. Chr.",q:"„Politik“, Buch I, Kapitel 2 (übersetzt)",th:["Gemeinschaft","Demokratie"],u:"Gegen das Argument „Politik interessiert mich nicht“."},
+ {k:"phi",t:"Nicht weil es schwer ist, wagen wir es nicht, sondern weil wir es nicht wagen, ist es schwer.",w:"Seneca",j:"um 64 n. Chr.",q:"Briefe an Lucilius 104,26 (übersetzt)",th:["Mut"],u:"Ein Chiasmus zum Mitmachen: Mut fängt im Kopf an."},
+ {k:"phi",t:"Wir müssen unseren Garten bestellen.",w:"Voltaire",j:"1759",q:"„Candide“, Schlusssatz (übersetzt)",th:["Verantwortung"],u:"Statt die ganze Welt zu retten: Fang bei dir an. Echter Voltaire, im Gegensatz zum berühmten falschen."},
+ {k:"phi",t:"Wer nichts weiß, muss alles glauben.",w:"Marie von Ebner-Eschenbach",j:"1880",q:"„Aphorismen“",th:["Bildung","Wahrheit","Medien"],u:"Perfekt für Debatten über Fake News und Bildung."},
+ {k:"phi",t:"Der Klügere gibt nach! Eine traurige Wahrheit: Sie begründet die Weltherrschaft der Dummheit.",w:"Marie von Ebner-Eschenbach",j:"1880",q:"„Aphorismen“",th:["Streit","Mut"],u:"Der Konter zum Sprichwort: Manchmal muss man gerade nicht nachgeben.",p:"Der Klügere gibt nach."},
+ {k:"phi",t:"Die Zeitungen sind der Sekundenzeiger der Geschichte.",w:"Arthur Schopenhauer",j:"1851",q:"„Parerga und Paralipomena“, Band II",th:["Medien"],u:"Für Debatten über Nachrichten: schnell, aber nicht das ganze Bild."},
+ {k:"phi",t:"Der zwanglose Zwang des besseren Arguments.",w:"Jürgen Habermas",j:"1970er",q:"Begriff aus seiner Diskurstheorie",th:["Streit","Demokratie","Wahrheit"],u:"Das Ideal jeder Debatte: Nicht der Lauteste soll gewinnen, sondern das beste Argument."},
+ /* Religion und Weisheit */
+ {k:"rel",t:"Ein jegliches hat seine Zeit.",w:"Bibel, Prediger 3,1",j:"um 3. Jh. v. Chr.",q:"Lutherbibel 1912",th:["Zukunft"],u:"Ruhiger Einstieg, wenn es um den richtigen Zeitpunkt geht."},
+ {k:"rel",t:"Alles nun, was ihr wollt, dass euch die Leute tun sollen, das tut ihr ihnen.",w:"Jesus, Matthäus 7,12",j:"1. Jh.",q:"Lutherbibel 1912",th:["Menschlichkeit","Gerechtigkeit"],u:"Die Goldene Regel. Im Raum der Gemeinsamkeiten findest du sie in fünf Religionen."},
+ {k:"rel",t:"Wer ein Leben rettet, ist, als hätte er die ganze Menschheit gerettet.",w:"Koran, Sure 5,32",j:"7. Jh.",q:"sinngemäß übersetzt; fast gleich auch in der Mischna, Sanhedrin 4,5",th:["Menschlichkeit","Verantwortung"],u:"Stark in Reden über Hilfe und Zivilcourage, und eine Brücke zwischen Judentum und Islam."},
+ {k:"rel",t:"Was du selbst nicht wünschst, das tu auch anderen nicht an.",w:"Konfuzius",j:"um 500 v. Chr.",q:"„Gespräche“ (Lunyu) 15,24 (übersetzt)",th:["Gerechtigkeit","Menschlichkeit"],u:"Zeigt: Die Goldene Regel gibt es auch in China, ganz ohne Gott."},
+ /* Sprichwörter */
+ {k:"spr",t:"Wer A sagt, muss auch B sagen.",w:"Sprichwort",j:"",q:"deutsches Sprichwort",th:["Verantwortung"],u:"Gegen Ausreden. Aber Vorsicht, Brecht hat einen starken Konter.",p:"Wer A sagt, der muss nicht B sagen. Er kann auch erkennen, dass A falsch war."},
+ {k:"spr",t:"Der Klügere gibt nach.",w:"Sprichwort",j:"",q:"deutsches Sprichwort",th:["Streit"],u:"Für Streitschlichtung. Ebner-Eschenbach hält dagegen.",p:"Der Klügere gibt nach! Eine traurige Wahrheit: Sie begründet die Weltherrschaft der Dummheit."},
+ {k:"spr",t:"Reden ist Silber, Schweigen ist Gold.",w:"Sprichwort",j:"",q:"deutsches Sprichwort",th:["Streit"],u:"Ein Rhetorikfuchs widerspricht natürlich: Wann ist Schweigen feige?"},
+ {k:"spr",t:"Steter Tropfen höhlt den Stein.",w:"Sprichwort, nach Ovid",j:"um 13 n. Chr.",q:"Ovid, „Briefe vom Pontus“ IV,10,5: gutta cavat lapidem",th:["Mut","Zukunft"],u:"Für Ausdauer: Kleine Schritte verändern viel."},
+ {k:"spr",t:"Was du nicht willst, dass man dir tu, das füg auch keinem andern zu.",w:"Sprichwort",j:"",q:"deutsches Sprichwort, nach der Goldenen Regel",th:["Gerechtigkeit","Menschlichkeit"],u:"Kennt jeder. Darum ein guter Anker für die Zuhörer."},
+ /* Falsch zugeschrieben */
+ {k:"fal",t:"Ich missbillige, was Sie sagen, aber ich werde bis zum Tod Ihr Recht verteidigen, es zu sagen.",w:"angeblich Voltaire",j:"1906",q:"Stammt von Evelyn Beatrice Hall. Sie fasste in ihrem Buch „The Friends of Voltaire“ (1906) Voltaires Haltung so zusammen.",th:["Freiheit","Streit"],u:"Wenn du es nutzt, sag ehrlich: „Man schreibt es oft Voltaire zu, aber es stammt von seiner Biografin.“ Das wirkt sogar klüger."},
+ {k:"fal",t:"Sei du selbst die Veränderung, die du dir wünschst für diese Welt.",w:"angeblich Mahatma Gandhi",j:"",q:"In Gandhis Schriften nicht belegt. Er schrieb 1913 einen ähnlichen, viel längeren Gedanken über das Ändern des eigenen Lebens.",th:["Verantwortung"],u:"Besser: „Ein Satz, der Gandhi zugeschrieben wird …“"},
+ {k:"fal",t:"Wir lernen nicht für die Schule, sondern für das Leben.",w:"angeblich Seneca",j:"um 64 n. Chr.",q:"Seneca schrieb das Gegenteil, als Kritik: „Nicht für das Leben, sondern für die Schule lernen wir.“ (Briefe an Lucilius 106,12)",th:["Bildung"],u:"Ein Knaller in jeder Schuldebatte: Der Spruch wurde ins Gegenteil verkehrt."},
+ {k:"fal",t:"Sollen sie doch Kuchen essen!",w:"angeblich Marie Antoinette",j:"",q:"Rousseau schreibt den Satz in seinen „Bekenntnissen“ einer „großen Prinzessin“ zu, und zwar zu einer Zeit, als Marie Antoinette noch ein Kind war.",th:["Wahrheit","Medien"],u:"Beispiel dafür, wie Gerüchte Geschichte machen."},
+ {k:"fal",t:"Ich glaube nur der Statistik, die ich selbst gefälscht habe.",w:"angeblich Winston Churchill",j:"",q:"Für Churchill gibt es keinen Beleg. Der Satz wurde ihm vermutlich später zugeschrieben.",th:["Wahrheit","Medien"],u:"Nutze ihn höchstens mit Hinweis. Passt gut ins Statistik-Duell."},
+ {k:"fal",t:"Wer Visionen hat, sollte zum Arzt gehen.",w:"Helmut Schmidt, umstritten",j:"",q:"Schmidt sagte später selbst, er könne sich an den Anlass nicht genau erinnern; es sei wohl eine pampige Antwort auf eine dusselige Frage gewesen.",th:["Zukunft"],u:"Umstrittene Herkunft. Wenn du ihn nutzt, sag „Helmut Schmidt wird der Satz zugeschrieben“."}];
+function zlS(){return ST.zlx||(ST.zlx={c:"",th:"",q:""});}
+function zlFilter(){var S=zlS(),q=(S.q||"").toLowerCase();return ZLX.filter(function(z){return (!S.c||z.k===S.c)&&(!S.th||z.th.indexOf(S.th)>=0)&&(!q||(z.t+" "+z.w+" "+z.q+" "+z.th.join(" ")).toLowerCase().indexOf(q)>=0);});}
+function zlCards(){var L=zlFilter();if(!L.length)return '<p class="muted">Nichts gefunden. Probier ein anderes Stichwort oder setz die Filter zurück.</p>';
+  return '<p class="small muted">'+L.length+' Zitat'+(L.length===1?'':'e')+'</p>'+L.map(function(z){var i=ZLX.indexOf(z),fal=z.k==="fal";
+    return '<div class="zlcard'+(fal?' fal':'')+'"><span class="zlcat">'+ZLK[z.k][0]+' '+ZLK[z.k][1]+'</span><p class="zlt">„'+esc(z.t)+'“</p><p class="zlw"><b>'+esc(z.w)+'</b>'+(z.j?' · '+esc(z.j):'')+'</p><p class="zlq">'+(fal?'🔎 ':'📍 ')+esc(z.q)+'</p><p class="zlu">🎤 <b>So kannst du es einsetzen:</b> '+esc(z.u)+'</p>'+(z.p?'<p class="zlp">⚔️ <b>Gegenzitat:</b> „'+esc(z.p)+'“</p>':'')+'<div class="zltags">'+z.th.map(function(t){return '<button class="chip" data-zlth="'+esc(t)+'">'+esc(t)+'</button>';}).join("")+(fal?'':'<button class="chip zlcp" data-zlcp="'+i+'">📋 Kopieren</button>')+'</div></div>';}).join("");}
+function viewZlex(){var S=zlS(),h='<button class="back" data-zlx="0">‹ Zurück zum Zitatraum</button><h1>📚 Zitate-Lexikon</h1><p class="lead">Du suchst ein Zitat für deine Rede oder Debatte? Hier wirst du fündig: mit Quelle und einem Tipp, wie du es einsetzt.</p>';
+  h+='<input class="zlsearch" id="zlq" type="search" placeholder="🔎 Stichwort, z. B. Freiheit, Mut, Goethe …" value="'+esc(S.q||"")+'">';
+  h+='<div class="zlrow"><small>Herkunft:</small>'+['<button class="chip'+(!S.c?' on':'')+'" data-zlc="">Alle</button>'].concat(Object.keys(ZLK).map(function(k){return '<button class="chip'+(S.c===k?' on':'')+'" data-zlc="'+k+'">'+ZLK[k][0]+' '+ZLK[k][1]+'</button>';})).join("")+'</div>';
+  h+='<div class="zlrow"><small>Thema:</small>'+['<button class="chip'+(!S.th?' on':'')+'" data-zlth="">Alle</button>'].concat(ZLT.map(function(t){return '<button class="chip'+(S.th===t?' on':'')+'" data-zlth="'+t+'">'+t+'</button>';})).join("")+'</div>';
+  h+='<div id="zllist">'+zlCards()+'</div>';
+  h+='<p class="muted small">Zitate aus fremden Sprachen sind übersetzt. Prüfe vor einer Rede immer die Quelle: Viele berühmte Sätze sind falsch zugeschrieben.</p>';
+  return h;}
+viewZitate=(function(old){return function(){if(ST.zlx&&ST.zlx.on)return viewZlex();var h=old.apply(this,arguments);
+  var card='<button class="kroom zlentry" data-zlx="1"><span class="kric">📚</span><span class="krtx"><b>Zitate-Lexikon</b><span class="krd">'+ZLX.length+' Zitate aus Politik, Literatur, Philosophie, Religion und Sprichwörtern. Suchen nach Thema, mit Quelle und Tipp für deine Rede. Plus: ⚠️ falsch zugeschriebene Zitate.</span></span><span class="krgo">Öffnen ›</span></button>';
+  var i=h.indexOf('<h2>Weitere Zitate</h2>');return i<0?h+card:h.slice(0,i)+card+h.slice(i);};})(viewZitate);
+document.addEventListener("click",function(e){var b=e.target.closest("[data-zlx],[data-zlc],[data-zlth],[data-zlcp]");if(!b||ST.tab!=="zitate")return;var D=b.dataset,S=zlS();
+  if(D.zlcp!==undefined){var z=ZLX[+D.zlcp],txt="„"+z.t+"“ ("+z.w+(z.j?", "+z.j:"")+")";try{navigator.clipboard.writeText(txt).then(function(){toast("Zitat kopiert");},function(){toast("Kopieren ging nicht");});}catch(x){toast("Kopieren ging nicht");}return;}
+  if(D.zlx!==undefined){S.on=D.zlx==="1";render();jump();return;}
+  if(D.zlc!==undefined)S.c=D.zlc;if(D.zlth!==undefined)S.th=D.zlth;var y=window.scrollY;render();window.scrollTo(0,y);});
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="zlq"){zlS().q=e.target.value;var l=document.getElementById("zllist");if(l)l.innerHTML=zlCards();}});
+try{render();}catch(e){}
+
 /* Urheberschaft sichtbar: Konzept und Entwicklung */
 viewInfo=(function(old){return function(){var h=old.apply(this,arguments);if(ST.tab!=="info"||h.indexOf("rfcredit")>=0)return h;
   var c='<div class="rfcredit">🦊 <b>Rhetorikfuchs</b> ist ein Projekt von <b>Doreen Glass</b>, Berlin.<br><small>Idee, Konzept, Inhalte, Didaktik und Gestaltung: Doreen Glass. © 2026 Doreen Glass. Alle Rechte vorbehalten. Der Rhetorikfuchs ist ein privates Angebot und steht in keiner Verbindung zu einer Schule, einem Verlag oder einem Unternehmen.</small></div>';var i=h.indexOf('</h1>');return i>0?h.slice(0,i+5)+c+h.slice(i+5):c+h;};})(viewInfo);
@@ -9317,6 +9411,7 @@ try{render();}catch(e){}
 var RZ=[
  {id:"siz",ic:"🍋",n:"Sizilien",bb:[12.3,15.75,36.6,38.35],
   out:[[15.65,38.27],[15.24,38.27],[14.75,38.16],[14.02,38.04],[13.70,37.98],[13.36,38.12],[13.05,38.18],[12.73,38.18],[12.51,38.02],[12.43,37.80],[12.59,37.65],[13.08,37.51],[13.52,37.29],[13.94,37.10],[14.25,37.07],[14.55,36.95],[14.85,36.73],[15.13,36.69],[15.29,37.07],[15.22,37.23],[15.09,37.45],[15.17,37.61],[15.29,37.85],[15.55,38.19]],
+  stimme:["„Italien ohne Sizilien macht gar kein Bild in der Seele: hier ist erst der Schlüssel zu allem.“","Johann Wolfgang von Goethe, „Italienische Reise“, Palermo, 13. April 1787"],
   rate:{h:["Wir sind auf der größten Insel im Mittelmeer.","Direkt vor ihrer Nordostspitze endet der italienische Stiefel.","Hier steht Europas höchster aktiver Vulkan."],o:["Sardinien","Sizilien","Zypern","Kreta"],r:1},
   port:["Sizilien ist die größte Insel im Mittelmeer und liegt wie ein Trittstein zwischen Europa und Afrika. Genau deshalb wollten sie alle haben: Griechen, Römer, Araber, Normannen, Spanier.","Jede Macht hat Spuren hinterlassen: griechische Tempel, arabische Kuppeln, normannische Dome, barocke Plätze. Wer hier spazieren geht, läuft durch dreitausend Jahre Geschichte.","Und über allem raucht der Ätna. Die Sizilianer nennen ihn liebevoll „a Muntagna“, den Berg."],
   pl:{pal:["Palermo",13.36,38.12],cef:["Cefalù",14.02,38.04],mes:["Messina",15.55,38.19],tao:["Taormina",15.29,37.85],etn:["Ätna",14.99,37.75,1],cat:["Catania",15.09,37.50],sir:["Siracusa",15.29,37.07],not:["Noto",15.07,36.89],rag:["Ragusa",14.73,36.93],agr:["Agrigento",13.58,37.31],enn:["Enna",14.28,37.57],mar:["Marsala",12.43,37.80],tra:["Trapani",12.51,38.02]},
@@ -9335,6 +9430,10 @@ var RZ=[
     ein:[["sch","Noto wurde neu gebaut, und gerade das ist heute Welterbe. Hätte man nur kopiert, gäbe es dieses Barock gar nicht."],["hab","Aber Menschen hängen an ihren Orten. Kann man eine Heimat ersetzen wie ein Haus? Hast du die Leute gefragt, die dort leben?"]]},
    {id:"insel",ic:"🌉",q:"Eine Insel bekommt eine Brücke zum Festland. Bleibt sie dann noch eine Insel?",s:["Insel bleibt Insel","Dann ist es vorbei"],
     ein:[["sok","Was macht eine Insel denn aus: das Wasser drumherum oder das Gefühl, ein bisschen für sich zu sein? Ändert eine Brücke das Gefühl?"],["ari","Geografisch ist sie danach immer noch von Wasser umgeben. Meinst du das Wort Insel oder etwas anderes?"]]},
+   {id:"goethe",ic:"✒️",q:"Goethe schrieb: Italien ohne Sizilien ergibt kein Bild. Muss man einen Ort selbst gesehen haben, um ihn zu verstehen?",s:["Ja, man muss hin","Nein, Lesen reicht auch"],
+    ein:[["sok","Und wer nie verreisen kann? Versteht der die Welt dann weniger? Was ist mit Büchern, Filmen, Erzählungen von anderen?"],["cic","Kann ein Buch den Duft von Zitronen ersetzen, die Hitze der Steine, den Lärm auf dem Markt? Manches muss man mit allen Sinnen erleben."]]},
+   {id:"nie",ic:"🙅",q:"Gibt es einen Ort, an den du auf keinen Fall willst? Überzeuge uns, warum nicht, oder lass dich vom Gegenteil überzeugen.",s:["Da will ich nie hin","Ich lass mich umstimmen"],
+    ein:[["sch","Kennst du den Ort wirklich, oder nur das, was man darüber erzählt? Vorsicht, ein Vorurteil ist schnell gefällt!"],["hab","Schön, dass du offen bleibst. Was müsste jemand sagen, damit du doch neugierig wirst?"]]},
    {id:"werb",ic:"📣",q:"Überzeuge uns in drei bis fünf Sätzen: Warum sollte die Klasse nach Sizilien reisen?",s:null,
     ein:[["sok","Klingt verlockend. Aber hast du gerade nur erzählt, was in jedem Prospekt steht, Sonne, Strand, Pizza? Was gibt es auf Sizilien, das es nirgends sonst gibt?"]]}]}];
 var RZSOON=[["🎶","Jamaika"],["🗾","Japan"],["🏛️","Athen"]];
@@ -9373,7 +9472,7 @@ function viewReise(){var S=rzSt(),Z=S.z?rzById(S.z):null,h;
     if(S.ok){h+=sxSay("cic",'<b>Richtig, '+esc(Z.n)+'!</b> '+(n===0?'Schon nach dem ersten Hinweis. Respekt!':n===1?'Nach zwei Hinweisen. Gut kombiniert!':'Mit allen Hinweisen. Hauptsache angekommen!'),"anerk")+'<div class="sxrow">'+sxBtn('data-rzst="1"','Weiter: Willkommen auf '+esc(Z.n)+' ›','big')+'</div>';}
     else{h+='<p><b>Was vermutest du?</b></p><div class="sxcol">'+R.o.map(function(o,i){return '<button class="sxb'+((S.wr||[]).indexOf(i)>=0?' bad':'')+'" data-rzg="'+i+'">'+esc(o)+'</button>';}).join("")+'</div>'+(n<R.h.length-1?'<p><button class="lnk" data-rzh="1">Noch einen Hinweis, bitte</button></p>':'');}
     return h+'</div>';}
-  if(st===1){return h+'<h1>'+Z.ic+' Willkommen auf '+esc(Z.n)+'</h1>'+rzMap(Z,"rate")+'<div class="panel">'+Z.port.map(function(p){return '<p>'+esc(p)+'</p>';}).join("")+'</div>'+sxSay("cic","Ich war selbst dort, als junger Beamter. Jetzt zeige ich dir die Insel. Aber finden musst du die Orte selbst!","interv")+'<div class="sxrow">'+sxBtn('data-rzst="2"','Zu den Rätseln ›','big')+'</div>';}
+  if(st===1){return h+'<h1>'+Z.ic+' Willkommen auf '+esc(Z.n)+'</h1>'+rzMap(Z,"rate")+'<div class="panel">'+Z.port.map(function(p){return '<p>'+esc(p)+'</p>';}).join("")+'</div>'+(Z.stimme?'<div class="panel gmform"><b>✒️ Reisestimme</b><p class="gmzit">'+esc(Z.stimme[0])+'</p><p class="small">'+esc(Z.stimme[1])+'</p></div>':'')+sxSay("cic","Ich war selbst dort, als junger Beamter. Jetzt zeige ich dir die Insel. Aber finden musst du die Orte selbst!","interv")+'<div class="sxrow">'+sxBtn('data-rzst="2"','Zu den Rätseln ›','big')+'</div>';}
   if(st===2){var i=S.q||0,Q=Z.rt[i],f=S.f||{},done=Q&&f[Q.a];
     if(!Q)return h+'<h1>🗺️ Alle Orte gefunden!</h1>'+rzMap(Z,"pl",S)+sxSay("cic","Du kennst dich jetzt besser aus als mancher Reiseführer. Und weißt du was? Über jeden dieser Orte kann man wunderbar streiten.","anerk")+'<div class="sxrow">'+sxBtn('data-rzst="3"','Ins Gespräch kommen ›','big')+'</div>';
     h+='<h1>🗺️ Rätsel '+(i+1)+' von '+Z.rt.length+'</h1><div class="panel rzq"><small class="sxlab">'+esc(Q.k)+'</small><p class="lead"><b>'+esc(Q.q)+'</b></p>'+(S.tip?'<p class="small">💡 '+esc(Q.tip)+'</p>':'')+'<p class="muted small">Tippe den Ort auf der Karte an.</p></div>'+rzMap(Z,"pl",S);
