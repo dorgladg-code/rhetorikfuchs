@@ -6662,6 +6662,8 @@ main>.view>.msfort,main>.view>.wwcard,main>.view>.kwcard,main>.view>.rfquick,mai
 main>.view>.zdwcard .zdwwas,main>.view>.zdwcard .zdwpts,main>.view>.zdwcard .zdwcb button[data-go="zitate"]{display:none!important}
 main>.view>.zdwcard .zdwcb{display:block!important}
 main>.view>.zdwcard .zdwcb button{width:100%}
+
+main>.view>.zdwcard .zdwdo{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}main>.view>.zdwcard .zdwdo span{font-size:.78rem;font-weight:600;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#24452a;border:0}
 .wtore{display:flex;flex-direction:column;gap:12px;margin:12px 0}
 .wtor{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(120deg,var(--wb) 0%,#fff 85%);border:2.5px solid var(--wc);border-radius:22px;padding:16px 14px;font:inherit;cursor:pointer;box-shadow:0 5px 0 color-mix(in srgb,var(--wc) 35%,transparent);position:relative;overflow:hidden}
 .wtor:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--wc) 35%,transparent)}
@@ -8748,6 +8750,66 @@ viewAkt=(function(old){return function(){var h=old.apply(this,arguments);
 AKTSEL="sa";
 try{render();}catch(e){}
 
+/* Aktuelle Runde: Verbrenner-Aus (9.12.2026) */
+var VBZ=[
+ ["2023","Die EU beschließt: Ab 2035 sollen neue Autos im Schnitt kein CO2 mehr ausstoßen. Damit dürften praktisch keine neuen Benziner und Diesel mehr zugelassen werden. Gebrauchte Autos sind nicht betroffen."],
+ ["Ende 2025","Auf Druck der Industrie und vor allem Deutschlands schlägt die EU-Kommission vor, das Ziel zu lockern: 90 statt 100 Prozent weniger CO2 als 2021."],
+ ["Oktober 2026","Deutschland und Frankreich legen einen gemeinsamen Vorschlag vor: 90 Prozent, ohne zusätzliche Auflagen. Autobauer könnten dann auch nach 2035 Verbrenner und Hybride verkaufen, ohne Strafen zu zahlen."],
+ ["4. November 2026","Der Umweltausschuss des EU-Parlaments stimmt mit 48 zu 30 Stimmen für eine eigene Lockerung: 95 Prozent, mit klimafreundlichem Stahl aus der EU sogar nur 87,5 Prozent."],
+ ["Heute, 9. Dezember","Die Botschafter der 27 EU-Staaten beraten in Brüssel. Irland leitet die Runde und will vor Weihnachten eine Einigung. Sein Kompromiss übernimmt viel vom deutsch-französischen Plan."],
+ ["Mitte Dezember","Das EU-Parlament stimmt in Straßburg über seine Position ab. Danach müssen Parlament und Staaten sich auf einen gemeinsamen Text einigen. Erst dann gilt die Änderung."]];
+var VBF=[
+ ["Was ist ein Flottengrenzwert?","Er legt fest, wie viel CO2 alle Neuwagen eines Herstellers im Jahresschnitt ausstoßen dürfen. Ein einzelnes Auto darf mehr ausstoßen, wenn andere (etwa E-Autos) weniger ausstoßen. Wer den Wert reißt, zahlt Strafe."],
+ ["Was bedeuten 90 statt 100 Prozent?","Bei 100 Prozent müsste der Schnitt bei null liegen, das schaffen nur E-Autos. Bei 90 Prozent bleibt Platz für einen Teil Verbrenner und Hybride."],
+ ["Was steht im irischen Kompromiss?","90 Prozent weniger CO2 ab 2035, die restlichen 10 Prozent müssen nicht ausgeglichen werden. Autos, die nur mit erneuerbaren Kraftstoffen fahren, zählen mit, Biokraftstoffe aber anders als im deutsch-französischen Plan nicht."],
+ ["Wie wird abgestimmt?","Nötig sind mindestens 15 der 27 Staaten, die zusammen mindestens 65 Prozent der EU-Bevölkerung vertreten. Deutschland und Frankreich haben deshalb viel Gewicht."],
+ ["Was heißt das für E-Autos?","Nach Berechnungen des Fraunhofer-Instituts müsste der E-Auto-Anteil an den Neuwagen 2035 je nach Regel nur noch bei etwa 70 Prozent liegen statt bei fast 100."]];
+var VBD=[
+ "Klimaschutz oder Arbeitsplätze: Muss man sich wirklich entscheiden?",
+ "Ist „Technologieoffenheit“ ein gutes Argument oder eine Ausrede?",
+ "Wer sollte entscheiden, welche Autos wir fahren: der Staat, der Markt oder die Käufer?",
+ "Planungssicherheit: Schadet es der Industrie mehr, wenn Regeln bleiben, oder wenn sie sich ändern?",
+ "Würdest du 2035 lieber ein E-Auto oder einen Verbrenner kaufen? Warum?",
+ "Deutschland ist Autoland. Darf ein Land in Brüssel vor allem für die eigene Industrie kämpfen?"];
+var VBN=[
+ ["Technologieoffenheit","Der Staat schreibt das Ziel vor (weniger CO2), aber nicht den Weg (z. B. nur E-Autos). Befürworter sehen darin Freiheit für Erfindungen, Kritiker eine Hintertür für den Verbrenner."],
+ ["E-Fuels","Synthetische Kraftstoffe, hergestellt mit Strom aus erneuerbaren Quellen. Im Motor fast klimaneutral, aber teuer und bisher nur in kleinen Mengen verfügbar."],
+ ["Plug-in-Hybrid","Auto mit Verbrennungs- und Elektromotor, das man an der Steckdose laden kann. Wie klimafreundlich es ist, hängt davon ab, wie oft es elektrisch fährt."],
+ ["Qualifizierte Mehrheit","Abstimmungsregel im Rat der EU: 55 Prozent der Staaten (15 von 27) mit mindestens 65 Prozent der Bevölkerung."],
+ ["Trilog","Verhandlung zwischen EU-Parlament, Rat (den Staaten) und Kommission, um aus zwei Positionen ein gemeinsames Gesetz zu machen."],
+ ["Ausschuss der Ständigen Vertreter (AStV)","Die Botschafter der EU-Staaten in Brüssel. Sie bereiten die Beschlüsse der Ministerinnen und Minister vor."]];
+function viewAktVB(){
+  var h='<div class="panel"><span class="rbadge">🚗 EU · 9.12.2026</span><h3>Verbrenner-Aus: Rolle rückwärts oder Vernunft?</h3><p>Eigentlich sollen in der EU ab 2035 nur noch Neuwagen ohne CO2-Ausstoß zugelassen werden. Heute verhandeln die EU-Staaten darüber, diese Regel deutlich zu lockern. Deutschland drängt seit Monaten darauf, gemeinsam mit Frankreich. Die einen sagen: Das rettet Arbeitsplätze und lässt Raum für neue Technik. Die anderen sagen: Das bremst das E-Auto und gefährdet die Klimaziele.</p></div>';
+  h+='<div class="panel"><h3>🧭 Wie kam es dazu?</h3>'+VBZ.map(function(z){return '<p><b>'+esc(z[0])+':</b> '+esc(z[1])+'</p>';}).join("")+'</div>';
+  h+='<div class="panel"><h3>⚖️ Wer sagt was?</h3><div class="aufstim2" data-stk="1">'
+   +stkCard("Friedrich Merz","CDU","Bundeskanzler","Ein starres Verbrenner-Aus sei für Deutschland ein großes wirtschaftliches Risiko. Er wolle Technologieoffenheit, Arbeitsplätze sichern und die Klimaziele trotzdem erreichen. (sinngemäß)","dpa/nadr.de, Ende 2025")
+   +stkCard("Lars Klingbeil","SPD","Vizekanzler","Deutschland brauche technologieoffene Lösungen wie Plug-in-Hybride oder Range Extender, dazu ein klares Bekenntnis zum Standort. (sinngemäß)","Rheinische Post, laut dpa, Nov. 2025")
+   +stkCard("VDA","","Verband der Automobilindustrie","Begrüßt das gesenkte CO2-Ziel, fordert aber Nachbesserungen, etwa bei den Fristen für die Batterieproduktion in Europa. (sinngemäß)","ecomento.de, Okt. 2026")
+   +stkCard("Martin Kaiser","","Greenpeace Deutschland","Die Lockerung sei eine wirtschafts- und klimapolitisch fatale Fehlentscheidung. (sinngemäß)","laut Goslarsche Zeitung (dpa)")
+   +stkCard("Christian Kopp","","Naturschutzbund (Nabu)","Wer das Verbrenner-Aus aufweicht, gefährdet die Planungssicherheit für die Autoindustrie und bremst den Umstieg auf klimafreundliche Mobilität.","stimme.de, 04.11.2026")
+   +stkCard("Transport & Environment (T&E)","","Europäischer Umweltverband","Warnt vor Schlupflöchern beim Stahl-Bonus, die nur nach Klimaschutz aussehen. (sinngemäß)","aktiencheck.de, 08.12.2026")
+   +'</div><p class="small muted">Interessant: Auch die SPD und die IG Metall wollen mehr Spielraum, Grüne und Umweltverbände sind dagegen. Die Linie verläuft also nicht einfach zwischen Regierung und Opposition.</p></div>';
+  h+='<div class="panel"><h3>🔍 Die Fakten kurz erklärt</h3>'+VBF.map(function(z){return '<p><b>'+esc(z[0])+'</b> '+esc(z[1])+'</p>';}).join("")+'<p class="muted">Quellen: dpa-AFX (09.12.2026), ZDFheute, Handelsblatt, Tagesspiegel, Epoch Times, aktiencheck.de, netz-trends.de; Stand 9.12.2026.</p></div>';
+  h+='<div class="panel"><h3>🔄 Im Politikzyklus</h3><p><b>1. Problem:</b> Autoindustrie in der Krise, E-Autos verkaufen sich langsamer als geplant. <b>2. Entscheidung:</b> Staaten und Parlament legen gerade ihre Positionen fest. <b>3. Als Nächstes:</b> Verhandlung im Trilog, dann Abstimmung. Erst danach ändert sich die Regel.</p></div>';
+  h+='<div class="panel"><h3>🗣️ Zum Diskutieren</h3><ul>'+VBD.map(function(g){return '<li>'+esc(g)+'</li>';}).join("")+'</ul></div>';
+  h+='<div class="panel"><h3>📖 Zum Nachschlagen</h3>'+VBN.map(function(z){return '<details><summary><b>'+esc(z[0])+'</b></summary><p>'+esc(z[1])+'</p></details>';}).join("")+'</div>';
+  return h;}
+if(typeof AKTFRAGE!=="undefined")AKTFRAGE.vb="Sollte die EU das Verbrenner-Aus ab 2035 lockern?";
+if(typeof AKTQ!=="undefined")AKTQ.vb=[
+ {q:"Was regelt ein Flottengrenzwert?",o:["Den CO2-Durchschnitt aller Neuwagen eines Herstellers","Wie viele Autos eine Firma bauen darf","Den CO2-Ausstoß jedes einzelnen Autos"],r:0,e:"Es zählt der Durchschnitt. Viele E-Autos können einige Verbrenner ausgleichen."},
+ {q:"Was gilt nach heutigem Recht ab 2035?",o:["Neuwagen sollen im Schnitt kein CO2 mehr ausstoßen","Alle Verbrenner müssen von der Straße","Benzin wird verboten"],r:0,e:"Es geht nur um neu zugelassene Autos. Wer einen Verbrenner hat, darf ihn weiter fahren."},
+ {q:"Was schlagen Deutschland und Frankreich vor?",o:["90 statt 100 Prozent weniger CO2","Das Verbrenner-Aus schon 2030","Gar keine Grenzwerte mehr"],r:0,e:"Mit 90 Prozent bleibt Platz für einen Teil Verbrenner und Hybride."},
+ {q:"Wer berät heute, am 9. Dezember, in Brüssel?",o:["Die Botschafter der 27 EU-Staaten","Das EU-Parlament im Plenum","Der Bundestag"],r:0,e:"Der Ausschuss der Ständigen Vertreter bereitet die Entscheidung der Staaten vor. Das Parlament stimmt Mitte Dezember ab."},
+ {q:"Was braucht ein Beschluss der EU-Staaten?",o:["15 von 27 Staaten mit mindestens 65 % der Bevölkerung","Alle 27 Staaten","Nur Deutschland und Frankreich"],r:0,e:"Das ist die qualifizierte Mehrheit. Große Länder haben dabei viel Gewicht."},
+ {q:"Warum ist die Änderung noch nicht beschlossen, selbst wenn die Staaten sich heute einigen?",o:["Auch das EU-Parlament muss zustimmen","Der Bundespräsident muss unterschreiben","Es braucht eine Volksabstimmung"],r:0,e:"Parlament und Rat müssen sich auf einen gemeinsamen Text einigen (Trilog)."}];
+if(typeof AKTUAL!=="undefined")AKTUAL.push({id:"akt:vb",n:"Aktuelle Runde: Lockerung des Verbrenner-Aus",typ:"aktuell",krit:1,stand:"2026-12-09",pruef:"2026-12-16",q:"dpa-AFX, ZDFheute, Handelsblatt, Tagesspiegel, 09.12.2026"});
+viewAktFW=(function(old){return function(){if(typeof AKTSEL!=="undefined"&&AKTSEL==="vb")return viewAktVB();return old.apply(this,arguments);};})(viewAktFW);
+viewAkt=(function(old){return function(){var h=old.apply(this,arguments);
+  h=h.replace(/(<button class="btn[^"]*" data-akt="eu">)/,'<button class="btn'+(AKTSEL==="vb"?'':' alt')+'" data-akt="vb">🚗 Verbrenner-Aus</button> $1');
+  if(AKTSEL==="vb")h=h.replace(/<span>Sechs Thesen zur Einstimmigkeit[^<]*<\/span>/,'<span>Rolle rückwärts oder Vernunft? Streite darüber in der Thesenarena.</span>');
+  return h;};})(viewAkt);
+try{render();}catch(e){}
+
 /* =====================================================================
    „DER FUCHS SCHÄTZT VOR, DU BESTÄTIGST“
    Statt leerer Selbstcheck-Häkchen: Vorschätzung nach erkennbaren Signalen,
@@ -10446,7 +10508,7 @@ try{render();}catch(e){}
 function rfStartCard(){var s=(typeof ukStufe==="function")?ukStufe():{ic:"🐾",n:"Welpe"},n=(typeof RFG!=="undefined"&&typeof ukHas==="function")?ukGs().filter(function(g){return ukHas(g.id);}).length:0,dip=(typeof rfDipDone==="function")&&rfDipDone();
  return '<button class="rfsc" data-go="urkunden"><span class="rfsci">'+s.ic+'</span><span class="rfsct"><b>Deine Stufe: '+esc(s.n)+'</b><small>🏅 '+n+' von '+(typeof ukGs==="function"?ukGs().length:11)+' Urkunden · 🎓 Diplom'+(dip?' ✔️':'')+' · ⭐ '+(PR.pts||0)+'</small></span><span class="rfscg">›</span></button>';}
 render=(function(old){return function(){var res=old.apply(this,arguments);try{if(ST.tab==="start"){var v=document.querySelector("main > .view");if(v&&!v.querySelector(".rfsc")){var st=v.querySelector(".stage");var d=document.createElement("div");d.innerHTML=rfStartCard()+(typeof ukNextHTML==="function"?ukNextHTML():"")+'<div class="rfweek">📅 Diese Woche</div>';
-   var ref=st?st.nextSibling:v.firstChild;while(d.firstChild)v.insertBefore(d.firstChild,ref);}var zb=v&&v.querySelector(".zdwcard .zdwcb button[data-zrsolo]");if(zb)zb.textContent="Mit diesem Zitat arbeiten ›";}}catch(e){}return res;};})(render);
+   var ref=st?st.nextSibling:v.firstChild;while(d.firstChild)v.insertBefore(d.firstChild,ref);}var zb=v&&v.querySelector(".zdwcard .zdwcb button[data-zrsolo]");if(zb){zb.textContent="Stimmt das? Finde es heraus ›";var cb=zb.parentNode;if(cb&&!cb.parentNode.querySelector(".zdwdo"))cb.insertAdjacentHTML("beforebegin",'<div class="zdwdo"><span>🔍 Deuten</span><span>⚔️ Gegenposition finden</span><span>🌍 Was sagt die Welt?</span><span>🎤 Redeanfang</span></div>');}}}catch(e){}return res;};})(render);
 try{render();}catch(e){}
 
 /* 🌍 WELTEN (8.12.2026): „Frei entdecken“ führt zu fünf Welten. Jede Welt hat ein klares Ziel und einen Weg durch ihre Räume. */
@@ -10654,6 +10716,42 @@ try{render();}catch(e){}
       ["Datenschutz ist eben wichtig.",1,"Richtig, aber du gehst nicht auf den Unterschied zwischen Scannen und Melden ein."],
       ["Die EU will sowieso alles kontrollieren.",0,"Pauschale Unterstellung. Die EU-Verhandlungen zeigen gerade, dass um Grenzen gestritten wird."]]});
 })();
+try{render();}catch(e){}
+
+/* Aktuelle Runde Sachsen-Anhalt: Was sagen Fachleute? */
+if(typeof viewAktSA==="function")viewAktSA=(function(old){return function(){var h=old.apply(this,arguments);
+  if(h.indexOf('data-fach="1"')>=0)return h;
+  var p='<div class="panel" data-fach="1"><h3>🎓 Was sagen Fachleute?</h3><p class="small muted">Vier Einschätzungen aus Wissenschaft und Recht: Wo hat die neue Regierung Spielraum, wo stößt sie an Grenzen?</p><div class="aufstim2" data-stk="1">'
+   +stkCard("Sven Leunig","","Politikwissenschaftler","Nur etwa ein Drittel des AfD-Programms sei finanziell und rechtlich umsetzbar. In der Bildung lägen 27 von 35 Forderungen in der Zuständigkeit des Landes, etwa die Rückkehr zu Haupt- und Realschule; Heimunterricht statt Schulpflicht oder eigene Klassen für Flüchtlingskinder seien rechtlich kaum haltbar. Achtung: Er ging von einer Alleinregierung aus – ohne eigene Mehrheit ist der Spielraum kleiner. (sinngemäß)","Portal für Politikwissenschaft, 13.08.2026")
+   +stkCard("Marcel Lewandowsky","","Politikwissenschaftler, Universität Halle","Am meisten gestalten könne eine Landesregierung bei Schulen, Kitas und Kulturförderung sowie bei Polizei, Justiz, Strafvollzug und Verfassungsschutz. In der Migrationspolitik sei der Spielraum enger, weil vieles Bundesrecht ist. (sinngemäß)","dpa, laut proplanta.de, 03.09.2026")
+   +stkCard("Sophie Schönberger","","Verfassungsrechtlerin, FU Berlin","Was der Bund gegen eine Landesregierung tun kann, sei kaum geklärt; das schärfste Mittel, der Bundeszwang, wurde noch nie angewendet. Die meiste Arbeit erwartet sie beim Landesverfassungsgericht. Beamte dürfen Einwände gegen rechtswidrige Anweisungen erheben. (sinngemäß)","Table.Briefings-Podcast, 08.12.2026")
+   +stkCard("Johannes Varwick","","Politikwissenschaftler, Universität Halle","Die Vorstellungen der AfD in Sachsen-Anhalt gehen weit über bisherige Regierungswechsel hinaus.","web.de, Interview, 2026")
+   +'</div><p class="small"><b>🦊 Zum Nachdenken:</b> Welche dieser Stimmen spricht eher für „Hysterie“, welche eher für „angemessene Sorge“? Begründe.</p></div>';
+  var re=/(<div class="panel"><h3>⚖️ Was ist erlaubt[\s\S]*?keine Rechtsberatung\.<\/p><\/div>)/;
+  return re.test(h)?h.replace(re,"$1"+p):h+p;};})(viewAktSA);
+try{render();}catch(e){}
+
+/* Aktuelle Runde Sachsen-Anhalt: Gewissen oder Fraktion? Das freie Mandat */
+if(typeof viewAktSA==="function")viewAktSA=(function(old){return function(){var h=old.apply(this,arguments);
+  if(h.indexOf('data-mand="1"')>=0)return h;
+  var p='<div class="panel" data-mand="1"><h3>🧭 Gewissen oder Fraktion? Das freie Mandat</h3>'
+   +'<p>Siegmund bekam 44 Stimmen, die AfD hat nur 39 Sitze. Mindestens fünf Abgeordnete anderer Fraktionen haben also anders gewählt, als ihre Partei wollte. Durften sie das?</p>'
+   +'<p><b>📜 Was die Verfassung sagt:</b> Abgeordnete sind „Vertreter des ganzen Volkes“, „an Aufträge und Weisungen nicht gebunden und nur ihrem Gewissen unterworfen“. So steht es im Grundgesetz für den Bundestag (Art. 38 Abs. 1) und fast wortgleich in der Landesverfassung von Sachsen-Anhalt (Art. 41 Abs. 2).</p>'
+   +'<p><b>🤝 Fraktionsdisziplin:</b> In der Praxis stimmt eine Fraktion meist geschlossen ab. Man berät vorher, die Mehrheit entscheidet, alle halten sich daran. Das ist erlaubt und macht Politik verlässlich.</p>'
+   +'<p><b>⛔ Fraktionszwang:</b> Abgeordnete zu einer Stimme <i>zwingen</i>, etwa mit Drohungen oder indem man ihnen das Mandat nimmt, ist verboten. Eine Partei kann jemanden ausschließen, den Sitz im Parlament behält er trotzdem.</p>'
+   +'<p><b>🤫 Geheime Wahl:</b> Bei der Wahl des Ministerpräsidenten muss niemand verraten, wie er gestimmt hat. Das schützt die freie Entscheidung, macht Abweichler aber unsichtbar.</p>'
+   +'<p><b>⚖️ Welche Konsequenzen sind erlaubt?</b> <b>Erlaubt</b> sind politische Folgen: Die Fraktion kann jemandem Posten in Ausschüssen entziehen, die Partei kann ihn bei der nächsten Wahl nicht mehr aufstellen oder in einem geregelten Verfahren ausschließen. <b>Nicht erlaubt</b> ist, ihm das Mandat zu nehmen, ihn zu bedrohen oder ihn zu zwingen, seine geheime Stimme offenzulegen. Bitten, sich zu bekennen, darf man, erzwingen nicht.</p>'
+   +'<div class="aufstim2" data-stk="1">'
+   +stkCard("Markus Söder","CSU","Ministerpräsident Bayerns, bei „Markus Lanz“","Er könne nicht ausschließen, dass auch Stimmen aus der CDU dabei waren. Besser wäre, die Abweichler stünden dazu und zögen Konsequenzen, die Hoffnung darauf sei aber gering. (sinngemäß)","ZDFheute über „Markus Lanz“, 08.12.2026")
+   +stkCard("Bernd Baumann","AfD","Parlamentarischer Geschäftsführer im Bundestag, bei „Markus Lanz“","Die CDU bricht in sich zusammen.","ZDFheute über „Markus Lanz“, 08.12.2026")
+   +'</div><p class="small"><b>🦊 Die Spannung:</b> Die Wählerinnen und Wähler haben eine Partei mit ihrem Programm gewählt. Die Verfassung schützt aber die einzelne Abgeordnete und ihr Gewissen. War das Abweichen ein mutiger Gewissensentscheid oder ein Bruch des Versprechens an die eigenen Wähler?</p></div>';
+  var i=h.indexOf('<div class="panel" data-fach="1">');
+  return i>=0?h.slice(0,i)+p+h.slice(i):h+p;};})(viewAktSA);
+if(typeof SAD!=="undefined"){SAD.push("Hexenjagd oder berechtigte Aufklärung? Sollen Parteien herausfinden, wer abgewichen ist?","Gewissen oder Verrat? Durften die Abweichler gegen die Linie ihrer Partei stimmen?","Sollte die Wahl des Ministerpräsidenten geheim bleiben, oder müssen Wähler erfahren, wie ihre Abgeordneten gestimmt haben?");}
+if(typeof SAN!=="undefined"){SAN.push(["Freies Mandat","Abgeordnete sind nur ihrem Gewissen verpflichtet, nicht an Aufträge oder Weisungen gebunden (Art. 38 GG, Art. 41 Landesverfassung Sachsen-Anhalt)."],["Fraktionsdisziplin","Freiwilliges geschlossenes Abstimmen einer Fraktion nach interner Beratung. Erlaubt und üblich."],["Fraktionszwang","Erzwingen einer Stimme mit Druckmitteln. Mit dem freien Mandat nicht vereinbar."],["Imperatives Mandat","Abgeordnete müssen so abstimmen, wie Partei oder Wähler es vorgeben, sonst verlieren sie den Sitz. Gibt es in Deutschland nicht."]);}
+if(typeof AKTQ!=="undefined"&&AKTQ.sa){AKTQ.sa.push(
+ {q:"Wo steht, dass Bundestagsabgeordnete nur ihrem Gewissen unterworfen sind?",o:["Art. 38 Grundgesetz","Art. 71 Grundgesetz","Art. 1 Grundgesetz"],r:0,e:"Art. 38 Abs. 1 GG. Für den Landtag von Sachsen-Anhalt regelt es Art. 41 der Landesverfassung."},
+ {q:"Was passiert, wenn eine Partei einen Abweichler ausschließt?",o:["Er behält seinen Sitz im Parlament","Er verliert sofort sein Mandat","Seine Stimme wird nachträglich gestrichen"],r:0,e:"Das Mandat gehört der Person, nicht der Partei. Sie kann fraktionslos weitermachen."});}
 try{render();}catch(e){}
 
 
