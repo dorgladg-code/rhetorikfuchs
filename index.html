@@ -6251,6 +6251,21 @@ function ghandle(D){
 .aufrech{display:block;background:#FFF1E2;border-radius:12px;padding:10px 14px;margin:8px 0}
 .aufrech .big{color:#C65F22;font-weight:800;flex:none}
 .aufask2{background:#FFF8EE;border-left:4px solid #C65F22;padding:8px 12px;border-radius:6px}
+.fgbduel{border-top:1px solid #EEE4D8;padding:10px 0 4px}
+.fgbduel h4{margin:4px 0 8px;font-size:1rem}
+.fgbvs{align-self:center;justify-self:center;font-weight:900;color:#A3172A;text-transform:uppercase;font-size:.75rem;letter-spacing:.08em}
+.fgbq{background:#FFF4E6;border-radius:12px;padding:8px 10px;margin:8px 0 6px}
+.panel.fgbpos{background:#fff}
+.fgbbq{margin:10px 0 0;padding:10px 14px;border-left:5px solid #A3172A;background:#FFF8EE;border-radius:8px;font-style:italic}
+.fgbbq small{display:block;font-style:normal;color:var(--mut,#7a6b5d);margin-top:4px}
+.fgbplak{margin:12px 0 6px}
+.fgbpl{aspect-ratio:3/4;max-width:220px;margin:0 auto;background:linear-gradient(160deg,#C8102E 0%,#A30D25 100%);border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;font-weight:900;line-height:1;position:relative;overflow:hidden}
+.fgbpl:before{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.12)}
+.fgbpl1{font-size:1.9rem}.fgbpl2{font-size:1.2rem;font-weight:700;margin:6px 0}.fgbpl3{font-size:2.6rem;color:#7EC8FF;text-transform:uppercase;letter-spacing:.02em}
+.fgbplak figcaption{font-size:.82rem;color:#6b5d50;text-align:center;margin-top:8px}
+.fgbtl{border-left:3px dashed #E2D3C3;padding-left:12px;margin:10px 0}
+.fgbtl p{margin:6px 0}
+.fgbul{margin:10px 0 0;padding-left:20px}.fgbul li{margin:6px 0}
 .fxbox{background:#FFF7EE;border:2px solid var(--or);border-radius:14px;padding:10px 12px;margin:8px 0}
 .fxbox ul{margin:6px 0;padding-left:4px;list-style:none}.fxbox li{margin:4px 0}
 .fxhd{margin:0}.fxft{font-size:.75rem;opacity:.7;margin:4px 0 0}
@@ -6664,6 +6679,8 @@ main>.view>.zdwcard .zdwcb{display:block!important}
 main>.view>.zdwcard .zdwcb button{width:100%}
 
 main>.view>.zdwcard .zdwdo{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}main>.view>.zdwcard .zdwdo span{font-size:.78rem;font-weight:600;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#24452a;border:0}
+main>.view>.zdwcard .zdwdo button{font:inherit;font-size:.8rem;font-weight:700;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.95);color:#24452a;border:0;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+main>.view>.zdwcard .zdwdo button:active{transform:translateY(1px);box-shadow:none}
 .wtore{display:flex;flex-direction:column;gap:12px;margin:12px 0}
 .wtor{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(120deg,var(--wb) 0%,#fff 85%);border:2.5px solid var(--wc);border-radius:22px;padding:16px 14px;font:inherit;cursor:pointer;box-shadow:0 5px 0 color-mix(in srgb,var(--wc) 35%,transparent);position:relative;overflow:hidden}
 .wtor:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--wc) 35%,transparent)}
@@ -6760,6 +6777,105 @@ body.onstart header #rlbtn{display:none!important}
 .dbprog{margin:6px 0 10px}.dbprow{display:flex;align-items:center;gap:10px}.dbpback{width:32px;height:32px;border-radius:50%;border:2px solid #E3D9CC;background:#fff;font-size:1.3rem;line-height:1;cursor:pointer;color:#A3172A;flex:none}
 span.dbpback{border:0;background:none}.dbpbar{flex:1;height:14px;border-radius:9px;background:#EDE3D7;overflow:hidden}.dbpbar i{display:block;height:100%;background:#A3172A;border-radius:9px;transition:width .4s}
 .dbprow b{color:#A3172A;font-size:.95rem}.dbplab{margin:6px 0 0 42px;font-size:.78rem;font-weight:800;color:#A3172A;text-transform:uppercase;letter-spacing:.05em}
+.dbpjump{border:0;background:none;color:#A3172A;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;text-transform:none;letter-spacing:0}
+.dbpmenu{display:flex;flex-direction:column;gap:4px;background:#fff;border-radius:14px;padding:8px;margin:8px 0 0 42px;box-shadow:0 4px 14px rgba(0,0,0,.1)}.dbpmenu[hidden]{display:none}
+.dbpmenu button{text-align:left;border:0;background:none;padding:6px 8px;border-radius:8px;font:inherit;cursor:pointer}.dbpmenu button.on{background:#FBE9EC;font-weight:800;color:#A3172A}
+.dbbegr dt{font-weight:800;margin-top:6px}.dbbegr dd{margin:2px 0 0 0}
+.dbtq{display:flex;flex-direction:column;gap:8px}.dbtq button{text-align:left;border:2px solid #E3D9CC;border-bottom-width:4px;background:#fff;border-radius:14px;padding:10px 12px;font:inherit;font-weight:700;cursor:pointer}
+.dbtq button.ok{border-color:#3E8E41;background:#E6F5E3}.dbtq button.no{border-color:#C9503E;background:#FBE9E5}
+.ffl{display:block;margin-top:10px;font-size:.92rem}.ffi{width:100%;box-sizing:border-box;border:2px solid #E3D9CC;border-radius:12px;padding:10px;font:inherit;margin-top:4px;background:#fff}
+.ffsatz{background:#FFF4E6;border:2px dashed #E07B2E;border-radius:14px;padding:10px 12px;margin-top:14px}.ffsatz small{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#B5561A}.ffsatz p{margin:4px 0 0;font-weight:700}
+.ffown{font-weight:700;background:#FFF4E6;border-radius:12px;padding:10px}
+.jdk{border-top:1px solid #EEE4D8;padding:8px 0}.jdkh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.jdkh span{font-weight:800;color:#A3172A}
+.jdi{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:.93rem;cursor:pointer}.jdi input{width:20px;height:20px;accent-color:#A3172A}
+.jdtot{background:#FBE9EC;border-radius:12px;padding:10px 12px;margin-top:8px;text-align:center}
+.rdov{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}
+.rdbg{position:absolute;inset:0;background:rgba(43,29,18,.45)}
+.rdbox{position:relative;width:100%;max-width:420px;max-height:92vh;overflow:auto;background:radial-gradient(60% 40% at 50% 25%,#FFE6CC,#FFF8EE);border-radius:26px;padding:18px 16px 16px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:rdin .35s ease}
+@keyframes rdin{from{transform:translateY(20px) scale(.97);opacity:0}}
+.rdfox{width:110px;margin:0 auto}.rdfox svg,.rdp svg,.rdph svg{width:100%;height:auto;display:block}.rdfox svg{animation:spbob 3s ease-in-out infinite}
+.rdbub{background:#fff;border-radius:16px;padding:10px 12px;margin:10px 0;text-align:left;font-size:.98rem;box-shadow:0 2px 8px rgba(0,0,0,.06)}.rdbub.small{font-size:.88rem}
+.rdduo{display:flex;gap:12px;justify-content:center}.rdp{width:120px}.rdph{width:96px;margin:0 auto}.rdp b{display:block;margin-top:4px}.rdp small{display:block;font-size:.75rem;color:#6b5a4a;line-height:1.2}
+.rdgo{width:100%;margin-top:6px;color:#fff;border:0}
+.rdtrio{display:flex;align-items:flex-end;justify-content:center;gap:2px}.rdp.sm{width:78px}.rdfox.big{width:120px;margin:0}.rdfox.big svg{animation:rdhop .7s ease 1}
+@keyframes rdhop{35%{transform:translateY(-14px) rotate(-4deg)}70%{transform:none}85%{transform:translateY(-4px)}}
+.rdbox h2{margin:8px 0 4px;font-size:1.35rem}.rdsay{text-align:left;font-size:.92rem}.rdsay p{margin:4px 0}
+.rdlearn{background:#fff;border-radius:14px;padding:10px 12px;margin:10px 0;text-align:left}.rdlearn small{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8a7a6a}.rdlearn p{margin:4px 0 0;font-style:italic}
+.rdtrail{display:flex;gap:6px;justify-content:center;align-items:center;margin:8px 0 4px}.rdtrail span{width:20px;height:20px;border-radius:50%;background:#E6DED3;display:inline-block}.rdtrail span.d{background:var(--wc)}.rdtrail span.u{background:none;width:auto;height:auto}
+.rdbtns{display:flex;flex-direction:column;gap:8px;margin-top:10px}.rdbtns .btn{width:100%;color:#fff;border:0}.rdbtns .btn.alt{background:#fff;color:#2B1D12;border:2px solid #E3D9CC}
+.rdconf{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:26px}.rdconf i{position:absolute;top:-10px;width:7px;height:11px;border-radius:2px;animation:rdfall 2.2s ease-in forwards}@keyframes rdfall{to{transform:translateY(560px) rotate(500deg);opacity:.15}}
+#ukparty .ukpfox.rdtrio{display:flex;align-items:flex-end;justify-content:center;gap:2px}#ukparty .ukpfox.rdtrio .rdp.sm{width:64px}
+@media (prefers-reduced-motion:reduce){.rdbox,.rdfox svg,.rdconf i{animation:none}}
+.bgc{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:10px 12px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}.bgph{width:76px;flex:none}.bgph svg{width:100%;height:auto}
+.bgc b{font-size:1.02rem;margin-right:6px}.bgtag{display:inline-block;color:#fff;font-size:.68rem;font-weight:800;border-radius:999px;padding:2px 8px;vertical-align:middle}.bgc p{margin:4px 0;font-size:.88rem}.bgq{font-style:italic}.bgsrc{font-size:.72rem!important;color:#8a7a6a}
+.jdlg{background:#FFF8EE;border-radius:10px;padding:6px 10px;margin:6px 0}
+.jdph{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px dashed #EEE4D8}
+.jdph .small{flex:1;line-height:1.35}
+.jdpts{display:flex;gap:4px;flex:none}
+.jdpts button{width:34px;height:34px;border-radius:50%;border:2px solid #E2D3C3;background:#fff;font-weight:800;cursor:pointer;color:#5a4a3a}
+.jdpts button.on{background:#A3172A;border-color:#A3172A;color:#fff}
+.jdobs{display:grid;gap:4px;margin-top:10px}.jdobs textarea{width:100%;box-sizing:border-box;border:1px solid #E2D3C3;border-radius:10px;padding:8px;font:inherit}
+@media(max-width:520px){.jdph{flex-direction:column;align-items:stretch}.jdpts{justify-content:flex-start}}
+/* Debattenraum im Entwurfs-Layout */
+body.dbfocus{background:#FFF8EE}
+body.dbfocus header.top,body.dbfocus nav.bar,body.dbfocus #navback,body.dbfocus main footer,body.dbfocus .view > .rfstrip,body.dbfocus .view > .fxrede,body.dbfocus .view > .kapbar,body.dbfocus .view > h1,body.dbfocus .view > p.lead{display:none!important}
+body.dbfocus main{padding-top:0}
+body.dbfocus .view{max-width:560px;margin:0 auto;padding:0 18px 24px}
+body.dbfocus .view.dbhascta{padding-bottom:110px}
+body.dbfocus .dbprog{position:sticky;top:0;z-index:30;background:#FFF8EE;margin:0 -18px 6px;padding:14px 18px 8px}
+body.dbfocus .dbprow{gap:12px}
+.dbpx{border:0;background:none;font-size:1.35rem;color:#8a7d70;cursor:pointer;padding:0 2px;line-height:1;flex:none}
+body.dbfocus .dbpback{width:28px;height:28px;font-size:1.1rem;border-width:1.5px}
+body.dbfocus span.dbpback{display:none}
+body.dbfocus .dbpbar{height:12px}
+body.dbfocus .dbplab{margin:14px 0 0;font-size:.8rem}
+body.dbfocus .dbpmenu{margin-left:0}
+.dbfh{font-size:1.45rem;line-height:1.2;font-weight:900;margin:4px 0 6px;color:#2b211a}
+.dbfq{margin:0 0 12px;color:#6b5d50;font-size:.95rem}
+.dbfig{display:flex;align-items:center;gap:12px;margin:10px 0 14px}
+.dbfav{width:78px;height:78px;border-radius:50%;background:#F3E6CF;border:1.5px solid #E2D3C3;overflow:hidden;flex:none;display:flex;align-items:flex-end;justify-content:center}
+.dbfav svg{width:100%;height:100%}
+.dbfbub{position:relative;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 2px 8px rgba(60,40,20,.08);font-size:.98rem;line-height:1.4}
+.dbfbub:before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:#fff;border-left:0}
+/* Inhalt flach statt Kästen */
+body.dbfocus .view > .panel{background:transparent;border:0;box-shadow:none;padding:0;margin:0 0 14px}
+body.dbfocus .view > .panel .panel{background:#fff;border:2px solid #EDE3D7;border-radius:16px;box-shadow:none}
+body.dbfocus .dbfhint{color:#6b5d50;font-size:.92rem;margin:0 0 8px}
+/* Kacheln */
+body.dbfocus .view .panel button.chip[data-db^="pick:"],body.dbfocus .view .panel button.chip[data-db^="ans:"],body.dbfocus .view .panel button.chip[data-db^="wa:"],body.dbfocus .view .panel button.chip[data-db^="side:"]{display:block;width:100%;text-align:left;white-space:normal;margin:0 0 10px!important;background:#fff!important;color:#2b211a!important;border:2px solid #E2D3C3!important;border-bottom-width:4px!important;border-radius:14px!important;padding:12px 14px!important;font-weight:800;font-size:1rem;box-shadow:none!important;transition:transform .08s}
+body.dbfocus .view .panel button.chip:active{transform:translateY(2px)}
+body.dbfocus .view .panel button.chip.on[data-db^="pick:"],body.dbfocus .view .panel button.chip.on[data-db^="side:"]{border-color:#A3172A!important;background:#FBE9EC!important}
+body.dbfocus .view .panel button.chip[data-db^="pick:"] small{display:none;font-weight:500;color:#5a4a3a;margin-top:4px}
+body.dbfocus .view .panel.dbfopen button.chip[data-db^="pick:"] small{display:block}
+body.dbfocus .view .panel button.chip[data-db^="pick:"] br{display:none}
+body.dbfocus .view .panel.dbfopen button.chip[data-db^="pick:"] br{display:inline}
+.dbfmore{border:0;background:none;color:#A3172A;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:4px 0;margin:0 0 8px}
+/* ein Knopf unten */
+body.dbfocus .dbcta{position:fixed!important;left:50%;transform:translateX(-50%);bottom:16px;width:calc(100% - 36px);max-width:524px;z-index:35;margin:0!important;padding:15px 18px!important;font-size:1.05rem!important;font-weight:900!important;border-radius:16px!important;background:#A3172A!important;color:#fff!important;border:0!important;box-shadow:0 4px 0 #7A0F1E!important}
+body.dbfocus .dbcta:active{transform:translateX(-50%) translateY(3px);box-shadow:0 1px 0 #7A0F1E!important}
+body.dbfocus .fxfab{bottom:92px!important}
+body.dbfocus .toast{bottom:96px!important}
+@media(min-width:700px){body.dbfocus .view{padding-top:8px}}
+body.dbfocus .view .panel::before{display:none!important}
+body.dbfocus .view > .dbquick{display:flex;gap:14px;margin:0 0 8px}
+body.dbfocus .view > .dbquick .btn{background:none!important;border:0!important;box-shadow:none!important;color:#A3172A!important;padding:2px 0!important;text-decoration:underline;font-weight:800}
+body.dbfocus .view > .chips{display:none!important}
+.dbftopic{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;font-size:.92rem;color:#6b5d50}
+.dbftopic button.lnk2{border:0;background:none;color:#A3172A;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}
+.dbftlist{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}.dbftlist[hidden]{display:none}
+.dbftlist button{text-align:left;border:2px solid #E2D3C3;border-bottom-width:4px;background:#fff;border-radius:12px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer}
+.dbftlist button.on{border-color:#A3172A;background:#FBE9EC}
+.dbimp{margin:4px 0 14px}
+.dbimpq{margin:0;font-size:.88rem;color:#6b5d50}
+.dbimpb{border:0;background:none;color:#A3172A;font:inherit;font-size:.9rem;font-weight:800;text-decoration:underline;cursor:pointer;padding:4px 0}
+.dbimph{margin:6px 0 0;background:#FFF4E6;border:2px dashed #E07B2E;border-radius:12px;padding:8px 10px;font-size:.92rem;line-height:1.4}
+.dbzit{margin:4px 0 14px;font-size:.9rem;color:#6b5d50}
+.dbzit button{border:0;background:none;color:#A3172A;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}
+.dbzit small{display:block;font-size:.78rem}
+.dbzl{background:#fff;border:2px solid #EDE3D7;border-radius:14px;padding:8px 12px;margin:4px 0 8px}
+.dbzl summary{font-weight:800;cursor:pointer;color:#2b211a}
+.dbzq{border-top:1px dashed #E2D3C3;padding:8px 0}.dbzq p{margin:0;font-style:italic}.dbzq small{display:block;color:#6b5d50;margin:2px 0 6px}
+.dbzq button{border:2px solid #E2D3C3;border-bottom-width:3px;background:#fff;border-radius:10px;padding:5px 10px;font:inherit;font-size:.85rem;font-weight:800;cursor:pointer}
 </style>
 <script>
 /* =====================================================================
@@ -8857,6 +8973,88 @@ viewAkt=(function(old){return function(){var h=old.apply(this,arguments);
   return h;};})(viewAkt);
 try{render();}catch(e){}
 
+/* Aktuelle Runde: „Die Frau gegen Blau“ – Schwesig kandidiert für den SPD-Vorsitz (9.12.2026). Zitat gegen Zitat. Alle Zitate mit Quelle, Stand 9.12.2026 */
+var FGBP=[
+ {t:"Runde 1: Haltung gegen Angriff",a:["Manuela Schwesig","SPD","Ministerpräsidentin Mecklenburg-Vorpommern","„Ich bitte um die Stimmen von allen, die verhindern wollen, dass die AfD die Macht übernimmt. Ich bin eure Frau gegen Blau!“","auf X, Sept. 2026, laut dpa/echo24, 13.09.2026"],
+  b:["Leif-Erik Holm","AfD","Spitzenkandidat Mecklenburg-Vorpommern","„Diese Frau Schwesig muss endlich in den Ruhestand gehen.“","Wahlkampffinale in Schwerin, laut Berliner Zeitung, Sept. 2026"],
+  f:"Beide sprechen nicht über Inhalte, sondern über eine Person. Was bewirkt das bei den Zuhörern?"},
+ {t:"Runde 2: Hilft der Slogan gegen die AfD oder der AfD?",a:["Franziska Hoppermann","CDU","Generalsekretärin, über Schwesigs Wahlkampf","„… schwächt die politische Mitte und hilft am Ende der AfD.“","dpa, laut echo24, 13.09.2026"],
+  b:["Wolfgang Kubicki","FDP","Parteivorsitzender","„Dass sie Wahlkampf macht, ist hingegen ein komplett dummer und würdeloser Vorwurf von CDU und Grünen.“","laut echo24, 13.09.2026"],
+  c:["Felix Banaszak","Grüne","Bundesvorsitzender","„Sie macht einen auf sich fixierten Wahlkampf ohne Rücksicht auf Verluste.“","dpa, laut echo24, 13.09.2026"],
+  f:"CDU und Grüne kritisieren, die FDP verteidigt. Wer argumentiert, wer greift nur an? Woran erkennst du das?"},
+ {t:"Runde 3: Spruch oder Haltung?",a:["Manuela Schwesig","SPD","bei ihrer Kandidatur für den SPD-Vorsitz","„Ich war im Wahlkampf die Frau gegen Blau. Das ist kein Spruch, das ist eine Haltung.“","Instagram, laut dpa/Tagesspiegel, 09.12.2026"],
+  b:["Wurthmann","","Wahlforscher","Mit ihrem Slogan „Die Frau gegen Blau“ habe Schwesig die AfD stark gemacht. (sinngemäß)","ZDFheute, nach der Landtagswahl, Sept. 2026"],
+  f:"Kann ein Slogan eine Haltung sein? Und kann man einen Gegner stärken, indem man ihn ständig nennt?"}];
+var FGBF=[
+ ["Woher kommt der Slogan?","Schwesig stellte das Plakat „Die Frau gegen Blau“ im September 2026 vor, einen Tag nach dem Wahlsieg der AfD in Sachsen-Anhalt. Blau ist die Farbe der AfD. Auf dem Plakat fehlte das SPD-Logo."],
+ ["Wie ging die Wahl aus?","Bei der Landtagswahl in Mecklenburg-Vorpommern am 20. September 2026 lag die AfD mit 38,2 Prozent vorn, die SPD holte 35,5 Prozent. Schwesig blieb Ministerpräsidentin."],
+ ["Was ist heute passiert?","Am Abend des 9. Dezember gab Schwesig auf Instagram bekannt, dass sie SPD-Vorsitzende werden will, als Teil einer Doppelspitze. Ministerpräsidentin will sie bleiben."],
+ ["Wer kandidiert noch?","Als Erster hatte Mitte November Hubertus Heil seine Kandidatur erklärt, zuvor war Bärbel Bas zurückgetreten. Ob Lars Klingbeil wieder antritt, war zuletzt offen."],
+ ["Wie geht es weiter?","Der Parteivorstand will bis zum 16. Dezember einen Personalvorschlag machen. Gewählt wird auf dem Parteitag Mitte Januar in Bremen."]];
+var FGBL=[
+ ["Farbe statt Name","„Blau“ steht für die AfD, ohne sie zu nennen. So ein Stilmittel, bei dem ein Merkmal für die Sache steht, heißt Metonymie."],
+ ["Ich statt Partei","Auf dem Plakat steht die Person, nicht die SPD. Man nennt das Personalisierung."],
+ ["Gegen statt für","Der Slogan sagt, wogegen sie ist, nicht, wofür. Das schafft Klarheit, macht den Gegner aber zum Mittelpunkt."],
+ ["Frame","Ein Slogan setzt einen Deutungsrahmen. Wer „gegen Blau“ hört, sieht die Wahl als Abwehrkampf. Die Frage ist: Bleibt es beim Rahmen, oder folgt daraus auch Politik?"],
+ ["Zweikampf","Aus einer Wahl mit vielen Parteien wird ein Duell: sie oder die AfD. Das mobilisiert, drängt aber kleinere Parteien an den Rand."]];
+var FGBC=[
+ ["Dafür spricht","Viele in der SPD wünschen sich Schwesig an der Spitze. Nach Einschätzung des Tagesspiegels kann sie auf dem Parteitag mit sehr vielen Stimmen rechnen. Nach ihrem Ergebnis in Mecklenburg-Vorpommern galt sie in Kommentaren als „Schatten-Vorsitzende“ (ZDFheute)."],
+ ["Dagegen spricht","Hubertus Heil will auch gegen einen Vorschlag der Parteiführung antreten, es könnte also eine Kampfkandidatur geben. Jusos und mehrere Arbeitsgemeinschaften fordern, Parteivorsitz und Regierungsamt zu trennen, Schwesig will aber Ministerpräsidentin bleiben."],
+ ["Das Risiko","Als Parteichefin wäre sie sichtbar Teil der Bundes-SPD in der Koalition mit Merz, gegen deren Kurs sie im Wahlkampf selbst ausgeteilt hat (sinngemäß nach ZDFheute)."]];
+var FGBD=[
+ "Stimmt ihr Schwesig zu, dass „Die Frau gegen Blau“ eine Haltung ist und kein Spruch? Begründe.",
+ "Nur ein Frame oder ernst gemeint? Woran könnte man erkennen, ob ein Slogan eine echte Haltung ist?",
+ "Wie schätzt du ihre Chancen ein? Nutze mindestens einen Punkt aus „Hat sie Chancen?“.",
+ "Wer hat in Runde 2 das stärkere Argument: Hoppermann, Kubicki oder Banaszak?",
+ "Ist es klug, sich über einen Gegner zu definieren? Nenne einen Vorteil und einen Nachteil.",
+ "Im Wahlkampf hieß es „Ich bin eure Frau gegen Blau“, heute spricht sie von „Doppelspitze“ und „starkem Team“. Was hat sich in ihrer Sprache verändert, und warum?",
+ "Schwesig will Parteichefin werden und Ministerpräsidentin bleiben. Geht beides, oder sollte man die Ämter trennen?",
+ "Formuliere einen eigenen Slogan für dich, der sagt, wofür du stehst, nicht wogegen."];
+var FGBN=[
+ ["Framing","Ein Deutungsrahmen: Wie man etwas benennt, lenkt, wie andere es sehen. „Frau gegen Blau“ rahmt die Wahl als Entscheidung zwischen ihr und der AfD."],
+ ["Doppelspitze","Zwei Personen führen eine Partei gemeinsam, bei der SPD üblicherweise eine Frau und ein Mann."],
+ ["Parteitag","Versammlung der Delegierten einer Partei. Er wählt den Vorstand und beschließt das Programm."],
+ ["Ämtertrennung","Die Forderung, dass Parteivorsitz und Regierungsamt nicht in einer Hand liegen. Darüber wird in der SPD gerade gestritten."],
+ ["Metonymie","Ein Wort steht für etwas, mit dem es eng verbunden ist, z. B. „Blau“ für die AfD oder „Berlin“ für die Bundesregierung."],
+ ["Lagerwahlkampf","Ein Wahlkampf, der die Wahl als Entscheidung zwischen zwei Lagern darstellt."]];
+function fgbDuel(P){var C=function(c){return stkCard(c[0],c[1],c[2],c[3],c[4]);};
+ return '<div class="fgbduel"><h4>'+esc(P.t)+'</h4><div class="aufstim2" data-stk="1">'+C(P.a)+(P.c?'<div class="fgbvs">und</div>'+C(P.c):'')+'<div class="fgbvs">gegen</div>'+C(P.b)+'</div><p class="fgbq"><b>Und du?</b> '+esc(P.f)+'</p></div>';}
+function viewAktFGB(){
+ var h='<div class="panel"><span class="rbadge">🗳️ SPD · 9.12.2026</span><h3>„Die Frau gegen Blau“: Haltung oder Spruch?</h3>'
+  +'<figure class="fgbplak"><div class="fgbpl"><span class="fgbpl1">Die Frau</span><span class="fgbpl2">gegen</span><span class="fgbpl3">Blau</span></div><figcaption>Bildimpuls: eigene Skizze, nur der Slogan, nicht das Originalplakat. Auf dem echten Plakat war Schwesig selbst zu sehen, ohne SPD-Logo. Was sieht man, was fehlt?</figcaption></figure>'
+  +'<div class="fgbtl"><p><b>Damals, September 2026:</b> Mit diesem Plakat führt Manuela Schwesig den Landtagswahlkampf in Mecklenburg-Vorpommern. Blau ist die Farbe der AfD.</p>'
+  +'<p><b>Heute, 9. Dezember 2026:</b> Sie kündigt an, SPD-Vorsitzende werden zu wollen, und holt den Slogan zurück:</p></div>'
+  +'<blockquote class="fgbbq">„Ich war im Wahlkampf die Frau gegen Blau. Das ist kein Spruch, das ist eine Haltung.“<small>Manuela Schwesig, Instagram, laut dpa/Tagesspiegel, 9.12.2026</small></blockquote>'
+  +'<blockquote class="fgbbq">„Nach intensiven Überlegungen und vielen vertrauensvollen Gesprächen habe ich mich entschieden. Ich kandidiere für den SPD-Vorsitz als Teil einer Doppelspitze und eines starken Teams.“<small>Manuela Schwesig, Instagram, 9.12.2026</small></blockquote>'
+  +'<p class="fgbq"><b>Erste Frage:</b> Ist es geschickt, den Wahlkampf-Slogan jetzt für die ganze Partei zu reaktivieren?</p></div>';
+ h+='<div class="panel fgbpos"><h3>⚔️ Zitat gegen Zitat</h3><p class="small muted">Lies beide Seiten. Dann: Stimmst du zu? Wer spricht dagegen? Und was würde die andere Seite antworten?</p>'+FGBP.map(fgbDuel).join("")+'<p class="small muted">Alle Zitate stehen so in den angegebenen Quellen. Wo kein wörtliches Zitat vorliegt, steht „sinngemäß“.</p></div>';
+ h+='<div class="panel"><h3>🔍 Die Fakten kurz erklärt</h3>'+FGBF.map(function(z){return '<p><b>'+esc(z[0])+'</b> '+esc(z[1])+'</p>';}).join("")+'<p class="muted">Quellen: dpa, Tagesspiegel, Stuttgarter Zeitung, ZDFheute, euronews, Freitag, echo24, Berliner Zeitung; Stand 9.12.2026.</p></div>';
+ h+='<div class="panel"><h3>📊 Hat sie Chancen?</h3>'+FGBC.map(function(z){return '<p><b>'+esc(z[0])+':</b> '+esc(z[1])+'</p>';}).join("")+'<p class="small muted">Einschätzungen von Medien, Stand 9.12.2026. Entschieden wird auf dem Parteitag im Januar.</p></div>';
+ h+='<div class="panel"><h3>🔎 Rhetorik-Lupe: Was steckt im Slogan?</h3>'+FGBL.map(function(z){return '<p><b>'+esc(z[0])+':</b> '+esc(z[1])+'</p>';}).join("")+'</div>';
+ h+='<div class="panel"><h3>📣 Große Ansagen: Kann man damit nur verlieren?</h3><p>Wer sich am Anfang groß inszeniert, wird später daran gemessen. Das kennt man auch von anderen. Die Frage dahinter: Kann man so überhaupt gewinnen, oder nur verlieren?</p>'
+  +'<blockquote class="fgbbq">„Aber halbieren kann man sie.“<small>Friedrich Merz (CDU) 2018 über die AfD, bei seiner Bewerbung um den CDU-Vorsitz, Bild-Interview laut dpa</small></blockquote>'
+  +'<blockquote class="fgbbq">„Eine ‚Zauberformel‘ war das nie, sondern eine Einschätzung vor vier Jahren.“<small>Friedrich Merz 2023 rückblickend, t-online, laut web.de</small></blockquote>'
+  +'<blockquote class="fgbbq">„Das ist kein Spruch, das ist eine Haltung.“<small>Manuela Schwesig (SPD), 9.12.2026, Instagram, laut dpa/Tagesspiegel</small></blockquote>'
+  +'<ul class="fgbul"><li><b>Personalisierung:</b> Wird die SPD jetzt ganz auf eine Person zugeschnitten? Was ist daran stark, was riskant?</li><li><b>Messlatte:</b> Woran wird man Schwesig messen, wenn sie sich als „Frau gegen Blau“ an die Spitze stellt?</li><li><b>Gewinnen oder nur verlieren?</b> Was müsste passieren, damit sich die große Ansage auszahlt? Und wann wird sie zum Bumerang?</li><li><b>Dein Urteil:</b> Geschickt oder vorprogrammierte Enttäuschung? Begründe mit einem Beispiel.</li></ul></div>';
+ h+='<div class="panel"><h3>🗣️ Zum Diskutieren</h3><ul>'+FGBD.map(function(g){return '<li>'+esc(g)+'</li>';}).join("")+'</ul></div>';
+ h+='<div class="panel"><h3>📖 Zum Nachschlagen</h3>'+FGBN.map(function(z){return '<details><summary><b>'+esc(z[0])+'</b></summary><p>'+esc(z[1])+'</p></details>';}).join("")+'</div>';
+ return h;}
+if(typeof AKTFRAGE!=="undefined")AKTFRAGE.fgb="Ist „Die Frau gegen Blau“ eine überzeugende Haltung oder ein riskanter Spruch?";
+if(typeof AKTQ!=="undefined")AKTQ.fgb=[
+ {q:"Wofür steht „Blau“ im Slogan?",o:["Für die Farbe der SPD","Für die AfD","Für die EU"],r:1,e:"Blau ist die Parteifarbe der AfD. Das Stilmittel heißt Metonymie."},
+ {q:"Wann stellte Schwesig das Plakat vor?",o:["Nach dem Wahlsieg der AfD in Sachsen-Anhalt im September 2026","Bei der Bundestagswahl 2025","Heute, am 9. Dezember"],r:0,e:"Einen Tag nach der Wahl in Sachsen-Anhalt startete sie damit den Endspurt."},
+ {q:"Wie ging die Landtagswahl in Mecklenburg-Vorpommern aus?",o:["SPD vor AfD","AfD 38,2 %, SPD 35,5 %","Beide gleichauf"],r:1,e:"Die AfD lag vorn. Schwesig wurde im November trotzdem wieder zur Ministerpräsidentin gewählt, weil die AfD keine Partner für eine Mehrheit fand."},
+ {q:"Was hat Schwesig am 9. Dezember angekündigt?",o:["Ihren Rücktritt","Ihre Kandidatur für den SPD-Vorsitz als Teil einer Doppelspitze","Einen Wechsel in die Bundesregierung"],r:1,e:"Ministerpräsidentin will sie bleiben. Darüber wird gestritten, denn manche in der SPD wollen Partei- und Regierungsämter trennen."},
+ {q:"Welche Kritik kam von CDU-Generalsekretärin Hoppermann?",o:["Der Wahlkampf schwäche die Mitte und helfe am Ende der AfD.","Der Slogan sei zu lang.","Schwesig solle mehr Plakate kleben."],r:0,e:"Kubicki (FDP) hielt dagegen. So stehen in Runde 2 Zitat gegen Zitat."}];
+if(typeof AKTUAL!=="undefined")AKTUAL.push({id:"akt:fgb",n:"Aktuelle Runde: „Die Frau gegen Blau“",typ:"aktuell",krit:1,stand:"2026-12-09",pruef:"2026-12-16",q:"dpa, Tagesspiegel, ZDFheute, echo24, Berliner Zeitung, 09.12.2026"});
+viewAktFW=(function(old){return function(){if(typeof AKTSEL!=="undefined"&&AKTSEL==="fgb")return viewAktFGB();return old.apply(this,arguments);};})(viewAktFW);
+viewAkt=(function(old){return function(){var h=old.apply(this,arguments);
+  h=h.replace(/(<button class="btn[^"]*" data-akt="vb">)/,'<button class="btn'+(AKTSEL==="fgb"?'':' alt')+'" data-akt="fgb">🗳️ Frau gegen Blau</button> $1');
+  if(AKTSEL==="fgb")h=h.replace(/<span>Sechs Thesen zur Einstimmigkeit[^<]*<\/span>/,'<span>Haltung oder Spruch? Streite darüber in der Thesenarena.</span>');
+  return h;};})(viewAkt);
+if(typeof akStageOf==='function')akStageOf=(function(old){return function(e){if(/fgbpos/.test(e.className||''))return 1;if(/^📣 Große Ansagen/.test((e.innerText||e.textContent||'').trim()))return 3;return old.apply(this,arguments);};})(akStageOf);
+try{render();}catch(e){}
+
 /* =====================================================================
    „DER FUCHS SCHÄTZT VOR, DU BESTÄTIGST“
    Statt leerer Selbstcheck-Häkchen: Vorschätzung nach erkennbaren Signalen,
@@ -10555,8 +10753,11 @@ try{render();}catch(e){}
 function rfStartCard(){var s=(typeof ukStufe==="function")?ukStufe():{ic:"🐾",n:"Welpe"},n=(typeof RFG!=="undefined"&&typeof ukHas==="function")?ukGs().filter(function(g){return ukHas(g.id);}).length:0,dip=(typeof rfDipDone==="function")&&rfDipDone();
  return '<button class="rfsc" data-go="urkunden"><span class="rfsci">'+s.ic+'</span><span class="rfsct"><b>Deine Stufe: '+esc(s.n)+'</b><small>🏅 '+n+' von '+(typeof ukGs==="function"?ukGs().length:11)+' Urkunden · 🎓 Diplom'+(dip?' ✔️':'')+' · ⭐ '+(PR.pts||0)+'</small></span><span class="rfscg">›</span></button>';}
 render=(function(old){return function(){var res=old.apply(this,arguments);try{if(ST.tab==="start"){var v=document.querySelector("main > .view");if(v&&!v.querySelector(".rfsc")){var st=v.querySelector(".stage");var d=document.createElement("div");d.innerHTML=rfStartCard()+(typeof ukNextHTML==="function"?ukNextHTML():"")+'<div class="rfweek">📅 Diese Woche</div>';
-   var ref=st?st.nextSibling:v.firstChild;while(d.firstChild)v.insertBefore(d.firstChild,ref);}var zb=v&&v.querySelector(".zdwcard .zdwcb button[data-zrsolo]");if(zb){zb.textContent="Stimmt das? Finde es heraus ›";var cb=zb.parentNode;if(cb&&!cb.parentNode.querySelector(".zdwdo"))cb.insertAdjacentHTML("beforebegin",'<div class="zdwdo"><span>🔍 Deuten</span><span>⚔️ Gegenposition finden</span><span>🌍 Was sagt die Welt?</span><span>🎤 Redeanfang</span></div>');}}}catch(e){}return res;};})(render);
+   var ref=st?st.nextSibling:v.firstChild;while(d.firstChild)v.insertBefore(d.firstChild,ref);}var zb=v&&v.querySelector(".zdwcard .zdwcb button[data-zrsolo]");if(zb){zb.textContent="Stimmt das? Finde es heraus ›";var cb=zb.parentNode;if(cb&&!cb.parentNode.querySelector(".zdwdo"))(function(id){cb.insertAdjacentHTML("beforebegin",'<div class="zdwdo"><button data-zrmode="'+id+':">🔍 Deuten</button><button data-zrmode="'+id+':welt" data-zgeg="1">⚔️ Gegenposition finden</button><button data-zrmode="'+id+':welt">🌍 Was sagt die Welt?</button><button data-zrmode="'+id+':rede">🎤 Redeanfang</button></div>');})(zb.dataset.zrsolo);}}}catch(e){}return res;};})(render);
 try{render();}catch(e){}
+
+/* Zitat der Woche: Chips sind jetzt Knöpfe. „Gegenposition finden“ öffnet gleich die Gegenstimmen. */
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-zgeg]");if(!b)return;setTimeout(function(){try{if(ST.zdw){ST.zdw.con=1;ST.zdw.geg=1;render();}}catch(er){}},0);});
 
 /* 🌍 WELTEN (8.12.2026): „Frei entdecken“ führt zu fünf Welten. Jede Welt hat ein klares Ziel und einen Weg durch ihre Räume. */
 var RFW={
@@ -11082,6 +11283,595 @@ function dbKlar(){if(ST.tab!=="deb"&&!(ST.tab==="raum"&&ST.raum==="deb"))return;
   p.innerHTML='<div class="dbprow">'+(prev?'<button class="dbpback" data-dbx="jump:'+prev+'" aria-label="Schritt zurück">‹</button>':'<span class="dbpback"></span>')+'<div class="dbpbar"><i style="width:'+Math.round((i+1)/DBSEQ.length*100)+'%"></i></div><b>'+(i+1)+'/'+DBSEQ.length+'</b></div><div class="dbplab">'+(R?esc(R.n)+' · ':'')+esc(DBSN[st])+'</div>';}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{dbKlar();}catch(e){}return r;};})(render);
 try{render();}catch(e){}
+/* (9.12. abends) Ein durchgehender Weg nach Jugend debattiert: 1. Thema & Maßnahme (Begriffe klären) … bis Schlussrede; Sprung zu jedem Schritt */
+DBSEQ=["thema","wissen","start","pick","konter","tech","rede","check","fair","frei","schluss"];
+DBSN.thema="Thema verstehen und Maßnahme";DBSN.start="Seite und Rolle wählen";
+var DBBEGR={handy:[["Private Handynutzung","Das Handy für eigene Zwecke nutzen: Nachrichten, Spiele, soziale Medien. Nicht gemeint: wenn die Lehrkraft es für den Unterricht erlaubt."],["Schulzeit","Vom ersten bis zum letzten Gong, also auch die Pausen."],["Verbot","Eine verbindliche Regel. Wer sich nicht daran hält, muss mit Folgen rechnen."]],
+ strafm:[["Strafmündigkeit","Das Alter, ab dem man für eine Straftat vor Gericht verantwortlich gemacht werden kann. Heute: 14 Jahre (§ 19 Strafgesetzbuch)."],["Jugendstrafrecht","Eigene Regeln für junge Täter (Jugendgerichtsgesetz). Erziehung geht vor Strafe."],["Kinder unter 14","Gelten heute als schuldunfähig. Jugendamt und Familiengericht können trotzdem eingreifen."]]};
+function dbThemaHTML(S){var Q=DEB[S.q],B=DBBEGR[Q.id]||[],M=(typeof DBM!=="undefined")?DBM[Q.id]:null;
+  var h='<div class="panel"><p class="small muted" style="margin:0">So beginnt jede Debatte bei Jugend debattiert: Erst klären, worum genau gestritten wird.</p><h3 style="margin:.4em 0">„'+esc(Q.frage)+'“</h3>'
+   +(B.length?'<p><b>1. Begriffe klären</b></p><dl class="dbbegr">'+B.map(function(b){return '<dt>'+esc(b[0])+'</dt><dd>'+esc(b[1])+'</dd>';}).join("")+'</dl>':'')+'</div>';
+  if(M&&typeof dbMassCard==="function")h+='<p style="margin:12px 0 4px"><b>2. Die Maßnahme</b></p>'+dbMassCard(Q,true);
+  h+='<div class="panel"><p><b>3. Kurz geprüft:</b> Was genau fordert Pro?</p><div class="dbtq">'+[M?M.mass.replace(/^Wir schlagen vor:\s*/,""):"",M?M.alt.replace(/^Statt (eines Verbots|einer Absenkung):\s*/,""):"","Dass das Thema im Unterricht besprochen wird."].map(function(t,i){return '<button data-dbtq="'+i+'">'+esc(t)+'</button>';}).sort(function(a,b){return a.length%3-b.length%3;}).join("")+'</div><p class="dbtqfb small" id="dbtqfb"></p></div>';
+  h+='<p><button class="btn" data-dbx="jump:wissen">Weiter: Wissen testen ›</button></p>';return h;}
+viewDeb=(function(old){return function(){if(!ST.deb)ST.deb={st:"thema",q:0,side:"",sel:[],i:0,ans:{},f:{}};var S=ST.deb;
+  if(S.st!=="thema")return old.apply(this,arguments);S.st="wissen";var h=old.apply(this,arguments);S.st="thema";
+  var i=h.indexOf('<div class="panel">');var j=h.lastIndexOf('<p class="dbbogenlnk">');if(i<0)return h;return h.slice(0,i)+dbThemaHTML(S)+(j>i?h.slice(j):"");};})(viewDeb);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-dbtq]");if(!b)return;var ok=b.dataset.dbtq==="0",f=document.getElementById("dbtqfb");Array.prototype.forEach.call(b.parentNode.children,function(x){x.className="";});b.className=ok?"ok":"no";
+  if(f)f.textContent=ok?"Genau. Pro verteidigt genau diese Maßnahme, Contra greift sie an.":"Nein. Das wäre eher die Alternative von Contra oder gar keine Maßnahme. Pro fordert etwas Konkretes, das sich ändern soll.";});
+/* Sprung zu jedem Schritt */
+dbKlar=(function(old){return function(){old.apply(this,arguments);try{var p=document.querySelector(".dbprog .dbplab");if(!p||p.querySelector("button"))return;var S=ST.deb;
+  p.insertAdjacentHTML("beforeend",' <button class="dbpjump" data-dbpj="1">Schritte ▾</button>');
+  p.parentNode.insertAdjacentHTML("beforeend",'<div class="dbpmenu" hidden>'+DBSEQ.map(function(k,i){return '<button class="'+(S.st===k?'on':'')+'" data-dbx="jump:'+k+'">'+(i+1)+'. '+esc(DBSN[k])+'</button>';}).join("")+'</div>');}catch(e){}};})(dbKlar);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-dbpj]");if(!b)return;var m=document.querySelector(".dbpmenu");if(m)m.hidden=!m.hidden;});
+/* Kapitelnamen klarer: Debatte zuerst, Übungen als Vorübung */
+try{var gd=rfGrp("deb");if(gd&&gd.kn){gd.kn.deb="Debatte nach Jugend debattiert";gd.kn.lw_m8="Vorübung: ein Argument bauen (Handy)";gd.kn.lw_mst="Vorübung: ein Argument bauen (Strafmündigkeit)";}}catch(e){}
+try{render();}catch(e){}
+/* (9.12. abends) Strenger nach Jugend debattiert: Begriffe + bisherige Regelung → Maßnahme selbst finden mit dem Fragenfächer → mit Vorschlag vergleichen */
+DBSEQ=["thema","ffach","mass","wissen","start","pick","konter","tech","rede","check","fair","frei","schluss"];
+DBSN.thema="Begriffe und bisherige Regelung";DBSN.ffach="Maßnahme finden: Fragenfächer";DBSN.mass="Maßnahme prüfen";
+var DBIST={handy:"Bisher entscheidet in vielen Bundesländern jede Schule selbst, meist in ihrer Hausordnung. Einige Länder haben die private Nutzung inzwischen landesweit eingeschränkt.",
+ strafm:"Heute gilt: Wer bei der Tat jünger als 14 ist, kann nicht bestraft werden (§ 19 Strafgesetzbuch). Für 14- bis 17-Jährige gilt das Jugendstrafrecht."};
+var DBFF=[["was","Was genau soll gelten?","Was soll sich konkret ändern?"],["wer","Wer ist betroffen?","Für wen gilt die Maßnahme?"],["wo","Wo und wann gilt es?","Wo, in welchem Bereich, in welchem Umfang?"],["ab","Ab wann?","Ein Datum oder Zeitraum"],["aus","Welche Ausnahmen gibt es?","Wann gilt die Maßnahme nicht?"],["kon","Wer kontrolliert?","Wer prüft, ob sie eingehalten wird?"],["fol","Was passiert bei Verstößen?","Welche Folgen hat es, wenn sich jemand nicht daran hält?"]];
+function dbFFsatz(S){var f=S.f||{},g=function(k){return (f["ff_"+k]||"").trim();};var t=[];if(g("was"))t.push(g("was"));if(g("wer"))t.push("Das gilt für "+g("wer").replace(/^für\s+/i,""));if(g("wo"))t.push("Es gilt "+g("wo").replace(/^es gilt\s+/i,""));if(g("ab"))t.push("Ab wann: "+g("ab"));if(g("aus"))t.push("Ausnahmen: "+g("aus"));if(g("kon"))t.push("Kontrolle: "+g("kon"));if(g("fol"))t.push("Bei Verstoß: "+g("fol"));
+  return t.length?"Wir schlagen vor: "+t.join(". ").replace(/\.\./g,".")+".":"";}
+function dbFFHTML(S){var Q=DEB[S.q];var h='<div class="panel"><p class="small muted" style="margin:0">Bei Jugend debattiert muss die Maßnahme genau bestimmt sein. Der Fragenfächer hilft: Zerlege die Streitfrage in W-Fragen und beantworte sie.</p><h3 style="margin:.4em 0">„'+esc(Q.frage)+'“</h3>'
+  +DBFF.map(function(x){return '<label class="ffl" for="ff_'+x[0]+'"><b>'+esc(x[1])+'</b></label><input class="ffi" id="ff_'+x[0]+'" data-ff="'+x[0]+'" placeholder="'+esc(x[2])+'" value="'+esc((S.f||{})["ff_"+x[0]]||"")+'">';}).join("")
+  +'<div class="ffsatz"><small>Euer Vorschlag als Satz</small><p id="ffsatz">'+esc(dbFFsatz(S)||"Füllt die Fragen aus, dann entsteht hier euer Vorschlag.")+'</p></div></div><p><button class="btn" data-dbx="jump:mass">Weiter: Maßnahme prüfen ›</button></p>';return h;}
+function dbMassHTML(S){var Q=DEB[S.q],own=dbFFsatz(S),M=(typeof DBM!=="undefined")?DBM[Q.id]:null,miss=DBFF.filter(function(x){return !((S.f||{})["ff_"+x[0]]||"").trim();}).map(function(x){return x[1];});
+  var h='<div class="panel"><p><b>Euer Vorschlag</b></p><p class="ffown">'+esc(own||"Noch leer. Geht einen Schritt zurück zum Fragenfächer.")+'</p>'+(miss.length?'<p class="small" style="color:#B5561A">Noch offen: '+esc(miss.join(" · "))+'</p>':'<p class="small" style="color:#2E7D32">Alle W-Fragen beantwortet. So ist die Maßnahme genau bestimmt.</p>')+'</div>';
+  if(M&&typeof dbMassCard==="function")h+='<p style="margin:12px 0 4px"><b>Zum Vergleich: der Vorschlag des Fuchses</b></p>'+dbMassCard(Q,true);
+  h+='<div class="panel"><p><b>Kurz geprüft:</b> Was genau verteidigt Pro?</p><div class="dbtq">'+[M?M.alt.replace(/^Statt (eines Verbots|einer Absenkung):\s*/,""):"",M?M.mass.replace(/^Wir schlagen vor:\s*/,""):"","Dass das Thema im Unterricht besprochen wird."].map(function(t,i){return '<button data-dbtq="'+(i===1?0:i+1)+'">'+esc(t)+'</button>';}).join("")+'</div><p class="dbtqfb small" id="dbtqfb"></p></div>';
+  h+='<p class="small muted">In eurer Eröffnungsrede verwendet Pro 1 euren eigenen Vorschlag. Ist er noch unvollständig, nimmt der Fuchs seinen Vorschlag als Vorlage.</p><p><button class="btn" data-dbx="jump:wissen">Weiter: Wissen testen ›</button></p>';return h;}
+viewDeb=(function(old){return function(){var S=ST.deb;if(!S||(S.st!=="ffach"&&S.st!=="mass"))return old.apply(this,arguments);var keep=S.st;S.st="thema";var h=old.apply(this,arguments);S.st=keep;
+  var i=h.indexOf('<div class="panel">');var j=h.lastIndexOf('<p class="dbbogenlnk">');if(i<0)return h;return h.slice(0,i)+(keep==="ffach"?dbFFHTML(S):dbMassHTML(S))+(j>i?h.slice(j):"");};})(viewDeb);
+/* Thema-Schritt: bisherige Regelung ergänzen, Maßnahme dort noch nicht verraten */
+dbThemaHTML=function(S){var Q=DEB[S.q],B=DBBEGR[Q.id]||[];
+  return '<div class="panel"><p class="small muted" style="margin:0">So beginnt jede Debatte bei Jugend debattiert: Erst klären, worum genau gestritten wird.</p><h3 style="margin:.4em 0">„'+esc(Q.frage)+'“</h3>'
+   +(B.length?'<p><b>1. Begriffe klären</b></p><dl class="dbbegr">'+B.map(function(b){return '<dt>'+esc(b[0])+'</dt><dd>'+esc(b[1])+'</dd>';}).join("")+'</dl>':'')
+   +(DBIST[Q.id]?'<p><b>2. Wie ist es bisher geregelt?</b></p><p>'+esc(DBIST[Q.id])+'</p>':'')+'</div><p><button class="btn" data-dbx="jump:ffach">Weiter: Maßnahme finden ›</button></p>';};
+document.addEventListener("input",function(e){var x=e.target;if(!x||!x.dataset||!x.dataset.ff||!ST.deb)return;ST.deb.f=ST.deb.f||{};ST.deb.f["ff_"+x.dataset.ff]=x.value;var p=document.getElementById("ffsatz");if(p)p.textContent=dbFFsatz(ST.deb)||"Füllt die Fragen aus, dann entsteht hier euer Vorschlag.";try{sv("debdraft",ST.deb);}catch(er){}});
+/* Pro 1: eigener Vorschlag in die Rede */
+if(typeof dbMDefault==="function")dbMDefault=(function(old){return function(S,Q){var R=dbRole(S)||{};var own=dbFFsatz(S),full=DBFF.every(function(x){return ((S.f||{})["ff_"+x[0]]||"").trim();});if(R.side==="pro"&&R.nr===1&&own&&full)return "Das heißt: "+own.replace(/^Wir schlagen vor:/,"Wir schlagen vor:");return old.apply(this,arguments);};})(dbMDefault);
+try{render();}catch(e){}
+if(typeof dbJump==="function")dbJump=(function(old){return function(S,Q,k){if(k==="thema"||k==="ffach"||k==="mass"){S.st=k;jump();return;}return old.apply(this,arguments);};})(dbJump);
+/* Niveau 1 (Inhalte vor Finessen): ohne Rede-Werkzeuge; Schlussrede nach Jugend debattiert */
+DBSEQ=DBSEQ.filter(function(k){return k!=="tech";});
+try{var _S={};DSCHLUSS.forEach(function(x){_S[x[0]]=x;});
+ _S.kern[1]="1. Bilanz ziehen";_S.kern[2]="Worum ging es, und wie ist die Debatte gelaufen?";_S.kern[4]="Struktur: „Wir haben heute darüber gestritten, ob …. Dabei ging es vor allem um ….“";
+ _S.abw[1]="2. Unser stärkstes Argument";_S.abw[2]="Welcher Grund für eure Seite hat in der Debatte am meisten gezählt?";_S.abw[3]="Orientierung: Welches Argument hat die Gegenseite nicht entkräften können?";_S.abw[4]="Struktur: „Unser wichtigster Grund war: ….“";
+ _S.wuerd[1]="3. Stärkstes Argument der Gegenseite";_S.wuerd[2]="Was war das beste Argument der anderen Seite?";
+ _S.fazit[1]="4. Warum ich bei meiner Position bleibe";_S.fazit[2]="Warum überzeugt deine Seite trotzdem mehr? Beantworte die Streitfrage.";_S.fazit[4]="Struktur: „Trotzdem bleibe ich dabei, weil …. Deshalb soll …“ bzw. „Deshalb soll … nicht ….“";
+ DSCHLUSS.length=0;[_S.kern,_S.abw,_S.wuerd,_S.fazit].forEach(function(x){DSCHLUSS.push(x);});}catch(e){}
+if(typeof anaRede==="function")anaRede=(function(old){return function(S){var A=old.apply(this,arguments);if(A.key==="Alles Wichtige ist da."){A.next="Mach deine Gründe noch stärker: Belege jeden mit einer Zahl, einer Regel oder einem Beispiel aus dem Alltag.";A.go=["deb","Weiter zur freien Aussprache"];}if(A.go&&/Zitat|Stilmittel/.test(A.go[1]))A.go=["rede","Redeschule: klar formulieren üben"];return A;};})(anaRede);
+try{render();}catch(e){}
+/* Bewertungsbogen nach Jugend debattiert: je Kriterium 5 Unterpunkte, je bis zu 5 Punkte (Kurzinfo für Juroren) */
+var JDK={sach:["genaue Bestimmung der Maßnahme","Kenntnis der bisherigen Regelung","klare Unterscheidungen","aktuelle Angaben","treffende Beispiele"],
+ ausd:["passende Wortwahl","einprägsame Formulierungen","lebendige Redeweise","deutliche Aussprache","verständliche Sätze"],
+ gespr:["aufmerksam zuhören","ausreden lassen","genaue Bezugnahme","Einwände aufgreifen","kurze Beiträge"],
+ uebz:["gut aufgebaute Reden","Begründung der Position","Gewichtung der Gründe","Fairness und Respekt","entschiedenes Auftreten"]};
+try{DBET.forEach(function(E){if(E.k==="ausd")E.tip="Fülle alle Bausteine deiner Eröffnungsrede in klaren, verständlichen Sätzen.";});}catch(e){}
+function jdBogenHTML(S){S.jb=S.jb||{};var tot=0;
+  var h='<div class="panel jdb"><h3>Bewertungsbogen nach Jugend debattiert</h3><p class="small muted">Vier Kriterien, je bis zu 5 Punkte. Hake ab, was in der Rede oder Debatte gelungen ist, allein oder mit deiner Jury aus der Klasse.</p>';
+  DBET.forEach(function(E){var a=S.jb[E.k]||[],n=a.filter(Boolean).length;tot+=n;
+    h+='<div class="jdk"><div class="jdkh"><b>'+E.ic+' '+esc(E.n.replace(/­/g,""))+'</b><span>'+n+' / 5</span></div>'+JDK[E.k].map(function(t,i){return '<label class="jdi"><input type="checkbox" data-jb="'+E.k+':'+i+'"'+(a[i]?' checked':'')+'> '+esc(t)+'</label>';}).join("")+'</div>';});
+  return h+'<div class="jdtot">Gesamt: <b>'+tot+' von 20 Punkten</b></div></div>';}
+dbBogenHTML=function(S){return jdBogenHTML(S);};
+document.addEventListener("change",function(e){var x=e.target;if(!x||!x.dataset||!x.dataset.jb||!ST.deb)return;var p=x.dataset.jb.split(":"),S=ST.deb;S.jb=S.jb||{};S.jb[p[0]]=S.jb[p[0]]||[];S.jb[p[0]][+p[1]]=x.checked;try{sv("debdraft",S);}catch(er){}
+  var box=x.closest(".jdb");if(box){var t=box.querySelector(".jdtot b"),k=x.closest(".jdk").querySelector(".jdkh span"),n=S.jb[p[0]].filter(Boolean).length,tot=0;Object.keys(S.jb).forEach(function(q){tot+=(S.jb[q]||[]).filter(Boolean).length;});if(k)k.textContent=n+" / 5";if(t)t.textContent=tot+" von 20 Punkten";}});
+try{render();}catch(e){}
+
+/* WIE IM ENTWURF (9.12.2026): Eintritt in eine Welt (Fuchs stellt das Duo vor) + Rundenabschluss (Fuchs und Duo gemeinsam) */
+var RDL1={sch:"Wieder ein Trick weniger, auf den du hereinfällst.",doh:"Siehst du? Wer genau hinschaut, lässt sich nichts vormachen.",hab:"Gut begründet. So wird aus Streit ein Gespräch.",bea:"Du hast hinterfragt, statt hinzunehmen. Genau so.",cic:"Das war ein weiterer Schritt aufs Rednerpult.",juc:"Mutig! Jede Station macht deine Stimme stärker.",sok:"Jetzt weißt du ein bisschen besser, was du noch nicht weißt.",are:"Du hast dir ein eigenes Urteil gebildet. Darauf kommt es an.",ari:"Sauber geprüft."};
+function rdDuo(w){var a=RFWH[w],b=(typeof RFWH2!=="undefined")?RFWH2[w]:null;return [a,b].filter(function(x){return x&&TRN[x];});}
+function rdOverlay(id,html){var o=document.getElementById(id);if(o)o.remove();o=document.createElement("div");o.id=id;o.className="rdov";o.innerHTML='<div class="rdbg"></div><div class="rdbox">'+html+'</div>';document.body.appendChild(o);return o;}
+/* 1) Eintritt */
+function rdDoor(w){var W=RFW[w];if(!W)return;var D=rdDuo(w);if(!D.length)return;
+  var intro=D.length>1?"Ich stelle dir zwei vor: "+D.map(function(k){return TRN[k].n;}).join(" und ")+".":"Hier begleitet dich "+TRN[D[0]].n+".";
+  rdOverlay("rddoor",'<div class="rdfox">'+foxSVG("winken")+'</div><div class="rdbub">Willkommen in <b>'+esc(W.n)+'</b>! '+esc(W.kurz)+'. '+esc(intro)+'</div>'
+   +'<div class="rdduo">'+D.map(function(k){return '<div class="rdp"><div class="rdph">'+trSVG(k,"neutral")+'</div><b>'+esc(TRN[k].n)+'</b><small>'+esc(TRN[k].t)+'</small></div>';}).join("")+'</div>'
+   +'<div class="rdbub small">Ab hier '+(D.length>1?"übernehmen die beiden":"übernimmt "+TRN[D[0]].n)+'. Ich komme am Ende jeder Station wieder dazu.</div><button class="btn rdgo" data-rdclose="1" style="background:'+W.c+'">Los geht’s</button>');}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="fwelt"&&ST.welt&&RFW[ST.welt]){var s=ld("wseen",{});if(!s[ST.welt]){s[ST.welt]=1;sv("wseen",s);rdDoor(ST.welt);}}}catch(e){}return r;};})(render);
+/* 2) Rundenabschluss: statt der kurzen Meldung „Kapitel abgeschlossen“ */
+function rdLastChap(){var best=null,bd=-1;for(var id in UK.f){if((UK.f[id].d||0)>bd){bd=UK.f[id].d||0;best=id;}}return best;}
+function rdFinish(id){var g=rfGrp(id),w=(typeof rfWelt==="function"&&rfWelt(id))||"entk",W=RFW[w]||{c:"#E07B2E",n:""},D=rdDuo(w),x=(UK.f[id]&&UK.f[id].x)||"";
+  var left=g?g.m.filter(function(m){return !ukDone(m);}).length:0,L=(typeof spStations==="function")?spStations():[],c=(typeof spCur==="function")?spCur(L):-1;
+  var trail=g?g.m.map(function(m){return '<span class="'+(ukDone(m)?"d":"")+'" style="--wc:'+W.c+'"></span>';}).join("")+'<span class="u">📜</span>':"";
+  var figs='';if(D[0])figs+='<div class="rdp sm">'+trSVG(D[0],"neutral")+'</div>';figs+='<div class="rdfox big">'+foxSVG("sieg")+'</div>';if(D[1])figs+='<div class="rdp sm">'+trSVG(D[1],"neutral")+'</div>';
+  var say=D.map(function(k){return '<p><b>'+esc(TRN[k].n)+':</b> „'+esc(RDL1[k]||"Gut gemacht.")+'“</p>';}).join("");
+  var conf='';for(var i=0;i<18;i++)conf+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;animation-delay:'+(Math.random()*.5).toFixed(2)+'s;background:'+[W.c,"#E07B2E","#F6D27A"][i%3]+'"></i>';
+  var o=rdOverlay("rdfin",'<div class="rdconf">'+conf+'</div><div class="rdtrio">'+figs+'</div><h2>Station geschafft!</h2><div class="rdsay">'+say+'</div>'
+   +(x?'<div class="rdlearn"><small>Das hast du gelernt</small><p>„'+esc(x)+'“</p></div>':'')
+   +(g?'<div class="rdtrail">'+trail+'</div><p class="small">'+(left?'Noch '+left+(left===1?' Station':' Stationen')+' bis zur Urkunde „'+esc(g.n)+'“.':'Alle Stationen geschafft!')+' Deine Fuchsspur ist gewachsen.</p>':'')
+   +'<div class="rdbtns">'+(c>=0?'<button class="btn" data-rdnext="'+c+'" style="background:'+W.c+'">Zur nächsten Station</button>':'')+'<button class="btn alt" data-rdclose="start">Gut für heute</button></div>');}
+toast=(function(old){return function(t){if(typeof t==="string"&&t.indexOf("Kapitel abgeschlossen")>=0){var id=rdLastChap();if(id){try{rdFinish(id);return;}catch(e){}}}return old.apply(this,arguments);};})(toast);
+/* Urkunden-Feier: Duo mit dazu */
+if(typeof ukParty==="function")ukParty=(function(old){return function(g){var r=old.apply(this,arguments);try{var f=document.querySelector("#ukparty .ukpfox"),w=rfWelt(g.m[0]),D=rdDuo(w);if(f&&D.length&&!f.querySelector(".rdp")){f.classList.add("rdtrio");f.insertAdjacentHTML("afterbegin",'<div class="rdp sm">'+trSVG(D[0],"neutral")+'</div>');if(D[1])f.insertAdjacentHTML("beforeend",'<div class="rdp sm">'+trSVG(D[1],"neutral")+'</div>');}}catch(e){}return r;};})(ukParty);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rdclose],[data-rdnext]");if(!b)return;var o=b.closest(".rdov");if(o)o.remove();
+  if(b.dataset.rdclose==="start"){ST.tab="start";jump();render();}
+  if(b.dataset.rdnext!==undefined){var L=spStations(),s=L[+b.dataset.rdnext];if(!s)return;if(s.t==="w"){ST.tab="spur";render();}else spOpenRoom(s.id);}});
+try{render();}catch(e){}
+/* „Die Begleiter“: alle Figuren auf einen Blick, wie im Entwurf */
+var BGQ={are:["Niemand hat das Recht zu gehorchen.","Gespräch mit Joachim Fest, 1964"],doh:["Die Menschenrechte haben kein Geschlecht.","Der Frauen Natur und Recht, 1876"],bea:["Man kommt nicht als Frau zur Welt, man wird es.","Das andere Geschlecht, 1949"],juc:["Meine Herren und Damen!","Rede in der Nationalversammlung, 19.2.1919"]};
+var BGR={sch:"Sammelt die Tricks, mit denen man Streit gewinnt, auch unfair.",doh:"Entlarvt Vorurteile und Scheinargumente, mit Witz und Schärfe.",hab:"Will, dass im Streit das bessere Argument zählt, nicht die Lautstärke.",bea:"Fragt, was wir für „natürlich“ halten, und warum.",cic:"Zeigt, wie eine Rede packt und überzeugt.",juc:"Sprach 1919 als erste Frau in einem deutschen Parlament.",are:"Fragt: Was ist Tatsache, was Meinung? Und wie urteile ich selbst?",sok:"Stellt Fragen, bis man merkt, was man wirklich weiß.",ari:"Prüft Fakten und Schlüsse, im Trainingsraum."};
+function viewBegl(){var ord=[["entk",["sch","doh"]],["streit",["hab","bea"]],["ueber",["cic","juc"]],["akt",["are"]],["entd",["sok"]],["",["ari"]]];
+  var h='<h1>Die Begleiter</h1><p class="muted">Der Fuchs führt dich, sie sind die Fachleute in ihren Welten. Frag sie jederzeit über den Fuchs unten rechts.</p>';
+  ord.forEach(function(o){var W=RFW[o[0]];o[1].forEach(function(k){var T=TRN[k];if(!T)return;var q=BGQ[k];
+    h+='<div class="bgc"><div class="bgph">'+trSVG(k,"neutral")+'</div><div><b>'+esc(T.n)+'</b>'+(W?'<span class="bgtag" style="background:'+W.c+'">'+esc(W.n)+'</span>':'<span class="bgtag" style="background:#7a6a5a">Trainingsraum</span>')+'<p>'+esc(BGR[k]||T.t)+'</p>'+(q?'<p class="bgq">„'+esc(q[0])+'“</p><p class="bgsrc">'+esc(q[1])+'</p>':'')+'</div></div>';});});
+  return h;}
+viewInfo=(function(old){return function(){if(ST.tab==="begleiter")return viewBegl();return old.apply(this,arguments);};})(viewInfo);
+if(typeof viewWelten==="function")viewWelten=(function(old){return function(){var h=old.apply(this,arguments);return h.replace('</h1>','</h1><p><button class="btn alt sm" data-go="begleiter">Die Begleiter kennenlernen ›</button></p>');};})(viewWelten);
+if(typeof spChips==="function")spChips=(function(old){return function(){var h=old.apply(this,arguments);return ST.tab==="spur"||ST.tab==="start"?h.replace(/<\/div>$/,'<button data-go="begleiter">Wer sind die Begleiter?</button></div>'):h;};})(spChips);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('#fxsheet [data-go="begleiter"]');if(b){var s=document.getElementById("fxsheet");if(s)setTimeout(function(){s.remove();},0);}});
+try{render();}catch(e){}
+
+/* LK-Debatte (9.12.2026): EU-Schulden und europäischer Finanzminister. Aus der Aktuellen Runde (Griechenland) in den Debattenraum, am Ende Urteilsbildung. */
+(function(){
+var K=function(a,b,c){return [[a,2,"Stark: Du gehst auf den Einwand ein und begründest."],[b,1,"Richtig gedacht, aber du antwortest nicht genau auf den Einwand."],[c,0,"Unfair oder unbelegt: Das überzeugt die Jury nicht."]];};
+DEB.push({id:"eu",ic:"🇪🇺",kurz:"EU-Schulden und Finanzminister",lp:"Ja, einführen",lk:"Nein, nicht einführen",
+ frage:"Soll die EU dauerhaft gemeinsame Schulden aufnehmen dürfen und dafür einen europäischen Finanzminister bekommen, der die Haushalte der Mitgliedstaaten kontrolliert?",
+ hint:"Gemeint ist eine dauerhafte gemeinsame Kreditaufnahme der EU, nicht nur befristet in Krisen, verbunden mit mehr Kontrolle über die nationalen Haushalte.",
+ pro:[
+ {t:"Gemeinsame Aufgaben brauchen gemeinsames Geld.",g:"Verteidigung, Energienetze oder Krisenhilfe sind für einzelne Staaten zu groß. Gemeinsam kauft man günstiger ein und vermeidet doppelte Strukturen.",b:"Zum Beispiel könnten die EU-Staaten Luftabwehr gemeinsam beschaffen, statt 27 verschiedene Systeme zu kaufen.",e:"Die Gegenseite sagt: Dafür gibt es den EU-Haushalt. Die Staaten können einfach mehr einzahlen.",
+  k:K("Mehr Einzahlungen müssten die Staaten sofort aus ihren Haushalten aufbringen. Gemeinsame Anleihen verteilen große Investitionen über Jahrzehnte, so wie es jeder Staat für Brücken und Schulen auch macht.","Gemeinsame Aufgaben sind wichtig, deshalb brauchen wir gemeinsames Geld.","Wer gegen gemeinsame Schulden ist, ist gegen Europa.")},
+ {t:"Die Griechenland-Krise zeigt: Europa braucht Feuerwehr und Aufsicht zugleich.",g:"In der Krise wurde lange gezögert, das hat die Kosten erhöht. Zugleich konnte Griechenland jahrelang falsche Zahlen melden. Gemeinsames Geld mit gemeinsamer Kontrolle löst beide Probleme.",b:"Zum Beispiel meldete Griechenland für 2001 ein Defizit von 1,4 Prozent, tatsächlich waren es 3,7 Prozent.",e:"Die Gegenseite sagt: Gerade Griechenland zeigt, dass gemeinsame Hilfe zum Schuldenmachen verführt.",
+  k:K("Genau deshalb gehört beides zusammen: Ein Finanzminister, der die Haushalte prüft, hätte die falschen Zahlen früher entdeckt. Hilfe ohne Kontrolle lehnen auch wir ab.","Griechenland war ein Einzelfall, das passiert nicht wieder.","Die Griechen haben einfach nicht gespart.")},
+ {t:"Gemeinsame Anleihen machen den Euro stärker.",g:"Ein großer Markt für sichere europäische Anleihen zieht Geld aus aller Welt an und macht Europa unabhängiger.",b:"Zum Beispiel zeigte sich Bundesbank-Präsident Joachim Nagel 2026 offen für gemeinsame Schulden unter Bedingungen, um Investoren nach Europa zu holen.",e:"Die Gegenseite sagt: Deutschland bekommt allein günstigere Zinsen als im Verbund und zahlt also drauf.",
+  k:K("Deutschland zahlt vielleicht etwas höhere Zinsen auf diesen Teil, profitiert aber als Exportland von einem stabilen Euro und einem starken Binnenmarkt.","Ein starker Euro ist gut für alle.","Deutschland hat schon immer am meisten vom Euro profitiert, also soll es zahlen.")},
+ {t:"Haftung und Kontrolle gehören in eine Hand.",g:"Heute haften die Staaten im Notfall doch gemeinsam, aber niemand kontrolliert vorher wirksam. Ein Finanzminister schließt diese Lücke.",b:"Zum Beispiel könnte er Gelder aus EU-Töpfen zurückhalten, wenn ein Staat die Schuldenregeln bricht.",e:"Die Gegenseite sagt: Dann bestimmt Brüssel über unsere Haushalte. Das ist undemokratisch.",
+  k:K("Der Finanzminister soll vom EU-Parlament gewählt und kontrolliert werden. Die nationalen Parlamente beschließen weiter ihre Haushalte, sie müssen sich nur an gemeinsame Regeln halten, denen sie zugestimmt haben.","Kontrolle ist immer gut, das weiß jeder.","Wer Kontrolle fürchtet, hat etwas zu verbergen.")}],
+ kon:[
+ {t:"Wer gemeinsam haftet, spart weniger.",g:"Wenn andere im Notfall mitzahlen, sinkt der Anreiz, solide zu wirtschaften. Fachleute nennen das Moral Hazard.",b:"Zum Beispiel könnten Regierungen teure Wahlversprechen über Schulden finanzieren und hoffen, dass die EU einspringt.",e:"Die Gegenseite sagt: Genau dafür gibt es ja den Finanzminister, der kontrolliert.",
+  k:K("Regeln gibt es seit dem Stabilitätspakt, und sie wurden oft gebrochen, ohne Folgen. Ein neuer Posten ändert nichts daran, dass Strafen gegen große Staaten politisch kaum durchsetzbar sind.","Kontrolle funktioniert in der EU eben nicht.","Die Südländer können nicht mit Geld umgehen.")},
+ {t:"Das Haushaltsrecht gehört den nationalen Parlamenten.",g:"Über Steuern und Ausgaben entscheiden die gewählten Abgeordneten. Ein europäischer Finanzminister schwächt dieses Kernrecht der Demokratie.",b:"Zum Beispiel hat das Bundesverfassungsgericht mehrfach betont, dass der Bundestag die Haushaltsverantwortung nicht abgeben darf.",e:"Die Gegenseite sagt: Dann stärken wir eben das EU-Parlament, das ist auch gewählt.",
+  k:K("Das EU-Parlament kann keine eigenen Steuern beschließen, und die Wahlbeteiligung ist niedriger. Wer haftet, muss auch entscheiden: Das ist bei uns der Bundestag.","Demokratie ist wichtig, das darf man nicht aufs Spiel setzen.","Brüssel will uns entmündigen.")},
+ {t:"Die EU-Verträge verbieten gemeinsame Haftung.",g:"Artikel 125 des EU-Vertrags sagt: Kein Staat haftet für die Schulden eines anderen. Für die Maßnahme müssten alle 27 Staaten die Verträge ändern.",b:"Zum Beispiel wurde der Corona-Aufbaufonds ausdrücklich als einmalige, befristete Ausnahme beschlossen.",e:"Die Gegenseite sagt: Verträge kann man ändern. Der Aufbaufonds zeigt, dass es geht.",
+  k:K("Ändern ja, aber nur einstimmig und mit Volksabstimmungen in einigen Ländern. Eine Dauerlösung auf so wackeligem Boden ist riskanter als befristete Hilfe im Notfall.","Gesetze muss man einhalten.","Wer die Verträge ändern will, bricht das Recht.")},
+ {t:"Neue Schulden belasten die nächste Generation.",g:"Schon die Corona-Schulden müssen ab 2028 bis 2058 zurückgezahlt werden. Dauerhafte neue Schulden verschieben die Last immer weiter in die Zukunft.",b:"Zum Beispiel warnt der Europäische Rechnungshof, dass eine Strategie zur Rückzahlung bis 2058 fehlt und die Zinsen höher sind als geplant.",e:"Die Gegenseite sagt: Investitionen in Verteidigung und Klima nützen gerade der nächsten Generation.",
+  k:K("Nur wenn das Geld wirklich in Investitionen fließt. Schulden ohne Tilgungsplan nehmen der nächsten Generation den Spielraum für eigene Entscheidungen.","Schulden sind immer schlecht.","Die Politiker denken nur bis zur nächsten Wahl.")}]});
+var E=DEB[DEB.length-1];
+E.wq=[{q:"Was regelt Artikel 125 des EU-Vertrags (No-bail-out-Klausel)?",o:["Kein EU-Staat haftet für die Schulden eines anderen.","Alle Staaten haften gemeinsam für alle Schulden.","Die EZB muss Staaten retten."],r:0,e:"Deshalb wurden in der Griechenland-Krise Kredite mit Auflagen vergeben, keine Geschenke. Ob das mit der Klausel vereinbar war, ist bis heute umstritten."},
+ {q:"Wie viel Geld durfte die EU-Kommission für den Corona-Aufbaufonds NextGenerationEU am Kapitalmarkt aufnehmen?",o:["Bis zu 750 Milliarden Euro, ausnahmsweise und befristet","Unbegrenzt","5 Milliarden Euro"],r:0,e:"So beschreibt es die Bundesregierung: ausnahmsweise und zeitlich befristet."},
+ {q:"Bis wann müssen die Schulden für NextGenerationEU zurückgezahlt sein?",o:["Bis spätestens 2058","Bis 2026","Gar nicht"],r:0,e:"Die Rückzahlung beginnt 2028 und muss bis 2058 abgeschlossen sein."},
+ {q:"Wie steht die Bundesregierung unter Kanzler Merz 2026 zu Eurobonds?",o:["Sie lehnt sie ab.","Sie fordert sie wie Frankreich.","Sie hat sich nie geäußert."],r:0,e:"Frankreichs Präsident Macron drängt auf gemeinsame Anleihen, Berlin lehnt ab (ZDFheute)."},
+ {q:"Wofür beschloss der Europäische Rat im Dezember 2025 neue EU-Anleihen?",o:["Für ein Darlehensprogramm von 90 Milliarden Euro für die Ukraine","Für ein Handyverbot an Schulen","Für die Rettung Griechenlands"],r:0,e:"Auch das ist gemeinsame Kreditaufnahme, allerdings als Darlehen."}];
+if(typeof DBM!=="undefined")DBM.eu={mass:"Wir schlagen vor: Die EU darf dauerhaft gemeinsame Anleihen aufnehmen, jedes Jahr höchstens bis zu einer festen Obergrenze und nur für europäische Aufgaben wie Verteidigung, Energienetze und Krisenhilfe. Dafür gibt es einen europäischen Finanzminister, der die Haushalte der Mitgliedstaaten prüft.",
+ w:[["Wer?","Die 27 EU-Staaten ändern dafür einstimmig die EU-Verträge. Der Finanzminister wird vom EU-Parlament gewählt und kontrolliert."],["Wie?","Die Kommission gibt Anleihen aus, die Obergrenze legen die Staaten fest. Die Rückzahlung erfolgt über den EU-Haushalt mit eigenen Einnahmen, etwa einer Abgabe auf CO2-Importe."],["Ab wann?","Mit dem nächsten langfristigen EU-Haushalt ab 2028."],["Und bei Verstoß?","Bricht ein Staat die gemeinsamen Schuldenregeln, kann der Finanzminister Gelder aus EU-Töpfen zurückhalten."]],
+ kon:["Haftung ohne wirksame Kontrolle: Wer gemeinsam haftet, spart weniger.","Das Haushaltsrecht der nationalen Parlamente wird geschwächt.","Die Verträge müssten einstimmig geändert werden."],
+ alt:"Statt dauerhafter gemeinsamer Schulden: befristete Programme nur in echten Krisen wie beim Corona-Aufbaufonds, strengere Einhaltung der Schuldenregeln und mehr private Investitionen über eine europäische Kapitalmarktunion."};
+if(typeof DBBEGR!=="undefined")DBBEGR.eu=[["Fiskalunion","Die Staaten einer Währungsunion stimmen ihre Haushalts- und Steuerpolitik eng ab oder legen sie teilweise zusammen, etwa mit gemeinsamen Einnahmen, Ausgaben und Schulden."],["Eurobonds","Gemeinsame Anleihen, für die alle Euro-Staaten zusammen haften. Kritiker sprechen von „Schuldenunion“ oder „Haftungsunion“, Befürworter lehnen diese Kampfbegriffe ab."],["No-bail-out-Klausel","Artikel 125 des EU-Vertrags: Kein Staat haftet für die Schulden eines anderen."],["Stabilitäts- und Wachstumspakt","Gemeinsame Schuldenregeln: Defizit höchstens 3 Prozent, Schulden möglichst höchstens 60 Prozent der Wirtschaftsleistung."]];
+if(typeof DBIST!=="undefined")DBIST.eu="Haushaltspolitik ist bisher Sache der einzelnen Staaten, gebunden an gemeinsame Schuldenregeln. Gemeinsame EU-Schulden gibt es nur als Ausnahme: Für den Corona-Aufbaufonds durfte die Kommission ausnahmsweise und befristet bis zu 750 Milliarden Euro aufnehmen, Rückzahlung bis 2058. Im Dezember 2025 kam ein Darlehensprogramm über 90 Milliarden Euro für die Ukraine hinzu. Ende 2025 standen rund 739 Milliarden Euro EU-Anleihen aus.";
+})();
+/* Schritt „Urteil bilden“ (für den LK): Sachurteil, Werturteil, Kriterien */
+DBSEQ.push("urteil");DBSN.urteil="Urteil bilden";
+var DBUK=[["eff","Effizienz","Erreicht die Maßnahme ihr Ziel, und steht der Nutzen im Verhältnis zu den Kosten?"],["leg","Legitimität","Ist sie demokratisch beschlossen und kontrolliert, und ist sie rechtlich zulässig?"],["ger","Gerechtigkeit und Solidarität","Werden Lasten fair verteilt, zwischen Staaten und zwischen den Generationen?"]];
+function dbUrteilHTML(S){var Q=DEB[S.q],u=S.ur||{};var h='<div class="panel"><p class="small muted" style="margin:0">Nach der Debatte bildest du dir dein eigenes Urteil. Erst prüfst du die Sache, dann bewertest du nach Kriterien.</p><h3 style="margin:.4em 0">„'+esc(Q.frage)+'“</h3>'
+  +'<p><b>1. Sachurteil:</b> Was würde die Maßnahme bewirken? Was ist belegt, was ist unsicher?</p><textarea class="ffi" rows="3" data-ur="sach" placeholder="Die Maßnahme würde vermutlich … Unsicher ist, ob …">'+esc(u.sach||"")+'</textarea>'
+  +'<p style="margin-top:12px"><b>2. Werturteil nach Kriterien</b></p>'+DBUK.map(function(k){return '<label class="ffl"><b>'+k[1]+'</b><br><span class="small muted">'+k[2]+'</span></label><textarea class="ffi" rows="2" data-ur="'+k[0]+'" placeholder="Unter diesem Gesichtspunkt spricht mehr für … , weil …">'+esc(u[k[0]]||"")+'</textarea>';}).join("")
+  +'<p style="margin-top:12px"><b>3. Abwägung und Fazit:</b> Welches Kriterium wiegt für dich am schwersten, und wie lautet dein Urteil?</p><textarea class="ffi" rows="3" data-ur="fazit" placeholder="Am schwersten wiegt für mich … Deshalb komme ich zu dem Urteil, dass die EU … (nicht) …, weil …">'+esc(u.fazit||"")+'</textarea>'
+  +'<p class="small muted" style="margin-top:8px">Dein Urteil wird nicht bewertet. Es zählt, dass du es begründest und die Gegenseite mitbedenkst.</p></div>';return h;}
+viewDeb=(function(old){return function(){var S=ST.deb;if(!S||S.st!=="urteil"){var h0=old.apply(this,arguments);if(S&&S.st==="schluss")h0+='<p><button class="btn" data-dbx="jump:urteil">Weiter: Urteil bilden ›</button></p>';return h0;}
+  S.st="thema";var h=old.apply(this,arguments);S.st="urteil";var i=h.indexOf('<div class="panel">');var j=h.lastIndexOf('<p class="dbbogenlnk">');if(i<0)return h;return h.slice(0,i)+dbUrteilHTML(S)+(j>i?h.slice(j):"");};})(viewDeb);
+dbJump=(function(old){return function(S,Q,k){if(k==="urteil"){S.st=k;jump();return;}return old.apply(this,arguments);};})(dbJump);
+document.addEventListener("input",function(e){var x=e.target;if(!x||!x.dataset||!x.dataset.ur||!ST.deb)return;ST.deb.ur=ST.deb.ur||{};ST.deb.ur[x.dataset.ur]=x.value;try{sv("debdraft",ST.deb);}catch(er){}});
+/* Aktuelle Runde EU: Urteil zur Schuldenfrage direkt hier, danach Weiterdenken im Debattenraum (Erweiterung Serbien) */
+if(typeof DBHIDE!=="undefined")DBHIDE.push("eu");
+var AKUR=ld("akturteil",{});
+viewAkt=(function(old){return function(){var h=old.apply(this,arguments);if(typeof AKTSEL==="undefined"||AKTSEL!=="eu")return h;var u=AKUR;
+  return h+'<div class="panel dbeulink aktpost"><h3>Zum Abschluss: dein Urteil</h3><p>Soll die EU dauerhaft gemeinsame Schulden aufnehmen dürfen und dafür einen europäischen Finanzminister bekommen, der die Haushalte der Mitgliedstaaten kontrolliert?</p>'
+   +'<p><b>1. Sachurteil:</b> Was würde die Maßnahme bewirken? Was ist belegt, was unsicher?</p><textarea class="ffi" rows="3" data-akur="sach" placeholder="Die Maßnahme würde vermutlich … Unsicher ist, ob …">'+esc(u.sach||"")+'</textarea>'
+   +'<p style="margin-top:12px"><b>2. Werturteil nach Kriterien</b></p>'+DBUK.map(function(k){return '<label class="ffl"><b>'+k[1]+'</b><br><span class="small muted">'+k[2]+'</span></label><textarea class="ffi" rows="2" data-akur="'+k[0]+'" placeholder="Unter diesem Gesichtspunkt spricht mehr für … , weil …">'+esc(u[k[0]]||"")+'</textarea>';}).join("")
+   +'<p style="margin-top:12px"><b>3. Abwägung und Fazit</b></p><textarea class="ffi" rows="3" data-akur="fazit" placeholder="Am schwersten wiegt für mich … Deshalb komme ich zu dem Urteil, dass …">'+esc(u.fazit||"")+'</textarea>'
+   +'<p class="small muted" style="margin-top:8px">Dein Urteil wird nicht bewertet. Es zählt, dass du es begründest und die Gegenseite mitbedenkst.</p></div>'
+   +'<div class="panel dbeulink aktpost"><h3>Weiterdenken: Wer soll noch in die EU?</h3><p>Griechenland wurde trotz schwacher Zahlen auch aus politischen Gründen aufgenommen. Steht Europa bei Serbien vor einer ähnlichen Abwägung? Debattiert es nach Jugend debattiert.</p><button class="btn" data-debgo="serb">Zur Debatte: Serbien in die EU? ›</button></div>';};})(viewAkt);
+document.addEventListener("input",function(e){var x=e.target;if(!x||!x.dataset||!x.dataset.akur)return;AKUR[x.dataset.akur]=x.value;sv("akturteil",AKUR);});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-debgo]");if(!b)return;var id=b.dataset.debgo,qi=-1;DEB.forEach(function(d,i){if(d.id===id)qi=i;});if(qi<0)return;
+  ST.deb={st:"thema",q:qi,side:"",sel:[],i:0,ans:{},f:{}};try{sv("debdraft",ST.deb);}catch(er){}ST.tab="deb";jump();render();});
+try{render();}catch(e){}
+
+/* LK-Debatte Erweiterung (9.12.2026): Soll Serbien bis 2030 in die EU aufgenommen werden? Stand der Fakten: Dezember 2026 */
+(function(){
+var K=function(a,b,c){return [[a,2,"Stark: Du gehst auf den Einwand ein und begründest."],[b,1,"Richtig gedacht, aber du antwortest nicht genau auf den Einwand."],[c,0,"Unfair oder unbelegt: Das überzeugt die Jury nicht."]];};
+DEB.push({id:"serb",ic:"🇷🇸",kurz:"Serbien in die EU?",lp:"Ja, aufnehmen",lk:"Nein, nicht bis 2030",
+ frage:"Soll Serbien bis 2030 in die Europäische Union aufgenommen werden?",
+ hint:"Gemeint ist die volle Mitgliedschaft mit Stimmrecht, nicht nur eine engere wirtschaftliche Zusammenarbeit.",
+ pro:[
+ {t:"Europa darf Serbien nicht Russland und China überlassen.",g:"Ohne klare Beitrittsperspektive wendet sich Serbien weiter nach Moskau und Peking. Die Mitgliedschaft bindet das Land an den Westen.",b:"Zum Beispiel reiste Präsident Vučić im Mai 2026 nach Peking, und Serbien trägt die EU-Sanktionen gegen Russland bisher nicht mit.",e:"Die Gegenseite sagt: Genau deshalb darf so ein Land nicht Mitglied werden, es würde in der EU blockieren.",
+  k:K("Deshalb knüpfen wir die Aufnahme an eine Bedingung: Serbien übernimmt vorher die Russland-Sanktionen. Draußen hat die EU gar keinen Einfluss, drinnen gelten ihre Regeln.","Russland ist gefährlich, deshalb brauchen wir Serbien.","Wer gegen den Beitritt ist, hilft Putin.")},
+ {t:"Die Mitgliedschaft sichert Frieden auf dem Balkan.",g:"Der Westbalkan war in den 1990er-Jahren Kriegsgebiet. Die EU hat Kroatien und Slowenien stabilisiert, das kann sie auch bei Serbien.",b:"Zum Beispiel sind frühere Kriegsgegner wie Slowenien und Kroatien heute gemeinsam in der EU.",e:"Die Gegenseite sagt: Der Streit mit dem Kosovo ist ungelöst, so holt man sich einen Konflikt in die EU.",
+  k:K("Deshalb gehört eine Einigung mit dem Kosovo zu den Bedingungen. Ohne Beitrittsaussicht fehlt jeder Anreiz, den Konflikt überhaupt zu lösen.","Frieden ist das Wichtigste in Europa.","Die Serben sind halt kriegerisch.")},
+ {t:"Wirtschaftlich steht Serbien solider da als damals Griechenland.",g:"Die Staatsschulden liegen bei rund 44 Prozent der Wirtschaftsleistung, das Defizit 2025 bei 2,6 Prozent. Beides liegt innerhalb der EU-Regeln.",b:"Zum Beispiel hatte Griechenland 2009 Schulden von rund 115 Prozent und ein Defizit von 13,6 Prozent.",e:"Die Gegenseite sagt: Gute Zahlen nützen nichts, wenn Korruption und Justiz nicht stimmen.",
+  k:K("Richtig, deshalb fordern wir feste Prüfpunkte für die Justiz. Aber das Argument der Griechenland-Krise, die Zahlen stimmen nicht, trifft auf Serbien gerade nicht zu.","Zahlen sind objektiv, das reicht.","Andere EU-Länder sind auch korrupt, also ist das egal.")},
+ {t:"Ein klares Datum treibt Reformen voran.",g:"Seit über 20 Jahren wird dem Westbalkan der Beitritt versprochen. Ohne Ziel verlieren Bürger und Reformer die Geduld.",b:"Zum Beispiel hat Serbien selbst das Ziel ausgegeben, die technischen Kriterien bis Ende 2026 zu erfüllen.",e:"Die Gegenseite sagt: Ein festes Datum belohnt die Regierung, auch wenn sie nichts reformiert.",
+  k:K("Das Datum gilt nur, wenn die Prüfpunkte erfüllt sind. Ein Ziel mit Bedingungen ist ein Druckmittel, kein Geschenk.","Versprechen muss man halten.","Die EU lügt seit Jahren.")}],
+ kon:[
+ {t:"Rechtsstaat und Demokratie sind in Serbien geschwächt.",g:"Die EU-Kommission kritisiert fehlenden politischen Willen zu Reformen. Ein Beitritt würde Rückschritte belohnen.",b:"Zum Beispiel blockierten acht Mitgliedstaaten im Juli 2026 erneut den nächsten Verhandlungsschritt, weil Justiz und Demokratie nicht EU-Standards entsprechen.",e:"Die Gegenseite sagt: Gerade die Beitrittsperspektive hilft den Reformern im Land.",
+  k:K("Die Perspektive gibt es seit über 20 Jahren, und die Lage hat sich zuletzt verschlechtert. Druck wirkt nur, wenn ein Beitritt wirklich von Reformen abhängt, nicht von einem Datum.","Demokratie ist wichtig, das weiß jeder.","Mit solchen Ländern sollte man gar nicht reden.")},
+ {t:"Die Lehre aus Griechenland: Politik vor Fakten geht schief.",g:"Griechenland wurde trotz Zweifeln aus politischen Gründen aufgenommen. Bei Serbien ist die Korruption hoch und steigt sogar.",b:"Zum Beispiel erreichte Serbien im Korruptionsindex 2025 nur 33 von 100 Punkten, Platz 116, den schlechtesten Wert seit zwei Jahrzehnten.",e:"Die Gegenseite sagt: Serbiens Haushalt ist doch solide, anders als damals der griechische.",
+  k:K("Bei Griechenland waren am Ende die Zahlen falsch, weil die Kontrolle fehlte. Wo Korruption hoch ist, kann man sich auf gute Zahlen nicht verlassen. Das Problem ist dasselbe.","Korruption ist immer schlecht.","Auf dem Balkan ist eben alles korrupt.")},
+ {t:"Serbien würde die EU-Außenpolitik blockieren.",g:"In der Außenpolitik entscheidet die EU einstimmig. Ein Mitglied mit engen Kontakten nach Moskau könnte jede Sanktion verhindern.",b:"Zum Beispiel nahm Präsident Vučić an der russischen Militärparade am 9. Mai teil.",e:"Die Gegenseite sagt: Dann macht man die Übernahme der Sanktionen zur Bedingung.",
+  k:K("Eine Bedingung vor dem Beitritt sagt nichts über das Verhalten danach. Ist Serbien erst Mitglied, kann man es kaum noch ausschließen. Das sieht man an Ungarn.","Russland ist der Feind, das ist doch klar.","Serbien ist ein russischer Spion.")},
+ {t:"Erst muss die EU sich selbst reformieren.",g:"Mit jedem neuen Mitglied wird Einstimmigkeit schwieriger. Ohne Mehrheitsentscheidungen wird die EU handlungsunfähig.",b:"Zum Beispiel warten auch die Ukraine, Moldau und weitere Länder auf den Beitritt.",e:"Die Gegenseite sagt: Reformen der EU dauern ewig, so lange kann man Serbien nicht warten lassen.",
+  k:K("Statt Vollmitgliedschaft kann Serbien schon jetzt schrittweise in den Binnenmarkt eingebunden werden. So hat das Land Vorteile, ohne dass die EU ihre Handlungsfähigkeit riskiert.","Die EU ist eh zu groß.","Die EU will doch nur keine Armen aufnehmen.")}]});
+var E=DEB[DEB.length-1];
+E.wq=[{q:"Wie hoch war Serbiens Staatsverschuldung Ende 2025 ungefähr?",o:["Rund 44 Prozent der Wirtschaftsleistung","Rund 150 Prozent","Rund 5 Prozent"],r:0,e:"Damit liegt Serbien unter der EU-Grenze von 60 Prozent. Zum Vergleich: Griechenland hatte 2009 rund 115 Prozent."},
+ {q:"Wie schnitt Serbien im Korruptionsindex 2025 von Transparency International ab?",o:["33 von 100 Punkten, Platz 116","90 von 100 Punkten, Platz 1","50 von 100 Punkten, Platz 40"],r:0,e:"Laut Transparency Serbia ist das der schlechteste Wert seit zwei Jahrzehnten und erstmals der schlechteste in der Region."},
+ {q:"Woran scheiterte im Juli 2026 der nächste Verhandlungsschritt (Cluster 3)?",o:["Mehrere EU-Staaten stimmten nicht zu, die EU braucht dafür Einstimmigkeit.","Serbien zog seinen Antrag zurück.","Das EU-Parlament stimmte dagegen."],r:0,e:"Kritisiert wurden Rechtsstaatlichkeit, Justiz und die Nähe zu Russland."},
+ {q:"Welche Haltung hat Serbien zu den EU-Sanktionen gegen Russland?",o:["Es trägt sie bisher nicht mit.","Es hat sie als erstes Land beschlossen.","Es hat noch schärfere Sanktionen."],r:0,e:"Die EU-Kommission fordert die Angleichung an die gemeinsame Außen- und Sicherheitspolitik."},
+ {q:"Was ist bei Serbien anders als damals bei Griechenland?",o:["Die Haushaltszahlen sind solide, die Probleme liegen eher bei Rechtsstaat und Korruption.","Serbien hat viel höhere Schulden.","Es gibt keinen Unterschied."],r:0,e:"Genau das ist die Pointe dieser Debatte: Das wirtschaftliche Argument zieht hier weniger, das politische umso mehr."}];
+if(typeof DBM!=="undefined")DBM.serb={mass:"Wir schlagen vor: Die EU schließt die Verhandlungen mit Serbien bis Ende 2028 ab und nimmt das Land zum 1. Januar 2030 als Vollmitglied auf, wenn feste Bedingungen erfüllt sind.",
+ w:[["Wer?","Alle 27 EU-Staaten müssen einstimmig zustimmen und den Vertrag ratifizieren, dazu das EU-Parlament. Serbien stimmt per Volksabstimmung zu."],["Wie?","Bedingungen vorher: Übernahme der Russland-Sanktionen, unabhängige Justiz nach festen Prüfpunkten, Einigung mit dem Kosovo. Übergangsfristen, zum Beispiel bei der Arbeitnehmerfreizügigkeit."],["Ab wann?","Aufnahme zum 1. Januar 2030."],["Und bei Verstoß?","Fällt Serbien beim Rechtsstaat zurück, werden EU-Gelder gekürzt, wie es der Rechtsstaatsmechanismus heute schon erlaubt."]],
+ kon:["Rechtsstaat und Demokratie sind geschwächt, ein Datum belohnt Rückschritte.","Die Korruption steigt: Lehre aus Griechenland.","Ein Mitglied mit Nähe zu Moskau kann einstimmige Entscheidungen blockieren."],
+ alt:"Statt einer Aufnahme bis 2030: schrittweise Einbindung in den Binnenmarkt und EU-Programme, Vollmitgliedschaft erst, wenn die Reformen tatsächlich umgesetzt sind und die EU Mehrheitsentscheidungen eingeführt hat."};
+if(typeof DBBEGR!=="undefined")DBBEGR.serb=[["Beitrittskandidat","Ein Land, mit dem die EU offiziell über eine Mitgliedschaft verhandelt. Serbien ist Kandidat seit 2012, verhandelt wird seit 2014."],["Kopenhagener Kriterien","Bedingungen für den Beitritt: stabile Demokratie und Rechtsstaat, funktionierende Marktwirtschaft, Übernahme aller EU-Regeln."],["Verhandlungscluster","Die EU-Regeln sind in Themenblöcke aufgeteilt. Jeder Block wird einzeln geöffnet und geschlossen, jedes Mal einstimmig."],["Einstimmigkeit","Jeder EU-Staat kann einen Beitritt oder einen Verhandlungsschritt mit seinem Veto stoppen."]];
+if(typeof DBIST!=="undefined")DBIST.serb="Serbien ist seit 2012 Beitrittskandidat, verhandelt wird seit 2014. Seit Ende 2021 kommen die Verhandlungen kaum voran: Im Juli 2026 stimmten erneut mehrere EU-Staaten gegen den nächsten Schritt. Serbien selbst wollte die technischen Kriterien bis Ende 2026 erfüllen, Präsident Vučić rechnet inzwischen aber nicht mehr mit einem baldigen Beitritt.";
+if(typeof DBBEGR!=="undefined"&&DBBEGR.eu)DBBEGR.serb_note=1;
+})();
+try{render();}catch(e){}
+
+/* Themen für die benotete Debatte (Arbeitsblatt 9.12.2026): fünf neue Streitfragen + Handyverbot auf Berlin zugeschnitten + Bewertungsbogen 4 Kriterien × 3 Phasen. Stand der Fakten: Dezember 2026 */
+(function(){
+var K=function(a,b,c){return [[a,2,"Stark: Du gehst auf den Einwand ein und begründest."],[b,1,"Richtig gedacht, aber du antwortest nicht genau auf den Einwand."],[c,0,"Unfair oder unbelegt: Das überzeugt die Jury nicht."]];};
+function A(t,g,b,e,k){return {t:t,g:g,b:b,e:e,k:k};}
+function add(d,wq,M,B,I){DEB.push(d);d.wq=wq;if(typeof DBM!=="undefined")DBM[d.id]=M;if(typeof DBBEGR!=="undefined")DBBEGR[d.id]=B;if(typeof DBIST!=="undefined")DBIST[d.id]=I;}
+
+/* 1 Social Media unter 16 */
+add({id:"smu16",ic:"📱",kurz:"Social Media erst ab 16?",lp:"Ja, verbieten",lk:"Nein, nicht verbieten",
+ frage:"Soll die Nutzung sozialer Medien für Kinder und Jugendliche unter 16 Jahren verboten werden?",
+ hint:"Gemeint sind Plattformen wie TikTok, Instagram und Snapchat. Messenger wie WhatsApp sind nicht gemeint.",
+ pro:[
+ A("Soziale Medien schaden vielen Jugendlichen.","Die Apps sind darauf gebaut, möglichst lange zu fesseln. Jugendliche können sich dagegen schlechter wehren als Erwachsene.","Zum Beispiel gelten laut der Expertenkommission der Bundesregierung Millionen Kinder und Jugendliche als gefährdet oder schon abhängig von sozialen Medien.","Die Gegenseite sagt: Nicht die Plattform ist das Problem, sondern wie man sie nutzt.",
+  K("Wer süchtig macht, muss Grenzen ziehen, wie bei Alkohol oder Glücksspiel. Medienkompetenz ist wichtig, aber sie wirkt nicht gegen Algorithmen, die genau darauf trainiert sind, uns festzuhalten.","Handys sind einfach schlecht für Kinder.","Wer TikTok verteidigt, ist selbst süchtig.")),
+ A("Ein Verbot schützt vor Mobbing und gefährlichen Inhalten.","Auf den Plattformen sehen Kinder Gewalt, Hass und Kontakte von Fremden. Eltern können das kaum überblicken.","Zum Beispiel hat Australien als erstes Land seit dem 10. Dezember 2025 Konten für unter 16-Jährige verboten, um genau davor zu schützen.","Die Gegenseite sagt: In Australien umgehen viele Jugendliche das Verbot einfach.",
+  K("Auch ein Verbot, das nicht alle einhalten, verändert die Norm: Wer 13 ist, muss nicht mehr dabei sein, nur weil alle dabei sind. Und die Altersprüfung wird technisch besser.","Kinder müssen eben geschützt werden.","Die Australier sind halt nicht schlau genug.")),
+ A("Eltern brauchen eine klare Regel als Rückendeckung.","Heute sagt jede Familie etwas anderes, und Kinder hören: Alle anderen dürfen das. Ein Gesetz nimmt diesen Druck.","Zum Beispiel sprachen sich laut einer Forsa-Umfrage 57 Prozent der Deutschen für ein Verbot bis 16 aus.","Die Gegenseite sagt: Erziehung ist Sache der Eltern, nicht des Staates.",
+  K("Gerade weil Eltern erziehen sollen, brauchen sie eine Regel, die nicht jede Familie allein durchkämpfen muss. Das Gesetz verpflichtet die Plattformen, nicht die Kinder.","Die meisten sind dafür, also ist es richtig.","Eltern sind zu schwach, deshalb muss der Staat ran.")),
+ A("Die Pflicht trifft die Plattformen, nicht die Jugendlichen.","Konzerne verdienen an der Aufmerksamkeit von Kindern. Ein Verbot zwingt sie, Alter zu prüfen und Verantwortung zu übernehmen.","Zum Beispiel will auch Großbritannien die Nutzung bestimmter Apps für unter 16-Jährige ab Anfang 2027 verbieten.","Die Gegenseite sagt: Altersprüfung heißt, dass alle ihren Ausweis zeigen müssen, das gefährdet den Datenschutz.",
+  K("Deshalb soll die Prüfung über einen anonymen Altersnachweis laufen, der nur bestätigt: älter als 16, ja oder nein. Die Plattform erfährt nicht, wer man ist.","Datenschutz ist überbewertet.","Die Konzerne sind sowieso böse.")) ],
+ kon:[
+ A("Ein Verbot lässt sich kaum durchsetzen.","Jugendliche finden Wege drumherum: falsches Alter, Konten der Eltern, VPN. Dann nutzen sie die Apps heimlich und ohne Schutz.","Zum Beispiel berichtet das ZDF, dass sich das australische Verbot viel zu leicht umgehen lässt.","Die Gegenseite sagt: Auch beim Alkohol gibt es Verstöße, trotzdem ist die Altersgrenze richtig.",
+  K("Beim Alkohol kontrolliert die Kasse jeden Kauf. Im Netz gibt es diese Kontrolle nicht, und wer heimlich dabei ist, holt sich bei Problemen keine Hilfe mehr.","Verbote funktionieren nie.","Jugendliche halten sich an gar nichts.")),
+ A("Jugendliche haben ein Recht auf Teilhabe und Information.","Soziale Medien sind für viele der Ort für Freundschaften, Nachrichten und Interessen, gerade wenn sie in ihrem Umfeld allein sind.","Zum Beispiel kritisieren Kinderrechtsorganisationen wie das Deutsche Kinderhilfswerk ein pauschales Verbot.","Die Gegenseite sagt: Für Kontakt mit Freunden bleiben die Messenger ja erlaubt.",
+  K("Messenger ersetzen nicht die Möglichkeit, Gleichgesinnte zu finden, zum Beispiel queere Jugendliche auf dem Land. Schutz ja, aber nicht durch Ausschluss.","Jugendliche brauchen ihre Freiheit.","Erwachsene verstehen das sowieso nicht.")),
+ A("Medienkompetenz hilft mehr als ein Verbot.","Mit 16 stehen die Jugendlichen dann plötzlich unvorbereitet vor denselben Risiken. Besser: schrittweise lernen, begleitet von Schule und Eltern.","Zum Beispiel hat der Deutsche Ethikrat ein Social-Media-Verbot abgelehnt.","Die Gegenseite sagt: Medienkompetenz gegen Algorithmen ist wie Schwimmenlernen im Sturm.",
+  K("Deshalb fordern wir beides: Pflichtunterricht zu Medien und strengere Regeln für die Plattformen, etwa keine Endlos-Feeds für Minderjährige. Das wirkt, ohne auszusperren.","Bildung ist immer besser als Verbote.","Wer verbieten will, hat keine Ahnung von Medien.")),
+ A("Die Altersprüfung gefährdet den Datenschutz aller.","Um unter 16-Jährige auszusperren, müssten alle Nutzer ihr Alter nachweisen, auch Erwachsene.","Zum Beispiel warnen Netzpolitiker vor flächendeckenden Alterskontrollen im Internet.","Die Gegenseite sagt: Ein anonymer Altersnachweis verrät keine Daten.",
+  K("Auch ein anonymer Nachweis braucht eine Stelle, die das Alter einmal prüft. Jede neue Kontrollstruktur im Netz kann später für mehr genutzt werden, als geplant war.","Datenschutz ist ein Grundrecht.","Der Staat will uns nur überwachen.")) ]},
+ [{q:"Welches Land hat als erstes ein Social-Media-Verbot für unter 16-Jährige eingeführt?",o:["Frankreich","Australien","Deutschland"],r:1,e:"Australien, seit dem 10. Dezember 2025. Andere Länder wie Großbritannien planen Ähnliches."},
+  {q:"Welche Altersgrenze empfahl die Expertenkommission der Bundesregierung 2026 als eine Möglichkeit?",o:["13 Jahre, mit Altersprüfung und abgestuftem Schutz bis 18","18 Jahre für alle Plattformen","Gar keine Altersgrenze"],r:0,e:"Die Kommission schlug ein Mindestalter von 13 vor, nur als eine von zwei Varianten. Ein Verbot bis 16 empfahl sie nicht."},
+  {q:"Was schlägt die SPD-Fraktion vor?",o:["Ein Verbot unter 18","Verbot unter 14 und eine Jugendversion der Plattformen bis 16","Keine Regeln"],r:1,e:"Das stand in ihrem Impulspapier. Familienministerin Prien bevorzugt eine Grenze bei 13."},
+  {q:"Wer lehnte ein Social-Media-Verbot ausdrücklich ab?",o:["Der Deutsche Ethikrat","Die australische Regierung","Die britische Regierung"],r:0,e:"Der Ethikrat zog auch enge Grenzen für Alterskontrollen."},
+  {q:"Was ist bei der Maßnahme in dieser Debatte erlaubt?",o:["Gar nichts mit dem Handy","Messenger wie WhatsApp","Alles, wenn die Eltern zustimmen"],r:1,e:"Darum ist der Fragenfächer wichtig: Pro muss klar sagen, was verboten ist und was nicht."}],
+ {mass:"Wir schlagen vor: Plattformen wie TikTok, Instagram und Snapchat dürfen in Deutschland keine Konten mehr für Kinder und Jugendliche unter 16 Jahren anbieten.",
+  w:[["Wer?","Die Pflicht trifft die Plattformen. Jugendliche und Eltern werden nicht bestraft. Messenger wie WhatsApp, Lernplattformen und Videos ohne Konto bleiben erlaubt."],["Wie?","Beim Anmelden wird das Alter über einen anonymen Altersnachweis geprüft, der nur bestätigt: über 16, ja oder nein. Bestehende Konten von unter 16-Jährigen werden gesperrt."],["Ab wann?","Ab dem 1. Januar 2028, damit die Altersprüfung vorher getestet werden kann."],["Und bei Verstoß?","Plattformen, die Kinder nicht wirksam aussperren, zahlen hohe Bußgelder. Eine Aufsichtsbehörde kontrolliert."]],
+  kon:["Kaum durchsetzbar: Jugendliche umgehen das Verbot und sind dann ungeschützt unterwegs.","Altersprüfung für alle gefährdet den Datenschutz.","Jugendliche werden von Teilhabe und Information ausgeschlossen."],
+  alt:"Statt eines Verbots: Plattformen werden für Minderjährige sicherer gemacht (keine Endlos-Feeds, keine Werbung, Schutz vor Fremden), dazu Pflichtunterricht in Medienkompetenz."},
+ [["Soziale Medien","Plattformen, auf denen man ein Profil hat, Inhalte teilt und Feeds sieht, z. B. TikTok, Instagram, Snapchat. Abzugrenzen von Messengern wie WhatsApp."],["Altersverifikation","Technische Prüfung, ob jemand alt genug ist. Ein anonymer Altersnachweis bestätigt nur das Alter, nicht den Namen."],["Digital Services Act","EU-Gesetz, das große Plattformen zum Schutz Minderjähriger verpflichtet. Deshalb wird auch über eine EU-weite Regel gesprochen."],["Algorithmus","Programm, das entscheidet, welche Inhalte im Feed erscheinen, meist so, dass man möglichst lange bleibt."]],
+ "Ein gesetzliches Mindestalter gibt es in Deutschland bisher nicht. Die Plattformen setzen selbst meist 13 Jahre an, kontrollieren das aber kaum. Die Expertenkommission der Bundesregierung empfahl 2026 ein Mindestalter von 13. Die Bundesregierung hat sich noch auf keine gemeinsame Linie geeinigt, auch auf EU-Ebene wird verhandelt.");
+
+/* 2 Silvesterfeuerwerk */
+add({id:"boeller",ic:"🎆",kurz:"Silvesterfeuerwerk verbieten?",lp:"Ja, verbieten",lk:"Nein, nicht verbieten",
+ frage:"Soll privates Silvesterfeuerwerk bundesweit verboten werden?",
+ hint:"Gemeint sind Böller und Raketen, die Privatleute kaufen und selbst zünden. Organisierte Feuerwerke der Städte bleiben möglich.",
+ pro:[
+ A("Ein Verbot schützt Polizei, Feuerwehr und Rettungskräfte.","In jeder Silvesternacht werden Einsatzkräfte mit Böllern und Raketen angegriffen. Wer kein Feuerwerk kaufen kann, kann es auch nicht als Waffe benutzen.","Zum Beispiel hat die Gewerkschaft der Polizei Berlin eine Petition „Bundesweites Böllerverbot, JETZT!“ an die Innenminister übergeben.","Die Gegenseite sagt: Die Angreifer sind eine kleine Minderheit, die bestraft man, nicht alle.",
+  K("Die Polizei kann in der Silvesternacht nicht jeden Täter fassen. Ein Verkaufsverbot nimmt das Werkzeug weg, bevor es eingesetzt wird. Das ist wirksamer als Strafen danach.","Gewalt gegen Polizei ist schlimm.","Wer böllert, ist ein Krimineller.")),
+ A("Feuerwerk verletzt Menschen und quält Tiere.","Jedes Jahr gibt es Verletzungen an Händen und Augen. Haus- und Wildtiere geraten in Panik.","Zum Beispiel fordern inzwischen 95 Organisationen im Bündnis #böllerciao ein bundesweites Verbot, darunter Tier- und Umweltschutzverbände.","Die Gegenseite sagt: Wer vorsichtig ist, verletzt sich nicht.",
+  K("Verletzt werden oft Unbeteiligte, auch Kinder, die neben anderen stehen. Und Tiere können nicht vorsichtig sein, sie können nur fliehen.","Tiere haben auch Rechte.","Wer böllert, dem sind Tiere egal.")),
+ A("Die Mehrheit will das Verbot.","Viele Menschen fühlen sich in der Silvesternacht unsicher und bleiben zu Hause.","Zum Beispiel sprachen sich in einer Umfrage vom November 2026 69 Prozent der Erwachsenen für ein bundesweites Verbot aus.","Die Gegenseite sagt: Eine Mehrheit darf einer Minderheit nicht einfach ihre Tradition verbieten.",
+  K("Es geht nicht nur um Geschmack: Das Feuerwerk der einen gefährdet die Gesundheit der anderen. Wo Freiheit anderen schadet, darf die Mehrheit Grenzen setzen.","Die Mehrheit hat immer recht.","Böller-Fans sind eben in der Minderheit, Pech gehabt.")),
+ A("Andere Länder zeigen, dass es geht.","Ein einheitliches Verbot ist klarer als ein Flickenteppich aus Verbotszonen, den niemand kennt.","Zum Beispiel gilt in den Niederlanden zum Jahreswechsel 2026/27 ein landesweites Verbot, in der Schweiz wurde eines per Volksabstimmung angenommen.","Die Gegenseite sagt: Dann kaufen die Leute ihr Feuerwerk eben im Ausland.",
+  K("Genau deshalb braucht es ein bundesweites Verbot statt einzelner Zonen. Wer Feuerwerk aus dem Ausland mitbringt, verstößt dann gegen deutsches Recht, und der Zoll kann es beschlagnahmen. Ganz verhindern lässt sich das nicht, aber die Menge sinkt deutlich.","Was die Holländer können, können wir auch.","Wer im Ausland kauft, ist selbst schuld.")) ],
+ kon:[
+ A("Feuerwerk ist eine Tradition, die vielen Freude macht.","Für viele Familien gehört das gemeinsame Feuerwerk zu Silvester dazu. Das darf der Staat nicht einfach verbieten.","Zum Beispiel ist das Abbrennen schon heute nur an zwei Tagen im Jahr erlaubt, am 31. Dezember und am 1. Januar.","Die Gegenseite sagt: Die Freude der einen ist die Gefahr der anderen.",
+  K("Die Regeln sind schon streng: zwei Tage im Jahr, geprüfte Produkte. Die Gefahr kommt von wenigen, die Regeln brechen. Die muss man verfolgen, statt allen die Tradition zu nehmen.","Tradition ist Tradition.","Die Verbotsfans wollen uns jeden Spaß nehmen.")),
+ A("Die Täter halten sich ohnehin nicht an Verbote.","Wer Einsatzkräfte angreift, nutzt oft schon heute illegale Kugelbomben. Ein Verbot trifft vor allem die, die sich an Regeln halten.","Zum Beispiel sagte Innenminister Dobrindt, Verbote allein seien nicht wirksam. Er verwies darauf, dass in Berlin regelmäßig verbotene Kugelbomben gezündet werden.","Die Gegenseite sagt: Ohne legalen Verkauf gibt es auch weniger Feuerwerk im Umlauf.",
+  K("Die gefährlichsten Geschosse sind schon heute verboten und kommen trotzdem. Mehr Polizei, Kontrollen und harte Strafen für Angriffe treffen die Täter, ein Verbot trifft alle anderen.","Verbote bringen nichts.","Die Polizei soll eben ihren Job machen.")),
+ A("Verbotszonen helfen gezielter.","Probleme gibt es vor allem in bestimmten Vierteln großer Städte, nicht im Dorf. Dort können Städte Böllerverbote anordnen.","Zum Beispiel zeigte sich Dobrindt nach der Innenministerkonferenz offen dafür, größere Gebiete als Verbotszonen auszuweisen.","Die Gegenseite sagt: Zonen sind ein Flickenteppich, den niemand versteht und die Polizei kaum kontrollieren kann.",
+  K("Klare Zonen an bekannten Brennpunkten kann die Polizei besser kontrollieren als ein Verbot im ganzen Land. So schützt man die Einsatzkräfte dort, wo es nötig ist.","Jede Stadt soll selbst entscheiden.","Auf dem Land gibt es eh keine Probleme.")),
+ A("Händler und Hersteller verlieren ihre Grundlage.","Für Feuerwerkshersteller und viele Händler ist Silvester ein wichtiger Teil des Jahresgeschäfts. Arbeitsplätze hängen daran.","Zum Beispiel müsste für ein Verbot das Sprengstoffrecht des Bundes geändert werden, das bisher den Verkauf an Privatleute erlaubt.","Die Gegenseite sagt: Die Branche kann auf Drohnenshows und Profi-Feuerwerk umsteigen.",
+  K("Ein Umstieg braucht Zeit. Wenn überhaupt, dann nur mit langer Übergangsfrist und Hilfen für die Betriebe, sonst trifft man vor allem kleine Familienunternehmen.","Arbeitsplätze sind wichtig.","Die Umweltschützer wollen die Wirtschaft kaputt machen.")) ]},
+ [{q:"An welchen Tagen dürfen Privatleute heute Silvesterfeuerwerk abbrennen?",o:["Den ganzen Dezember","Am 31. Dezember und 1. Januar","Nur am 1. Januar"],r:1,e:"So regelt es die Sprengstoffverordnung des Bundes. Städte können zusätzlich Verbotszonen festlegen."},
+  {q:"Wie viele Erwachsene sprachen sich in einer Umfrage im November 2026 für ein bundesweites Verbot aus?",o:["Rund ein Drittel","69 Prozent","95 Prozent"],r:1,e:"47 Prozent waren „voll und ganz“, 22 Prozent „eher“ dafür."},
+  {q:"Welches Nachbarland verbietet privates Feuerwerk ab dem Jahreswechsel 2026/27?",o:["Die Niederlande","Frankreich","Österreich"],r:0,e:"Auch die Schweiz hat per Volksabstimmung für ein Verbot gestimmt."},
+  {q:"Wie äußerte sich Innenminister Dobrindt im Dezember 2026?",o:["Er kündigte ein Verbot ab 2027 an.","Ein generelles Verbot sei aktuell nicht zu erwarten, er ist aber offen für größere Verbotszonen.","Er will mehr Feuerwerk erlauben."],r:1,e:"Für ein bundesweites Verbot wäre das Bundesinnenministerium zuständig, weil das Sprengstoffrecht Bundesrecht ist."},
+  {q:"Wer könnte ein bundesweites Verbot beschließen?",o:["Jede Schule","Der Bund, durch eine Änderung des Sprengstoffrechts","Nur die EU"],r:1,e:"Darum gehört in die Maßnahme: Wer ändert welches Gesetz?"}],
+ {mass:"Wir schlagen vor: Der Bund verbietet den Verkauf und das Abbrennen von Böllern und Raketen durch Privatpersonen in ganz Deutschland.",
+  w:[["Wer?","Der Bund ändert das Sprengstoffrecht. Verboten wird der Verkauf an Privatleute. Erlaubt bleiben Kleinstfeuerwerk wie Wunderkerzen und Tischfeuerwerk."],["Wie?","Städte und Gemeinden dürfen zentrale Feuerwerke oder Drohnenshows durch Profis veranstalten. Der Zoll kontrolliert die Einfuhr aus dem Ausland."],["Ab wann?","Ab Silvester 2027/28, damit Handel und Hersteller ein Jahr Übergangszeit haben."],["Und bei Verstoß?","Wer verbotenes Feuerwerk zündet oder verkauft, zahlt ein hohes Bußgeld. Angriffe auf Einsatzkräfte bleiben Straftaten."]],
+  kon:["Die Täter halten sich ohnehin nicht an Verbote, getroffen werden die Friedlichen.","Eine beliebte Tradition wird allen genommen.","Gezielte Verbotszonen an Brennpunkten wirken genauer."],
+  alt:"Statt eines Verbots: größere Verbotszonen an Brennpunkten, mehr Polizei in der Silvesternacht und schnelle, harte Strafen für Angriffe auf Einsatzkräfte."},
+ [["Privates Feuerwerk","Böller und Raketen, die Privatpersonen kaufen und selbst zünden (Kategorie F2). Nicht gemeint: Profi-Feuerwerk von Fachleuten."],["Kleinstfeuerwerk","Wunderkerzen, Knallerbsen, Tischfeuerwerk (Kategorie F1). Ganzjährig erlaubt."],["Böllerverbotszone","Ein Gebiet, in dem die Stadt das Zünden verbietet, z. B. vor Krankenhäusern oder an bekannten Brennpunkten."],["Sprengstoffrecht","Bundesgesetz und Verordnung, die regeln, wer Feuerwerk wann kaufen und zünden darf."]],
+ "Heute dürfen Privatleute Feuerwerk nur am 31. Dezember und 1. Januar abbrennen. Städte können Verbotszonen festlegen, etwa vor Krankenhäusern. Ein bundesweites Verbot gibt es nicht. Auf der Innenministerkonferenz im Dezember 2026 gab es keinen Beschluss dafür, Innenminister Dobrindt lehnt ein pauschales Verbot ab.");
+
+/* 3 Wehrpflicht */
+add({id:"wehrpf",ic:"🪖",kurz:"Wehrpflicht wieder einführen?",lp:"Ja, einführen",lk:"Nein, freiwillig lassen",
+ frage:"Soll die Wehrpflicht wieder eingeführt werden?",
+ hint:"Gemeint ist: Junge Menschen müssen einen Grundwehrdienst leisten. Wer aus Gewissensgründen nicht will, kann wie früher einen Ersatzdienst machen.",
+ pro:[
+ A("Deutschland muss sich verteidigen können.","Seit Russlands Angriff auf die Ukraine ist die Sicherheitslage in Europa eine andere. Die Bundeswehr braucht viel mehr Soldaten und eine starke Reserve.","Zum Beispiel begründet die Bundesregierung den neuen Wehrdienst genau mit der veränderten Sicherheitslage.","Die Gegenseite sagt: Die Bundeswehr wächst doch schon mit Freiwilligen.",
+  K("Freiwilligkeit reicht in guten Jahren. Eine Pflicht sichert, dass genug Menschen ausgebildet sind, auch wenn die Bewerberzahlen sinken. Verteidigung darf nicht vom Arbeitsmarkt abhängen.","Russland ist eine Bedrohung.","Wer gegen die Wehrpflicht ist, will Deutschland nicht verteidigen.")),
+ A("Abschreckung verhindert Krieg.","Je glaubwürdiger ein Land sich verteidigen kann, desto unwahrscheinlicher wird ein Angriff.","Zum Beispiel haben Länder wie Finnland und Schweden die Wehrpflicht und gelten als besonders verteidigungsbereit.","Die Gegenseite sagt: Moderne Kriege führt man mit Technik und Profis, nicht mit Wehrpflichtigen.",
+  K("Auch moderne Armeen brauchen viele Menschen, das zeigt der Krieg in der Ukraine. Und für Drohnen und Cyberabwehr gewinnt man über die Wehrpflicht genau die jungen Talente, die sich sonst nie melden würden.","Abschreckung ist wichtig.","Pazifisten sind naiv.")),
+ A("Die Wehrpflicht verteilt die Last gerecht.","Sicherheit geht alle an. Es ist unfair, wenn nur wenige Freiwillige das Risiko tragen.","Zum Beispiel müssen seit 2026 alle 18-jährigen Männer schon einen Fragebogen ausfüllen, die Musterung ist wieder Pflicht. Der Schritt zum Dienst ist klein.","Die Gegenseite sagt: Gerecht ist das nicht, wenn nur Männer dienen müssen.",
+  K("Richtig, deshalb fordern wir langfristig auch eine Pflicht für Frauen, dafür braucht es eine Grundgesetzänderung. Aber dass eine Lösung noch nicht perfekt ist, ist kein Grund, gar nichts zu tun.","Jeder muss etwas für sein Land tun.","Frauen sollen sich nicht beschweren.")),
+ A("Der Dienst verbindet die Gesellschaft.","In der Bundeswehr treffen junge Menschen aus allen Schichten aufeinander. Das stärkt den Zusammenhalt.","Zum Beispiel trafen sich früher beim Wehr- und Zivildienst Abiturienten und Auszubildende, Stadt und Land.","Die Gegenseite sagt: Zusammenhalt entsteht nicht durch Zwang.",
+  K("Auch die Schulpflicht ist Zwang und verbindet trotzdem. Wer nicht zur Bundeswehr will, kann Ersatzdienst leisten, zum Beispiel in der Pflege. Beides stärkt die Gemeinschaft.","Gemeinschaft ist wichtig.","Die Jugend von heute ist zu bequem.")) ],
+ kon:[
+ A("Eine Pflicht greift tief in die Freiheit junger Menschen ein.","Ausbildung, Studium und Lebensplanung werden um Monate verschoben. Das darf der Staat nur, wenn es unbedingt nötig ist.","Zum Beispiel protestierten Schülerinnen und Schüler 2025 mit Schulstreiks gegen die verpflichtende Musterung.","Die Gegenseite sagt: Ohne Sicherheit gibt es auch keine Freiheit.",
+  K("Genau, aber nötig ist die Pflicht erst, wenn Freiwillige nicht reichen. Das ist im Moment nicht der Fall. Ein so starker Eingriff braucht einen klaren Bedarf, keine Vorsorge auf Verdacht.","Freiheit ist das höchste Gut.","Politiker schicken gern andere in den Krieg.")),
+ A("Der freiwillige Dienst funktioniert.","Der neue Wehrdienst ist erst seit Januar 2026 in Kraft und zeigt schon Wirkung. Erst sollte man ihn wirken lassen.","Zum Beispiel hat die Bundeswehr laut Verteidigungsministerium schon im Oktober 2026 ihr gesetzliches Personalziel für das Jahr überschritten.","Die Gegenseite sagt: Ein gutes Jahr ist noch kein Trend.",
+  K("Deshalb sieht das Gesetz ja vor: Wenn die Zahlen nicht reichen, kann der Bundestag die Pflicht beschließen. Das Werkzeug liegt bereit, man muss es nicht auf Vorrat benutzen.","Freiwillig ist immer besser.","Die Bundeswehr will nur Kanonenfutter.")),
+ A("Die Bundeswehr kann gar nicht alle aufnehmen.","Es fehlen Kasernen, Ausbilder und Ausrüstung. Eine Pflicht für einen ganzen Jahrgang wäre nicht umsetzbar.","Zum Beispiel betont Verteidigungsminister Pistorius selbst, dass die Truppe einen ganzen Jahrgang derzeit gar nicht unterbringen könnte.","Die Gegenseite sagt: Dann muss man eben ausbauen.",
+  K("Der Ausbau dauert Jahre. Bis dahin müsste man auswählen, wer dienen muss, und das wäre ungerecht. Eine Pflicht, die nur für einige gilt, ist keine faire Pflicht.","Das kostet alles zu viel Geld.","Die Bundeswehr ist eh ein Chaos.")),
+ A("Nur Männer zu verpflichten, ist ungerecht.","Das Grundgesetz erlaubt die Wehrpflicht nur für Männer. Frauen wären ausgenommen.","Zum Beispiel steht in Artikel 12a des Grundgesetzes, dass Männer ab 18 zum Wehrdienst verpflichtet werden können.","Die Gegenseite sagt: Dann ändert man eben das Grundgesetz.",
+  K("Dafür braucht es eine Zwei-Drittel-Mehrheit, die es nicht gibt. Eine Pflicht nur für Männer verstößt gegen die Gleichberechtigung, die wir sonst überall fordern.","Gleichberechtigung muss sein.","Männer werden immer benachteiligt.")) ]},
+ [{q:"Seit wann gilt der neue Wehrdienst?",o:["Seit dem 1. Januar 2026","Seit 2011","Er gilt erst ab 2030"],r:0,e:"2011 wurde die Wehrpflicht ausgesetzt, nicht abgeschafft. Der neue Wehrdienst ist freiwillig, hat aber Pflichtteile."},
+  {q:"Was ist beim neuen Wehrdienst schon Pflicht?",o:["Sechs Monate Dienst für alle","Für junge Männer der Fragebogen und die Musterung","Nichts"],r:1,e:"Frauen erhalten den Fragebogen auch, müssen ihn aber nicht ausfüllen."},
+  {q:"Was passiert, wenn sich nicht genug Freiwillige melden?",o:["Der Bundestag kann eine Pflicht beschließen.","Die Bundeswehr wird aufgelöst.","Die EU schickt Soldaten."],r:0,e:"Darum geht es in der Debatte: Soll man diesen Schritt jetzt schon gehen?"},
+  {q:"Für wen erlaubt das Grundgesetz eine Wehrpflicht?",o:["Für alle ab 16","Für Männer ab 18","Nur für Berufssoldaten"],r:1,e:"Artikel 12a. Eine Pflicht für Frauen bräuchte eine Grundgesetzänderung mit Zwei-Drittel-Mehrheit."},
+  {q:"Welches Recht bleibt auch bei einer Wehrpflicht bestehen?",o:["Das Recht, den Kriegsdienst mit der Waffe aus Gewissensgründen zu verweigern","Das Recht, ins Ausland zu ziehen und nichts zu tun","Gar keins"],r:0,e:"Artikel 4 Grundgesetz. Früher leisteten Verweigerer Zivildienst."}],
+ {mass:"Wir schlagen vor: Der Bundestag führt eine Wehrpflicht ein. Alle tauglichen Männer ab dem Geburtsjahrgang 2010 leisten mit 18 Jahren sechs Monate Grundwehrdienst.",
+  w:[["Wer?","Alle bei der Musterung als tauglich eingestuften Männer. Wer aus Gewissensgründen verweigert, leistet sechs Monate Ersatzdienst, z. B. in Pflege oder Katastrophenschutz."],["Wie?","Grundausbildung bei der Bundeswehr, danach Zugehörigkeit zur Reserve. Ausnahmen: Untauglichkeit, Härtefälle."],["Ab wann?","Einberufungen ab dem 1. Juli 2028, wenn die Musterungszentren stehen."],["Und bei Verstoß?","Wer sich der Einberufung entzieht, begeht eine Ordnungswidrigkeit oder Straftat, wie früher bei der Wehrpflicht."]],
+  kon:["Ein schwerer Eingriff in die Freiheit, obwohl Freiwillige bisher reichen.","Die Bundeswehr kann gar nicht einen ganzen Jahrgang aufnehmen.","Nur Männer zu verpflichten, ist ungerecht."],
+  alt:"Statt einer Pflicht: den freiwilligen Wehrdienst attraktiver machen (Sold, Führerschein, Studienplatz-Vorteile) und erst dann über eine Pflicht entscheiden, wenn die Zahlen nicht reichen."},
+ [["Wehrpflicht","Gesetzliche Pflicht, in der Armee zu dienen. In Deutschland seit 2011 ausgesetzt, aber nicht abgeschafft."],["Musterung","Ärztliche Untersuchung, ob jemand für den Wehrdienst tauglich ist. Für junge Männer ab Jahrgang 2008 wieder Pflicht."],["Kriegsdienstverweigerung","Recht aus Artikel 4 Grundgesetz, den Dienst mit der Waffe aus Gewissensgründen abzulehnen."],["Reserve","Ausgebildete Bürgerinnen und Bürger, die im Ernstfall die Bundeswehr verstärken."]],
+ "Seit dem 1. Januar 2026 gilt der neue Wehrdienst: Er ist freiwillig. Alle 18-Jährigen bekommen einen Fragebogen, für Männer ist er Pflicht, ebenso die Musterung ab Jahrgang 2008. Die Musterung ganzer Jahrgänge soll ab Juli 2027 starten. Reichen die Freiwilligen nicht, kann der Bundestag eine Pflicht beschließen.");
+
+/* 4 Wahlalter 16 */
+add({id:"wahl16",ic:"🗳️",kurz:"Wählen ab 16?",lp:"Ja, ab 16",lk:"Nein, bei 18 bleiben",
+ frage:"Soll das Wahlalter bei Bundestagswahlen auf 16 Jahre gesenkt werden?",
+ hint:"Gemeint ist das aktive Wahlrecht: wählen dürfen. Gewählt werden (passives Wahlrecht) bleibt ab 18.",
+ pro:[
+ A("Politik entscheidet über die Zukunft der Jungen.","Rente, Klima, Schulden und Wehrdienst betreffen Jugendliche am längsten. Sie sollten mitentscheiden dürfen.","Zum Beispiel wurde das Wehrdienstgesetz beschlossen, das junge Menschen ab 18 betrifft, ohne dass 16- und 17-Jährige ihre Abgeordneten mitwählen konnten.","Die Gegenseite sagt: Betroffen sind auch Kinder, trotzdem wählen sie nicht.",
+  K("Es geht nicht nur ums Betroffensein, sondern ums Verstehen. Mit 16 dürfen Jugendliche in Parteien eintreten, arbeiten und Steuern zahlen. Wer das kann, kann auch eine Wahlentscheidung treffen.","Die Jugend ist die Zukunft.","Die Alten entscheiden sowieso alles gegen uns.")),
+ A("16-Jährige wählen schon an vielen Stellen.","Sie haben bewiesen, dass sie es können. Ein einheitliches Wahlalter wäre auch übersichtlicher.","Zum Beispiel durften 16-Jährige 2024 bei der Europawahl wählen, und in mehreren Ländern wie Berlin, Brandenburg, Hamburg und Bremen bei Landtagswahlen.","Die Gegenseite sagt: Die Bundestagswahl ist wichtiger, da braucht es mehr Erfahrung.",
+  K("Das Europaparlament beschließt Gesetze für 450 Millionen Menschen. Wer dort mitwählen darf, kann auch den Bundestag wählen. Einheitliche Regeln machen Politik verständlicher.","Bei der Europawahl ging es ja auch.","Die Bundestagswahl ist auch nicht schwerer.")),
+ A("Früh wählen stärkt die Demokratie.","Wer mit 16 zum ersten Mal wählt, lebt meist noch zu Hause und geht noch zur Schule. Dort lässt sich die erste Wahl gut begleiten, das prägt.","Zum Beispiel argumentieren Befürworter, dass Erstwähler, die in der Schule auf die Wahl vorbereitet werden, eher zur Wahl gehen als 18-Jährige im Umbruch.","Die Gegenseite sagt: Das ist eine Vermutung, die Wahlbeteiligung der Jüngsten ist oft niedrig.",
+  K("Gerade deshalb: Mit 18 ziehen viele aus, wechseln Ausbildung oder Studienort, und die erste Wahl fällt in den Umbruch. Mit 16 kann die Schule die erste Wahl begleiten. Wer früh wählt, bleibt eher dabei.","Wählen ist Bürgerpflicht.","Wer nicht wählen geht, ist selbst schuld.")),
+ A("Die Demokratie wird immer älter.","Weil die Gesellschaft altert, haben junge Menschen bei Wahlen immer weniger Gewicht.","Zum Beispiel kämen laut Bundeszentrale für politische Bildung bei einer Bundestagswahl rund 1,3 Millionen Wahlberechtigte dazu.","Die Gegenseite sagt: 1,3 Millionen ändern an den Mehrheiten wenig.",
+  K("Es geht nicht darum, Mehrheiten zu kippen, sondern darum, dass Parteien junge Themen ernster nehmen, weil sie um diese Stimmen werben müssen.","Junge Menschen sind wichtig.","Die Rentner haben zu viel Macht.")) ],
+ kon:[
+ A("Wahlrecht und Volljährigkeit gehören zusammen.","Mit 18 wird man voll geschäftsfähig und voll verantwortlich. Es wäre widersprüchlich, über den Bundestag zu entscheiden, aber keinen Handyvertrag allein abschließen zu dürfen.","Zum Beispiel liegen in Deutschland Volljährigkeit, voller Führerschein und Wählbarkeit bei 18 Jahren.","Die Gegenseite sagt: Mit 16 darf man schon vieles, auch bei der Europawahl wählen.",
+  K("Gerade weil die Grenzen schon durcheinandergeraten, sollte man sie nicht weiter auflösen. Eine klare Linie bei 18 ist verständlich: volle Rechte, volle Pflichten.","18 ist eben die Grenze.","16-Jährige sind noch Kinder.")),
+ A("Viele 16-Jährige fühlen sich selbst nicht bereit.","Eine Wahlentscheidung braucht Wissen über Parteien und Programme. Viele Jugendliche wünschen sich mehr Zeit.","Zum Beispiel ist die Zustimmung zum Wählen ab 16 auch unter Jugendlichen selbst nicht einhellig.","Die Gegenseite sagt: Auch viele Erwachsene sind nicht gut informiert, trotzdem dürfen sie wählen.",
+  K("Das stimmt, aber deshalb senkt man die Hürde nicht noch weiter. Besser: mehr politische Bildung ab der 7. Klasse, damit die erste Wahl mit 18 gut vorbereitet ist.","Politik ist kompliziert.","Jugendliche haben eh keine Ahnung.")),
+ A("Jugendliche sind leichter zu beeinflussen.","Über soziale Medien erreichen Kampagnen und Falschinformationen gerade junge Menschen schnell.","Zum Beispiel informieren sich viele Jugendliche über Politik vor allem auf TikTok und Instagram, wo kurze, zugespitzte Videos überwiegen.","Die Gegenseite sagt: Ältere fallen genauso auf Falschnachrichten herein.",
+  K("Erwachsene haben meist mehr Erfahrung, Quellen zu vergleichen. Das Argument richtet sich nicht gegen Jugendliche, sondern dafür, sie erst zu stärken, bevor sie wählen.","Fake News sind gefährlich.","TikTok macht dumm.")),
+ A("Für so eine Änderung braucht es einen breiten Konsens.","Das Wahlalter steht im Grundgesetz. Eine Änderung braucht eine Zwei-Drittel-Mehrheit in Bundestag und Bundesrat.","Zum Beispiel müsste Artikel 38 Absatz 2 Grundgesetz geändert werden, und die Union lehnt das bisher ab.","Die Gegenseite sagt: Dass es schwierig ist, sagt nichts darüber, ob es richtig ist.",
+  K("Richtig, aber das Grundgesetz verlangt den breiten Konsens mit Absicht: Wer wählen darf, soll nicht von wechselnden Mehrheiten abhängen. Solange dieser Konsens fehlt, sollten wir bei 18 bleiben.","Das Grundgesetz ist heilig.","Die Linke will doch nur mehr Stimmen.")) ]},
+ [{q:"Ab welchem Alter darf man bei der Bundestagswahl heute wählen?",o:["16","18","21"],r:1,e:"So steht es in Artikel 38 Absatz 2 Grundgesetz."},
+  {q:"Bei welcher Wahl durften 16-Jährige 2024 bundesweit zum ersten Mal wählen?",o:["Bundestagswahl","Europawahl","Bundespräsidentenwahl"],r:1,e:"Die Absenkung hatte die Ampel-Koalition mit einfacher Mehrheit beschlossen, weil sie nicht im Grundgesetz steht."},
+  {q:"Was braucht es, um das Wahlalter für den Bundestag zu senken?",o:["Eine Zwei-Drittel-Mehrheit in Bundestag und Bundesrat","Eine einfache Mehrheit im Bundestag","Nur die Zustimmung der Kanzlerin oder des Kanzlers"],r:0,e:"Denn das Wahlalter steht im Grundgesetz."},
+  {q:"Wie viele zusätzliche Wahlberechtigte kämen laut bpb ungefähr dazu?",o:["Rund 130.000","Rund 1,3 Millionen","Rund 13 Millionen"],r:1,e:"Zum Vergleich: Rund 2,3 Millionen Menschen sind bei einer Bundestagswahl erstmals wahlberechtigt."},
+  {q:"Welche Fraktion brachte im Juni 2026 einen Antrag für Wählen ab 16 in den Bundestag ein?",o:["Die Linke","Die AfD","Die CDU/CSU"],r:0,e:"Auch die Grünen werben dafür. Der Koalitionsvertrag von Union und SPD sieht vor, die Frage zu prüfen."}],
+ {mass:"Wir schlagen vor: Bundestag und Bundesrat ändern Artikel 38 des Grundgesetzes. Bei Bundestagswahlen darf künftig wählen, wer 16 Jahre alt ist.",
+  w:[["Wer?","Alle deutschen Staatsangehörigen ab 16. Gewählt werden kann man weiterhin erst ab 18."],["Wie?","Grundgesetzänderung mit Zwei-Drittel-Mehrheit. Dazu verbindlich politische Bildung in der Schule vor der ersten Wahl, z. B. Juniorwahlen."],["Ab wann?","Ab der nächsten regulären Bundestagswahl."],["Was ändert sich nicht?","Volljährigkeit und Strafrecht bleiben bei 18 Jahren."]],
+  kon:["Wahlrecht und Volljährigkeit gehören zusammen.","Viele 16-Jährige fühlen sich selbst noch nicht bereit.","Es fehlt der breite Konsens, den eine Grundgesetzänderung braucht."],
+  alt:"Statt einer Absenkung: Wählen bleibt ab 18, dafür mehr politische Bildung und echte Mitsprache, z. B. Jugendparlamente mit Rederecht im Bundestag."},
+ [["Aktives Wahlrecht","Das Recht zu wählen. Für den Bundestag heute ab 18."],["Passives Wahlrecht","Das Recht, gewählt zu werden. Bleibt in dieser Debatte bei 18."],["Grundgesetzänderung","Braucht eine Zwei-Drittel-Mehrheit im Bundestag und im Bundesrat (Artikel 79 GG)."],["Volljährigkeit","Mit 18 ist man voll geschäftsfähig, darf also allein Verträge schließen."]],
+ "Bei Bundestagswahlen darf man ab 18 wählen, so steht es in Artikel 38 Grundgesetz. Bei der Europawahl und bei Landtagswahlen in mehreren Ländern, darunter Berlin und Brandenburg, dürfen schon 16-Jährige wählen. Die Linke hat im Juni 2026 einen Antrag eingebracht, der Koalitionsvertrag von Union und SPD sieht nur eine Prüfung vor.");
+
+/* 6 Erbschaftsteuer */
+add({id:"erbst",ic:"🏛️",kurz:"Große Erbschaften höher besteuern?",lp:"Ja, höher besteuern",lk:"Nein, nicht höher",
+ frage:"Sollen große Erbschaften in Deutschland höher besteuert werden?",
+ hint:"Gemeint sind Erbschaften über einer Million Euro, auch Firmenvermögen. Normale Erbschaften wie das Elternhaus sind nicht gemeint.",
+ pro:[
+ A("Erben ist keine Leistung.","Wer viel erbt, hat dafür nichts getan. Wer arbeitet, zahlt auf jeden Euro Steuern. Das ist ungerecht.","Zum Beispiel zahlt eine Pflegekraft auf ihren Lohn Einkommensteuer, während manche Erben von Millionen kaum etwas zahlen.","Die Gegenseite sagt: Das Geld wurde schon einmal versteuert, als die Eltern es verdient haben.",
+  K("Versteuert hat es der Erblasser, nicht der Erbe. Für den Erben ist es ein Einkommen ohne Arbeit, und das soll nicht besser gestellt sein als Lohn.","Gerechtigkeit ist wichtig.","Reiche Erben sind faul.")),
+ A("Große Firmenerbschaften sind heute oft fast steuerfrei.","Wer einen Betrieb erbt und weiterführt, kann einen großen Teil oder alles steuerfrei bekommen. Das bevorzugt die Reichsten.","Zum Beispiel kann Betriebsvermögen zu 85 Prozent verschont werden, wenn der Erbe den Betrieb fünf Jahre weiterführt. Der DGB nennt das die größte Steuersubvention des Bundes.","Die Gegenseite sagt: Ohne diese Regeln müssten Firmen verkauft werden, Arbeitsplätze gingen verloren.",
+  K("Deshalb soll die Steuer über bis zu 20 Jahre gestundet werden können. So bleibt der Betrieb erhalten, und trotzdem zahlt ein Millionenerbe seinen Anteil.","Firmen müssen auch Steuern zahlen.","Unternehmer zahlen doch nie Steuern.")),
+ A("Die meisten würden sogar entlastet.","Mit einem hohen Freibetrag zahlt eine normale Familie weniger als heute, nur sehr große Erbschaften zahlen mehr.","Zum Beispiel schlägt die SPD einen Lebensfreibetrag von einer Million Euro pro Person vor, das selbst genutzte Elternhaus bliebe steuerfrei.","Die Gegenseite sagt: Steuern auf das Familienerbe treffen auch den Mittelstand.",
+  K("Eine Million steuerfrei ist mehr, als die allermeisten Menschen in ihrem Leben erben. Getroffen werden nur große Vermögen, nicht die Bäckerei um die Ecke.","Der Mittelstand ist wichtig.","Wer über eine Million erbt, kann ruhig zahlen.")),
+ A("Die Einnahmen stärken Bildung und Chancengleichheit.","Die Erbschaftsteuer geht an die Länder. Die finanzieren Schulen und Kitas.","Zum Beispiel will die SPD die Mehreinnahmen in Schulen, Hochschulen und Lehrkräfte stecken.","Die Gegenseite sagt: Der Staat hat kein Einnahmen-, sondern ein Ausgabenproblem.",
+  K("Ob der Staat sparsam ist, ist eine andere Frage. Hier geht es darum, wer was zahlt: Bisher tragen Arbeitende einen großen Teil, sehr große Vermögen einen kleinen. Das soll fairer werden.","Bildung ist die Zukunft.","Die Reichen sollen endlich zahlen.")) ],
+ kon:[
+ A("Höhere Steuern gefährden Familienunternehmen und Arbeitsplätze.","Firmenvermögen steckt in Maschinen und Gebäuden, nicht auf dem Konto. Um die Steuer zu zahlen, müssten Erben Teile verkaufen.","Zum Beispiel sieht die Industrie- und Handelskammer die heutigen Regeln als Ausgleich zwischen Steuer und dem Erhalt von Unternehmen und Arbeitsplätzen.","Die Gegenseite sagt: Die Steuer kann ja über 20 Jahre gestundet werden.",
+  K("Eine Stundung bleibt eine Schuld, die jedes Jahr Geld aus dem Betrieb zieht, Geld, das dann für Investitionen fehlt. Gerade in der Krise kann das Arbeitsplätze kosten.","Arbeitsplätze sind wichtig.","Die SPD will die Wirtschaft zerstören.")),
+ A("Das Vermögen wurde schon versteuert.","Wer ein Vermögen aufgebaut hat, hat dafür schon Einkommensteuer gezahlt. Beim Erben noch einmal zuzugreifen, ist eine Doppelbesteuerung.","Zum Beispiel lehnt die Union die SPD-Pläne mit Verweis auf die Belastung von Familien und Betrieben ab.","Die Gegenseite sagt: Der Erbe hat das Geld nicht versteuert, für ihn ist es neu.",
+  K("Familien wirtschaften über Generationen gemeinsam. Eltern sparen für ihre Kinder. Wer das bestraft, setzt den Anreiz, Geld auszugeben statt aufzubauen.","Doppelt besteuern ist unfair.","Der Staat ist gierig.")),
+ A("Reiche ziehen dann einfach weg.","Große Vermögen sind beweglich. Wer viel zu vererben hat, kann ins Ausland ziehen, wo es keine oder kaum Erbschaftsteuer gibt.","Zum Beispiel erhebt Österreich gar keine Erbschaftsteuer.","Die Gegenseite sagt: Wer wegzieht, bleibt für einige Jahre weiter steuerpflichtig.",
+  K("Diese Fristen lassen sich mit guter Planung abwarten. Am Ende verliert Deutschland Steuerzahler und Firmensitze, und die Einnahmen fallen kleiner aus als gehofft.","Steuern sind zu hoch in Deutschland.","Die Reichen sind eben unpatriotisch.")),
+ A("Erst muss das Bundesverfassungsgericht entscheiden.","Das Gericht prüft gerade die Regeln für Firmenerben. Eine Reform vorher wäre ein Schnellschuss.","Zum Beispiel hat das Bundesverfassungsgericht im Oktober 2026 verhandelt, ein Urteil wird um den Jahreswechsel erwartet.","Die Gegenseite sagt: Die Politik muss nicht auf Karlsruhe warten, um gerecht zu sein.",
+  K("Doch, hier schon: Das Gericht legt fest, was erlaubt ist. Wer vorher ein Gesetz macht, muss es danach vielleicht noch einmal ändern. Das schafft Unsicherheit für alle Betriebe.","Gerichte haben das letzte Wort.","Die Politik weiß eh nicht, was sie tut.")) ]},
+ [{q:"Wie hoch ist der Lebensfreibetrag im SPD-Konzept „FairErben“?",o:["100.000 Euro","Eine Million Euro","Zehn Millionen Euro"],r:1,e:"900.000 Euro für Erbschaften aus der Familie und 100.000 Euro von anderen Personen. Bisher gibt es je nach Verwandtschaft Freibeträge, die alle zehn Jahre neu genutzt werden können."},
+  {q:"Wie viel Betriebsvermögen kann heute mindestens von der Steuer verschont werden, wenn der Erbe den Betrieb fünf Jahre weiterführt?",o:["10 Prozent","85 Prozent","Gar nichts"],r:1,e:"Unter strengeren Bedingungen sogar 100 Prozent. Genau das prüft das Bundesverfassungsgericht."},
+  {q:"Wer bekommt die Einnahmen aus der Erbschaftsteuer?",o:["Die Länder","Die EU","Die Kirchen"],r:0,e:"Deshalb ist das Thema auch für die Bildung wichtig: Die Länder finanzieren die Schulen."},
+  {q:"Was verhandelte das Bundesverfassungsgericht im Oktober 2026?",o:["Die Abschaffung der Erbschaftsteuer","Ob die Bevorzugung von Firmenerben mit dem Gleichheitssatz vereinbar ist","Das Wahlalter"],r:1,e:"2014 hatte das Gericht die damaligen Privilegien schon einmal als zu weitgehend gekippt."},
+  {q:"Was soll im SPD-Konzept für Familienunternehmen gelten?",o:["Sie werden enteignet.","Die Steuer kann über bis zu 20 Jahre gestundet werden, wenn Arbeitsplätze erhalten bleiben.","Sie zahlen nie Steuern."],r:1,e:"Contra hält dagegen: Auch gestundet bleibt es eine Belastung für den Betrieb."}],
+ {mass:"Wir schlagen vor: Jede Person darf im Leben insgesamt eine Million Euro steuerfrei erben. Was darüber liegt, wird mit steigenden Sätzen besteuert, auch Firmenvermögen.",
+  w:[["Wer?","Nur Erben großer Vermögen. Das selbst genutzte Elternhaus bleibt steuerfrei."],["Wie?","Die heutigen Steuerbefreiungen für große Firmenerbschaften fallen weg. Damit Betriebe nicht verkauft werden müssen, kann die Steuer über bis zu 20 Jahre gestundet werden, wenn die Arbeitsplätze erhalten bleiben."],["Ab wann?","Ab dem 1. Januar 2028, nach dem Urteil des Bundesverfassungsgerichts."],["Wohin geht das Geld?","Die Mehreinnahmen der Länder fließen in Schulen und Kitas."]],
+  kon:["Familienunternehmen müssten Teile verkaufen, Arbeitsplätze sind in Gefahr.","Das Vermögen wurde schon einmal versteuert.","Große Vermögen wandern ins Ausland ab."],
+  alt:"Statt höherer Steuern: die heutigen Regeln behalten und nur so anpassen, wie es das Bundesverfassungsgericht verlangt, dazu die Freibeträge für normale Familien an die Inflation anpassen."},
+ [["Erbschaftsteuer","Steuer auf das, was man erbt oder geschenkt bekommt. Die Einnahmen gehen an die Länder."],["Freibetrag","Betrag, der steuerfrei bleibt. Heute z. B. 400.000 Euro für jedes Kind pro Elternteil, alle zehn Jahre neu."],["Lebensfreibetrag","Vorschlag der SPD: ein Freibetrag für das ganze Leben statt alle zehn Jahre neu."],["Betriebsvermögen","Was zu einer Firma gehört: Gebäude, Maschinen, Anteile. Wird heute beim Erben stark verschont."],["Stundung","Die Steuer muss nicht sofort, sondern in Raten über Jahre gezahlt werden."]],
+ "Heute gelten je nach Verwandtschaft Freibeträge, z. B. 400.000 Euro pro Kind und Elternteil, die alle zehn Jahre neu genutzt werden können. Betriebsvermögen bleibt zu 85 oder 100 Prozent steuerfrei, wenn der Betrieb weitergeführt wird. Die SPD will große Erbschaften stärker besteuern, die Union lehnt das ab. Das Bundesverfassungsgericht prüft die Firmenprivilegien, das Urteil wird um den Jahreswechsel 2026/27 erwartet.");
+
+/* 5 Handyverbot: vorhandene Debatte auf Berlin zuschneiden (Arbeitsblatt Thema 5) */
+DEB.forEach(function(d){if(d.id!=="handy")return;d.ic=d.ic||"📵";d.kurz="Handyverbot an Berliner Schulen?";d.lp=d.lp||"Ja, verbieten";d.lk=d.lk||"Nein, Schulen entscheiden";
+ d.frage="Soll die private Handynutzung an allen Berliner Schulen verboten werden?";
+ d.hint="Gemeint ist: An allen Berliner Schulen, auch an Oberschulen, bleiben die Handys während der Schulzeit aus, auch in den Pausen. Die Lehrkraft darf sie im Unterricht erlauben, wenn sie gebraucht werden.";
+ if(d.wq&&d.wq.push)d.wq.push(
+  {q:"Wie ist die Handynutzung an Berliner Schulen bisher geregelt?",o:["Ein Landesgesetz verbietet sie überall.","Jede Schule entscheidet selbst, meist in der Hausordnung.","Es gibt keinerlei Regeln."],r:1,e:"Die Bildungsverwaltung beruft sich auf das Prinzip der Eigenverantwortung der Schulen."},
+  {q:"Was steht im Sondierungspapier von SPD, Grünen und Linken nach der Berlin-Wahl 2026?",o:["Ein Handyverbot an allen Schulen","Ein Handyverbot an Grundschulen","Handys für alle ab Klasse 1"],r:1,e:"Achtung beim Fragenfächer: Unsere Streitfrage meint alle Schulen, also auch die Oberstufe. Das ist eine viel weitergehende Maßnahme."},
+  {q:"Wie viele Bundesländer verbieten Handys an Schulen ganz oder teilweise (Stand April 2026)?",o:["Zwei","Acht","Alle 16"],r:1,e:"Am strengsten sind Hessen und Thüringen."});});
+if(typeof DBM!=="undefined"&&DBM.handy){DBM.handy.mass="Wir schlagen vor: Das Abgeordnetenhaus ändert das Berliner Schulgesetz. An allen Berliner Schulen ist die private Handynutzung während der gesamten Schulzeit verboten, auch in den Pausen.";
+ DBM.handy.w=[["Wer?","Alle Schülerinnen und Schüler an allen öffentlichen Schulen in Berlin, von der Grundschule bis zur Oberstufe."],["Wie?","Das Handy bleibt ausgeschaltet in der Tasche oder im Handyschrank. Ausnahmen: Die Lehrkraft erlaubt es für den Unterricht, Notfälle, gesundheitliche Gründe (z. B. eine Diabetes-App)."],["Ab wann?","Ab dem Schuljahr 2027/28."],["Und bei Verstoß?","Das Handy wird bis Schulschluss eingesammelt, beim dritten Mal gibt es ein Gespräch mit den Eltern."]];
+ DBM.handy.kon=["Zu pauschal: Ein Verbot bis zur Oberstufe behandelt 18-Jährige wie Grundschulkinder.","Die Schulen kennen ihre Lage selbst am besten, viele haben schon eigene Regeln.","Verantwortung lernt man nicht durch Verbote, sondern durch Üben."];
+ DBM.handy.alt="Statt eines Verbots für alle: Verbot nur an Grundschulen, an Oberschulen entscheidet jede Schule mit Schülerschaft und Eltern selbst.";}
+if(typeof DBIST!=="undefined")DBIST.handy="In Berlin entscheidet bisher jede Schule selbst, meist in ihrer Hausordnung. Viele Schulen schränken Handys schon ein, andere nicht. Acht Bundesländer verbieten Handys an Schulen ganz oder teilweise, am strengsten Hessen und Thüringen. Nach der Berlin-Wahl im September 2026 haben SPD, Grüne und Linke in ihrem Sondierungspapier ein Handyverbot an Grundschulen vereinbart, nicht an allen Schulen. Der Landesschülerausschuss lehnt ein generelles Verbot ab.";
+if(typeof DBBEGR!=="undefined"&&DBBEGR.handy&&!DBBEGR.handy.some(function(b){return b[0]==="Schulgesetz";}))DBBEGR.handy.push(["Schulgesetz","Landesgesetz, das für alle Berliner Schulen gilt. Die Hausordnung gilt nur für eine Schule."]);
+
+/* Reihenfolge im Debattenraum: zuerst die sechs Themen des Arbeitsblatts */
+var ORD=["smu16","boeller","wehrpf","wahl16","handy","erbst"];
+var first=ORD.map(function(id){return DEB.filter(function(d){return d.id===id;})[0];}).filter(Boolean),rest=DEB.filter(function(d){return ORD.indexOf(d.id)<0;});
+var cur=(ST&&ST.deb&&DEB[ST.deb.q])?DEB[ST.deb.q].id:null;
+DEB.length=0;first.concat(rest).forEach(function(d){DEB.push(d);});
+if(cur&&ST.deb)DEB.forEach(function(d,i){if(d.id===cur)ST.deb.q=i;});
+})();
+
+/* Bewertungsbogen wie auf dem Arbeitsblatt: 4 Kriterien × 3 Phasen, je 1 bis 5 Punkte, gesamt 60 */
+var JDP=[["er","Eröffnungsrede (2 Min.)"],["fa","Freie Aussprache (12 Min.)"],["sr","Schlussrede (1 Min.)"]];
+var JDC=[["sach","Sachkenntnis","Wie gut weiß die Person, worüber sie spricht?",["Maßnahme klar benannt (Wer? Was? Ab wann?) · Fakten und Zahlen korrekt · Fachbegriffe richtig verwendet","Kann Nachfragen sachlich beantworten · bringt passende Belege · erkennt falsche Behauptungen der anderen","Fasst den Sachstand richtig zusammen · keine neuen oder falschen Fakten"]],
+ ["ausd","Ausdrucksvermögen","Wie gut sagt die Person, was sie meint?",["Klarer Aufbau (Einstieg, Argumente, Antwort) · frei gesprochen, Blickkontakt · Zeit eingehalten","Kurze, verständliche Beiträge · laut und deutlich · sachlicher Ton","Auf den Punkt · klare Sprache · in einer Minute fertig"]],
+ ["gespr","Gesprächsfähigkeit","Wie gut geht die Person auf die anderen ein?",["Pro 2 / Contra 2: knüpft an Vorredner an, antwortet auf die Gegenseite (bei Pro 1 / Contra 1 weniger gewichtet)","Hört zu, greift Aussagen auf („Du hast gesagt …“) · fragt nach · lässt ausreden · teilt Redezeit fair","Nimmt Punkte aus der Aussprache auf · nennt, was die Gegenseite überzeugt hat"]],
+ ["uebz","Überzeugungskraft","Wie gut begründet die Person, was sie sagt?",["Argumente mit Behauptung, Begründung, Beispiel · wichtigstes Argument erkennbar · klare Position","Entkräftet Einwände · wägt ab statt nur zu wiederholen · bleibt bei der Sache","Begründetes Urteil · zeigt, was nach der Debatte für die eigene Antwort spricht · darf die Position ändern, wenn begründet"]]];
+var JDPT={5:"sehr überzeugend",4:"gut, kleine Schwächen",3:"solide",2:"deutliche Schwächen",1:"kaum erkennbar"};
+function jdSum(S){var t=0,o={};JDC.forEach(function(c){var s=0;JDP.forEach(function(p){s+=+((S.jp||{})[c[0]+":"+p[0]]||0);});o[c[0]]=s;t+=s;});o.t=t;return o;}
+function jdBogenHTML(S){S.jp=S.jp||{};var Z=jdSum(S);
+ var h='<div class="panel jdb"><h3>Bewertungsbogen</h3><p class="small muted">Vier Kriterien von Jugend debattiert, je Phase 1 bis 5 Punkte. Bewertet wird die Leistung in der Debatte, nicht die eigene Meinung zur Streitfrage.</p>'
+  +'<p class="small jdlg">'+[5,4,3,2,1].map(function(n){return '<b>'+n+'</b> '+JDPT[n];}).join(" · ")+'</p>';
+ JDC.forEach(function(c){h+='<div class="jdk"><div class="jdkh"><b>'+esc(c[1])+'</b><span data-jds="'+c[0]+'">'+Z[c[0]]+' / 15</span></div><p class="small muted" style="margin:0 0 4px">'+esc(c[2])+'</p>';
+  JDP.forEach(function(p,pi){var v=+(S.jp[c[0]+":"+p[0]]||0);h+='<div class="jdph"><div class="small"><b>'+esc(p[1])+'</b><br>'+esc(c[3][pi])+'</div><div class="jdpts">'+[1,2,3,4,5].map(function(n){return '<button class="'+(v===n?'on':'')+'" data-jp="'+c[0]+':'+p[0]+':'+n+'" title="'+JDPT[n]+'">'+n+'</button>';}).join("")+'</div></div>';});
+  h+='</div>';});
+ h+='<div class="jdtot">Gesamt: <b>'+Z.t+' von 60 Punkten</b></div>';
+ h+='<div class="jdobs"><label class="small" for="jd_st"><b>Das war stark (mit Beispiel)</b></label><textarea id="jd_st" data-jdt="st" rows="2">'+esc((S.jt||{}).st||"")+'</textarea>'
+  +'<label class="small" for="jd_bs"><b>Das geht noch besser</b></label><textarea id="jd_bs" data-jdt="bs" rows="2">'+esc((S.jt||{}).bs||"")+'</textarea>'
+  +'<label class="small" for="jd_tp"><b>Mein Tipp für die nächste Debatte</b></label><textarea id="jd_tp" data-jdt="tp" rows="2">'+esc((S.jt||{}).tp||"")+'</textarea></div>'
+  +'<p class="small muted">Hinweis: Bei Jugend debattiert bewertet die Jury jedes Kriterium einmal für die ganze Debatte. Die Aufteilung nach Phasen hilft, genauer hinzusehen und das Feedback zu begründen.</p></div>';
+ return h;}
+dbBogenHTML=function(S){return jdBogenHTML(S);};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-jp]");if(!b||!ST.deb)return;var p=b.dataset.jp.split(":"),S=ST.deb,k=p[0]+":"+p[1],n=+p[2];S.jp=S.jp||{};S.jp[k]=(S.jp[k]===n)?0:n;try{sv("debdraft",S);}catch(er){}
+ Array.prototype.forEach.call(b.parentNode.children,function(x){x.className=(+x.dataset.jp.split(":")[2]===S.jp[k])?"on":"";});
+ var Z=jdSum(S),box=b.closest(".jdb");if(box){var s=box.querySelector('[data-jds="'+p[0]+'"]');if(s)s.textContent=Z[p[0]]+" / 15";var t=box.querySelector(".jdtot b");if(t)t.textContent=Z.t+" von 60 Punkten";}});
+document.addEventListener("input",function(e){var x=e.target;if(!x||!x.dataset||!x.dataset.jdt||!ST.deb)return;var S=ST.deb;S.jt=S.jt||{};S.jt[x.dataset.jdt]=x.value;try{sv("debdraft",S);}catch(er){}});
+try{render();}catch(e){}
+/* Freie Aussprache für die neuen Themen: Beiträge der Gegenseite mit je einer typischen Schwachstelle */
+(function(){if(typeof DFREI==="undefined")return;
+function F(s,f,hit,miss,mu){return {s:s,f:f,hit:hit,miss:miss,mu:mu};}
+var Q="Worüber streitet ihr gerade eigentlich?";
+DFREI.smu16={kern:{q:Q,o:["Ob Social Media für alle teuer ist.","Ob der Staat Jugendliche durch eine Altersgrenze schützen soll oder ob sie den Umgang mit Begleitung selbst lernen sollen.","Ob TikTok aus China kommt."],r:1,e:"Der Grundsatzkonflikt: Schutz durch eine feste Grenze gegen Teilhabe und eigenes Lernen. Herkunft der Apps oder Kosten sind Nebenschauplätze."},
+ kon:[F("Ein Verbot ist Zensur.","begriff","Zensur im strengen Sinn ist es nicht, es werden keine Inhalte verboten. Ich meine: Jugendliche werden ausgeschlossen.","Zensur ist Zensur, Punkt.","Was genau meinst du mit Zensur? Werden Inhalte verboten oder nur Konten für ein Alter?"),
+  F("In Australien hat das Verbot überhaupt nichts gebracht.","beleg","„Überhaupt nichts“ ist zu stark. Es gibt Berichte, dass es leicht umgangen wird, eine Bilanz steht noch aus.","Das weiß doch jeder.","Woher weißt du das? Gibt es schon eine Auswertung, oder nur Einzelberichte?"),
+  F("Alle Jugendlichen umgehen so ein Verbot sowieso.","verall","Alle sicher nicht. Aber viele könnten es, und das ist ein Problem.","Doch, alle!","Wirklich alle? Und wenn es nur ein Teil ist, wirkt das Verbot dann bei den anderen?"),
+  F("Jugendliche können mit 15 selbst entscheiden, was gut für sie ist.","voraus","Zugegeben, nicht alle können das gleich gut. Ich würde eher auf Begleitung setzen als auf ein Verbot.","Ich kann das jedenfalls.","Du setzt voraus, dass alle 15-Jährigen das können. Was ist mit denen, die es nachweislich nicht schaffen?")],
+ pro:[F("Social Media macht Kinder krank.","begriff","Krank im medizinischen Sinn nicht alle. Ich meine: Viele schlafen schlechter und fühlen sich mehr unter Druck.","Das sieht man doch!","Was meinst du mit krank: eine Diagnose oder ein schlechtes Gefühl?"),
+  F("Studien beweisen, dass Instagram depressiv macht.","beleg","„Beweisen“ ist zu stark. Es gibt Studien, die einen Zusammenhang zeigen, aber Ursache und Wirkung sind umstritten.","Das stand in einem Artikel.","Welche Studie, und zeigt sie eine Ursache oder nur einen Zusammenhang?"),
+  F("Kinder hängen heute nur noch am Handy.","verall","Nicht alle, stimmt. Aber die Nutzungszeiten sind hoch, das zeigen Umfragen.","Doch, alle!","Alle Kinder? Oder viele, und was folgt dann daraus für ein Gesetz?"),
+  F("Außerdem sind die Handys viel zu teuer für viele Familien.","detail","Stimmt, das ist ein anderes Thema. Uns geht es um die Konten, nicht ums Gerät.","Das gehört auch dazu!","Geht es in unserer Streitfrage um den Preis der Geräte oder um Konten auf Plattformen?")]};
+DFREI.boeller={kern:{q:Q,o:["Ob Raketen hübsch aussehen.","Ob Feuerwerk aus China kommt.","Ob die Gefahr für andere ein Verbot für alle rechtfertigt oder ob man nur die Täter verfolgen soll."],r:2,e:"Der Grundsatzkonflikt: Schutz vieler gegen die Freiheit der Einzelnen, und Verbot für alle gegen gezielte Strafen."},
+ kon:[F("Ein Böllerverbot ist ein Angriff auf unsere Freiheit.","begriff","Freiheit hat Grenzen, wo andere geschädigt werden. Ich meine: die Freiheit, ein Fest so zu feiern, wie man will.","Freiheit ist Freiheit!","Was meinst du mit Freiheit? Gilt sie auch, wenn andere dabei verletzt werden?"),
+  F("Verbote haben noch nie etwas gebracht.","verall","„Noch nie“ war übertrieben. Bei Feuerwerk sehe ich aber, dass verbotene Kugelbomben trotzdem gezündet werden.","Ist halt so.","Noch nie? Fällt dir kein Verbot ein, das gewirkt hat, etwa das Rauchverbot in Kneipen?"),
+  F("Die Feuerwehr hat an Silvester gar nicht mehr Einsätze als sonst.","beleg","Da habe ich keine genaue Zahl. Mir ging es darum, dass die meisten Feiern friedlich sind.","Das hat ein Feuerwehrmann gesagt.","Woher hast du das? Berichten Feuerwehr und Polizei nicht gerade von besonders vielen Einsätzen?"),
+  F("Die Leute halten sich ja an die zwei erlaubten Tage, also ist alles in Ordnung.","voraus","Viele halten sich daran. Aber die Angriffe auf Einsatzkräfte passieren genau an diesen Tagen.","Die meisten sind doch vernünftig.","Du setzt voraus, dass die Zeitregel das Problem löst. Passieren die Angriffe nicht gerade an Silvester?")],
+ pro:[F("Feuerwerk ist reine Umweltverschmutzung.","begriff","„Rein“ war zugespitzt. Ich meine Feinstaub und Müll in einer Nacht.","Das weiß jeder.","Was genau meinst du: Feinstaub, Müll, Lärm? Und wie viel im Vergleich zum ganzen Jahr?"),
+  F("Jedes Jahr werden Tausende schwer verletzt.","beleg","Die genaue Zahl habe ich nicht. Ich weiß, dass Kliniken jedes Jahr viele Hand- und Augenverletzungen behandeln.","Das stand irgendwo.","Woher stammt die Zahl, und meint sie schwere oder alle Verletzungen?"),
+  F("Wer böllert, will andere gefährden.","verall","Das stimmt nicht für alle. Die meisten wollen feiern. Gefährlich wird es durch die, die auf Menschen zielen.","Ist doch so!","Alle, die böllern? Oder eine kleine Gruppe, und was folgt daraus für die Maßnahme?"),
+  F("Und die Hersteller verdienen sich dumm und dämlich.","detail","Stimmt, das ist ein Nebenpunkt. Es geht um Sicherheit, nicht um Gewinne.","Die sind das Problem!","Ist der Gewinn der Hersteller der Kern unserer Frage oder die Sicherheit in der Silvesternacht?")]};
+DFREI.wehrpf={kern:{q:Q,o:["Ob Uniformen schön sind.","Ob der Staat junge Menschen zum Dienst verpflichten darf, solange Freiwillige reichen könnten.","Ob die Bundeswehr gute Panzer hat."],r:1,e:"Der Grundsatzkonflikt: Sicherheit und gerechte Lastenverteilung gegen Freiheit und das Prinzip Freiwilligkeit."},
+ kon:[F("Die Wehrpflicht ist Zwangsarbeit.","begriff","Zwangsarbeit im rechtlichen Sinn ist sie nicht, das Grundgesetz erlaubt sie ausdrücklich. Ich meine: ein starker Eingriff.","Zwang ist Zwang!","Was genau meinst du mit Zwangsarbeit? Erlaubt das Grundgesetz den Wehrdienst nicht ausdrücklich?"),
+  F("Keiner will heute noch zur Bundeswehr.","verall","Keiner stimmt nicht. Die Bundeswehr hat 2026 sogar ihr Personalziel erreicht.","Ich kenne niemanden!","Keiner? Wie passt das zu den aktuellen Einstellungszahlen?"),
+  F("Die Wehrpflicht macht Kriege wahrscheinlicher.","beleg","Dafür habe ich keinen Beleg. Ich befürchte, dass Militär wichtiger wird als Diplomatie.","Das ist logisch.","Woran machst du das fest? Gibt es Länder mit Wehrpflicht, die deshalb mehr Kriege führen?"),
+  F("Wer etwas für das Land tun will, macht das freiwillig.","voraus","Zugegeben, nicht jeder meldet sich, auch wenn er helfen würde. Ich bleibe aber bei Freiwilligkeit.","Wer nicht will, will halt nicht.","Du setzt voraus, dass Freiwilligkeit immer reicht. Was, wenn sich in einem Jahr zu wenige melden?")],
+ pro:[F("Ohne Wehrpflicht ist Deutschland schutzlos.","begriff","Schutzlos war übertrieben. Ich meine: Wir hätten zu wenig Reserve für den Ernstfall.","Das ist so!","Was meinst du mit schutzlos? Wir haben eine Armee und sind in der NATO."),
+  F("Russland greift als Nächstes Deutschland an.","beleg","Das kann niemand sicher sagen. Fachleute warnen aber, dass die Bedrohung gewachsen ist.","Das sagen alle!","Woher weißt du das? Wer sagt das, und wie sicher ist so eine Vorhersage?"),
+  F("Die Jugend von heute ist zu bequem.","verall","Das ist unfair, viele engagieren sich. Mir geht es um Verantwortung für alle.","Das sieht man doch!","Die ganze Jugend? Und selbst wenn: Ist das ein Grund für eine Pflicht?"),
+  F("Und früher hat der Zivildienst die Pflege gerettet.","detail","Stimmt, das ist ein anderer Punkt. Unsere Frage ist die Verteidigung.","Das gehört dazu!","Geht es in unserer Streitfrage um die Pflege oder um die Bundeswehr?")]};
+DFREI.wahl16={kern:{q:Q,o:["Ob Jugendliche ab 16 reif genug sind und mitbestimmen sollen oder ob Wahlrecht und Volljährigkeit zusammengehören.","Ob Wahlplakate schön sind.","Ob Wählen per App möglich sein sollte."],r:0,e:"Der Grundsatzkonflikt: Mitbestimmung der Betroffenen gegen eine klare Grenze bei 18."},
+ kon:[F("16-Jährige sind unreif.","begriff","Unreif ist zu pauschal. Ich meine: Viele haben noch wenig Erfahrung mit Politik.","Ist halt so.","Was meinst du mit unreif? Woran misst man die Reife für eine Wahl?"),
+  F("Jugendliche wählen sowieso nur extreme Parteien.","verall","Das stimmt so nicht, Jugendliche wählen sehr unterschiedlich.","Das hat man doch gesehen!","Alle Jugendlichen? Und selbst wenn manche so wählen: Ist das ein Grund, allen das Wahlrecht zu verweigern?"),
+  F("Die meisten 16-Jährigen wollen gar nicht wählen.","beleg","Eine genaue Umfrage habe ich nicht. Ich kenne aber viele, die unsicher sind.","Frag doch mal rum!","Woher weißt du das? Gibt es Umfragen dazu?"),
+  F("Wer mit 16 noch zu Hause wohnt, wählt wie die Eltern.","voraus","Das gilt nicht für alle. Mein Punkt ist: Der Einfluss ist groß.","Das ist doch klar.","Du setzt voraus, dass Jugendliche keine eigene Meinung haben. Stimmt das?")],
+ pro:[F("Ohne Wahlrecht ab 16 ist Deutschland keine echte Demokratie.","begriff","Das war übertrieben. Ich meine: Ein Teil der Betroffenen hat keine Stimme.","Doch!","Was meinst du mit echter Demokratie? Ist jedes Land mit Wahlalter 18 undemokratisch?"),
+  F("Alle Studien zeigen, dass 16-Jährige genauso gut entscheiden wie Erwachsene.","beleg","„Alle“ ist zu viel. Es gibt Studien, die das nahelegen, aber auch andere.","Das ist erforscht.","Welche Studien, und zeigen wirklich alle dasselbe?"),
+  F("Die Alten entscheiden immer gegen die Jungen.","verall","Immer stimmt nicht. Aber bei manchen Themen haben Jüngere wenig Gewicht.","Ist doch so!","Immer? Fällt dir keine Entscheidung ein, von der Junge profitiert haben?"),
+  F("Und eigentlich sollte man auch online wählen dürfen.","detail","Stimmt, das ist eine andere Debatte. Es geht ums Alter.","Das gehört dazu!","Ist Online-Wählen der Kern unserer Frage oder ein Nebenschauplatz?")]};
+DFREI.erbst={kern:{q:Q,o:["Ob Erben ein Haus renovieren müssen.","Ob große Erbschaften stärker zur Gemeinschaft beitragen sollen oder ob Familienvermögen und Betriebe geschützt werden sollen.","Ob Banken zu viele Gebühren nehmen."],r:1,e:"Der Grundsatzkonflikt: Leistungsgerechtigkeit und Chancengleichheit gegen den Schutz von Familie, Eigentum und Betrieben."},
+ kon:[F("Die Erbschaftsteuer ist Enteignung.","begriff","Enteignung im rechtlichen Sinn ist es nicht. Ich meine: Der Staat nimmt einen großen Teil des Familienvermögens.","Das ist Diebstahl!","Was meinst du mit Enteignung? Ist jede Steuer eine Enteignung?"),
+  F("Dann gehen alle Familienunternehmen pleite.","verall","Alle sicher nicht. Mit Stundung bleibt aber eine Belastung, die manchen schaden kann.","Das ist doch klar!","Alle? Auch wenn die Steuer über 20 Jahre gestundet werden kann?"),
+  F("Alle Reichen ziehen dann sofort in die Schweiz.","beleg","Dafür habe ich keine Zahlen. Ich befürchte aber, dass manche gehen.","Das machen die doch!","Woher weißt du das? Gibt es Zahlen aus Ländern, die Erbschaften höher besteuern?"),
+  F("Wer erbt, hat es sich durch die Familie verdient.","voraus","Zugegeben, durch eigene Arbeit hat der Erbe es nicht verdient. Ich meine: Familien sparen für ihre Kinder.","Familie ist Familie.","Du setzt voraus, dass Erben eine Leistung ist. Was hat der Erbe selbst dafür getan?")],
+ pro:[F("Reiche zahlen gar keine Steuern.","verall","Gar keine stimmt nicht. Aber auf große Firmenerbschaften oft sehr wenig.","Doch, das weiß jeder!","Gar keine? Oder bei bestimmten Erbschaften kaum welche, und welche genau?"),
+  F("Die Erbschaftsteuer würde alle Probleme der Schulen lösen.","beleg","Alle nicht. Aber die Länder hätten mehr Geld für Schulen.","Das ist logisch.","Wie viel Geld käme zusammen, und reicht das wirklich für alle Probleme?"),
+  F("Erben ist ungerecht.","begriff","Erben an sich nicht. Ungerecht finde ich, dass große Erbschaften weniger belastet werden als Arbeit.","Ist es einfach!","Was genau ist ungerecht: das Erben selbst oder die Art, wie es besteuert wird?"),
+  F("Und Manager verdienen sowieso viel zu viel.","detail","Stimmt, das ist ein anderes Thema. Es geht ums Erben.","Das gehört dazu!","Geht es in unserer Frage um Gehälter oder um Erbschaften?")]};
+if(!DFREI.serb)DFREI.serb={kern:{q:Q,o:["Ob Serbien schöne Städte hat.","Ob geopolitische Gründe einen Beitritt rechtfertigen, obwohl Rechtsstaat und Demokratie noch nicht EU-Standard erfüllen.","Ob der Euro in Serbien gilt."],r:1,e:"Der Grundsatzkonflikt: Geopolitik und Stabilität gegen Rechtsstaat und Handlungsfähigkeit der EU."},
+ kon:[F("Serbien ist eine Diktatur.","begriff","Diktatur ist zu stark. Ich meine: Rechtsstaat und Pressefreiheit sind geschwächt, das kritisiert auch die EU-Kommission.","Ist es halt!","Was meinst du mit Diktatur? Gibt es in Serbien keine Wahlen?"),
+  F("Alle neuen Mitglieder machen der EU nur Probleme.","verall","Alle nicht, viele Beitritte waren erfolgreich. Mir geht es um Länder mit Defiziten beim Rechtsstaat.","Das sieht man doch.","Alle? Wie war es bei Polen, Estland oder Kroatien?"),
+  F("Serbien würde sofort jede Sanktion blockieren.","beleg","Sicher wissen kann ich das nicht. Ich schließe es aus der Nähe zu Moskau.","Das ist doch klar!","Woher weißt du das? Woran machst du es fest?"),
+  F("Die EU muss sich nicht um den Balkan kümmern.","voraus","Zugegeben, der Balkan grenzt an die EU und betrifft uns. Ich will trotzdem erst Reformen sehen.","Ist nicht unser Problem.","Du setzt voraus, dass uns Instabilität auf dem Balkan nicht betrifft. Stimmt das?")],
+ pro:[F("Ohne Beitritt wird Serbien eine russische Kolonie.","begriff","Kolonie ist übertrieben. Ich meine: Der Einfluss Russlands würde wachsen.","Ist so!","Was meinst du mit Kolonie? Ist Serbien nicht ein unabhängiger Staat?"),
+  F("Alle Serben wollen in die EU.","verall","Alle nicht. Die Zustimmung schwankt, und viele sind skeptisch.","Das ist bekannt.","Alle? Was sagen Umfragen in Serbien dazu?"),
+  F("Mit dem Beitritt verschwindet die Korruption von allein.","beleg","Von allein nicht. Ich meine: Der Beitrittsprozess erzeugt Druck.","Das war überall so.","Woran machst du das fest? War es in allen neuen Mitgliedstaaten so?"),
+  F("Und Serbien hat eine tolle Fußballmannschaft.","detail","Stimmt, das gehört nicht dazu.","Das gehört dazu!","Ist Fußball der Kern unserer Frage?")]};
+})();
+
+/* Debattenraum im Entwurfs-Layout (9.12.2026 abends): ein Bildschirm, eine Aufgabe.
+   Oben ✕ + Fortschritt, Kicker (Rolle · Schritt), große Frage, Simone de Beauvoir mit einem Satz, Kacheln, ein Knopf unten. */
+(function(){
+function mShort(Q){var M=(typeof DBM!=="undefined")?DBM[Q.id]:null;if(!M)return "";var t=M.mass.replace(/^Wir schlagen vor:\s*/,"");var i=t.indexOf(". ");return i>40?t.slice(0,i+1):t;}
+function role(S){try{return S.rolle&&typeof dbRole==="function"?dbRole(S):null;}catch(e){return null;}}
+var FH={thema:"Worüber genau wird gestritten?",ffach:"Wie genau soll die Maßnahme aussehen?",mass:"Stimmt eure Maßnahme?",wissen:"Was weißt du schon über das Thema?",start:"Welche Seite, welche Position?",
+ konter:"Was antwortest du auf den Einwand?",rede:"Deine Eröffnungsrede",check:"Wie war deine Rede?",fair:"Fair bleiben",frei:"Freie Aussprache",schluss:"Schlussrunde",urteil:"Dein Urteil"};
+function say(S,Q){var st=S.st,R=role(S),pro=!R||R.side!=="kon",m=esc(mShort(Q));
+ switch(st){
+  case "thema":return "Bevor ihr streitet, klärt ihr die Begriffe. Lies sie in Ruhe.";
+  case "ffach":return "Zerlegt die Streitfrage in W-Fragen. Aus euren Antworten wird die Maßnahme.";
+  case "mass":return "Vergleicht euren Vorschlag mit meinem. Pro verteidigt genau diese Maßnahme, Contra greift genau sie an.";
+  case "wissen":return "Gute Argumente brauchen Fakten. Teste kurz, was du weißt.";
+  case "start":return "Wähle deine Seite und deine Position: Pro 1, Pro 2, Contra 1 oder Contra 2.";
+  case "pick":return m?(pro?"Pro will: <b>"+m+"</b> Wähle Gründe, die genau das stützen.":"Pro will: <b>"+m+"</b> Wähle Gründe, die genau das angreifen."):"Wähle die Gründe, die dich am meisten überzeugen.";
+  case "konter":return "Die Gegenseite hält dagegen. Gut ist die Antwort, die genau auf den Einwand eingeht.";
+  case "rede":return R&&R.nr===1&&pro?"Zwei Minuten: Hinführung, Streitfrage, <b>eure Maßnahme</b>, Gründe, Zielsatz.":"Zwei Minuten: Knüpfe an, antworte der Gegenseite, bring einen neuen Grund.";
+  case "check":return "Schau, was dir gelungen ist, und nimm dir eine Sache für das nächste Mal vor.";
+  case "urteil":return "Zum Schluss zählt dein Urteil: Was spricht nach der Debatte für deine Antwort?";}
+ return "";}
+function dbFokus(){var on=false,S=ST.deb;
+ try{on=(ST.tab==="deb"||(ST.tab==="raum"&&ST.raum==="deb"))&&S&&DBSEQ.indexOf(S.st)>=0;}catch(e){}
+ document.body.classList.toggle("dbfocus",!!on);if(!on)return;
+ var v=document.querySelector("main > .view");if(!v)return;var Q=DEB[S.q];if(!Q)return;
+ /* oben: ✕ statt Seitenleiste */
+ var row=v.querySelector(".dbprow");if(row&&!row.querySelector(".dbpx"))row.insertAdjacentHTML("afterbegin",'<button class="dbpx" data-dbfx="1" aria-label="Debatte verlassen">✕</button>');
+ /* Überschrift + Figur */
+ var pr=v.querySelector(":scope > .dbprog");
+ if(pr&&!v.querySelector(".dbfh")){
+  var head=FH[S.st]||"",R=role(S),pro=!R||R.side!=="kon";
+  if(S.st==="pick")head=pro?"Welche Gründe stützen eure Maßnahme am besten?":"Welche Gründe sprechen am stärksten gegen die Maßnahme?";
+  var t=say(S,Q),hasTr=!!v.querySelector(".trsay");
+  var fig=(t&&!hasTr&&typeof trSVG==="function")?'<div class="dbfig"><div class="dbfav">'+trSVG("bea","neutral")+'</div><div class="dbfbub">'+t+'</div></div>':"";
+  var tp="";if((S.st==="wissen"||S.st==="start")&&v.querySelector(":scope > .chips [data-db^='q:']")){var L=[];DEB.forEach(function(d,i){if(typeof DBHIDE!=="undefined"&&DBHIDE.indexOf(d.id)>=0)return;L.push('<button class="'+(i===S.q?'on':'')+'" data-db="q:'+i+'">'+(d.ic||'')+' '+esc(d.kurz||d.frage)+'</button>');});
+   tp='<div class="dbftopic">Thema: <b>'+(Q.ic||'')+' '+esc(Q.kurz||Q.frage)+'</b><button class="lnk2" data-dbft="1">ändern ▾</button></div><div class="dbftlist" hidden>'+L.join("")+'</div>';}
+  pr.insertAdjacentHTML("afterend",'<h2 class="dbfh">'+esc(head)+'</h2>'+tp+(S.st==="thema"||S.st==="ffach"||S.st==="mass"||tp?'':'<p class="dbfq">„'+esc(Q.frage)+'“</p>')+fig);}
+ /* Gründe wählen: Kacheln, Erklärungen eingeklappt */
+ if(S.st==="pick"){var pn=v.querySelector(":scope > .panel");if(pn){var ps=pn.querySelectorAll(":scope > p");if(ps[0]&&ps[0].classList.contains("lead"))ps[0].style.display="none";if(ps[1])ps[1].classList.add("dbfhint");
+   if(!pn.querySelector(".dbfmore")){var tiles=pn.querySelectorAll("[data-db^='pick:']");if(tiles.length){var lt=tiles[tiles.length-1];lt.insertAdjacentHTML("afterend",'<button class="dbfmore" data-dbfm="1">'+(S.fmore?'Erklärungen ausblenden ▴':'Mehr zu jedem Grund ▾')+'</button>');}}
+   pn.classList.toggle("dbfopen",!!S.fmore);}}
+ if(S.st==="thema"){var tm=v.querySelector(":scope > .panel > p.small.muted:first-child");if(tm)tm.style.display="none";}
+ if(S.st==="wissen"){var wm=v.querySelector(":scope > .panel > p.muted:first-child");if(wm)wm.style.display="none";}
+ if(S.st==="rede"||S.st==="check")dbImpulse(v,S,Q);
+ if(S.st==="rede"&&!v.querySelector(".dbzit")){var te=v.querySelector('textarea[data-dbf="e"]');if(te){var af=te.nextElementSibling&&/mic|sprech/i.test(te.nextElementSibling.className+" "+(te.nextElementSibling.textContent||""))?te.nextElementSibling:te;af.insertAdjacentHTML("afterend",dbZitHTML(Q)+'<p class="dbzit">Mehr Zitate, auch zum Deuten und Prüfen: <button data-go="zitate">Zum Zitatraum ›</button> <small>Dein Entwurf bleibt gespeichert.</small></p>');}}
+ if(S.st==="rede"){var rp=v.querySelector(":scope > .panel > p.lead:first-child");if(rp)rp.style.display="none";}
+ /* ein Knopf unten */
+ var cta=null;Array.prototype.forEach.call(v.querySelectorAll("button.btn, button.btn.big"),function(b){if(cta||b.closest(".dbpmenu")||!b.getClientRects().length)return;var tx=(b.textContent||"").trim();if(/^Weiter|^Fertig|^Zur |^Los/.test(tx)||b.classList.contains("big"))cta=b;});
+ Array.prototype.forEach.call(v.querySelectorAll(".dbcta"),function(b){if(b!==cta)b.classList.remove("dbcta");});
+ if(cta){cta.classList.add("dbcta");v.classList.add("dbhascta");}else v.classList.remove("dbhascta");
+ try{if(!S._fs||S._fs!==S.st){S._fs=S.st;window.scrollTo(0,0);}}catch(e){}}
+/* Zitate zum Thema für den Redeeinstieg: wörtlich mit Quelle, sonst „sinngemäß“ */
+var DBZIT={
+ boeller:[["„Diese Zahlen zeigen deutlich: Deutschland ist bereit für ein Böllerverbot!“","Gewerkschaft der Polizei Berlin, zu einer Umfrage, dpa, 1.12.2026","pro","Die Gewerkschaft der Polizei Berlin"],["„Ein generelles Böllerverbot ist aktuell nicht zu erwarten, die politische Debatte darüber wird allerdings weitergeführt werden.“","Bundesinnenminister Alexander Dobrindt (CSU), Rheinische Post, 2.12.2026","kon","Innenminister Dobrindt"]],
+ erbst:[["„Eine Million Euro kann man im gesamten Leben erben, um nicht einen Cent Steuern zu zahlen.“","Frauke Heiligenstadt (SPD) zum Konzept „FairErben“, 2026","pro","Die SPD-Politikerin Frauke Heiligenstadt"],["„Die Sonderregeln für Betriebsvermögen bei der Erbschaftsteuer sind Jahr für Jahr die größte Steuersubvention im Subventionsbericht der Bundesregierung.“","Stefan Körzell, stellv. DGB-Vorsitzender, laut beck-aktuell, Okt. 2026","pro","DGB-Vize Stefan Körzell"],["Firmenvermögen dürfe nicht pauschal wie frei verfügbares Privatvermögen behandelt werden. (sinngemäß)","DIHK, Oktober 2026","kon","Die Industrie- und Handelskammer"]],
+ handy:[["„Wir wollen eine klare Vorgabe des Landes haben für ein Handyverbot an Grundschulen.“","Steffen Krach, Spitzenkandidat der Berliner SPD, 2026","pro","Der Berliner SPD-Spitzenkandidat Steffen Krach"],["„Es gilt das Prinzip der Eigenverantwortung.“","Susanne Gonswa, Sprecherin der Berliner Bildungsverwaltung, laut Berliner Zeitung","kon","Die Berliner Bildungsverwaltung"]],
+ smu16:[["Familienministerin Prien hat nach eigenen Worten eine „gewisse Präferenz für eine Altersregulierung“.","Karin Prien (CDU), laut news4teachers, April 2026","pro",""],["Der Deutsche Ethikrat hat ein Social-Media-Verbot abgelehnt und enge Grenzen für Alterskontrollen gezogen. (sinngemäß)","laut netzpolitik.org, 2026","kon",""]],
+ wahl16:[["16- und 17-Jährige dürften vom Wahlrecht nicht länger ausgeschlossen werden. (sinngemäß)","Helge Limburg (Grüne) im Bundestag, 26.6.2026","pro","Der Grünen-Abgeordnete Helge Limburg"],["Um das Wahlalter zu senken, müsste Artikel 38 des Grundgesetzes mit Zwei-Drittel-Mehrheit geändert werden. (Fakt als Einstieg)","bpb","kon",""]],
+ wehrpf:[["Findet die Bundeswehr nicht genug Freiwillige, soll der Bundestag über einen verpflichtenden Wehrdienst entscheiden können. (Fakt als Einstieg)","bpb, Dezember 2025","pro",""],["Die Truppe könne einen ganzen Jahrgang Freiwilliger derzeit noch gar nicht unterbringen. (sinngemäß)","Verteidigungsminister Boris Pistorius (SPD), laut ZDFheute, 2026","kon","Verteidigungsminister Pistorius"]]};
+function dbZitHTML(Q){var L=DBZIT[Q.id];if(!L)return "";return '<details class="dbzl"><summary>💬 Zitate zum Thema für deinen Einstieg</summary>'+L.map(function(z,i){return '<div class="dbzq"><p>'+esc(z[0])+'</p><small>'+esc(z[1])+'</small><button data-dbzq="'+i+'">In den Einstieg übernehmen</button></div>';}).join("")+'<p class="small muted">Tipp: Ein Zitat der Gegenseite als Einstieg wirkt oft stark: „X sagt … Ich sage: …“</p></details>';}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-dbzq]");if(!b||!ST.deb)return;var Q=DEB[ST.deb.q],z=(DBZIT[Q.id]||[])[+b.dataset.dbzq];if(!z)return;var ta=document.querySelector('textarea[data-dbf="e"]');if(!ta)return;
+ var who=z[3]||"",t0=z[0].replace(/\s*\((sinngemäß|Fakt als Einstieg)\)$/,"");var txt=/^„/.test(z[0])?(who?who+" sagt: ":"")+t0:(who&&/sinngemäß/.test(z[0])?who+" meint, "+t0.charAt(0).toLowerCase()+t0.slice(1):t0);ta.value=(ta.value.trim()?ta.value.trim()+" ":"")+txt+" ";ta.dispatchEvent(new Event("input",{bubbles:true}));ta.focus();b.textContent="✓ Übernommen";});
+/* Eröffnungsrede: nur Impulse statt fertiger Argumentketten. Begründung und Beispiel gibt es auf Wunsch als Denkanstoß. */
+function dbImpulse(v,S,Q){var R=role(S),A=(R&&R.side==="kon")?Q.kon:(S.side==="kon"?Q.kon:Q.pro);if(!A)return;S.f=S.f||{};S.imp=S.imp||{};
+ ["a0","a1","a2"].forEach(function(k,x){var ta=v.querySelector('textarea[data-dbf="'+k+'"]');var a=A[(S.sel||[])[x]];if(!ta||!a)return;
+  var full=a.t+" "+a.g+" "+a.b;if(S.f[k]===undefined||S.f[k]===full){if(ta.value===full||ta.value===""){ta.value=a.t+" ";}}
+  ta.setAttribute("placeholder","Behauptung, dann: Warum? Und ein Beispiel.");
+  if(ta.parentNode.querySelector('[data-dbimpbox="'+k+'"]'))return;
+  var box='<div class="dbimp" data-dbimpbox="'+k+'"><p class="dbimpq">Warum? Nenne ein Beispiel aus deinem Alltag. Sag es mit eigenen Worten.</p>'
+   +(S.imp[k]?'<p class="dbimph"><b>Denkanstoß:</b> '+esc(a.g)+'<br><b>Beispiel:</b> '+esc(a.b)+'</p>':'<button class="dbimpb" data-dbimp="'+k+'">💡 Ich brauche einen Denkanstoß</button>')+'</div>';
+  var after=ta.nextElementSibling&&/mic|sprech/i.test(ta.nextElementSibling.className+" "+(ta.nextElementSibling.textContent||""))?ta.nextElementSibling:ta;
+  after.insertAdjacentHTML("afterend",box);});}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{dbFokus();}catch(e){}return r;};})(render);
+document.addEventListener("click",function(e){var ib=e.target.closest&&e.target.closest("[data-dbimp]");if(ib&&ST.deb){ST.deb.imp=ST.deb.imp||{};ST.deb.imp[ib.dataset.dbimp]=1;var bx=ib.closest(".dbimp");if(bx)bx.remove();try{dbFokus();}catch(er){}return;}
+ var t=e.target.closest&&e.target.closest("[data-dbft]");if(t){var l=document.querySelector(".dbftlist");if(l)l.hidden=!l.hidden;return;}
+ var b=e.target.closest&&e.target.closest("[data-dbfm]");if(b&&ST.deb){ST.deb.fmore=!ST.deb.fmore;var pn=b.closest(".panel");if(pn)pn.classList.toggle("dbfopen",ST.deb.fmore);b.textContent=ST.deb.fmore?"Erklärungen ausblenden ▴":"Mehr zu jedem Grund ▾";return;}
+ var x=e.target.closest&&e.target.closest("[data-dbfx]");if(x){document.body.classList.remove("dbfocus");var g=document.createElement("button");g.setAttribute("data-fwelt","streit");g.style.display="none";document.body.appendChild(g);g.click();g.remove();if(ST.tab==="deb"){try{ST.tab="start";render();}catch(er){}}window.scrollTo(0,0);}},true);
+try{render();}catch(e){}
+})();
 
 
 </script></body></html>
