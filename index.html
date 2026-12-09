@@ -6713,6 +6713,9 @@ main>.view>.zdwcard .zdwdo{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px
 .dbovw ol{padding-left:20px;margin:6px 0}
 .dbovw li{margin:6px 0}
 .dbovw li span{color:#5A4636;font-size:.92em}
+.rdlist summary{cursor:pointer}.rditem{border-top:1px solid rgba(0,0,0,.08);padding-top:8px;margin-top:8px}
+.rdtxt{white-space:pre-wrap;font-family:inherit;font-size:.9rem;background:#fff8ee;border-radius:10px;padding:10px;margin:6px 0;max-height:240px;overflow:auto}
+.rdsave .sxrow,.rditem .sxrow{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 <script>
 /* =====================================================================
@@ -10752,6 +10755,34 @@ if(typeof SAN!=="undefined"){SAN.push(["Freies Mandat","Abgeordnete sind nur ihr
 if(typeof AKTQ!=="undefined"&&AKTQ.sa){AKTQ.sa.push(
  {q:"Wo steht, dass Bundestagsabgeordnete nur ihrem Gewissen unterworfen sind?",o:["Art. 38 Grundgesetz","Art. 71 Grundgesetz","Art. 1 Grundgesetz"],r:0,e:"Art. 38 Abs. 1 GG. Für den Landtag von Sachsen-Anhalt regelt es Art. 41 der Landesverfassung."},
  {q:"Was passiert, wenn eine Partei einen Abweichler ausschließt?",o:["Er behält seinen Sitz im Parlament","Er verliert sofort sein Mandat","Seine Stimme wird nachträglich gestrichen"],r:0,e:"Das Mandat gehört der Person, nicht der Partei. Sie kann fraktionslos weitermachen."});}
+try{render();}catch(e){}
+
+/* Eröffnungsreden sichern: Entwurf bleibt erhalten + „Meine Reden“ zum Ablegen, Kopieren, Herunterladen */
+var RDL=ld("reden",[]);
+(function(){var d=ld("debdraft",null);if(d&&!ST.deb&&typeof DEB!=="undefined"&&DEB[d.q])ST.deb=d;})();
+var rdT=null;function rdKeep(){if(!ST.deb)return;try{if(ST.deb.st==="rede"||ST.deb.st==="check")dbSave(ST.deb);if(ST.deb.sc&&typeof dbSchlussSave==="function")dbSchlussSave(ST.deb);}catch(e){}sv("debdraft",ST.deb);}
+document.addEventListener("input",function(e){var id=(e.target&&e.target.id)||"";if(!/^dbs?_/.test(id)||!ST.deb)return;clearTimeout(rdT);rdT=setTimeout(rdKeep,300);});
+function rdText(S){var Q=DEB[S.q],R=dbRole(S)||{n:""},F={};["e","a0","a1","a2","s"].forEach(function(f){var el=document.getElementById("db_"+f);F[f]=el?el.value:(S.f[f]||"");});
+  var lab={e:"Einstieg",a0:"1. Argument",a1:"2. Argument",a2:"3. Argument",s:"Schluss"};
+  return "Eröffnungsrede ("+R.n+")\nStreitfrage: "+Q.frage+"\n\n"+["e","a0","a1","a2","s"].filter(function(f){return (F[f]||"").trim();}).map(function(f){return lab[f]+":\n"+F[f].trim();}).join("\n\n");}
+function rdDl(txt,name){try{var b=new Blob([txt],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}catch(e){toast("Herunterladen geht hier leider nicht. Nutze „Kopieren“.");}}
+function rdCopy(txt){try{navigator.clipboard.writeText(txt).then(function(){toast("📋 Rede kopiert");},function(){toast("Kopieren ging nicht, markiere den Text von Hand.");});}catch(e){toast("Kopieren ging nicht, markiere den Text von Hand.");}}
+function rdListHTML(){if(!RDL.length)return "";
+  return '<details class="panel rdlist"'+(ST.rdopen?' open':'')+'><summary><b>📁 Meine Reden ('+RDL.length+')</b> <span class="small muted">nur auf diesem Gerät gespeichert</span></summary>'
+   +RDL.map(function(r,i){return '<div class="rditem"><p><b>'+esc(r.q)+'</b><br><span class="small muted">'+esc(r.r)+' · '+esc(r.d)+'</span></p><pre class="rdtxt">'+esc(r.t)+'</pre><div class="sxrow"><button class="btn alt sm" data-rd="copy:'+i+'">📋 Kopieren</button><button class="btn alt sm" data-rd="dl:'+i+'">⬇️ Als Datei</button><button class="btn alt sm" data-rd="del:'+i+'">🗑️ Löschen</button></div></div>';}).join("")+'</details>';}
+if(typeof viewDeb==="function")viewDeb=(function(old){return function(){var h=old.apply(this,arguments),S=ST.deb;
+  if(S&&(S.st==="rede"||S.st==="check")&&S.rolle){
+    h+='<div class="panel rdsave"><p><b>💾 Deine Rede sichern</b></p><p class="small muted">Dein Entwurf wird automatisch gespeichert, solange du auf diesem Gerät bleibst. Leg die fertige Rede zusätzlich in „Meine Reden“ ab oder lade sie als Datei herunter, dann geht nichts verloren.</p><div class="sxrow"><button class="btn" data-rd="save">💾 In „Meine Reden“ ablegen</button><button class="btn alt" data-rd="copynow">📋 Kopieren</button><button class="btn alt" data-rd="dlnow">⬇️ Als Datei</button></div></div>';}
+  h+=rdListHTML();
+  try{if(S)sv("debdraft",S);}catch(e){}
+  return h;};})(viewDeb);
+document.addEventListener("click",function(e){var b=e.target.closest("[data-rd]");if(!b)return;var p=b.dataset.rd.split(":"),a=p[0],i=+p[1],S=ST.deb;
+  if(a==="save"&&S){var t=rdText(S),d=new Date();RDL.unshift({q:DEB[S.q].frage,r:(dbRole(S)||{n:""}).n,d:d.toLocaleDateString("de-DE")+" "+d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}),t:t});RDL=RDL.slice(0,30);sv("reden",RDL);rdKeep();ST.rdopen=1;toast("💾 Rede abgelegt. Du findest sie unter „📁 Meine Reden“.");render();return;}
+  if(a==="copynow"&&S){rdCopy(rdText(S));return;}
+  if(a==="dlnow"&&S){rdDl(rdText(S),"Eroeffnungsrede.txt");return;}
+  if(a==="copy"&&RDL[i]){rdCopy(RDL[i].t);return;}
+  if(a==="dl"&&RDL[i]){rdDl(RDL[i].t,"Eroeffnungsrede_"+(i+1)+".txt");return;}
+  if(a==="del"&&RDL[i]){RDL.splice(i,1);sv("reden",RDL);ST.rdopen=1;render();return;}});
 try{render();}catch(e){}
 
 
