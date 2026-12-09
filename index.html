@@ -6716,6 +6716,50 @@ main>.view>.zdwcard .zdwdo{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px
 .rdlist summary{cursor:pointer}.rditem{border-top:1px solid rgba(0,0,0,.08);padding-top:8px;margin-top:8px}
 .rdtxt{white-space:pre-wrap;font-family:inherit;font-size:.9rem;background:#fff8ee;border-radius:10px;padding:10px;margin:6px 0;max-height:240px;overflow:auto}
 .rdsave .sxrow,.rditem .sxrow{display:flex;flex-wrap:wrap;gap:8px}
+.dbmass{border:2px solid #E07B2E;background:#FFF4E6}.dbmk{font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#B5561A;margin:0 0 4px}
+.dbmq{font-style:italic;margin:0 0 6px}.dbmw{margin:6px 0;padding-left:18px}.dbmw li{margin:3px 0}
+.dbmsides{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.dbmsides>div{background:#fff;border-radius:10px;padding:8px}
+.dbger{background:#fff;border-radius:10px;padding:8px}.dbgcheck{background:#FFF4E6;border-radius:12px;padding:10px;margin:8px 0}.dbgcheck p{margin:4px 0}
+label[for=db_m]{display:block;margin-top:12px}
+.splotse{background:#fff;border-radius:18px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin:10px 0}
+.spsay{display:flex;gap:10px;align-items:flex-start}.spfx{width:52px;flex:none}.spfx svg{width:100%;height:auto}.spsay p{margin:4px 0 8px;font-size:.96rem}
+.spchips{display:flex;flex-wrap:wrap;gap:6px}.spchips button{border:2px solid #EADFD2;background:#FFF8EE;border-radius:999px;padding:7px 11px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;color:inherit}
+.spask{display:flex;gap:10px;align-items:flex-start;margin-top:10px;background:#F5F0FA;border-radius:14px;padding:10px}.spph{width:56px;flex:none}.spph svg{width:100%;height:auto}.spask p{margin:0 0 4px;font-size:.92rem}.spask small{color:#8a7a6a;font-size:.72rem}
+.sptrail{display:flex;flex-direction:column;align-items:center;gap:14px;margin:14px 0 18px}
+.spban{align-self:stretch;color:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 4px 0 rgba(0,0,0,.15)}.spban small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.85}.spban b{font-size:1.02rem}
+.sprow{position:relative;display:flex;flex-direction:column;align-items:center;width:150px}
+.sprow button{width:62px;height:62px;border-radius:50%;border:0;font-size:1.4rem;font-weight:900;cursor:pointer;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.sprow .spk.done{background:var(--wc)}.sprow .spk.cur{background:#fff;border:5px solid var(--wc);animation:sppulse 2s infinite}.sprow .open{background:#E6DED3;box-shadow:0 5px 0 #CFC4B6}
+.sprow .spb{border-radius:16px;background:#F6D27A;color:#2B1D12}.sprow .spb.open{background:#EFE6D8;opacity:.75}
+.splab{font-size:.78rem;font-weight:700;text-align:center;margin-top:6px;line-height:1.2;max-width:150px}
+.spme{position:absolute;width:56px;left:-46px;top:-6px}.spme svg{width:100%;height:auto;animation:spbob 3s ease-in-out infinite}
+@keyframes sppulse{0%,100%{box-shadow:0 5px 0 rgba(0,0,0,.2),0 0 0 0 rgba(224,123,46,.45)}50%{box-shadow:0 5px 0 rgba(0,0,0,.2),0 0 0 12px rgba(224,123,46,0)}}
+@keyframes spbob{50%{transform:translateY(-2px) rotate(-2deg)}}
+.kprow{margin:8px 0}.kphd{display:flex;justify-content:space-between;gap:8px;font-size:.92rem}.kpup{color:#2E7D32;font-weight:800;font-size:.8rem}.kpbar{height:10px;border-radius:6px;background:#EEE6DA;overflow:hidden;margin-top:4px}.kpbar i{display:block;height:100%;background:#E07B2E;border-radius:6px}
+.spsave .sxrow{display:flex;flex-wrap:wrap;gap:8px}.spimp{cursor:pointer}
+.spstart{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-left:8px solid var(--wc);background:#fff;border-radius:18px;padding:10px 12px;margin:10px 0;box-shadow:0 3px 10px rgba(0,0,0,.08);cursor:pointer;font:inherit;color:inherit}
+.spsfx{width:52px;flex:none}.spsfx svg{width:100%;height:auto}.spst{flex:1;display:flex;flex-direction:column}.spst small{font-size:.72rem;font-weight:800;color:#8a7a6a;text-transform:uppercase;letter-spacing:.04em}.spst b{font-size:1.05rem}.spst span{font-size:.85rem;color:var(--wc);font-weight:700}.spsgo{font-size:1.6rem;color:var(--wc)}
+.fxfab{position:fixed;right:12px;bottom:84px;width:58px;height:58px;border-radius:50%;border:3px solid #E07B2E;background:#FFF4E6;padding:4px;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:pointer}.fxfab svg{width:100%;height:100%}
+#fxsheet{position:fixed;left:8px;right:8px;bottom:84px;max-width:520px;margin:0 auto;background:#FFF8EE;border-radius:20px;padding:12px;z-index:61;box-shadow:0 10px 40px rgba(0,0,0,.3);max-height:70vh;overflow:auto}
+#fxsheet .splotse{margin:0 0 10px}.fxx{float:right;border:0;background:none;font-size:1.2rem;cursor:pointer}
+@media print{.fxfab,#fxsheet{display:none!important}}
+@media (prefers-reduced-motion:reduce){.sprow .spk.cur,.spme svg{animation:none}}
+.stage .lectern .foxw{cursor:pointer}
+html body .rfgef b::before{content:"🐾 "}
+main>.view>.rfsc,main>.view>.uknext{display:none!important}
+.fxtip{position:absolute;left:-14px;top:6px;z-index:5;background:#fff;border:2px solid #E07B2E;border-radius:14px;padding:5px 10px;font-weight:800;font-size:.85rem;color:#B5561A;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.12);animation:fxtip 2.4s ease-in-out infinite}
+.fxtip::after{content:"";position:absolute;right:-9px;top:12px;border:6px solid transparent;border-left-color:#E07B2E}
+@keyframes fxtip{50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.fxtip{animation:none}}
+.ana{background:#fff;border:2px solid #8A5A00;border-radius:16px;padding:12px;margin:10px 0}
+.anahd{display:flex;gap:10px;align-items:center;margin-bottom:8px}.anaph{width:52px;flex:none}.anaph svg{width:100%;height:auto}.anahd small{display:block;color:#8a7a6a;font-size:.75rem}
+.anarow{border-radius:12px;padding:8px 10px;margin:6px 0}.anarow span{display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.anarow p{margin:2px 0 0;font-size:.93rem}
+.anarow.good{background:#E6F5E3}.anarow.good span{color:#2E7D32}.anarow.key{background:#FDEBDD}.anarow.key span{color:#B5561A}.anarow.next{background:#F3ECFB}.anarow.next span{color:#6B3FA0}
+body.onstart .rfleit,body.onstart .stage .foxsay,body.onstart .stage .oppsay{display:none!important}
+body.onstart header #rlbtn{display:none!important}
+.dbprog{margin:6px 0 10px}.dbprow{display:flex;align-items:center;gap:10px}.dbpback{width:32px;height:32px;border-radius:50%;border:2px solid #E3D9CC;background:#fff;font-size:1.3rem;line-height:1;cursor:pointer;color:#A3172A;flex:none}
+span.dbpback{border:0;background:none}.dbpbar{flex:1;height:14px;border-radius:9px;background:#EDE3D7;overflow:hidden}.dbpbar i{display:block;height:100%;background:#A3172A;border-radius:9px;transition:width .4s}
+.dbprow b{color:#A3172A;font-size:.95rem}.dbplab{margin:6px 0 0 42px;font-size:.78rem;font-weight:800;color:#A3172A;text-transform:uppercase;letter-spacing:.05em}
 </style>
 <script>
 /* =====================================================================
@@ -10783,6 +10827,260 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-rd]"
   if(a==="copy"&&RDL[i]){rdCopy(RDL[i].t);return;}
   if(a==="dl"&&RDL[i]){rdDl(RDL[i].t,"Eroeffnungsrede_"+(i+1)+".txt");return;}
   if(a==="del"&&RDL[i]){RDL.splice(i,1);sv("reden",RDL);ST.rdopen=1;render();return;}});
+try{render();}catch(e){}
+
+/* Debattenraum neu: KI-Frage ausgeblendet, Maßnahmenkarte, Redegerüst nach Jugend debattiert je Rolle */
+var DBHIDE=["kibez"];
+function dbHidden(i){return DEB[i]&&DBHIDE.indexOf(DEB[i].id)>=0;}
+var DBM={
+ handy:{
+  mass:"Wir schlagen vor: An allen Schulen ist die private Handynutzung während der gesamten Schulzeit verboten, auch in den Pausen.",
+  w:[["Wer?","Alle Schülerinnen und Schüler, geregelt im Schulgesetz und in der Hausordnung jeder Schule."],["Wie?","Das Handy bleibt ausgeschaltet in der Tasche oder im Handyschrank. Ausnahmen: Die Lehrkraft erlaubt es für den Unterricht, Notfälle, gesundheitliche Gründe (z. B. eine Diabetes-App)."],["Ab wann?","Ab dem nächsten Schuljahr."],["Und bei Verstoß?","Das Handy wird bis Schulschluss eingesammelt, beim dritten Mal gibt es ein Gespräch mit den Eltern."]],
+  kon:["Zu pauschal: Das Verbot gilt auch in den Pausen, in denen niemand gestört wird.","Kaum zu kontrollieren: Wer sammelt jeden Tag Hunderte Handys ein?","Verantwortung lernt man nicht durch Verbote, sondern durch Üben."],
+  alt:"Statt eines Verbots: Jede Schule vereinbart mit den Schülern eigene Handyregeln, zum Beispiel handyfreie Zonen und Medienunterricht."},
+ strafm:{
+  mass:"Wir schlagen vor: Der Bundestag ändert § 19 Strafgesetzbuch. Strafmündig ist künftig, wer bei der Tat mindestens 12 statt 14 Jahre alt ist.",
+  w:[["Wer?","Der Bundestag beschließt die Gesetzesänderung, die Jugendgerichte wenden sie an."],["Wie?","Für 12- und 13-Jährige gilt das Jugendstrafrecht: Sie sind nur verantwortlich, wenn sie reif genug sind (§ 3 Jugendgerichtsgesetz). Im Vordergrund stehen Erziehungsmaßnahmen wie Auflagen, Sozialstunden oder Täter-Opfer-Ausgleich, Jugendstrafe nur bei schwersten Taten."],["Ab wann?","Zum Beispiel ab dem 1. Januar 2028."],["Was ändert sich?","Bei schweren Taten gibt es ein Gerichtsverfahren statt nur Jugendamt und Familiengericht."]],
+  kon:["Kinder mit 12 sind noch nicht reif genug, Strafe hilft ihnen nicht.","Ein Gerichtsverfahren kann Kinder eher in die Kriminalität drücken.","Schon heute können Jugendamt und Familiengericht eingreifen."],
+  alt:"Statt einer Absenkung: Jugendhilfe und Prävention stärken, schneller eingreifen über Jugendamt und Familiengericht."}};
+function dbMassCard(Q,full){var M=DBM[Q.id];if(!M)return "";
+  return '<div class="panel dbmass"><p class="dbmk">📋 Die Maßnahme, um die es geht</p><p class="dbmq">„'+esc(Q.frage)+'“</p><p><b>'+esc(M.mass)+'</b></p>'
+   +(full?'<ul class="dbmw">'+M.w.map(function(x){return '<li><b>'+esc(x[0])+'</b> '+esc(x[1])+'</li>';}).join("")+'</ul>':'')
+   +'<div class="dbmsides"><div><b>✅ Pro</b><br><span class="small">verteidigt <i>genau diese</i> Maßnahme.</span></div><div><b>❌ Contra</b><br><span class="small">greift <i>genau diese</i> Maßnahme an'+(full?', z. B.: '+esc(M.kon[0]):'')+'</span></div></div>'
+   +(full?'<p class="small muted">Contra darf eine Alternative nennen, sie muss aber anders sein als die Maßnahme: '+esc(M.alt)+'</p>':'')+'</div>';}
+function dbMassText(Q){var M=DBM[Q.id];if(!M)return "";return M.mass+" "+M.w.map(function(x){return x[1];}).join(" ");}
+/* Redegerüst je Rolle (nach den Redemittelkarten von Jugend debattiert: Hinführung, Frage, „Das heißt“, Gründe, Zielsatz) */
+function dbGer(S,Q){var R=dbRole(S)||{nr:1,side:"pro"},M=DBM[Q.id]||{kon:[],alt:""},pro=R.side==="pro",f=Q.frage.replace(/^Soll(en)?\s+/,"").replace(/\?$/,"");
+  if(R.nr===1&&pro)return {e:["1. Hinführung und Streitfrage","Jeder von euch weiß: … Zum Beispiel: … Deshalb frage ich: "+Q.frage],m:["2. Das heißt: unsere Maßnahme (Wer? Wie? Ab wann? Bei Verstoß?)",""],a0:["3. Dafür spricht erstens …","Behauptung, Grund, Beispiel."],a1:["4. Dafür spricht zweitens …","Behauptung, Grund, Beispiel."],a2:["Drittens (nur wenn Zeit bleibt)",""],s:["5. Zielsatz","Deshalb soll …"]};
+  if(R.nr===1)return {e:["1. Hinführung und Streitfrage","Pro hat vorgeschlagen: … Die Frage ist also: "+Q.frage],m:["2. Das heißt konkret, und genau das lehnen wir ab","Der Vorschlag bedeutet: … Das Problem daran ist: …"],a0:["3. Dagegen spricht erstens …","Behauptung, Grund, Beispiel."],a1:["4. Dagegen spricht zweitens …","Behauptung, Grund, Beispiel."],a2:["Unsere Alternative (falls ihr eine habt)","Statt dessen schlagen wir vor: …"],s:["5. Zielsatz","Deshalb soll nicht …"]};
+  if(pro)return {e:["1. Anknüpfung","Contra hat gesagt: … Das überzeugt mich nicht, denn …"],m:["2. Die Maßnahme verteidigen","Unser Vorschlag heißt genau: … Damit ist auch der Einwand … gelöst."],a0:["3. Ein neuer Grund dafür","Bring einen Aspekt, den Pro 1 noch nicht genannt hat."],a1:["Noch ein Grund (wenn Zeit bleibt)",""],a2:["",""],s:["4. Zielsatz","Deshalb soll …"]};
+  return {e:["1. Anknüpfung","Pro hat gerade gesagt: … Aber …"],m:["2. Weiterer Angriff auf die Maßnahme","Die Maßnahme hat noch ein Problem: …"],a0:["3. Ein neuer Grund dagegen","Bring einen Aspekt, den Contra 1 noch nicht genannt hat."],a1:["Noch ein Grund (wenn Zeit bleibt)",""],a2:["",""],s:["4. Zielsatz","Deshalb soll nicht …"]};}
+function dbMDefault(S,Q){var R=dbRole(S)||{nr:1,side:"pro"},M=DBM[Q.id];if(!M)return "";
+  if(R.side==="pro"&&R.nr===1)return "Das heißt: "+dbMassText(Q);
+  if(R.side==="kon"&&R.nr===1)return "Der Vorschlag bedeutet: "+M.mass.replace(/^Wir schlagen vor:\s*/,"")+" Das Problem daran ist: "+M.kon[0];
+  if(R.side==="kon")return "Die Maßnahme hat noch ein Problem: "+(M.kon[1]||"");
+  return "";}
+dbSave=(function(old){return function(S){old.apply(this,arguments);var e=document.getElementById("db_m");if(e)S.f.m=e.value;};})(dbSave);
+dbCheck=(function(old){return function(S){var h=old.apply(this,arguments),R=dbRole(S)||{side:"pro",nr:1},m=(S.f.m||"").trim(),z=(S.f.s||"").toLowerCase(),it=[];
+  if(R.nr===1&&R.side==="pro")it.push([m.length>=60&&/(wer|ab |bei verstoß|verstoß|schuljahr|gesetz|§|\d)/i.test(m),"📋 Maßnahme konkret","Hast du gesagt, wer was ab wann tun soll, und was bei Verstößen passiert?"]);
+  else if(R.side==="kon")it.push([m.length>=40,"🎯 Angriff auf die Maßnahme","Hast du die Maßnahme von Pro genau benannt und gezeigt, was daran nicht stimmt?"]);
+  else it.push([m.length>=30,"🛡️ Maßnahme verteidigt","Hast du den Vorschlag gegen einen Einwand von Contra verteidigt?"]);
+  it.push([R.side==="pro"?/soll/.test(z)&&!/soll nicht|sollte nicht/.test(z):/nicht/.test(z),"🏁 Zielsatz","„Deshalb soll …“ bzw. „Deshalb soll nicht …“ am Ende?"]);
+  return '<div class="dbgcheck"><p><b>🦊 Passt das Gerüst nach Jugend debattiert?</b></p>'+it.map(function(x){return '<p>'+(x[0]?'✅':'⬜')+' <b>'+x[1]+':</b> '+x[2]+'</p>';}).join("")+'</div>'+h;};})(dbCheck);
+if(typeof rdText==="function")rdText=(function(old){return function(S){var t=old.apply(this,arguments),el=document.getElementById("db_m"),m=el?el.value:(S.f.m||"");if(!m.trim())return t;return t.replace(/\n\n1\. Argument:|\n\nSchluss:/,function(x){return "\n\nMaßnahme:\n"+m.trim()+x;});};})(rdText);
+viewDeb=(function(old){return function(){var S=ST.deb;if(S&&dbHidden(S.q)){ST.deb={st:"wissen",q:0,side:"",sel:[],i:0,ans:{},f:{}};S=ST.deb;}
+  var h=old.apply(this,arguments);S=ST.deb;
+  DEB.forEach(function(d,i){if(DBHIDE.indexOf(d.id)<0)return;h=h.replace(new RegExp('<button[^>]*data-dbx?="q:'+i+'"[^>]*>[\\s\\S]*?</button>','g'),'');});
+  if(!S)return h;var Q=DEB[S.q];if(!DBM[Q.id])return h;
+  if(S.st==="start")h=h.replace('<p><b>Welche Rolle übernimmst du?</b>',dbMassCard(Q,true)+'<p><b>Welche Rolle übernimmst du?</b>');
+  if((S.st==="rede"||S.st==="check")&&S.rolle){var G=dbGer(S,Q);
+    ["e","a0","a1","a2","s"].forEach(function(k){var g=G[k];var re=new RegExp('(<label for="db_'+k+'"><b>)[\\s\\S]*?(</b></label><textarea id="db_'+k+'"[^>]*?placeholder=")[^"]*(")');
+      if(g&&g[0])h=h.replace(re,'$1'+g[0]+'$2'+esc(g[1])+'$3');
+      else h=h.replace('<label for="db_'+k+'">','<label for="db_'+k+'" style="display:none">').replace('<textarea id="db_'+k+'"','<textarea style="display:none" id="db_'+k+'"').replace('data-mic="db_'+k+'"','data-mic="db_'+k+'" style="display:none"');});
+    var mv=S.f.m===undefined?dbMDefault(S,Q):S.f.m;
+    var mf='<label for="db_m"><b>'+G.m[0]+'</b></label><textarea id="db_m" data-dbf="m" rows="5" placeholder="'+esc(G.m[1])+'">'+esc(mv)+'</textarea>'+(typeof micBtn==="function"?micBtn("db_m"):"");
+    h=h.replace('<label for="db_a0">',mf+'<label for="db_a0">');
+    h=h.replace(/(<label for="db_e">)/,dbMassCard(Q,false)+'<p class="small dbger">🧱 <b>Dein Gerüst (Jugend debattiert):</b> '+(dbRole(S).nr===1?'Hinführung → „Soll …?“ → „Das heißt …“ → Gründe → Zielsatz':'Anknüpfung → Maßnahme verteidigen/angreifen → neuer Grund → Zielsatz')+'. Etwa 2 Minuten.</p>$1');}
+  return h;};})(viewDeb);
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="db_m"&&ST.deb){ST.deb.f.m=e.target.value;}});
+try{render();}catch(e){}
+
+/* FUCHSSPUR (9.12.2026): Lernpfad durch die Welten, Fuchs als Lernbegleiter, Kompetenzprofil mit Verbesserung, Fortschritt mitnehmen */
+var SPW=["entk","streit","ueber","entd"];
+if(typeof RFW!=="undefined"&&!RFW.einstieg)RFW.einstieg={n:"Der Einstieg",ic:"🧭",c:"#E07B2E",bg:"#FFF1E3",kurz:"Erste Schritte zum Fuchs-Diplom",r:[]};
+function spStations(){var out=[];if(typeof KW!=="undefined"){KW.forEach(function(K,i){var d=false;try{d=!!K.ok();}catch(e){}out.push({t:"w",i:i,go:K.go,w:"einstieg",n:K.n,done:d});});out.push({t:"d",w:"einstieg",n:"Fuchs-Diplom",done:(typeof rfDipDone==="function")&&!!rfDipDone()});}
+  SPW.forEach(function(w){var W=RFW[w];if(!W)return;
+  W.r.forEach(function(gid){var g=ukG(gid);if(!g||UKOFF.indexOf(g.id)>=0)return;
+    g.m.forEach(function(id){out.push({t:"k",id:id,g:g,w:w,n:ukKn(g,id),done:ukDone(id)});});
+    out.push({t:"b",g:g,w:w,n:g.n,done:ukHas(g.id)});});});return out;}
+function spCur(L){for(var i=0;i<L.length;i++)if((L[i].t==="k"||L[i].t==="w")&&!L[i].done)return i;return -1;}
+/* Kompetenzen + wöchentliche Schnappschüsse für „verbessert seit …“ */
+var KPS=ld("kpsnap",[]);
+function kpNow(){var o={};MT.forEach(function(A){o[A.k]=mtPts(A);});return o;}
+function kpDay(){return new Date().toISOString().slice(0,10);}
+(function(){try{var last=KPS[KPS.length-1],d=kpDay();if(!last||(new Date(d)-new Date(last.d))/864e5>=6){KPS.push({d:d,v:kpNow()});KPS=KPS.slice(-12);sv("kpsnap",KPS);}}catch(e){}})();
+function kpBase(){var d=kpDay();for(var i=KPS.length-1;i>=0;i--){if((new Date(d)-new Date(KPS[i].d))/864e5>=6)return KPS[i];}return KPS[0]||{d:d,v:{}};}
+function kpList(){var now=kpNow(),b=kpBase();return MT.map(function(A){var p=now[A.k]||0,o=(b.v&&b.v[A.k])||0;return {A:A,p:p,up:p-o,l:mtLevel(p)};});}
+var KPT={konter:"sch",streit:"hab",rede:"cic",stil:"cic",zitat:"sok",zahl:"ari"};
+var KPV={
+ sch:{good:"Hm. Beim {k} legt dich so schnell keiner mehr herein. Das muss sogar ich zugeben.",up:"Sieh an: Beim {k} bist du seit dem {d} besser geworden. Weiter so, die Welt ist voller Tricks.",low:"Beim {k} wirst du noch leicht überrumpelt. Übe das, bevor es jemand ausnutzt."},
+ hab:{good:"Beim {k} überzeugst du mit Gründen statt mit Lautstärke. Genau so soll ein Diskurs sein.",up:"Beim {k} hast du seit dem {d} zugelegt. Das bessere Argument setzt sich durch, auch bei dir.",low:"Beim {k} fehlt dir noch Übung. Versuch es mit einer These und begründe sie Schritt für Schritt."},
+ cic:{good:"Beim {k} hört man dir gern zu. Das ist die halbe Kunst des Redners.",up:"Beim {k} bist du seit dem {d} spürbar besser. Ein Redner wächst mit jeder Rede!",low:"Beim {k} stehst du noch am Anfang. Fang klein an: ein starker erster Satz."},
+ sok:{good:"Beim {k} fragst du schon gut nach. Weißt du, was du noch nicht weißt?",up:"Beim {k} bist du seit dem {d} weitergekommen. Das Staunen hat sich gelohnt.",low:"Beim {k} hast du noch wenig gefragt. Nimm ein Zitat und frag: Stimmt das wirklich?"},
+ ari:{good:"Beim {k} prüfst du genau. Zahlen und Fakten halten bei dir.",up:"Beim {k} bist du seit dem {d} genauer geworden. Gut beobachtet!",low:"Beim {k} lohnt sich ein zweiter Blick. Rechne eine Zahl nach, bevor du sie glaubst."}};
+function kpDate(s){var p=(s||"").split("-");return p.length===3?(+p[2])+"."+(+p[1])+".":"Anfang";}
+function kpSay(tk,kind,A){var b=kpBase();return (KPV[tk]||KPV.sok)[kind].replace("{k}",A.n).replace("{d}",kpDate(b.d));}
+function kpAsk(tk){var L=kpList().filter(function(x){return KPT[x.A.k]===tk||!tk;});if(!L.length)L=kpList();
+  var up=L.filter(function(x){return x.up>0;}).sort(function(a,b){return b.up-a.up;})[0],good=L.slice().sort(function(a,b){return b.p-a.p;})[0],low=L.slice().sort(function(a,b){return a.p-b.p;})[0];
+  var t=[];if(up)t.push(kpSay(tk,"up",up.A));else if(good&&good.p>0)t.push(kpSay(tk,"good",good.A));if(low&&low!==good)t.push(kpSay(tk,"low",low.A));if(!t.length)t.push(kpSay(tk,"low",low.A));return t.join(" ");}
+function kpHTML(){var L=kpList();
+  return '<div class="panel kpp"><h3>Was du schon kannst</h3><p class="small muted">Verglichen nur mit dir selbst, seit '+(kpBase().d===kpDay()?'heute':'dem '+kpDate(kpBase().d))+'.</p>'
+   +L.map(function(x){var pct=Math.min(100,Math.round(x.p/MTSTUFE[2]*100));return '<div class="kprow"><div class="kphd"><b>'+esc(x.A.n)+'</b>'+(x.up>0?'<span class="kpup">+'+x.up+' verbessert</span>':'')+'</div><div class="kpbar"><i style="width:'+pct+'%"></i></div></div>';}).join("")+'</div>';}
+/* Fuchs-Lotse: Antworten */
+function spNextTxt(){var L=spStations(),c=spCur(L);if(c<0)return "Du hast die ganze Fuchsspur geschafft. Ich bin richtig stolz auf dich!";var s=L[c],W=RFW[s.w];if(s.t==="w"){var lw=L.filter(function(z){return z.t==="w"&&!z.done;}).length;return "Als Nächstes: „"+s.n+"“. Noch "+lw+(lw===1?" Station":" Stationen")+" bis zum Fuchs-Diplom.";}
+  var left=0;for(var i=c;i<L.length;i++){if(L[i].t==="b"&&L[i].g===s.g)break;if(L[i].t==="k"&&!L[i].done)left++;}
+  return "Als Nächstes: „"+s.n+"“ in "+W.n+". Noch "+left+(left===1?" Station":" Stationen")+" bis zur Urkunde „"+s.g.n+"“.";}
+function spStandTxt(){var L=spStations(),k=L.filter(function(s){return s.t==="k"||s.t==="w";}),d=k.filter(function(s){return s.done;}).length,u=ukGs().filter(function(g){return ukHas(g.id);}).length;
+  var best=kpList().sort(function(a,b){return b.p-a.p;})[0];return "Du hast "+d+" von "+k.length+" Stationen und "+u+(u===1?" Urkunde":" Urkunden")+"."+(best&&best.p>0?" Am stärksten bist du gerade beim "+best.A.n+".":" Leg einfach los, ich begleite dich.");}
+function spUpTxt(){var up=kpList().filter(function(x){return x.up>0;}).sort(function(a,b){return b.up-a.up;});if(!up.length)return "Seit dem "+kpDate(kpBase().d)+" hat sich noch nichts verändert. Eine Station reicht, dann sehen wir den ersten Fortschritt.";
+  return "Verbessert hast du dich beim "+up.slice(0,2).map(function(x){return x.A.n;}).join(" und beim ")+". Das kann sich sehen lassen!";}
+function spUebTxt(){var low=kpList().sort(function(a,b){return a.p-b.p;})[0];return "Ich würde jetzt "+low.A.n+" üben. Mein Tipp: "+low.A.tip;}
+function spHost(){var r=(typeof rfCurRoom==="function")?rfCurRoom():null,w=r&&typeof rfWelt==="function"?rfWelt(r.id):null;if(!w){var L=spStations(),c=spCur(L);w=c>=0?L[c].w:"entk";}return (typeof RFWH!=="undefined"&&RFWH[w])||"sok";}
+function spAnswer(a){var tk=null,t="";if(a==="weiter")t=spNextTxt();else if(a==="stand")t=spStandTxt();else if(a==="up")t=spUpTxt();else if(a==="ueb")t=spUebTxt();else if(a.indexOf("tr:")===0){tk=a.slice(3);t=kpAsk(tk);}
+  return {tk:tk,t:t};}
+function spChips(){var h=spHost(),n=(TRN[h]||{n:"Sokrates"}).n;return '<div class="spchips"><button data-sp="weiter">Wo geht’s weiter?</button><button data-sp="stand">Wie stehe ich?</button><button data-sp="up">Wo habe ich mich verbessert?</button><button data-sp="ueb">Was soll ich üben?</button><button data-sp="tr:'+h+'">Frag '+esc(n)+'</button></div>';}
+function spAnsHTML(){var A=ST.spa;if(!A)return "";if(A.tk)return '<div class="spask"><div class="spph">'+trSVG(A.tk,"neutral")+'</div><div><p>'+esc(A.t)+'</p><small>So würde '+esc((TRN[A.tk]||{}).n||"")+' es dir sagen.</small></div></div>';return '';}
+function spLotseHTML(){var A=ST.spa,msg=A&&!A.tk?A.t:(A&&A.tk?"Ich frag mal "+(TRN[A.tk]||{}).n+" …":spNextTxt());
+  return '<div class="splotse"><div class="spsay"><div class="spfx">'+foxSVG(A&&A.tk?"denken":"winken")+'</div><p>'+esc(msg)+'</p></div>'+spChips()+spAnsHTML()+'</div>';}
+/* Fuchsspur-Ansicht */
+function viewSpur(){var L=spStations(),c=spCur(L),h='<h1>Deine Fuchsspur</h1>'+spLotseHTML(),lastW=null,x=0;
+  h+='<div class="sptrail">';
+  L.forEach(function(s,i){var W=RFW[s.w];if(s.w!==lastW){lastW=s.w;x=0;h+='<div class="spban" style="background:'+W.c+'"><small>'+esc(W.n)+'</small><b>'+esc(W.kurz)+'</b></div>';}
+    var off=[0,38,58,38,0,-38,-58,-38][x%8];x++;var cur=i===c,cls=s.t==="b"?"spb":"spk";cls+=s.done?" done":cur?" cur":" open";
+    var lab=s.t==="d"?s.n:s.t==="b"?(s.done?"Urkunde: "+s.n:"Urkunde „"+s.n+"“"):s.n;
+    h+='<div class="sprow" style="transform:translateX('+off+'px)"><button class="'+cls+'" style="--wc:'+W.c+'" data-spi="'+i+'" aria-label="'+esc(lab)+'">'+(s.t==="d"?"🎓":s.t==="b"?"📜":s.done?"✓":"")+'</button>'+(cur?'<div class="spme">'+foxSVG("mikro")+'</div>':'')+'<span class="splab">'+esc(lab)+'</span></div>';});
+  h+='<div class="spban" style="background:#E07B2E"><small>Ziel</small><b>Meisterfuchs</b></div></div>';
+  h+=kpHTML();
+  h+='<div class="panel spsave"><h3>Fortschritt mitnehmen</h3><p class="small muted">Dein Stand ist nur auf diesem Gerät gespeichert, ohne Namen und ohne Konto. Für ein anderes Gerät: Datei sichern und dort wieder laden.</p><div class="sxrow"><button class="btn alt" data-sp="exp">Fortschritt sichern</button><label class="btn alt spimp">Fortschritt laden<input type="file" accept=".json,application/json" id="spimp" hidden></label></div></div>';
+  return h;}
+if(typeof viewInfo==="function")viewInfo=(function(old){return function(){if(ST.tab==="spur")return viewSpur();return old.apply(this,arguments);};})(viewInfo);
+function spOpenRoom(id){var r=rfRoom(id);if(!r||!r.go)return;var mm=/^([\w-]+)="([^"]*)"$/.exec(r.go);if(!mm)return;var a=document.createElement("button");a.setAttribute(mm[1],mm[2]);a.style.display="none";document.body.appendChild(a);try{a.click();}catch(e){}setTimeout(function(){if(a.parentNode)a.parentNode.removeChild(a);},50);}
+function spExport(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf("rf10_")===0)o[k]=localStorage.getItem(k);}}catch(e){}
+  var txt=JSON.stringify({rhetorikfuchs:1,d:kpDay(),data:o});try{var b=new Blob([txt],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Rhetorikfuchs-Fortschritt.json";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);toast("Fortschritt gesichert. Bewahre die Datei gut auf.");}catch(e){toast("Sichern geht hier leider nicht.");}}
+document.addEventListener("change",function(e){if(!e.target||e.target.id!=="spimp"||!e.target.files||!e.target.files[0])return;var fr=new FileReader();fr.onload=function(){try{var o=JSON.parse(fr.result);if(!o||!o.rhetorikfuchs||!o.data)throw 0;Object.keys(o.data).forEach(function(k){if(k.indexOf("rf10_")===0)localStorage.setItem(k,o.data[k]);});toast("Fortschritt geladen, die Seite startet neu.");setTimeout(function(){location.reload();},900);}catch(err){toast("Diese Datei passt nicht. Nimm die Datei „Rhetorikfuchs-Fortschritt.json“.");}};fr.readAsText(e.target.files[0]);});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-sp],[data-spi],.fxfab");if(!b)return;
+  if(b.classList.contains("fxfab")){var o=document.getElementById("fxsheet");if(o){o.remove();return;}fxOpen();return;}
+  if(b.dataset.spi!==undefined){var L=spStations(),s=L[+b.dataset.spi];if(!s)return;
+    if(s.t==="d"){ST.tab="diplom";jump();render();return;}
+    if(s.t==="w"){var mm=/^([\w-]+)="([^"]*)"$/.exec(s.go||"");if(mm){var a=document.createElement("button");a.setAttribute(mm[1],mm[2]);a.style.display="none";document.body.appendChild(a);try{a.click();}catch(er){}setTimeout(function(){if(a.parentNode)a.parentNode.removeChild(a);},50);}return;}
+    if(s.t==="b"){if(s.done){ST.uk=s.g.id;ST.tab="urkunde";jump();render();}else{ST.spa={t:"Diese Urkunde bekommst du, wenn du alle Stationen von „"+s.g.n+"“ geschafft hast. Dann kannst du sie drucken und abstempeln lassen."};render();}return;}
+    var c=spCur(L);if(!s.done&&+b.dataset.spi!==c&&c>=0){ST.spa={t:"Die Spur führt der Reihe nach. Deine nächste Station ist „"+L[c].n+"“, du darfst aber auch frei springen: Tipp nochmal, dann geht es los."};if(ST.spjump===+b.dataset.spi){ST.spjump=null;spOpenRoom(s.id);return;}ST.spjump=+b.dataset.spi;render();return;}
+    spOpenRoom(s.id);return;}
+  var a=b.dataset.sp;if(a==="exp"){spExport();return;}
+  ST.spa=spAnswer(a);var sh=document.getElementById("fxsheet");if(sh){fxFill();return;}render();});
+/* Schwebender Fuchs: überall fragen */
+function fxFill(){var sh=document.getElementById("fxsheet");if(!sh)return;var A=ST.spa;sh.innerHTML='<button class="fxx" aria-label="Schließen" onclick="this.parentNode.remove()">✕</button>'+spLotseHTML()+'<button class="btn sm" data-go="spur" onclick="var s=document.getElementById(\'fxsheet\');if(s)s.remove();">Zur Fuchsspur</button>';}
+function fxOpen(){ST.spa=null;var sh=document.createElement("div");sh.id="fxsheet";document.body.appendChild(sh);fxFill();}
+function fxFab(){if(document.querySelector(".fxfab"))return;var b=document.createElement("button");b.className="fxfab";b.setAttribute("aria-label","Frag den Fuchs");b.innerHTML=foxSVG("neutral");document.body.appendChild(b);}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{fxFab();var f=document.querySelector(".fxfab");if(f)f.style.display=(ST.tab==="spur"||ST.tab==="start")?"none":"";
+}catch(e){}return r;};})(render);
+try{render();}catch(e){}
+/* Lieblingsraum: der Fuchs spricht dich darauf an, mit kleiner Probe und Gesprächsimpuls */
+function spFav(){var t={};try{for(var id in UK.t){var g=rfGrp(id);if(g)t[g.id]=(t[g.id]||0)+UK.t[id];}for(var id2 in UK.a){var g2=rfGrp(id2);if(g2)t[g2.id]=(t[g2.id]||0)+Object.keys(UK.a[id2]).length*60;}}catch(e){}
+  var best=null,bv=0;for(var k in t)if(t[k]>bv){bv=t[k];best=k;}return bv>=120?ukG(best):null;}
+var SPF={sch:"Kleine Probe: Jemand sagt „Das war schon immer so.“ Wie antwortest du ruhig in einem Satz? Probier es heute bei jemandem aus.",
+ mc:"Kleine Probe: „Du hast doch keine Ahnung!“ Wie bleibst du gelassen und sachlich? Erzähl mir morgen, wie es lief.",
+ stat:"Kleine Probe: Eine Schlagzeile sagt „Jeder Zweite …“. Welche Frage stellst du zuerst? Tipp: Wie viele wurden überhaupt gefragt?",
+ duel:"Gesprächsimpuls: Welcher Autor hat dich zuletzt überzeugt, und warum? Frag heute jemanden nach seinem Lieblingsautor.",
+ thesen:"Gesprächsimpuls: „Hausaufgaben sollten abgeschafft werden.“ Frag heute zwei Leute nach ihrer Meinung und merk dir den besten Grund.",
+ deb:"Gesprächsimpuls: Soll an Schulen die private Handynutzung verboten werden? Diskutier es heute mit jemandem, der anderer Meinung ist.",
+ treff:"Kleine Probe: Beschreib deinen Schulweg in einem einzigen, treffenden Satz. Lies ihn jemandem vor.",
+ rede:"Kleine Probe: Sag jemandem in drei Sätzen, warum dein Lieblingsbuch oder -film sich lohnt. Erster Satz: eine Frage!",
+ zeit:"Gesprächsimpuls: Welche Denkerin oder welcher Denker würde heute zu welchem Streit etwas sagen? Frag beim Abendessen nach.",
+ insel:"Gesprächsimpuls: Wenn ihr eine neue Regel für eure Klasse erfinden dürftet, welche wäre es? Sammelt Gründe dafür und dagegen."};
+function spFavTxt(){var g=spFav();if(!g)return {t:"Einen Lieblingsraum hast du noch nicht. Schau dich um, ich merke mir, wo es dir gefällt."};
+  if(g.id==="zitate"&&typeof ZDW!=="undefined"&&ZDW.length){var cur=zdwCur(),Z=ZDW[(Math.floor(Date.now()/864e5)+3)%ZDW.length];if(Z===cur)Z=ZDW[(ZDW.indexOf(cur)+1)%ZDW.length];
+    return {t:"Du bist am liebsten im Zitatraum! Hier ein Zitat für dich: „"+Z.t+"“ ("+Z.wer+"). Stimmt das? Probier es aus, oder frag heute jemanden: Wer sieht das anders?",z:Z.id};}
+  if(g.id==="akt"){var k=(typeof AKTSEL!=="undefined"&&AKTSEL)||"sa",f=(typeof AKTFRAGE!=="undefined"&&AKTFRAGE[k])||"";return {t:"Du bist am liebsten in der Aktuellen Runde, du willst mitreden! Die Frage gerade: „"+f+"“ Was ist dein stärkstes Argument? Probier es heute an jemandem aus, der anders denkt.",g:"akt"};}
+  return {t:"Du bist am liebsten in „"+g.n+"“! "+(SPF[g.id]||"Lust auf eine kleine Probe? Dann komm mit."),g:g.id};}
+spAnswer=(function(old){return function(a){if(a==="fav")return spFavTxt();return old.apply(this,arguments);};})(spAnswer);
+spChips=(function(old){return function(){var h=old.apply(this,arguments),g=spFav();if(!g)return h;return h.replace('<div class="spchips">','<div class="spchips"><button data-sp="fav">Mein Lieblingsraum: '+esc(g.n)+'</button>');};})(spChips);
+spAnsHTML=(function(old){return function(){var A=ST.spa,h=old.apply(this,arguments);if(A&&A.z)h+='<div class="sxrow" style="margin-top:8px"><button class="btn sm" data-zrsolo="'+esc(A.z)+'">Mit diesem Zitat arbeiten</button></div>';if(A&&A.g){var g=ukG(A.g);if(g&&g.m[0])h+='<div class="sxrow" style="margin-top:8px"><button class="btn sm" data-spgo="'+esc(g.m[0])+'">Zum Raum „'+esc(g.n)+'“</button></div>';}return h;};})(spAnsHTML);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-spgo],#fxsheet [data-zrsolo],#fxsheet [data-go]");if(!b)return;var sh=document.getElementById("fxsheet");if(sh)setTimeout(function(){sh.remove();},0);if(b.dataset.spgo)spOpenRoom(b.dataset.spgo);});
+
+/* Startseite: ein Fuchs, ein Weg. Erster Knopf = Fuchsspur, Bühnenfuchs = Lernbegleiter */
+if(typeof rfLosBtn==="function")rfLosBtn=(function(old){return function(){var h=old.apply(this,arguments),L=spStations(),c=spCur(L),all=L.filter(function(z){return z.t==="k"||z.t==="w";}).length,dn=L.filter(function(z){return (z.t==="k"||z.t==="w")&&z.done;}).length;
+  var b='<button class="rfweg rfgef" data-go="spur"><span class="rfwic">🐾</span><b>Fuchsspur</b><small>'+(c>=0?'Weiter: '+esc(L[c].n):'Alles geschafft!')+'</small></button>';
+  return h.replace(/<button class="rfweg rfgef"[\s\S]*?<\/button>/,b);};})(rfLosBtn);
+document.addEventListener("click",function(e){if(ST.tab!=="start")return;var f=e.target.closest&&e.target.closest(".stage .foxw");if(!f)return;var o=document.getElementById("fxsheet");if(o){o.remove();return;}fxOpen();});
+try{render();}catch(e){}
+/* „Frag mich!“-Blase am Bühnenfuchs, bis man ihn einmal angetippt hat */
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="start"&&!ld("fxtip",0)){var l=document.querySelector(".stage .lectern");if(l&&!l.querySelector(".fxtip")){var d=document.createElement("div");d.className="fxtip";d.textContent="Frag mich!";l.appendChild(d);}}}catch(e){}return r;};})(render);
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".stage .foxw,.fxtip")){sv("fxtip",1);var t=document.querySelector(".fxtip");if(t)t.remove();if(e.target.closest(".fxtip")&&!document.getElementById("fxsheet"))fxOpen();}});
+try{render();}catch(e){}
+
+/* FUCHS-ANALYSE nach der Eröffnungsrede (wie eine Partie-Auswertung beim Schachtrainer): bester Zug, Schlüsselmoment, nächstes Mal, passende Übung */
+function anaRede(S){var R=dbRole(S)||{side:"pro",nr:1},F=S.f||{},g=function(k){return (F[k]||"").trim();},e=g("e"),m=g("m"),s=g("s"),a0=g("a0"),a1=g("a1"),pro=R.side==="pro";
+  var konk=/(wer|ab dem|ab \d|schuljahr|bei verstoß|verstoß|gesetz|§|\d{2,4})/i.test(m)&&m.length>=60;
+  var best=null;
+  if(/\?/.test(e)&&/soll/i.test(e))best="Dein Einstieg stellt die Streitfrage klar. So weiß die Jury sofort, worum es geht.";
+  else if(R.nr===1&&pro&&konk)best="Deine Maßnahme ist konkret: Man weiß, wer was ab wann tun soll.";
+  else if(!pro&&m.length>=40)best="Du greifst die Maßnahme direkt an, statt allgemein dagegen zu sein. Genau so arbeitet Contra.";
+  else if(/(zum beispiel|stellt euch vor|etwa)/i.test(a0+a1))best="Du belegst deine Gründe mit Beispielen. Das macht sie greifbar.";
+  else if(e.length>20)best="Du hast den Mut gehabt, eine eigene Rede zu schreiben. Das ist der erste Zug!";
+  var fix=[];
+  if(!/soll/i.test(e))fix=["Die Streitfrage fehlt im Einstieg.","Sag am Ende des Einstiegs wörtlich: „Deshalb frage ich: Soll … ?“"];
+  else if(R.nr===1&&pro&&!konk)fix=["Die Maßnahme ist noch zu ungenau.","Nenne bei „Das heißt“ immer: Wer? Wie? Ab wann? Was passiert bei Verstoß?"];
+  else if(!pro&&m.length<40)fix=["Du hast die Maßnahme von Pro nicht genau angegriffen.","Sag zuerst, was Pro konkret vorschlägt, und dann, was daran nicht stimmt."];
+  else if(a0.length<40||(R.nr===1&&a1.length<40))fix=["Ein Grund ist noch zu dünn.","Baue jeden Grund so: Behauptung, weil …, zum Beispiel …"];
+  else if(pro?!/soll/i.test(s)||/soll nicht/i.test(s):!/nicht/i.test(s))fix=["Der Zielsatz fehlt oder ist unklar.","Ende immer mit „Deshalb soll …“ (Pro) oder „Deshalb soll nicht …“ (Contra)."];
+  else fix=["Alles Wichtige ist da.","Steigere dich: Bau ein Zitat oder ein Stilmittel ein, zum Beispiel einen Dreierschritt."];
+  var go=fix[0].indexOf("Grund")>=0||fix[0].indexOf("Zitat")>=0?["rede","Redeschule: Gründe und Einstiege üben"]:!pro?["sch","Konterarena: gezielt angreifen üben"]:["rede","Redeschule: klar formulieren üben"];
+  if(fix[0]==="Alles Wichtige ist da.")go=["zitate","Zitatraum: ein Zitat für deine Rede finden"];
+  return {best:best,key:fix[0],next:fix[1],go:go};}
+function anaHTML(S){var A=anaRede(S),ok=A.key==="Alles Wichtige ist da.";
+  return '<div class="ana"><div class="anahd"><div class="anaph">'+trSVG("cic","neutral")+'</div><div><b>Ciceros Analyse</b><small>wie die Auswertung nach einer Schachpartie</small></div></div>'
+   +(A.best?'<div class="anarow good"><span>Dein bester Zug</span><p>'+esc(A.best)+'</p></div>':'')
+   +'<div class="anarow '+(ok?'good':'key')+'"><span>'+(ok?'Stark':'Der Schlüsselmoment')+'</span><p>'+esc(A.key)+'</p></div>'
+   +'<div class="anarow next"><span>Nächstes Mal</span><p>'+esc(A.next)+'</p></div>'
+   +'<div class="sxrow"><button class="btn alt sm" data-spgo="'+A.go[0]+'">'+esc(A.go[1])+'</button></div>'
+   +'<p class="small muted" style="margin:6px 0 0">So würde Cicero es dir sagen. Überarbeite deine Rede und lass sie nochmal prüfen.</p></div>';}
+dbCheck=(function(old){return function(S){var h=old.apply(this,arguments);try{return anaHTML(S)+h;}catch(e){return h;}};})(dbCheck);
+try{render();}catch(e){}
+
+/* PHILOSOPHINNEN (9.12.2026): Hannah Arendt, Hedwig Dohm, Simone de Beauvoir, Marie Juchacz als gleichberechtigte Begleiterinnen */
+var TRW={"are": "<svg class=\"trsvg CLS\" viewBox=\"0 0 120 130\" role=\"img\" aria-label=\"Hannah Arendt\"><ellipse cx=\"60\" cy=\"68\" rx=\"56\" ry=\"60\" fill=\"url(#azpaper)\" stroke=\"#2B1D12\" stroke-width=\"1\" opacity=\".95\"/><g filter=\"url(#azink)\"><path d=\"M14 130 C16 104 34 93 60 93 C86 93 104 104 106 130 Z\" fill=\"#3A3F4A\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48 93 l12 18 l12 -18\" fill=\"#F4F1EA\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M51 78 L51 95 Q60 99 69 95 L69 78\" fill=\"#EFCFA6\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"39\" cy=\"56\" rx=\"4\" ry=\"6.5\" fill=\"#EFCFA6\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"81\" cy=\"56\" rx=\"4\" ry=\"6.5\" fill=\"#EFCFA6\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"60\" cy=\"54\" rx=\"20\" ry=\"24.5\" fill=\"#EFCFA6\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M36 66 q-8 -34 14 -40 q16 -6 28 2 q12 10 6 36 q-2 -14 -6 -22 q-12 8 -26 4 q-8 4 -9 20z\" fill=\"#4A3426\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M44 34 q8 6 20 2\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.2\" opacity=\".6\"/><path d=\"M60 50 q-2 7 -3.5 10 q3.5 1.6 7 0\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.4\"/><path d=\"M45 45 q6 -2.5 11 0 M63 45 q6 -2.5 11 0\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"eyes\"><circle cx=\"52\" cy=\"52\" r=\"2.1\" fill=\"#2B1D12\"/><circle cx=\"52.7\" cy=\"51.3\" r=\".6\" fill=\"#fff\"/><circle cx=\"68\" cy=\"52\" r=\"2.1\" fill=\"#2B1D12\"/><circle cx=\"68.7\" cy=\"51.3\" r=\".6\" fill=\"#fff\"/></g><path d=\"M54 69 q6 2.5 12 0\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "doh": "<svg class=\"trsvg CLS\" viewBox=\"0 0 120 130\" role=\"img\" aria-label=\"Hedwig Dohm\"><ellipse cx=\"60\" cy=\"68\" rx=\"56\" ry=\"60\" fill=\"url(#azpaper)\" stroke=\"#2B1D12\" stroke-width=\"1\" opacity=\".95\"/><g filter=\"url(#azink)\"><path d=\"M14 130 C16 104 34 93 60 93 C86 93 104 104 106 130 Z\" fill=\"#26222A\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M44 95 q16 10 32 0 l-4 8 q-12 6 -24 0z\" fill=\"#FFFFFF\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.4\"/><circle cx=\"60\" cy=\"100\" r=\"2.5\" fill=\"#C9A646\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1\"/><path d=\"M51 78 L51 95 Q60 99 69 95 L69 78\" fill=\"#F1D3B3\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"39\" cy=\"56\" rx=\"4\" ry=\"6.5\" fill=\"#F1D3B3\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"81\" cy=\"56\" rx=\"4\" ry=\"6.5\" fill=\"#F1D3B3\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"60\" cy=\"54\" rx=\"20\" ry=\"24.5\" fill=\"#F1D3B3\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"60\" cy=\"24\" r=\"9\" fill=\"#E3E0DA\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 54 q-2 -24 20 -27 q22 3 20 27 q-4 -14 -20 -16 q-16 2 -20 16z\" fill=\"#E3E0DA\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M60 28 v10\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.2\" opacity=\".6\"/><path d=\"M60 50 q-2 7 -3.5 10 q3.5 1.6 7 0\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.4\"/><path d=\"M46 45 q6 -3 11 -.5 M63 44.5 q6 -3 11 .5\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"eyes\"><circle cx=\"52\" cy=\"52\" r=\"2.1\" fill=\"#2B1D12\"/><circle cx=\"52.7\" cy=\"51.3\" r=\".6\" fill=\"#fff\"/><circle cx=\"68\" cy=\"52\" r=\"2.1\" fill=\"#2B1D12\"/><circle cx=\"68.7\" cy=\"51.3\" r=\".6\" fill=\"#fff\"/></g><path d=\"M55 69 q5 2 10 0\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"52\" cy=\"52\" r=\"5.6\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.3\"/><circle cx=\"68\" cy=\"52\" r=\"5.6\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.3\"/><path d=\"M57.6 51.5 q2.4 -1.5 4.8 0\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.2\"/></g></svg>", "bea": "<svg class=\"trsvg CLS\" viewBox=\"0 0 120 130\" role=\"img\" aria-label=\"Simone de Beauvoir\"><ellipse cx=\"60\" cy=\"68\" rx=\"56\" ry=\"60\" fill=\"url(#azpaper)\" stroke=\"#2B1D12\" stroke-width=\"1\" opacity=\".95\"/><g filter=\"url(#azink)\"><path d=\"M14 130 C16 104 34 93 60 93 C86 93 104 104 106 130 Z\" fill=\"#5A2E2E\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M50 93 l10 14 l10 -14\" fill=\"#E9DFCF\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M51 78 L51 95 Q60 99 69 95 L69 78\" fill=\"#F0D0AE\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"39\" cy=\"56\" rx=\"4\" ry=\"6.5\" fill=\"#F0D0AE\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"81\" cy=\"56\" rx=\"4\" ry=\"6.5\" fill=\"#F0D0AE\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"60\" cy=\"54\" rx=\"20\" ry=\"24.5\" fill=\"#F0D0AE\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M38 50 q-3 -30 22 -32 q25 2 22 32 q-6 -10 -22 -12 q-16 2 -22 12z\" fill=\"#2E2A3A\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M37 42 q23 -14 46 0 q6 -30 -23 -32 q-29 2 -23 32z\" fill=\"#B23A3A\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M42 26 q18 -8 36 0 M39 34 q21 -10 42 0 M60 12 q-6 14 0 26\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.1\" opacity=\".55\"/><path d=\"M60 50 q-2 7 -3.5 10 q3.5 1.6 7 0\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.4\"/><path d=\"M45 45 q6 -3.5 11 -1 M63 44 q6 -3.5 11 1\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"eyes\"><circle cx=\"52\" cy=\"52\" r=\"2.1\" fill=\"#2B1D12\"/><circle cx=\"52.7\" cy=\"51.3\" r=\".6\" fill=\"#fff\"/><circle cx=\"68\" cy=\"52\" r=\"2.1\" fill=\"#2B1D12\"/><circle cx=\"68.7\" cy=\"51.3\" r=\".6\" fill=\"#fff\"/></g><path d=\"M54 68 q3 -1.5 6 0 q3 -1.5 6 0 q-6 4.5 -12 0z\" fill=\"#9B2B2B\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.2\"/></g></svg>", "juc": "<svg class=\"trsvg CLS\" viewBox=\"0 0 120 130\" role=\"img\" aria-label=\"Marie Juchacz\"><ellipse cx=\"60\" cy=\"68\" rx=\"56\" ry=\"60\" fill=\"url(#azpaper)\" stroke=\"#2B1D12\" stroke-width=\"1\" opacity=\".95\"/><g filter=\"url(#azink)\"><path d=\"M14 130 C16 104 34 93 60 93 C86 93 104 104 106 130 Z\" fill=\"#3F4E3A\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M50 90 q10 6 20 0 l0 6 q-10 5 -20 0z\" fill=\"#EFE8DA\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.4\"/><circle cx=\"60\" cy=\"101\" r=\"3\" fill=\"#B5561A\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1\"/><path d=\"M51 78 L51 95 Q60 99 69 95 L69 78\" fill=\"#EFCFA6\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"39\" cy=\"56\" rx=\"4\" ry=\"6.5\" fill=\"#EFCFA6\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"81\" cy=\"56\" rx=\"4\" ry=\"6.5\" fill=\"#EFCFA6\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"60\" cy=\"54\" rx=\"20\" ry=\"24.5\" fill=\"#EFCFA6\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M39 54 q-3 -26 21 -28 q24 2 21 28 q-3 -13 -21 -15 q-18 2 -21 15z\" fill=\"#5B4030\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"60\" cy=\"26\" rx=\"11\" ry=\"6\" fill=\"#5B4030\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M60 29 q-6 8 -16 10\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.1\" opacity=\".6\"/><path d=\"M60 50 q-2 7 -3.5 10 q3.5 1.6 7 0\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.4\"/><path d=\"M46 45 q6 -3 11 -.5 M63 44.5 q6 -3 11 .5\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"eyes\"><circle cx=\"52\" cy=\"52\" r=\"2.1\" fill=\"#2B1D12\"/><circle cx=\"52.7\" cy=\"51.3\" r=\".6\" fill=\"#fff\"/><circle cx=\"68\" cy=\"52\" r=\"2.1\" fill=\"#2B1D12\"/><circle cx=\"68.7\" cy=\"51.3\" r=\".6\" fill=\"#fff\"/></g><path d=\"M54 68.5 q6 3 12 0\" fill=\"none\" stroke=\"#2B1D12\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"};
+TRN.are={n:"Hannah Arendt",t:"Denkerin der Urteilskraft",ic:"🗞️",comp:["urteil"]};
+TRN.doh={n:"Hedwig Dohm",t:"Entlarverin der Vorurteile",ic:"✒️",comp:["schlag"]};
+TRN.bea={n:"Simone de Beauvoir",t:"Hinterfragerin des Selbstverständlichen",ic:"🔎",comp:["persp"]};
+TRN.juc={n:"Marie Juchacz",t:"Die erste Frau am Rednerpult",ic:"🎙️",comp:["ausdruck"]};
+trSVG=(function(old){return function(k,p,cls){if(TRW[k])return TRW[k].replace("CLS",cls||"");return old.apply(this,arguments);};})(trSVG);
+if(typeof RFTK!=="undefined")["are","doh","bea","juc"].forEach(function(k){if(RFTK.indexOf(k)<0)RFTK.push(k);});
+/* Gastgeberinnen: Redaktion = Arendt; je Welt ein Duo, Räume verteilt */
+RFWH.akt="are";
+var RFWH2={entk:"doh",streit:"bea",ueber:"juc"};
+var RFGH={stat:"doh",duel:"doh",deb:"bea",treff:"juc",zitate:"juc",akt:"are"};
+rfHost=(function(old){return function(){try{var r=rfCurRoom();if(r){var g=rfGrp(r.id);if(g&&RFGH[g.id])return RFGH[g.id];}}catch(e){}return old.apply(this,arguments);};})(rfHost);
+if(typeof viewWeltX==="function")viewWeltX=(function(old){return function(){var h=old.apply(this,arguments),k=ST.welt in RFW?ST.welt:"entk",c=RFWH2[k],t=TRN[c];if(!t)return h;
+  return h.replace('<small>Dein Begleiter in dieser Welt</small>','<small>Dein Duo in dieser Welt</small>').replace('<div class="wziel"','<div class="whost">'+'<span class="whmini">'+trSVG(c,"interv")+'</span><span><small>und</small><b>'+t.ic+' '+esc(t.n)+'</b><em>'+esc(t.t)+'</em></span></div><div class="wziel"');};})(viewWeltX);
+if(typeof viewWelten==="function")viewWelten=(function(old){return function(){var h=old.apply(this,arguments);
+  Object.keys(RFWH2).forEach(function(k){var a=TRN[RFWH[k]],b=TRN[RFWH2[k]];if(!a||!b)return;h=h.replace('mit '+a.ic+' '+esc(a.n)+' · ','mit '+esc(a.n)+' & '+esc(b.n)+' · ');});
+  var ar=TRN.ari,ne=TRN.are;h=h.replace('mit '+ar.ic+' '+esc(ar.n)+' · ','mit '+esc(ne.n)+' · ');return h;};})(viewWelten);
+/* Lernbegleiter: beide aus dem Duo fragen */
+if(typeof spChips==="function")spChips=(function(old){return function(){var h=old.apply(this,arguments),w=null;try{var r=rfCurRoom();w=r?rfWelt(r.id):null;if(!w){var L=spStations(),c=spCur(L);w=c>=0?L[c].w:"entk";}}catch(e){}
+  var a=RFWH[w],b=RFWH2[w],host=spHost(),o=[a,b].filter(function(x){return x&&x!==host&&TRN[x];});
+  return h.replace('</div>',o.map(function(x){return '<button data-sp="tr:'+x+'">Frag '+esc(TRN[x].n)+'</button>';}).join("")+'</div>');};})(spChips);
+if(typeof KPV!=="undefined"){
+ KPV.are={good:"Beim {k} urteilst du schon selbstständig. Genau darauf kommt es an: selbst denken.",up:"Beim {k} bist du seit dem {d} sicherer geworden. Urteilen lernt man durch Üben, nicht durch Abwarten.",low:"Beim {k} verlässt du dich noch auf andere. Trau dich, dir ein eigenes Urteil zu bilden, und begründe es."};
+ KPV.doh={good:"Beim {k} lässt du dir nichts vormachen. Vorurteile haben bei dir schlechte Karten.",up:"Beim {k} bist du seit dem {d} schärfer geworden. Weiter so, Widerspruch lohnt sich!",low:"Beim {k} nimmst du noch zu viel hin. Frag öfter: Wer behauptet das, und warum?"};
+ KPV.bea={good:"Beim {k} hinterfragst du, was andere für selbstverständlich halten. Stark!",up:"Beim {k} hast du seit dem {d} zugelegt. Man wird nicht, man übt sich in etwas hinein.",low:"Beim {k} fehlt dir noch der Mut zur Gegenposition. Probier, die andere Seite zu vertreten."};
+ KPV.juc={good:"Beim {k} trittst du schon sicher auf. So erobert man ein Rednerpult.",up:"Beim {k} bist du seit dem {d} mutiger geworden. Jede Rede macht die nächste leichter.",low:"Beim {k} stehst du noch am Anfang. Fang an: ein Satz, laut gesagt, vor einem Menschen."};}
+try{render();}catch(e){}
+
+/* KLARHEIT STARTSEITE (9.12.2026): ein Slogan, kein doppeltes „Räume“, „Mitreden“ statt Aufreger + Aktuelle Runde, „Warum?“ im Lernbegleiter */
+render=(function(old){return function(){var r=old.apply(this,arguments);try{
+  document.body.classList.toggle("onstart",ST.tab==="start");
+  var n=document.querySelector("nav.bar");if(n){var au=n.querySelector(".navauf");if(au)au.style.display="none";var ak=n.querySelector('[data-go="akt"]');if(ak&&ak.getAttribute("data-mr")!=="1"){ak.innerHTML="<span>💬</span>Mitreden";ak.setAttribute("data-mr","1");}
+    if(ak)ak.toggleAttribute&&ak.toggleAttribute("aria-current",/^(akt|aufreger|news)$/.test(ST.tab));}
+}catch(e){}return r;};})(render);
+spAnswer=(function(old){return function(a){if(a==="warum")return {t:"Warum Rhetorik? Wer gut argumentiert, lässt sich nicht so leicht reinlegen, kann bei wichtigen Fragen mitreden und andere fair überzeugen. Genau das üben wir hier zusammen, und dann bringst du es ins echte Gespräch."};return old.apply(this,arguments);};})(spAnswer);
+spChips=(function(old){return function(){var h=old.apply(this,arguments);return ST.tab==="start"||ST.tab==="spur"?h.replace(/<\/div>$/,'<button data-sp="warum">Warum Rhetorik?</button></div>'):h;};})(spChips);
+try{render();}catch(e){}
+
+/* DEBATTENRAUM KLAR (9.12.2026): ein Schritt pro Bildschirm. Oben Fortschritt, alles Doppelte ausgeblendet. */
+var DBSEQ=["wissen","start","pick","konter","tech","rede","check","fair","frei","schluss"];
+var DBSN={wissen:"Wissen testen",start:"Rolle wählen",pick:"Gründe wählen",konter:"Gegner kontert",tech:"Rede-Werkzeuge",rede:"Eröffnungsrede",check:"Fuchs-Check",fair:"Fair bleiben",frei:"Freie Aussprache",schluss:"Schlussrunde"};
+function dbKlar(){if(ST.tab!=="deb"&&!(ST.tab==="raum"&&ST.raum==="deb"))return;var S=ST.deb;if(!S)return;var v=document.querySelector("main > .view");if(!v)return;
+  var st=S.st,i=DBSEQ.indexOf(st);if(i<0)return;var early=st==="wissen"||st==="start";
+  var hide=function(sel,on){Array.prototype.forEach.call(v.querySelectorAll(sel),function(e){e.style.display=on?"none":"";});};
+  hide(":scope > .kapbar",!early);hide(":scope > h1",true);hide(":scope > .fxrede",!early);hide(":scope > .chips",!early);hide(":scope > p.lead",!early);
+  hide(":scope > .dbrede-quick",true);hide(":scope > .dbet",true);hide(":scope > .dbetnow",true);hide(":scope > .rolebadge",true);
+  hide(":scope > .dbquick",!(st==="tech"||st==="rede"));hide(":scope > .dbbogenlnk",st!=="schluss");
+  var ub=document.querySelector(".ukbox");if(ub)ub.style.display=st==="schluss"||st==="check"?"":"none";
+  var p=v.querySelector(".dbprog");if(!p){p=document.createElement("div");p.className="dbprog";var ref=v.querySelector(":scope > .kapbar")||v.firstChild;v.insertBefore(p,ref&&ref.nextSibling);}
+  var R=S.rolle&&typeof dbRole==="function"?dbRole(S):null,prev=i>0?DBSEQ[i-1]:null;
+  p.innerHTML='<div class="dbprow">'+(prev?'<button class="dbpback" data-dbx="jump:'+prev+'" aria-label="Schritt zurück">‹</button>':'<span class="dbpback"></span>')+'<div class="dbpbar"><i style="width:'+Math.round((i+1)/DBSEQ.length*100)+'%"></i></div><b>'+(i+1)+'/'+DBSEQ.length+'</b></div><div class="dbplab">'+(R?esc(R.n)+' · ':'')+esc(DBSN[st])+'</div>';}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{dbKlar();}catch(e){}return r;};})(render);
 try{render();}catch(e){}
 
 
