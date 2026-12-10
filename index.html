@@ -6876,6 +6876,7 @@ body.dbfocus .view > .chips{display:none!important}
 .dbzl summary{font-weight:800;cursor:pointer;color:#2b211a}
 .dbzq{border-top:1px dashed #E2D3C3;padding:8px 0}.dbzq p{margin:0;font-style:italic}.dbzq small{display:block;color:#6b5d50;margin:2px 0 6px}
 .dbzq button{border:2px solid #E2D3C3;border-bottom-width:3px;background:#fff;border-radius:10px;padding:5px 10px;font:inherit;font-size:.85rem;font-weight:800;cursor:pointer}
+/* Styles stehen im JS-Block (aktnav) */
 </style>
 <script>
 /* =====================================================================
@@ -8982,6 +8983,9 @@ var FGBP=[
   b:["Wolfgang Kubicki","FDP","Parteivorsitzender","„Dass sie Wahlkampf macht, ist hingegen ein komplett dummer und würdeloser Vorwurf von CDU und Grünen.“","laut echo24, 13.09.2026"],
   c:["Felix Banaszak","Grüne","Bundesvorsitzender","„Sie macht einen auf sich fixierten Wahlkampf ohne Rücksicht auf Verluste.“","dpa, laut echo24, 13.09.2026"],
   f:"CDU und Grüne kritisieren, die FDP verteidigt. Wer argumentiert, wer greift nur an? Woran erkennst du das?"},
+ {t:"Runde 4: Schwesig gegen Merz",a:["Manuela Schwesig","SPD","über ein Gespräch mit dem Kanzler im September","„Mich einfach beiseite zu nehmen und zu beschimpfen, das geht zu weit und da muss man dann auch ein Stoppschild setzen.“","Tagesspiegel-Konferenz „Der Osten“, laut dts, Nov. 2026"],
+  b:["Friedrich Merz","CDU","Bundeskanzler, Ende September 2026 im Kanzleramt","Mit ihrer Wahlkampfführung habe Schwesig die demokratische Mitte zerstört. (sinngemäß, so gibt Schwesig den Vorwurf wieder)","laut Tagesspiegel, Nov. 2026"],
+  f:"Ist das noch politische Auseinandersetzung oder schon persönlicher Streit? Und was bedeutet es, wenn beide bald am selben Tisch im Koalitionsausschuss sitzen?"},
  {t:"Runde 3: Spruch oder Haltung?",a:["Manuela Schwesig","SPD","bei ihrer Kandidatur für den SPD-Vorsitz","„Ich war im Wahlkampf die Frau gegen Blau. Das ist kein Spruch, das ist eine Haltung.“","Instagram, laut dpa/Tagesspiegel, 09.12.2026"],
   b:["Wurthmann","","Wahlforscher","Mit ihrem Slogan „Die Frau gegen Blau“ habe Schwesig die AfD stark gemacht. (sinngemäß)","ZDFheute, nach der Landtagswahl, Sept. 2026"],
   f:"Kann ein Slogan eine Haltung sein? Und kann man einen Gegner stärken, indem man ihn ständig nennt?"}];
@@ -9004,6 +9008,7 @@ var FGBC=[
 var FGBD=[
  "Stimmt ihr Schwesig zu, dass „Die Frau gegen Blau“ eine Haltung ist und kein Spruch? Begründe.",
  "Nur ein Frame oder ernst gemeint? Woran könnte man erkennen, ob ein Slogan eine echte Haltung ist?",
+ "Schwesig greift Merz offen an. Hilft ihr der Konflikt mit dem Kanzler, oder schadet er der Koalition, in der ihre eigene Partei regiert?",
  "Wie schätzt du ihre Chancen ein? Nutze mindestens einen Punkt aus „Hat sie Chancen?“.",
  "Wer hat in Runde 2 das stärkere Argument: Hoppermann, Kubicki oder Banaszak?",
  "Ist es klug, sich über einen Gegner zu definieren? Nenne einen Vorteil und einen Nachteil.",
@@ -9029,12 +9034,14 @@ function viewAktFGB(){
   +'<p class="fgbq"><b>Erste Frage:</b> Ist es geschickt, den Wahlkampf-Slogan jetzt für die ganze Partei zu reaktivieren?</p></div>';
  h+='<div class="panel fgbpos"><h3>⚔️ Zitat gegen Zitat</h3><p class="small muted">Lies beide Seiten. Dann: Stimmst du zu? Wer spricht dagegen? Und was würde die andere Seite antworten?</p>'+FGBP.map(fgbDuel).join("")+'<p class="small muted">Alle Zitate stehen so in den angegebenen Quellen. Wo kein wörtliches Zitat vorliegt, steht „sinngemäß“.</p></div>';
  h+='<div class="panel"><h3>🔍 Die Fakten kurz erklärt</h3>'+FGBF.map(function(z){return '<p><b>'+esc(z[0])+'</b> '+esc(z[1])+'</p>';}).join("")+'<p class="muted">Quellen: dpa, Tagesspiegel, Stuttgarter Zeitung, ZDFheute, euronews, Freitag, echo24, Berliner Zeitung; Stand 9.12.2026.</p></div>';
+ h+='<div class="panel"><h3>🎙️ Slogan oder Kernthemen? Das Interview am Abend</h3><p>Am selben Abend erklärte Schwesig ihre Kandidatur in den tagesthemen. Dort klang es anders als auf dem Plakat:</p><blockquote class="fgbbq">„Wir müssen die Partei sein, die Orientierung gibt, die Haltung zeigt und die auch einen Plan für die Zukunft hat und die vor allem für einen Dreiklang steht.“<small>Manuela Schwesig, tagesthemen, 9.12.2026, laut tagesschau.de</small></blockquote><p>Mit dem Dreiklang meint sie: starke Wirtschaft und gute Arbeit, soziale Gerechtigkeit, ökologische Verantwortung. Die AfD kommt erst am Ende vor: Seit der Wahl in Sachsen-Anhalt sei klar, dass man ihren „Vormarsch“ aufhalten müsse.</p><p class="fgbq"><b>Vergleicht:</b> Instagram („Frau gegen Blau“) und tagesthemen (Dreiklang). Warum wählt man je nach Publikum eine andere Sprache? Ist das geschickt oder ein Rückzieher?</p></div>';
  h+='<div class="panel"><h3>📊 Hat sie Chancen?</h3>'+FGBC.map(function(z){return '<p><b>'+esc(z[0])+':</b> '+esc(z[1])+'</p>';}).join("")+'<p class="small muted">Einschätzungen von Medien, Stand 9.12.2026. Entschieden wird auf dem Parteitag im Januar.</p></div>';
  h+='<div class="panel"><h3>🔎 Rhetorik-Lupe: Was steckt im Slogan?</h3>'+FGBL.map(function(z){return '<p><b>'+esc(z[0])+':</b> '+esc(z[1])+'</p>';}).join("")+'</div>';
  h+='<div class="panel"><h3>📣 Große Ansagen: Kann man damit nur verlieren?</h3><p>Wer sich am Anfang groß inszeniert, wird später daran gemessen. Das kennt man auch von anderen. Die Frage dahinter: Kann man so überhaupt gewinnen, oder nur verlieren?</p>'
   +'<blockquote class="fgbbq">„Aber halbieren kann man sie.“<small>Friedrich Merz (CDU) 2018 über die AfD, bei seiner Bewerbung um den CDU-Vorsitz, Bild-Interview laut dpa</small></blockquote>'
   +'<blockquote class="fgbbq">„Eine ‚Zauberformel‘ war das nie, sondern eine Einschätzung vor vier Jahren.“<small>Friedrich Merz 2023 rückblickend, t-online, laut web.de</small></blockquote>'
   +'<blockquote class="fgbbq">„Das ist kein Spruch, das ist eine Haltung.“<small>Manuela Schwesig (SPD), 9.12.2026, Instagram, laut dpa/Tagesspiegel</small></blockquote>'
+  +'<p><b>Und heute?</b> Am 8. Dezember 2026 wurde in Sachsen-Anhalt der AfD-Politiker Ulrich Siegmund zum Ministerpräsidenten gewählt. Die Wahl war geheim. Ob Stimmen aus der CDU kamen, ist nicht belegt. Merz bestreitet das und hält auch Stimmen des BSW für denkbar, das BSW weist das zurück. Auf die Frage im ZDF reagierte Merz gereizt: „Wie kommen Sie dazu, eine derartige Vermutung anzustellen?“ (ZDF „Was nun?“, 8.12.2026)</p><p>Schwesig dagegen stellt sich als „Frau gegen Blau“ gegen ihn und seinen Kurs. Damit stehen sich zwei Erzählungen gegenüber: „Ich halbiere die AfD“ und „Ich halte die AfD auf“. Beide werden an Ergebnissen gemessen.</p>'
   +'<ul class="fgbul"><li><b>Personalisierung:</b> Wird die SPD jetzt ganz auf eine Person zugeschnitten? Was ist daran stark, was riskant?</li><li><b>Messlatte:</b> Woran wird man Schwesig messen, wenn sie sich als „Frau gegen Blau“ an die Spitze stellt?</li><li><b>Gewinnen oder nur verlieren?</b> Was müsste passieren, damit sich die große Ansage auszahlt? Und wann wird sie zum Bumerang?</li><li><b>Dein Urteil:</b> Geschickt oder vorprogrammierte Enttäuschung? Begründe mit einem Beispiel.</li></ul></div>';
  h+='<div class="panel"><h3>🗣️ Zum Diskutieren</h3><ul>'+FGBD.map(function(g){return '<li>'+esc(g)+'</li>';}).join("")+'</ul></div>';
  h+='<div class="panel"><h3>📖 Zum Nachschlagen</h3>'+FGBN.map(function(z){return '<details><summary><b>'+esc(z[0])+'</b></summary><p>'+esc(z[1])+'</p></details>';}).join("")+'</div>';
@@ -11870,6 +11877,27 @@ document.addEventListener("click",function(e){var ib=e.target.closest&&e.target.
  var t=e.target.closest&&e.target.closest("[data-dbft]");if(t){var l=document.querySelector(".dbftlist");if(l)l.hidden=!l.hidden;return;}
  var b=e.target.closest&&e.target.closest("[data-dbfm]");if(b&&ST.deb){ST.deb.fmore=!ST.deb.fmore;var pn=b.closest(".panel");if(pn)pn.classList.toggle("dbfopen",ST.deb.fmore);b.textContent=ST.deb.fmore?"Erklärungen ausblenden ▴":"Mehr zu jedem Grund ▾";return;}
  var x=e.target.closest&&e.target.closest("[data-dbfx]");if(x){document.body.classList.remove("dbfocus");var g=document.createElement("button");g.setAttribute("data-fwelt","streit");g.style.display="none";document.body.appendChild(g);g.click();g.remove();if(ST.tab==="deb"){try{ST.tab="start";render();}catch(er){}}window.scrollTo(0,0);}},true);
+try{render();}catch(e){}
+})();
+
+/* Aktuelle Runde: Themenleiste ordnen – neueste Runde oben, ältere eingeklappt (10.12.2026) */
+(function(){
+var st=document.createElement("style");st.textContent=".aktnav{margin:.4em 0 1em}.aktnav .aktnew{display:flex;flex-wrap:wrap;gap:.4em;align-items:center}.aktnav .aktlbl{font-size:.78em;font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:.7;margin-right:.2em}.aktnav details{margin-top:.55em}.aktnav summary{cursor:pointer;font-size:.9em;opacity:.85}.aktnav .aktold{display:flex;flex-wrap:wrap;gap:.35em;margin-top:.45em}.aktnav .aktold .btn{font-size:.82em;padding:.3em .7em;min-height:0}.aktnav .aktd{opacity:.7;font-weight:400;margin-right:.35em}";document.head.appendChild(st);
+function dOf(k){var a=(typeof aktFind==="function")&&aktFind("akt:"+k);return (a&&a.stand)||"";}
+function fmt(d){if(!d)return "";var p=d.split("-");return (+p[2])+"."+(+p[1])+".";}
+viewAkt=(function(old){return function(){var h=old.apply(this,arguments);
+ var m=h.match(/<p>((?:\s*<button class="btn(?: alt)?" data-akt="\w+">[^<]*<\/button>\s*)+)<\/p>/);if(!m)return h;
+ var B=[],r=/<button class="btn( alt)?" data-akt="(\w+)">([^<]*)<\/button>/g,x,i=0;
+ while((x=r.exec(m[1]))){B.push({k:x[2],t:x[3],sel:!x[1],d:dOf(x[2]),i:i++});}
+ if(B.length<3)return h;
+ B.sort(function(a,b){return a.d===b.d?a.i-b.i:(a.d<b.d?1:-1);});
+ var top=B[0].d,neu=B.filter(function(b){return b.d===top;}),alt=B.filter(function(b){return b.d!==top;});
+ var bt=function(b,small){return '<button class="btn'+(b.sel?'':' alt')+'" data-akt="'+b.k+'">'+(small&&b.d?'<span class="aktd">'+fmt(b.d)+'</span>':'')+b.t+'</button>';};
+ var open=alt.some(function(b){return b.sel;});
+ var nav='<div class="aktnav"><div class="aktnew"><span class="aktlbl">Neu'+(top?' · '+fmt(top):'')+'</span>'+neu.map(function(b){return bt(b);}).join(" ")+'</div>'+(alt.length?'<details'+(open?' open':'')+'><summary>📚 Frühere Runden ('+alt.length+')</summary><div class="aktold">'+alt.map(function(b){return bt(b,1);}).join(" ")+'</div></details>':'')+'</div>';
+ return h.replace(m[0],nav);};})(viewAkt);
+/* beim Öffnen die neueste Runde zeigen */
+try{var nw=AKTUAL.filter(function(a){return /^akt:/.test(a.id);}).reduce(function(m,a){return (!m||a.stand>=m.stand)?a:m;},null);if(nw)AKTSEL=nw.id.slice(4);}catch(e){}
 try{render();}catch(e){}
 })();
 
