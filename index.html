@@ -6884,6 +6884,7 @@ body.dbfocus .view > .chips{display:none!important}
 .dbzl summary{font-weight:800;cursor:pointer;color:#2b211a}
 .dbzq{border-top:1px dashed #E2D3C3;padding:8px 0}.dbzq p{margin:0;font-style:italic}.dbzq small{display:block;color:#6b5d50;margin:2px 0 6px}
 .dbzq button{border:2px solid #E2D3C3;border-bottom-width:3px;background:#fff;border-radius:10px;padding:5px 10px;font:inherit;font-size:.85rem;font-weight:800;cursor:pointer}
+.dbftnote{font-size:12px;color:#6b5d50;margin:0 2px 2px}
 /* Styles stehen im JS-Block (aktnav) */
 /* PC-Proportionen: nur auf breiten Bildschirmen */
 @media(min-width:900px){
@@ -11910,8 +11911,8 @@ function dbFokus(){var on=false,S=ST.deb;
   if(S.st==="pick")head=pro?"Welche Gründe stützen eure Maßnahme am besten?":"Welche Gründe sprechen am stärksten gegen die Maßnahme?";
   var t=say(S,Q),hasTr=!!v.querySelector(".trsay");
   var fig=(t&&!hasTr&&typeof trSVG==="function")?'<div class="dbfig"><div class="dbfav">'+trSVG("bea","neutral")+'</div><div class="dbfbub">'+t+'</div></div>':"";
-  var tp="";if((S.st==="wissen"||S.st==="start")&&v.querySelector(":scope > .chips [data-db^='q:']")){var L=[];DEB.forEach(function(d,i){if(typeof DBHIDE!=="undefined"&&DBHIDE.indexOf(d.id)>=0)return;L.push('<button class="'+(i===S.q?'on':'')+'" data-db="q:'+i+'">'+(d.ic||'')+' '+esc(d.kurz||d.frage)+'</button>');});
-   tp='<div class="dbftopic">Thema: <b>'+(Q.ic||'')+' '+esc(Q.kurz||Q.frage)+'</b><button class="lnk2" data-dbft="1">ändern ▾</button></div><div class="dbftlist" hidden>'+L.join("")+'</div>';}
+  var tp="";if(typeof DEB!=="undefined"){var L=[];DEB.forEach(function(d,i){if(typeof DBHIDE!=="undefined"&&DBHIDE.indexOf(d.id)>=0)return;L.push('<button class="'+(i===S.q?'on':'')+'" data-dbtq="'+i+'">'+(d.ic||'')+' '+esc(d.kurz||d.frage)+'</button>');});
+   tp='<div class="dbftopic">Thema: <b>'+(Q.ic||'')+' '+esc(Q.kurz||Q.frage)+'</b><button class="lnk2" data-dbft="1">Thema ändern ▾</button></div><div class="dbftlist" hidden><p class="dbftnote">Deine Texte bleiben gespeichert. Wenn du zurückwechselst, sind sie wieder da.</p>'+L.join("")+'</div>';}
   pr.insertAdjacentHTML("afterend",'<h2 class="dbfh">'+esc(head)+'</h2>'+tp+(S.st==="thema"||S.st==="ffach"||S.st==="mass"||tp?'':'<p class="dbfq">„'+esc(Q.frage)+'“</p>')+fig);}
  /* Gründe wählen: Kacheln, Erklärungen eingeklappt */
  if(S.st==="pick"){var pn=v.querySelector(":scope > .panel");if(pn){var ps=pn.querySelectorAll(":scope > p");if(ps[0]&&ps[0].classList.contains("lead"))ps[0].style.display="none";if(ps[1])ps[1].classList.add("dbfhint");
@@ -11950,6 +11951,7 @@ function dbImpulse(v,S,Q){var R=role(S),A=(R&&R.side==="kon")?Q.kon:(S.side==="k
   after.insertAdjacentHTML("afterend",box);});}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{dbFokus();}catch(e){}return r;};})(render);
 document.addEventListener("click",function(e){var ib=e.target.closest&&e.target.closest("[data-dbimp]");if(ib&&ST.deb){ST.deb.imp=ST.deb.imp||{};ST.deb.imp[ib.dataset.dbimp]=1;var bx=ib.closest(".dbimp");if(bx)bx.remove();try{dbFokus();}catch(er){}return;}
+ var tq=e.target.closest&&e.target.closest("[data-dbtq]");if(tq){var qi=+tq.getAttribute("data-dbtq");ST.deb={st:(typeof DBSEQ!=="undefined"&&DBSEQ[0])||"thema",q:qi,side:"",sel:[],i:0,ans:{},f:{}};render();try{window.scrollTo(0,0);}catch(x){}return;}
  var t=e.target.closest&&e.target.closest("[data-dbft]");if(t){var l=document.querySelector(".dbftlist");if(l)l.hidden=!l.hidden;return;}
  var b=e.target.closest&&e.target.closest("[data-dbfm]");if(b&&ST.deb){ST.deb.fmore=!ST.deb.fmore;var pn=b.closest(".panel");if(pn)pn.classList.toggle("dbfopen",ST.deb.fmore);b.textContent=ST.deb.fmore?"Erklärungen ausblenden ▴":"Mehr zu jedem Grund ▾";return;}
  var x=e.target.closest&&e.target.closest("[data-dbfx]");if(x){document.body.classList.remove("dbfocus");var g=document.createElement("button");g.setAttribute("data-fwelt","streit");g.style.display="none";document.body.appendChild(g);g.click();g.remove();if(ST.tab==="deb"){try{ST.tab="start";render();}catch(er){}}window.scrollTo(0,0);}},true);
