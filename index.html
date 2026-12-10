@@ -6894,6 +6894,16 @@ html body .view:has(>.zdwcard):has(>.aufpaper)>*{grid-column:1/-1}
 html body .view:has(>.zdwcard):has(>.aufpaper)>.zdwcard,html body .view:has(>.zdwcard):has(>.aufpaper)>.aufpaper{grid-column:auto;margin-top:0;margin-bottom:14px}
 }
 @media(min-width:900px) and (max-height:820px){html body .stage .lectern{zoom:.66}html body .stage .lectern .fxtip{zoom:1.5;left:-56px;top:20px}}
+@media(min-width:900px){html body .view:has(>.zdwcard):has(>.aufpaper)>.aufpaper{display:flex;flex-direction:column;justify-content:flex-start;text-align:left}}
+@media(min-width:900px) and (max-height:820px){
+html body header.top{padding-top:4px!important;padding-bottom:4px!important}
+html body .view{padding-top:10px}
+html body .stage{margin-bottom:6px!important}
+html body .stage .stagecontent{padding-top:4px!important}
+html body .rfweek{margin-top:6px!important}
+}
+/* Startseite: nur ein Fuchs (der am Pult), im Kopf nur der Schriftzug */
+html body.onstart header.top svg.hlogo{display:none!important}
 </style>
 <script>
 /* =====================================================================
