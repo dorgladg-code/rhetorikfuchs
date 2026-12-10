@@ -6904,6 +6904,55 @@ html body .rfweek{margin-top:6px!important}
 }
 /* Startseite: nur ein Fuchs (der am Pult), im Kopf nur der Schriftzug */
 html body.onstart header.top svg.hlogo{display:none!important}
+.hfprof{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid #E6DED3;border-radius:16px;padding:12px 14px;margin:0 0 12px;cursor:pointer;font:inherit;color:inherit}
+.hfprof>span{font-size:26px}.hfprof b{display:block}.hfprof small{color:#6b6257}
+.hfov{position:fixed;inset:0;z-index:9000;background:#FFF8EE;overflow:auto;-webkit-overflow-scrolling:touch}
+body.hfon{overflow:hidden}
+.hfbar{position:sticky;top:0;display:flex;align-items:center;gap:12px;padding:10px 14px;background:#FFF8EE;border-bottom:1px solid #E6DED3;z-index:1}
+.hfbar b{font-size:18px}.hfbar span{margin-left:auto;color:#6b6257;font-size:14px}
+.hfx{border:0;background:#F1E6D6;border-radius:50%;width:36px;height:36px;font-size:16px;cursor:pointer}
+.hfin{max-width:760px;margin:0 auto;padding:14px 16px 60px}
+.hfinfo{font-size:14px;color:#6b6257;margin:0 0 12px}
+.hfbtns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.hfbtns button{flex:1 1 150px;border:1.5px solid #E07B2E;background:#fff;color:#8a3d10;border-radius:12px;padding:10px 12px;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.hfbtns button:first-child{background:#E07B2E;color:#fff}
+.hfdt{font-size:20px;margin:0 0 6px}
+.hfr{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C2571A;margin:22px 0 0}
+.hfgr h3{margin:2px 0 10px;font-size:17px}
+.hfe{background:#fff;border-left:4px solid #E07B2E;border-radius:10px;padding:10px 12px;margin:0 0 10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hfq{font-size:13px;font-weight:700;color:#5b5248;margin:0 0 6px}
+.hft{margin:0;font-family:Georgia,serif;font-size:16px;line-height:1.5;white-space:normal}
+.hfd{font-size:12px;color:#9a9086;margin:6px 0 0}
+.hfdel{border:0;background:none;color:#9a9086;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.hfleer{color:#6b6257}
+.hftoast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#14213D;color:#fff;padding:10px 16px;border-radius:12px;z-index:9500;font-size:14px;max-width:90vw;text-align:center}
+@media print{
+ body.hfon>*:not(.hfov){display:none!important}
+ body.hfon .hfov{position:static;overflow:visible;background:#fff}
+ body.hfon .hfbar,body.hfon .hfinfo,body.hfon .hfbtns,body.hfon .hfdel{display:none!important}
+ body.hfon .hfe{box-shadow:none;break-inside:avoid;border-radius:0}
+ html,body.hfon{overflow:visible;background:#fff!important}
+}
+.rfdrm button,.hfok{font-size:12px;color:#5f7f4a;margin:3px 2px 6px;text-align:left}
+.rfdrm button{border:0;background:none;padding:0;color:#C2571A;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
+.hfall{display:none}
+.hfsearch input{width:100%;box-sizing:border-box;border:1.5px solid #E6DED3;border-radius:12px;padding:11px 14px;font:inherit;font-size:16px;background:#fff;margin:0 0 12px}
+.hftl{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}
+.hftc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #E6DED3;border-radius:14px;padding:11px 12px;font:inherit;color:inherit;cursor:pointer}
+.hftc.has{border-color:#E07B2E}
+.hfti{font-size:22px;width:30px;text-align:center}.hftn{flex:1}.hftn b{display:block;font-size:15px}.hftn small{color:#6b6257}.hfta{color:#C2571A;font-size:20px}
+.hfback{border:0;background:none;color:#C2571A;font:inherit;font-weight:700;padding:4px 0;cursor:pointer;margin:0 0 8px}
+.hfdq{background:#14213D;color:#fff;border-radius:14px;padding:12px 14px;margin:6px 0 12px;font-weight:700;line-height:1.4}
+.hfdq small{display:block;font-weight:600;opacity:.7;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
+.hfgo{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.hfgo button{flex:1 1 140px;border:1.5px solid #14213D;background:#fff;color:#14213D;border-radius:12px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
+.hfh3{font-size:16px;margin:8px 0 10px}
+.hfr2{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#C2571A;margin:0 0 4px}
+.hfprt{margin:8px 0 0;width:100%;border:1.5px solid #E07B2E;background:#fff;color:#8a3d10;border-radius:12px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
+@media print{
+ body.hfon .hfsearch,body.hfon .hftl,body.hfon .hftc,body.hfon .hfback,body.hfon .hfgo,body.hfon .hfprt{display:none!important}
+ body.hfon .hfall{display:block!important}
+}
 </style>
 <script>
 /* =====================================================================
@@ -10501,12 +10550,12 @@ function rfDrSave(){clearTimeout(rfDrT);rfDrT=setTimeout(function(){var ks=Objec
 document.addEventListener("input",function(e){var ta=e.target;if(!ta||ta.tagName!=="TEXTAREA"||!ta.closest("#app"))return;
   RFDR[rfDrKey(ta)]={v:ta.value,t:Date.now()};rfDrSave();
   if(ta.id==="rdta"&&ST.zdw)ST.zdw.rtxt=ta.value;
-  var m=ta.nextElementSibling;if(m&&m.classList&&m.classList.contains("rfdrm"))m.textContent=ta.value?"💾 Entwurf gesichert":"";});
+  var m=ta.nextElementSibling;if(m&&m.classList&&m.classList.contains("rfdrm"))m.innerHTML=ta.value?'✓ gespeichert · <button type="button" data-hfopen="1">Mein Heft ›</button>':"";});
 render=(function(old){return function(){var r=old.apply(this,arguments);
   try{Array.prototype.forEach.call(document.querySelectorAll("#app textarea"),function(ta){var d=RFDR[rfDrKey(ta)];
     if(!ta.value&&d&&d.v){ta.value=d.v;if(ta.id==="rdta"&&ST.zdw)ST.zdw.rtxt=d.v;}
     var m=ta.nextElementSibling;if(!(m&&m.classList&&m.classList.contains("rfdrm"))){m=document.createElement("small");m.className="rfdrm";ta.parentNode.insertBefore(m,ta.nextSibling);}
-    m.textContent=ta.value?"💾 Entwurf gesichert":"";});}catch(e){}
+    m.innerHTML=ta.value?'✓ gespeichert · <button type="button" data-hfopen="1">Mein Heft ›</button>':"";});}catch(e){}
   return r;};})(render);
 try{render();}catch(e){}
 
@@ -11928,6 +11977,175 @@ try{var nw=AKTUAL.filter(function(a){return /^akt:/.test(a.id);}).reduce(functio
 try{render();}catch(e){}
 })();
 
+
+/* Mein Heft: alle freien Textfelder werden auf dem Gerät gespeichert, gesammelt, gedruckt, als Datei gesichert und wieder geladen. */
+var HF_RAUM={akt:"Aktuelle Runde",deb:"Debattenraum",zitate:"Zitatraum",aufreger:"Aufreger",arena:"Thesenarena",fwelt:"Themenwelten",mis:"Mission",duel:"Duell",fuchsohr:"Fuchsohr",profil:"Profil",start:"Start",diplom:"Diplom",mc:"Übung"};
+function hfAll(){var h=ld("heft",{});return h&&typeof h==="object"?h:{};}
+function hfSaveAll(h){sv("heft",h);}
+function hfTxt(el){return Array.prototype.map.call(el.childNodes,function(n){return n.nodeType===1?hfTxt(n):n.textContent;}).join(" ").replace(/\s+/g," ").trim();}
+function hfTopic(){
+  try{
+    if(ST.tab==="akt"&&typeof AKTUAL!=="undefined"){var a=AKTUAL.filter(function(x){return x.id==="akt:"+AKTSEL;})[0];if(a)return a.n.replace(/^Aktuelle Runde:\s*/,"");}
+    if(ST.tab==="deb"&&ST.deb&&typeof DEB!=="undefined"&&DEB[ST.deb.q]){var d=DEB[ST.deb.q];return d.kurz||d.frage;}
+  }catch(e){}
+  var h=document.querySelector("main h2, main h1, main h3");return h?hfTxt(h).slice(0,80):"";
+}
+function hfQuestion(t){
+  var e=t,s="";
+  for(var k=0;k<4&&!s&&e;k++){var p=e.previousElementSibling;while(p&&!s){if(!/^(TEXTAREA|INPUT|BUTTON)$/.test(p.tagName)){var x=hfTxt(p);if(x.length>3)s=x.slice(0,160);}p=p.previousElementSibling;}e=e.parentElement;}
+  return s||t.getAttribute("placeholder")||"Freies Feld";
+}
+function hfFieldId(t){
+  if(t.id)return "#"+t.id;
+  for(var i=0;i<t.attributes.length;i++){var a=t.attributes[i];if(/^data-/.test(a.name))return a.name+"="+a.value;}
+  var all=document.querySelectorAll("main textarea");return "n"+Array.prototype.indexOf.call(all,t);
+}
+function hfKey(t){return (ST.tab||"")+"|"+hfTopic()+"|"+hfFieldId(t);}
+function hfOk(t){return t&&t.tagName==="TEXTAREA"&&t.closest&&t.closest("main")&&!t.closest(".hfov");}
+var hfTm=null;
+document.addEventListener("input",function(ev){
+  var t=ev.target;if(!hfOk(t))return;
+  var k=hfKey(t),v=t.value,h=hfAll();
+  if(h[k]&&h[k].t===v)return;
+  if(!v.trim()){delete h[k];}
+  else h[k]={r:HF_RAUM[ST.tab]||ST.tab||"",th:hfTopic(),q:hfQuestion(t),t:v,d:new Date().toISOString().slice(0,10)};
+  hfSaveAll(h);
+},true);
+function hfMark(t,on){
+  var n=t.nextElementSibling;
+  if(n&&n.classList&&n.classList.contains("hfok")){if(!on)n.remove();return;}
+  if(!on)return;
+  var d=document.createElement("div");d.className="hfok";d.innerHTML='✓ gespeichert · <button type="button" data-hfopen="1">Mein Heft ›</button>';
+  t.parentNode.insertBefore(d,t.nextSibling);
+}
+function hfRestore(){
+  var h=hfAll();
+  Array.prototype.forEach.call(document.querySelectorAll("main textarea"),function(t){
+    if(t.value||t.disabled||t.dataset.hfr)return;t.dataset.hfr="1";
+    var e=h[hfKey(t)];if(e&&e.t){t.value=e.t;try{t.dispatchEvent(new Event("input",{bubbles:true}));}catch(x){}}
+  });
+}
+(function(){var mo,tm;function go(){clearTimeout(tm);tm=setTimeout(hfRestore,60);}
+  function init(){var m=document.querySelector("main")||document.body;mo=new MutationObserver(go);mo.observe(document.body,{childList:true,subtree:true});go();}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
+
+/* Profil-Knopf */
+(function(r){render=function(){var res=r.apply(this,arguments);try{if(ST.tab==="profil"&&!document.querySelector(".hfprof")){var m=document.querySelector("main");if(m){var n=Object.keys(hfAll()).length,d=document.createElement("div");d.innerHTML='<button class="hfprof" data-hfopen="1"><span>📓</span><div><b>Mein Heft</b><small>'+(n?n+(n===1?" eigener Text":" eigene Texte"):"Noch leer")+' · lesen, drucken, als Datei sichern ›</small></div></button>';var u=m.querySelector(".ukprof");if(u&&u.nextSibling)m.insertBefore(d.firstChild,u.nextSibling);else m.insertBefore(d.firstChild,m.firstChild);}}}catch(e){}return res;};})(render);
+
+var HF_TH=[
+ {id:"eu",ic:"💶",n:"EU-Schulden und EU-Haushalt",akt:["eu"],deb:["eu"],tags:"EU Europa Europäische Union Schulden Haushalt Finanzminister Eurobonds Corona-Fonds Griechenland Einstimmigkeit"},
+ {id:"serb",ic:"🇪🇺",n:"Serbien und EU-Erweiterung",deb:["serb"],tags:"EU Europa Europäische Union Erweiterung Beitritt Serbien Balkan Kosovo Vučić"},
+ {id:"smu16",ic:"📱",n:"Social Media erst ab 16?",deb:["smu16"],tags:"Social Media Jugend Medien Instagram TikTok Altersgrenze Jugendschutz"},
+ {id:"handy",ic:"🏫",n:"Handyverbot an Schulen",deb:["handy"],tags:"Handy Smartphone Schule Berlin Verbot Medien"},
+ {id:"kibez",ic:"🤖",n:"KI und menschliche Beziehungen",deb:["kibez"],tags:"KI künstliche Intelligenz Chatbot Beziehung Medien"},
+ {id:"wahl16",ic:"🗳️",n:"Wählen ab 16?",deb:["wahl16"],tags:"Wahlalter Wahlrecht Jugend Demokratie Bundestag"},
+ {id:"sa",ic:"🏛️",n:"Sachsen-Anhalt und die AfD",akt:["sa"],tags:"Sachsen-Anhalt AfD Demokratie Landtag Ministerpräsident Siegmund Brandmauer Minderheitsregierung"},
+ {id:"fgb",ic:"🌹",n:"„Die Frau gegen Blau“ (Schwesig)",akt:["fgb"],tags:"Schwesig SPD AfD Mecklenburg-Vorpommern Wahlkampf Frame Merz Demokratie"},
+ {id:"wehrpf",ic:"🪖",n:"Wehrpflicht wieder einführen?",deb:["wehrpf"],tags:"Wehrpflicht Bundeswehr Sicherheit Verteidigung Wehrdienst"},
+ {id:"strafm",ic:"⚖️",n:"Strafmündigkeit mit 12?",deb:["strafm"],auf:["strafmuendig"],tags:"Strafmündigkeit Strafrecht Jugend Kriminalität Österreich Recht"},
+ {id:"erbst",ic:"🏦",n:"Große Erbschaften höher besteuern?",deb:["erbst"],tags:"Erbschaftsteuer Steuern Gerechtigkeit Vermögen Wirtschaft"},
+ {id:"vb",ic:"🚗",n:"Verbrenner-Aus lockern?",akt:["vb"],tags:"Verbrenner Auto Klima EU Umwelt Wirtschaft Industrie"},
+ {id:"boeller",ic:"🎆",n:"Silvesterfeuerwerk verbieten?",deb:["boeller"],akt:["fw"],tags:"Feuerwerk Silvester Böller Umwelt Sicherheit Schweiz Verbot"}
+];
+function hfNames(T){
+  var a=[];
+  (T.akt||[]).forEach(function(id){try{var x=AKTUAL.filter(function(z){return z.id==="akt:"+id;})[0];if(x)a.push(x.n.replace(/^Aktuelle Runde:\s*/,""));}catch(e){}});
+  (T.deb||[]).forEach(function(id){try{DEB.forEach(function(d){if(d.id===id){a.push(d.kurz);a.push(d.frage);}});}catch(e){}});
+  (T.auf||[]).forEach(function(w){a.push(w);});
+  return a;
+}
+function hfDebQ(T){var q="";try{DEB.forEach(function(d,i){if(T.deb&&d.id===T.deb[0])q=d.frage;});}catch(e){}return q;}
+function hfDebIdx(id){var r=-1;try{DEB.forEach(function(d,i){if(d.id===id)r=i;});}catch(e){}return r;}
+function hfOfTopic(T,h){
+  var nm=hfNames(T).map(function(x){return x.toLowerCase();});
+  return Object.keys(h).filter(function(k){var th=String(h[k].th||"").toLowerCase();if(!th)return false;
+    return nm.some(function(n){return n&&(th===n||th.indexOf(n)>=0||n.indexOf(th)>=0);});}).map(function(k){return {k:k,e:h[k]};});
+}
+function hfLoose(h){var used={};HF_TH.forEach(function(T){hfOfTopic(T,h).forEach(function(x){used[x.k]=1;});});return Object.keys(h).filter(function(k){return !used[k];}).map(function(k){return {k:k,e:h[k]};});}
+function hfEntries(list){
+  if(!list.length)return '<p class="hfleer">Hierzu hast du noch nichts geschrieben.</p>';
+  list.sort(function(a,b){return String(b.e.d).localeCompare(String(a.e.d));});
+  return list.map(function(x){return '<div class="hfe"><p class="hfr2">'+esc(x.e.r)+'</p><p class="hfq">'+esc(x.e.q)+'</p><p class="hft">'+esc(x.e.t).replace(/\n/g,"<br>")+'</p><p class="hfd">'+esc(String(x.e.d).split("-").reverse().join("."))+'<span class="hfdel"> · <button class="hfdel" data-hfdel="'+esc(x.k)+'">löschen</button></span></p></div>';}).join("");
+}
+function hfBody(h,forFile){
+  var out="";
+  HF_TH.forEach(function(T){var l=hfOfTopic(T,h);if(l.length)out+='<section class="hfgr"><h3>'+T.ic+' '+esc(T.n)+'</h3>'+hfEntries(l)+'</section>';});
+  var lo=hfLoose(h);if(lo.length)out+='<section class="hfgr"><h3>Weitere Texte</h3>'+hfEntries(lo)+'</section>';
+  return out||'<p class="hfleer">Noch keine Texte.</p>';
+}
+var HFV={t:null,q:""};
+function hfNorm(x){return String(x||"").toLowerCase();}
+function hfListHTML(h){
+  var q=hfNorm(HFV.q).trim(),ws=q?q.split(/\s+/):[];
+  function hit(T){if(!ws.length)return true;var hay=hfNorm(T.n+" "+T.tags+" "+hfDebQ(T)+" "+hfOfTopic(T,h).map(function(x){return x.e.t+" "+x.e.q;}).join(" "));var tok=hay.split(/[^0-9a-zäöüßéčćšž]+/);return ws.every(function(w){return tok.some(function(t){return t.indexOf(w)===0;});});}
+  var ts=HF_TH.filter(hit);
+  var lo=hfLoose(h);
+  var out='<div class="hfsearch"><input type="search" class="hfq-in" placeholder="Thema suchen, z. B. EU, Wahlalter, Klima …" value="'+esc(HFV.q)+'" aria-label="Thema suchen"></div>';
+  out+='<div class="hftl">'+ts.map(function(T){var n=hfOfTopic(T,h).length;return '<button class="hftc'+(n?' has':'')+'" data-hft="'+T.id+'"><span class="hfti">'+T.ic+'</span><span class="hftn"><b>'+esc(T.n)+'</b><small>'+(n?n+(n===1?" eigener Text":" eigene Texte"):"noch nichts geschrieben")+'</small></span><span class="hfta">›</span></button>';}).join("")+'</div>';
+  if(!ts.length)out+='<p class="hfleer">Kein Thema gefunden. Versuch ein anderes Wort.</p>';
+  if(lo.length&&!ws.length)out+='<button class="hftc has" data-hft="_lose"><span class="hfti">🗒️</span><span class="hftn"><b>Weitere Texte</b><small>'+lo.length+' ohne festes Thema</small></span><span class="hfta">›</span></button>';
+  return out;
+}
+function hfTopicHTML(h){
+  if(HFV.t==="_lose")return '<button class="hfback" data-hfback="1">‹ Alle Themen</button><h2 class="hfdt">Weitere Texte</h2>'+hfEntries(hfLoose(h));
+  var T=HF_TH.filter(function(x){return x.id===HFV.t;})[0];if(!T)return "";
+  var l=hfOfTopic(T,h),q=hfDebQ(T),go="";
+  (T.akt||[]).forEach(function(id){go+='<button data-wlink="akt:'+id+'" data-hfgo="1">🗞️ Aktuelle Runde ›</button>';});
+  (T.deb||[]).forEach(function(id){var i=hfDebIdx(id);if(i>=0)go+='<button data-wlink="deb:'+i+'" data-hfgo="1">🎤 Debattenraum ›</button>';});
+  return '<button class="hfback" data-hfback="1">‹ Alle Themen</button><p class="hfr">Thema</p><h2 class="hfdt">'+T.ic+' '+esc(T.n)+'</h2>'
+   +(q?'<div class="hfdq"><small>Debattenfrage</small>'+esc(q)+'</div>':'')
+   +'<div class="hfgo">'+go+'</div>'
+   +'<h3 class="hfh3">Deine Texte ('+l.length+')</h3>'+hfEntries(l)
+   +(l.length?'<button class="hfprt" data-hfprint="1">🖨️ Dieses Thema drucken / PDF</button>':'');
+}
+function hfOpen(keep){
+  var o=document.querySelector(".hfov"),sy=o?o.scrollTop:0;if(o)o.remove();
+  if(!keep){HFV.t=null;HFV.q="";}
+  var h=hfAll(),n=Object.keys(h).length;
+  o=document.createElement("div");o.className="hfov";
+  var main=HFV.t?hfTopicHTML(h):('<p class="hfinfo">Alles, was du in der App schreibst, landet hier: sortiert nach Thema, nur auf diesem Gerät.</p>'
+   +'<div class="hfbtns"><button data-hfprint="1">🖨️ Alles drucken / PDF</button><button data-hfsave="1">💾 Als Datei sichern</button><button data-hfload="1">📂 Datei laden</button></div>'
+   +hfListHTML(h)+'<div class="hfdoc hfall"><h2 class="hfdt">Mein Rhetorikfuchs-Heft</h2>'+hfBody(h)+'</div>');
+  o.innerHTML='<div class="hfbar"><button class="hfx" data-hfclose="1" aria-label="Schließen">✕</button><b>📓 Mein Heft</b><span>'+n+(n===1?" Text":" Texte")+'</span></div>'
+   +'<div class="hfin'+(HFV.t?' hftopic':'')+'">'+main+'<input type="file" accept=".html,.htm,.json" class="hffile" hidden></div>';
+  document.body.appendChild(o);document.body.classList.add("hfon");if(keep)o.scrollTop=sy;
+  var si=o.querySelector(".hfq-in");if(si){si.addEventListener("input",function(){HFV.q=si.value;var tl=o.querySelector(".hfin");var pos=si.selectionStart;hfOpen(true);var s2=document.querySelector(".hfq-in");if(s2){s2.focus();try{s2.setSelectionRange(pos,pos);}catch(e){}}});}
+}
+function hfClose(){var o=document.querySelector(".hfov");if(o)o.remove();document.body.classList.remove("hfon");if(ST.tab==="profil")render();}
+function hfFile(){
+  var h=hfAll(),dt=new Date().toLocaleDateString("de-DE");
+  var css='body{font:16px/1.5 Georgia,serif;max-width:720px;margin:30px auto;padding:0 16px;color:#222}h1{font-size:24px}h3{margin:4px 0 10px}.hfr{font:700 12px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#C2571A;margin:26px 0 0}.hfe{border-left:3px solid #E07B2E;padding:2px 0 2px 12px;margin:0 0 14px}.hfq{font:700 14px Arial,sans-serif;margin:0 0 4px;color:#444}.hft{margin:0}.hfd{font:12px Arial,sans-serif;color:#888;margin:4px 0 0}';
+  return '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mein Rhetorikfuchs-Heft '+dt+'</title><style>'+css+'</style></head><body><h1>Mein Rhetorikfuchs-Heft</h1><p style="color:#666;font:13px Arial,sans-serif">Gesichert am '+dt+' · Diese Datei kannst du im Rhetorikfuchs unter Profil › Mein Heft › Datei laden wieder einlesen.</p>'
+   +hfBody(h,true)+'<script type="application/json" id="rfheft">'+JSON.stringify(h).replace(/</g,"\\u003c")+'</scr'+'ipt></body></html>';
+}
+function hfDownload(){
+  var dt=new Date().toISOString().slice(0,10),name="Rhetorikfuchs-Heft-"+dt+".html";
+  try{var bl=new Blob([hfFile()],{type:"text/html"}),u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1500);hfToast("Gesichert: "+name+" (in deinen Downloads)");}
+  catch(e){hfToast("Sichern hat hier nicht geklappt. Öffne die App im Browser (Chrome, Safari) und versuche es dort.");}
+}
+function hfLoad(file){
+  var rd=new FileReader();rd.onload=function(){
+    try{var s=String(rd.result),d=null;var m=s.match(/<script type="application\/json" id="rfheft">([\s\S]*?)<\/script>/);d=JSON.parse(m?m[1]:s);
+      if(!d||typeof d!=="object")throw 0;var h=hfAll(),n=0;
+      Object.keys(d).forEach(function(k){var e=d[k];if(!e||typeof e.t!=="string")return;if(!h[k]||String(h[k].d)<=String(e.d)){h[k]={r:String(e.r||""),th:String(e.th||""),q:String(e.q||""),t:e.t,d:String(e.d||"")};n++;}});
+      hfSaveAll(h);hfOpen();hfToast(n+(n===1?" Text":" Texte")+" geladen.");
+    }catch(e){hfToast("Das ist keine Heft-Datei vom Rhetorikfuchs.");}
+  };rd.readAsText(file);
+}
+function hfToast(t){var x=document.createElement("div");x.className="hftoast";x.textContent=t;document.body.appendChild(x);setTimeout(function(){x.remove();},3500);}
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest&&ev.target.closest("[data-hfopen],[data-hfclose],[data-hfprint],[data-hfsave],[data-hfload],[data-hfdel],[data-hft],[data-hfback],[data-hfgo]");if(!b)return;
+  if(b.dataset.hfgo){hfClose();return;}
+  ev.preventDefault();ev.stopPropagation();
+  if(b.dataset.hft){HFV.t=b.dataset.hft;hfOpen(true);document.querySelector(".hfov").scrollTop=0;}
+  else if(b.dataset.hfback){HFV.t=null;hfOpen(true);}
+  else if(b.dataset.hfopen)hfOpen();
+  else if(b.dataset.hfclose)hfClose();
+  else if(b.dataset.hfprint)window.print();
+  else if(b.dataset.hfsave)hfDownload();
+  else if(b.dataset.hfload){var f=document.querySelector(".hffile");f.value="";f.onchange=function(){if(f.files[0])hfLoad(f.files[0]);};f.click();}
+  else if(b.dataset.hfdel){var h=hfAll();delete h[b.dataset.hfdel];hfSaveAll(h);hfOpen(true);}
+},true);
 
 
 </script></body></html>
