@@ -7131,6 +7131,19 @@ header.top #pts{display:none!important}
 .hsh{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#C2571A;margin:14px 0 6px}
 .hspv .hftn em{display:block;font-style:italic;font-family:Georgia,serif;font-size:14px;color:#4a3f35;margin-top:4px;line-height:1.35;white-space:normal}
 .hsempty{margin:14px 0}.hsempty summary{cursor:pointer;font-weight:800;color:#6b6257;padding:6px 0}
+.hscover[data-hsopen]{cursor:pointer}.hsopen{margin-top:12px;background:#FFF8EE;color:#C2571A;border:0;border-radius:99px;padding:8px 18px;font:800 14px inherit;font-family:inherit;cursor:pointer}
+.hspage{background:#fff;background-image:linear-gradient(90deg,transparent 38px,#f2b8b8 38px,#f2b8b8 39px,transparent 39px);border:1.5px solid #E6DED3;border-radius:6px 14px 14px 6px;padding:16px 14px 12px 50px;margin:6px 0 14px;box-shadow:0 3px 0 #E6DED3}
+.hspage h2{font:700 22px Georgia,serif;margin:0 0 8px;color:#14213D}
+.hstoc{list-style:none;margin:0;padding:0}.hstoc li{border-bottom:1px solid #d9e3f0}
+.hstl{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:10px 0;font:inherit;color:inherit;cursor:pointer}
+.hsnum{flex:0 0 24px;margin-left:-40px;margin-right:14px;text-align:right;font:700 15px Georgia,serif;color:#b9a68f;padding-top:6px}
+.hsic{flex:0 0 36px;height:36px;border-radius:50%;background:var(--hdc);display:flex;align-items:center;justify-content:center;font-size:18px}
+.hstx{flex:1;min-width:0}.hstx b{display:block;font-size:16px;color:var(--hdc)}.hstx small{display:block;font-size:12.5px;color:#6b6257}.hstx em{display:block;font:italic 14px/1.35 Georgia,serif;color:#4a3f35;margin-top:3px}
+.hsgo{color:var(--hdc);font-size:20px;padding-top:6px}
+.hsempty,.hstools{background:#fff;border:1.5px solid #E6DED3;border-radius:14px;padding:6px 12px;margin:10px 0}.hsempty summary,.hstools summary{cursor:pointer;font-weight:800;color:#5b5248;padding:6px 0}
+.hstools .hfbtns{margin:8px 0}
+.hspg{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#8a7d70;margin:0}
+.hsnav{display:flex;justify-content:space-between;gap:8px;margin:18px 0 6px}.hsnav button{background:#fff;border:1.5px solid #E6DED3;border-radius:12px;padding:10px 14px;font:700 14px inherit;font-family:inherit;color:#5b5248;cursor:pointer}
 .pinbar{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9800;width:min(94vw,520px);background:#14213D;color:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .pinq{margin:0 0 8px;font-size:13px;opacity:.85;font-style:italic;line-height:1.35}
 .pinrow{display:flex;gap:6px;align-items:center}.pinsel{flex:1;min-width:0;font:inherit;font-size:13px;padding:8px;border-radius:10px;border:0}
@@ -13156,17 +13169,37 @@ hfOpen=(function(old){return function(){var r=old.apply(this,arguments);try{var 
  if(HFV.t&&inn){var c=HFV.t==="_lose"?"#8a7d70":hsCol(HFV.t);inn.style.setProperty("--hdc",c);var h2=inn.querySelector("h2.hfdt");if(h2&&!inn.querySelector(".hsband")){var T=HF_TH.filter(function(x){return x.id===HFV.t;})[0];var band=document.createElement("div");band.className="hsband";
    band.innerHTML=(T&&typeof hdMark==="function"?hdMark(T,c):'')+'<small>Kapitel in deinem Heft</small>';h2.parentNode.insertBefore(band,h2);band.appendChild(h2);var pr=inn.querySelector("p.hfr");if(pr)pr.remove();}}}catch(e){}return r;};})(hfOpen);
 document.addEventListener("input",function(e){if(e.target.classList&&e.target.classList.contains("hsname")){sv("hdname",e.target.value);}},true);
-/* Übersicht: zuerst die eigenen Kapitel mit Vorschau des neuesten Textes, leere Themen eingeklappt darunter */
+/* HEFT ALS HEFT (11.12.2026): Deckblatt antippen › Inhalt wie eine Heftseite, jedes Kapitel eine Seite mit Nummer und Vorschau.
+   Meine Sammlung ist eine eigene Seite. Drucken/Sichern/Laden und leere Themen stehen unten unter „Werkzeuge“ und „Neue Seite anfangen“. */
+var HS_ORDER=[];
+function hsPages(h){var full=[];HF_TH.forEach(function(T){if(T.id==="samm")return;var l=hfOfTopic(T,h);if(l.length)full.push({id:T.id,T:T,l:l});});
+ var last=function(x){return x.l.map(function(y){return String(y.e.d);}).sort().pop()||"";};full.sort(function(a,b){return last(b).localeCompare(last(a));});
+ var sam=HF_SAM.filter(function(x){return h["heft|samm|"+x[0]];}).length,lo=hfLoose(h);
+ full.push({id:"_samm",T:{ic:"✍️",n:"Meine Sammlung"},l:HF_SAM.filter(function(x){return h["heft|samm|"+x[0]];}).map(function(x){return {e:h["heft|samm|"+x[0]]};}),sub:"Reden, Bilder, Zitate, Ideen"});
+ if(lo.length)full.push({id:"_lose",T:{ic:"🗒️",n:"Weitere Texte"},l:lo});
+ HS_ORDER=full.map(function(x){return x.id;});return full;}
 hfListHTML=(function(old){return function(h){if(HFV.q&&HFV.q.trim())return old.apply(this,arguments);
- var full=[],empty=[];HF_TH.forEach(function(T){var l=hfOfTopic(T,h);(l.length?full:empty).push({T:T,l:l});});
- full.sort(function(a,b){var da=a.l.map(function(x){return String(x.e.d);}).sort().pop(),db=b.l.map(function(x){return String(x.e.d);}).sort().pop();return String(db).localeCompare(String(da));});
- var lo=hfLoose(h),out=(typeof hfSamHTML==="function"?hfSamHTML(h):"")+'<div class="hfsearch"><input type="search" class="hfq-in" placeholder="Thema suchen, z. B. EU, Wahlalter, Klima …" value="" aria-label="Thema suchen"></div>';
- if(full.length||lo.length){out+='<h3 class="hsh">Deine Kapitel</h3><div class="hftl">'+full.map(function(x){var n=x.l.length,last=x.l.slice().sort(function(a,b){return String(b.e.d).localeCompare(String(a.e.d));})[0],pv=String(last.e.t||"").replace(/\s+/g," ").slice(0,110);
-   return '<button class="hftc has hspv" data-hft="'+x.T.id+'"><span class="hfti">'+x.T.ic+'</span><span class="hftn"><b>'+esc(x.T.n)+'</b><small>'+n+(n===1?" Text":" Texte")+' · zuletzt '+esc(String(last.e.d).split("-").reverse().join("."))+'</small><em>„'+esc(pv)+(String(last.e.t||"").length>110?" …":"")+'“</em></span><span class="hfta">›</span></button>';}).join("")
-  +(lo.length?'<button class="hftc has hspv" data-hft="_lose"><span class="hfti">🗒️</span><span class="hftn"><b>Weitere Texte</b><small>'+lo.length+' ohne festes Thema</small></span><span class="hfta">›</span></button>':'')+'</div>';}
- else out+='<p class="hfleer">Noch hast du nichts geschrieben. Sobald du in einem Raum etwas schreibst oder mit 📌 markierst, erscheint es hier als Kapitel.</p>';
- if(empty.length)out+='<details class="hsempty"'+(full.length?'':' open')+'><summary>Weitere Themen ('+empty.length+')</summary><div class="hftl">'+empty.map(function(x){return '<button class="hftc" data-hft="'+x.T.id+'"><span class="hfti">'+x.T.ic+'</span><span class="hftn"><b>'+esc(x.T.n)+'</b><small>noch nichts geschrieben</small></span><span class="hfta">›</span></button>';}).join("")+'</div></details>';
+ var P=hsPages(h),out='<div class="hspage" id="hsinhalt"><h2>Inhalt</h2><ol class="hstoc">'+P.map(function(x,i){var n=x.l.length,lt=x.l.slice().sort(function(a,b){return String(b.e.d).localeCompare(String(a.e.d));})[0],pv=lt?String(lt.e.t||"").replace(/\s+/g," ").replace(/^[„"“]+|[“"”]+$/g,""):"";
+   return '<li><button class="hstl" data-hft="'+x.id+'" style="--hdc:'+(x.id.charAt(0)==="_"?(x.id==="_samm"?"#6A3D9A":"#8a7d70"):hsCol(x.id))+'"><span class="hsnum">'+(i+1)+'</span><span class="hsic">'+x.T.ic+'</span><span class="hstx"><b>'+esc(x.T.n)+'</b>'
+    +(n?'<small>'+n+(n===1?" Eintrag":" Einträge")+' · zuletzt '+esc(String(lt.e.d).split("-").reverse().join("."))+'</small><em>„'+esc(pv.slice(0,100))+(pv.length>100?" …":"")+'“</em>':'<small>'+(x.sub||"")+' · noch leer</small>')+'</span><span class="hsgo">›</span></button></li>';}).join("")+'</ol>'
+  +(P.length<=1?'<p class="hfleer">Noch stehen hier keine Kapitel. Sobald du in einem Raum etwas schreibst oder mit 📌 markierst, bekommt dein Heft eine neue Seite.</p>':'')+'</div>';
+ var empty=HF_TH.filter(function(T){return T.id!=="samm"&&!hfOfTopic(T,h).length;});
+ out+='<details class="hsempty"><summary>➕ Neue Seite anfangen ('+empty.length+' Themen)</summary><div class="hfsearch"><input type="search" class="hfq-in" placeholder="Thema suchen, z. B. EU, Wahlalter, Klima …" value="" aria-label="Thema suchen"></div><div class="hftl">'+empty.map(function(T){return '<button class="hftc" data-hft="'+T.id+'" style="--hdc:'+hsCol(T.id)+'"><span class="hfti">'+T.ic+'</span><span class="hftn"><b>'+esc(T.n)+'</b><small>noch nichts geschrieben</small></span><span class="hfta">›</span></button>';}).join("")+'</div></details>';
  return out;};})(hfListHTML);
+/* Seite „Meine Sammlung“ und Blättern zwischen den Seiten */
+hfTopicHTML=(function(old){return function(h){var s;
+ if(HFV.t==="_samm")s='<button class="hfback" data-hfback="1">‹ Inhalt</button><h2 class="hfdt">✍️ Meine Sammlung</h2><p class="hfrhint">Deine eigenen Reden, Bilder, Zitate und Ideen, unabhängig vom Thema.</p>'+hfSamHTML(h).replace('<details class="hfsam"','<details class="hfsam" open');
+ else s=old.apply(this,arguments).replace('‹ Alle Themen','‹ Inhalt');
+ try{hsPages(h);var i=HS_ORDER.indexOf(HFV.t);if(i>=0){s=s.replace('<h2 class="hfdt">','<p class="hspg">Seite '+(i+1)+' von '+HS_ORDER.length+'</p><h2 class="hfdt">');
+   s+='<div class="hsnav">'+(i>0?'<button data-hft="'+HS_ORDER[i-1]+'">‹ vorige Seite</button>':'<span></span>')+(i<HS_ORDER.length-1?'<button data-hft="'+HS_ORDER[i+1]+'">nächste Seite ›</button>':'<span></span>')+'</div>';}}catch(e){}
+ return s;};})(hfTopicHTML);
+/* Übersicht neu ordnen: Deckblatt › Inhalt › Neue Seite › Werkzeuge */
+hfOpen=(function(old){return function(){var r=old.apply(this,arguments);try{var o=document.querySelector(".hfov"),inn=o&&o.querySelector(".hfin");if(!inn||HFV.t)return r;
+ var cv=inn.querySelector(".hscover");if(cv&&!cv.querySelector(".hsopen")){var b=document.createElement("button");b.className="hsopen";b.textContent="Aufschlagen ↓";cv.appendChild(b);cv.setAttribute("data-hsopen","1");}
+ var tools=document.createElement("details");tools.className="hstools";tools.innerHTML='<summary>🧰 Werkzeuge: drucken, sichern, laden</summary>';
+ [".hfinfo",".hfbtns",".pintip"].forEach(function(q){var el=inn.querySelector(q);if(el)tools.appendChild(el);});
+ var fi=inn.querySelector(".hffile");inn.insertBefore(tools,fi||null);}catch(e){}return r;};})(hfOpen);
+document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest("[data-hsopen]");if(!c||e.target.closest("input"))return;var p=document.getElementById("hsinhalt");if(p&&p.scrollIntoView)p.scrollIntoView({behavior:"smooth",block:"start"});},true);
 
 /* INS HEFT ÜBERNEHMEN (11.12.2026): Text in der App markieren › „📌 Ins Heft“ › Thema wählen › gespeichert.
    So bauen sich die Schüler aus Zitaten, Infos und Argumenten ihr eigenes kleines Arbeitsblatt. */
