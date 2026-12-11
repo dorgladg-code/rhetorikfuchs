@@ -7128,6 +7128,9 @@ header.top #pts{display:none!important}
 .hfov textarea.hfnote{background-color:#fff;background-image:linear-gradient(90deg,transparent 34px,#f2b8b8 34px,#f2b8b8 35px,transparent 35px),repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#d9e3f0 27px,#d9e3f0 28px);background-position:0 0,0 6px;background-attachment:local;font:16px/28px Georgia,serif;padding:6px 12px 6px 44px;border:1.5px solid #E6DED3;border-radius:10px;min-height:150px}
 .hfov .hfe{background:#fff repeating-linear-gradient(transparent 0 25px,#eef2f8 25px 26px)}
 .hsname:focus{outline:none;border-bottom-color:#fff}
+.hsh{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#C2571A;margin:14px 0 6px}
+.hspv .hftn em{display:block;font-style:italic;font-family:Georgia,serif;font-size:14px;color:#4a3f35;margin-top:4px;line-height:1.35;white-space:normal}
+.hsempty{margin:14px 0}.hsempty summary{cursor:pointer;font-weight:800;color:#6b6257;padding:6px 0}
 .pinbar{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9800;width:min(94vw,520px);background:#14213D;color:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .pinq{margin:0 0 8px;font-size:13px;opacity:.85;font-style:italic;line-height:1.35}
 .pinrow{display:flex;gap:6px;align-items:center}.pinsel{flex:1;min-width:0;font:inherit;font-size:13px;padding:8px;border-radius:10px;border:0}
@@ -12338,8 +12341,8 @@ function hfOpen(keep){
   o=document.createElement("div");o.className="hfov";
   var main=HFV.t?hfTopicHTML(h):('<p class="hfinfo">Alles, was du in der App schreibst, landet hier: sortiert nach Thema, nur auf diesem Gerät.</p>'
    +'<div class="hfbtns"><button data-hfprint="1">🖨️ Alles drucken / PDF</button><button data-hfsave="1">💾 Als Datei sichern</button><button data-hfload="1">📂 Datei laden</button></div>'
-   +hfListHTML(h)+'<div class="hfdoc hfall"><h2 class="hfdt">Mein Fuchsheft</h2>'+hfBody(h)+'</div>');
-  o.innerHTML='<div class="hfbar"><button class="hfx" data-hfclose="1" aria-label="Schließen">✕</button><b>🦊 Mein Fuchsheft</b><span>'+n+(n===1?" Text":" Texte")+'</span></div>'
+   +hfListHTML(h)+'<div class="hfdoc hfall"><h2 class="hfdt">Meine Notizen</h2>'+hfBody(h)+'</div>');
+  o.innerHTML='<div class="hfbar"><button class="hfx" data-hfclose="1" aria-label="Schließen">✕</button><b>📓 Meine Notizen</b><span>'+n+(n===1?" Text":" Texte")+'</span></div>'
    +'<div class="hfin'+(HFV.t?' hftopic':'')+'">'+main+'<input type="file" accept=".html,.htm,.json" class="hffile" hidden></div>';
   document.body.appendChild(o);document.body.classList.add("hfon");if(keep)o.scrollTop=sy;
   var si=o.querySelector(".hfq-in");if(si){si.addEventListener("input",function(){HFV.q=si.value;var tl=o.querySelector(".hfin");var pos=si.selectionStart;hfOpen(true);var s2=document.querySelector(".hfq-in");if(s2){s2.focus();try{s2.setSelectionRange(pos,pos);}catch(e){}}});}
@@ -13128,22 +13131,22 @@ function hdDoc(){var h=hfAll(),dt=new Date().toLocaleDateString("de-DE"),parts=[
  var kann="";try{kann=AZB.map(function(b){var l=AZ.filter(function(a){return a[0]===b.k;}),c=l.filter(function(a){return azHas(a[1]);}).length;
    return '<div class="hdkb"><h3>'+b.ic+' '+b.n+' <small>'+c+' von '+l.length+(c>=AZ_SICHER?' · sicher':'')+'</small></h3><p class="hdcan">Ich kann '+esc(b.can)+'.</p><ul>'+l.map(function(a){var ok=azHas(a[1]);return '<li class="'+(ok?'ok':'')+'">'+(ok?'☑':'☐')+' '+esc(a[2])+'</li>';}).join("")+'</ul></div>';}).join("");}catch(e){}
  if(kann)toc.push('<li><a href="#hdkann">💡 Das kann ich</a><span>Kompetenzen</span></li>');
- return '<div class="hdcover"><div class="hdfox">'+(typeof foxSVG==="function"?foxSVG():"🦊")+'</div><h1>Mein Fuchsheft</h1><p class="hdname">'+(hdName()?esc(hdName()):"&nbsp;")+'</p><p class="hdsub">Rhetorik · Argumentation · Urteil<br>Stand '+dt+'</p><p class="hdmotto">Der Rhetorikfuchs bringt dich ins Gespräch.</p></div>'
+ return '<div class="hdcover"><div class="hdfox">'+(typeof foxSVG==="function"?foxSVG():"🦊")+'</div><h1>Meine Notizen</h1><p class="hdname">'+(hdName()?esc(hdName()):"&nbsp;")+'</p><p class="hdsub">Rhetorik · Argumentation · Urteil<br>Stand '+dt+'</p><p class="hdmotto">Der Rhetorikfuchs bringt dich ins Gespräch.</p></div>'
   +'<section class="hdtoc"><h2>Inhalt</h2>'+(toc.length?'<ol>'+toc.join("")+'</ol>':'<p>Noch ist dein Heft leer. Schreib in den Räumen, dann füllt es sich von selbst.</p>')+'</section>'
   +parts.join("")+(kann?'<section class="hdsec" id="hdkann"><h2>💡 Das kann ich</h2><p class="hdcan">Jedes ☑ ist eine Fähigkeit, die du in der App gezeigt hast.</p>'+kann+'</section>':'');}
 function hdOpen(){var o=document.querySelector(".hdov");if(o)o.remove();o=document.createElement("div");o.className="hdov";
- o.innerHTML='<div class="hdbar"><button class="hfx" data-hdx="1" aria-label="Schließen">✕</button><b>📘 Mein Fuchsheft zum Drucken</b></div><div class="hdtools"><label>Dein Name fürs Deckblatt <input class="hdin" value="'+esc(hdName())+'" placeholder="z. B. Lea M."></label><button class="hdprt" data-hdprint="1">🖨️ Drucken oder als PDF sichern</button><p class="hfrhint">Tipp: Im Druckfenster „Als PDF speichern“ wählen, dann hast du dein Heft als Datei.</p></div><div class="hddoc">'+hdDoc()+'</div>';
+ o.innerHTML='<div class="hdbar"><button class="hfx" data-hdx="1" aria-label="Schließen">✕</button><b>📘 Meine Notizen zum Drucken</b></div><div class="hdtools"><label>Dein Name fürs Deckblatt <input class="hdin" value="'+esc(hdName())+'" placeholder="z. B. Lea M."></label><button class="hdprt" data-hdprint="1">🖨️ Drucken oder als PDF sichern</button><p class="hfrhint">Tipp: Im Druckfenster „Als PDF speichern“ wählen, dann hast du dein Heft als Datei.</p></div><div class="hddoc">'+hdDoc()+'</div>';
  document.body.appendChild(o);document.body.classList.add("hdon");}
 function hdClose(){var o=document.querySelector(".hdov");if(o)o.remove();document.body.classList.remove("hdon");}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-hdopen],[data-hdx],[data-hdprint]");if(!b)return;e.preventDefault();e.stopPropagation();
  if(b.hasAttribute("data-hdopen"))hdOpen();else if(b.hasAttribute("data-hdx"))hdClose();else{var i=document.querySelector(".hdin");if(i){sv("hdname",i.value);var p=document.querySelector(".hdname");if(p)p.textContent=i.value||" ";}window.print();}},true);
 document.addEventListener("input",function(e){if(e.target.classList&&e.target.classList.contains("hdin")){sv("hdname",e.target.value);var p=document.querySelector(".hdname");if(p)p.textContent=e.target.value||" ";}},true);
-hfOpen=(function(old){return function(){var r=old.apply(this,arguments);try{var bt=document.querySelector(".hfov .hfbtns");if(bt&&!bt.querySelector("[data-hdopen]")){var x=document.createElement("button");x.setAttribute("data-hdopen","1");x.className="hdbtn";x.textContent="📘 Mein Fuchsheft drucken (Deckblatt, Inhalt, alles)";bt.insertBefore(x,bt.firstChild);}}catch(e){}return r;};})(hfOpen);
+hfOpen=(function(old){return function(){var r=old.apply(this,arguments);try{var bt=document.querySelector(".hfov .hfbtns");if(bt&&!bt.querySelector("[data-hdopen]")){var x=document.createElement("button");x.setAttribute("data-hdopen","1");x.className="hdbtn";x.textContent="📘 Meine Notizen drucken (Deckblatt, Inhalt, alles)";bt.insertBefore(x,bt.firstChild);}}catch(e){}return r;};})(hfOpen);
 
 /* FUCHSHEFT IN SCHÖN (11.12.2026): Deckblatt mit Name, Themen in eigenen Farben mit Abzeichen, Schreibflächen wie liniertes Papier. */
 function hsCol(id){var i=0;for(var k=0;k<HF_TH.length;k++)if(HF_TH[k].id===id)i=k;return (typeof HD_COL!=="undefined"&&HD_COL[id])||(typeof HD_PAL!=="undefined"?HD_PAL[i%HD_PAL.length]:"#E07B2E");}
 function hsCover(h){var n=Object.keys(h).length,th=HF_TH.filter(function(T){return hfOfTopic(T,h).length;}).length,nm=typeof hdName==="function"?hdName():"";
- return '<div class="hscover"><div class="hsspiral"></div><div class="hsfox">'+(typeof foxSVG==="function"?foxSVG():"🦊")+'</div><h1>Mein Fuchsheft</h1>'
+ return '<div class="hscover"><div class="hsspiral"></div><div class="hsfox">'+(typeof foxSVG==="function"?foxSVG():"🦊")+'</div><h1>Meine Notizen</h1>'
   +'<input class="hsname" value="'+esc(nm)+'" placeholder="Dein Name" aria-label="Dein Name">'
   +'<p class="hsstat">'+(n?'<b>'+n+'</b> '+(n===1?"Text":"Texte")+' in <b>'+th+'</b> '+(th===1?"Thema":"Themen"):'Noch leer. Jeder Text, den du in der App schreibst oder mit 📌 markierst, landet hier.')+'</p>'
   +'<p class="hsmotto">Rhetorik · Argumentation · Urteil</p></div>';}
@@ -13151,8 +13154,19 @@ hfOpen=(function(old){return function(){var r=old.apply(this,arguments);try{var 
  if(!HFV.t&&inn&&!inn.querySelector(".hscover")){var d=document.createElement("div");d.innerHTML=hsCover(h);inn.insertBefore(d.firstChild,inn.firstChild);}
  Array.prototype.forEach.call(o.querySelectorAll(".hftc[data-hft]"),function(b){var id=b.getAttribute("data-hft");b.style.setProperty("--hdc",id==="_lose"?"#8a7d70":hsCol(id));});
  if(HFV.t&&inn){var c=HFV.t==="_lose"?"#8a7d70":hsCol(HFV.t);inn.style.setProperty("--hdc",c);var h2=inn.querySelector("h2.hfdt");if(h2&&!inn.querySelector(".hsband")){var T=HF_TH.filter(function(x){return x.id===HFV.t;})[0];var band=document.createElement("div");band.className="hsband";
-   band.innerHTML=(T&&typeof hdMark==="function"?hdMark(T,c):'')+'<small>Kapitel in deinem Fuchsheft</small>';h2.parentNode.insertBefore(band,h2);band.appendChild(h2);var pr=inn.querySelector("p.hfr");if(pr)pr.remove();}}}catch(e){}return r;};})(hfOpen);
+   band.innerHTML=(T&&typeof hdMark==="function"?hdMark(T,c):'')+'<small>Kapitel in deinem Heft</small>';h2.parentNode.insertBefore(band,h2);band.appendChild(h2);var pr=inn.querySelector("p.hfr");if(pr)pr.remove();}}}catch(e){}return r;};})(hfOpen);
 document.addEventListener("input",function(e){if(e.target.classList&&e.target.classList.contains("hsname")){sv("hdname",e.target.value);}},true);
+/* Übersicht: zuerst die eigenen Kapitel mit Vorschau des neuesten Textes, leere Themen eingeklappt darunter */
+hfListHTML=(function(old){return function(h){if(HFV.q&&HFV.q.trim())return old.apply(this,arguments);
+ var full=[],empty=[];HF_TH.forEach(function(T){var l=hfOfTopic(T,h);(l.length?full:empty).push({T:T,l:l});});
+ full.sort(function(a,b){var da=a.l.map(function(x){return String(x.e.d);}).sort().pop(),db=b.l.map(function(x){return String(x.e.d);}).sort().pop();return String(db).localeCompare(String(da));});
+ var lo=hfLoose(h),out=(typeof hfSamHTML==="function"?hfSamHTML(h):"")+'<div class="hfsearch"><input type="search" class="hfq-in" placeholder="Thema suchen, z. B. EU, Wahlalter, Klima …" value="" aria-label="Thema suchen"></div>';
+ if(full.length||lo.length){out+='<h3 class="hsh">Deine Kapitel</h3><div class="hftl">'+full.map(function(x){var n=x.l.length,last=x.l.slice().sort(function(a,b){return String(b.e.d).localeCompare(String(a.e.d));})[0],pv=String(last.e.t||"").replace(/\s+/g," ").slice(0,110);
+   return '<button class="hftc has hspv" data-hft="'+x.T.id+'"><span class="hfti">'+x.T.ic+'</span><span class="hftn"><b>'+esc(x.T.n)+'</b><small>'+n+(n===1?" Text":" Texte")+' · zuletzt '+esc(String(last.e.d).split("-").reverse().join("."))+'</small><em>„'+esc(pv)+(String(last.e.t||"").length>110?" …":"")+'“</em></span><span class="hfta">›</span></button>';}).join("")
+  +(lo.length?'<button class="hftc has hspv" data-hft="_lose"><span class="hfti">🗒️</span><span class="hftn"><b>Weitere Texte</b><small>'+lo.length+' ohne festes Thema</small></span><span class="hfta">›</span></button>':'')+'</div>';}
+ else out+='<p class="hfleer">Noch hast du nichts geschrieben. Sobald du in einem Raum etwas schreibst oder mit 📌 markierst, erscheint es hier als Kapitel.</p>';
+ if(empty.length)out+='<details class="hsempty"'+(full.length?'':' open')+'><summary>Weitere Themen ('+empty.length+')</summary><div class="hftl">'+empty.map(function(x){return '<button class="hftc" data-hft="'+x.T.id+'"><span class="hfti">'+x.T.ic+'</span><span class="hftn"><b>'+esc(x.T.n)+'</b><small>noch nichts geschrieben</small></span><span class="hfta">›</span></button>';}).join("")+'</div></details>';
+ return out;};})(hfListHTML);
 
 /* INS HEFT ÜBERNEHMEN (11.12.2026): Text in der App markieren › „📌 Ins Heft“ › Thema wählen › gespeichert.
    So bauen sich die Schüler aus Zitaten, Infos und Argumenten ihr eigenes kleines Arbeitsblatt. */
@@ -13316,7 +13330,7 @@ function pcsNav(){
 function pcsRight(){
   var h=0;try{h=Object.keys(hfAll()).length;}catch(e){}
   var out='<p class="pcsk">📅 Diese Woche</p><div class="view pcsview">'+(PCS.zdw||'')+(PCS.auf||'')+'</div>';
-  out+='<div class="pcsbox"><b>🦊 Mein Fuchsheft</b><p>'+(h?h+(h===1?" eigener Text":" eigene Texte")+", nach Themen sortiert.":"Alles, was du schreibst, wird hier gesammelt.")+'</p><button class="pcslink" data-hfopen="1">Öffnen ›</button></div>';
+  out+='<div class="pcsbox"><b>📓 Mein Heft</b><p>'+(h?h+(h===1?" eigener Text":" eigene Texte")+", nach Themen sortiert.":"Alles, was du schreibst, wird hier gesammelt.")+'</p><button class="pcslink" data-hfopen="1">Öffnen ›</button></div>';
   return out;
 }
 function pcsApply(){
