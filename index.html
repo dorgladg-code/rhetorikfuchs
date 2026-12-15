@@ -6294,6 +6294,7 @@ function ghandle(D){
 .zeitung .aufhead .aufkick,.zeitung .foxmini{display:none}
 .zeitung .foxrow{display:block}
 .zeitung .authese{background:#1f1b16!important;color:#fbf8f1!important}.zeitung .authese p{color:#fbf8f1!important;font-family:Georgia,serif}.zeitung .authese .aufkick,.zeitung .authese .konstr{color:#f3c98b!important}
+.aktneu{border-color:#C4561D}
 .fgbduel{border-top:1px solid #EEE4D8;padding:10px 0 4px}
 .fgbduel h4{margin:4px 0 8px;font-size:1rem}
 .fgbvs{align-self:center;justify-self:center;font-weight:900;color:#A3172A;text-transform:uppercase;font-size:.75rem;letter-spacing:.08em}
@@ -7683,6 +7684,12 @@ html body .prbox h2{color:#fff!important;-webkit-text-fill-color:#fff}
 .bxdots::after{content:"← wischen →";display:block;width:100%;text-align:center;font-size:11px;color:#8a7d70;margin-top:2px}
 .bxdots{flex-wrap:wrap}
 .bxlock{opacity:.45;cursor:not-allowed}.bxneed{margin:4px 0 0;text-align:center}
+.bxmary{display:block;width:220px;max-width:80%;margin:10px auto}
+.bxmary .bxtom{opacity:0;transition:opacity .8s .3s}.bxmary.open .bxtom{opacity:1}
+.bxmary .bxdoor{transform-origin:198px 88px;transition:transform .7s}.bxmary.open .bxdoor{transform:scaleX(.15)}
+.bxmy{display:flex;gap:10px;margin:10px 0}
+.bxmy button{flex:1;border:2px solid #e3d5c3;background:#FDFAF5;border-radius:12px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
+.bxmy button.on{border-color:#C4561D;background:#F6EADB;color:#C4561D}
 .eurhet{border-color:#C4561D}.eurhet summary{color:#C4561D}
 .ercit{font-family:Fredoka,Nunito,sans-serif;font-size:19px;line-height:1.35;background:#F6EADB;border-left:4px solid #C4561D;border-radius:10px;padding:10px 12px;margin:10px 0}
 .ercit small{display:block;font-family:Nunito,sans-serif;font-size:12px;color:#6b5d50;margin-top:6px}
@@ -9906,6 +9913,44 @@ AT_X["maenner-frauenberufe"]={tage:[0,1,2],
       ["Beides ist denkbar, die Studie allein kann es nicht entscheiden. Und wer abwertet, ob Kolleginnen, Chefs, Patienten oder Eltern, sagt sie auch nicht.",1,"Fuchsig! Du trennst, was gemessen wurde, von dem, was man hineinliest. Genau das ist Quellenkritik."]]}};
 try{render();}catch(e){}
 
+/* ===== Aufreger der Woche ab 15.12.2026: „Remigration“ – Fachbegriff oder Kampfbegriff? ===== */
+AUF.push({id:"remigration-wort",ab:"2026-12-15",feld:"Demokratie und Parlamente",tags:["Sachsen-Anhalt","Remigration","Sprache","Unwort","Siegmund","AfD","Kampfbegriff","Migration"],
+ schlag:"Eine Stelle für „Remigration“: sachlicher Begriff oder Kampfbegriff?",
+ zeit:"ca. 5 Min.",
+ einordnung:"Am 15. Dezember hat Ministerpräsident Ulrich Siegmund (AfD) in seiner ersten Regierungserklärung angekündigt, in der Staatskanzlei von Sachsen-Anhalt eine „Koordinierungsstelle für Remigration“ einzurichten. Gemeint sind laut Regierungserklärung schnellere Rückführungen ausreisepflichtiger Menschen und das Abschaffen von „Fehlanreizen“; zugleich will die Regierung ausgewanderte Fachkräfte zurückgewinnen und nennt auch das „Remigration“. Ursprünglich stammt das Wort aus der Migrationsforschung und beschreibt Rückwanderung, etwa die Rückkehr verfolgter Juden nach Deutschland. 2023 wurde es zum „Unwort des Jahres“ gewählt: Die Jury nannte es einen rechten Kampfbegriff und eine beschönigende Tarnvokabel. Der Streit geht also nicht nur um Politik, sondern um ein Wort: Darf eine Regierung es verwenden, oder macht sie damit eine extreme Idee salonfähig?",
+ fakten:[
+  ["f","In seiner Regierungserklärung kündigte Siegmund an, „unverzüglich eine Koordinierungsstelle für Remigration in der Staatskanzlei“ einzurichten. Über alle Ministerien hinweg sollen Fehlanreize für illegale Migration abgeschafft und Rückführungen vollziehbar ausreisepflichtiger Personen beschleunigt werden.","Regierungserklärung, sachsen-anhalt.de","15.12.2026"],
+  ["f","Zugleich will die Landesregierung Menschen zurückgewinnen, die Sachsen-Anhalt für bessere berufliche Chancen verlassen haben, und nennt auch das „Remigration“.","Regierungserklärung, sachsen-anhalt.de","15.12.2026"],
+  ["f","Die AfD Sachsen-Anhalt fasst unter „Remigration“ offiziell die Rückholung ausgewanderter Deutscher, Abschiebungen Ausreisepflichtiger und freiwillige Rückkehrprogramme. Siegmund sagt, Remigration sei „viel mehr“ als Abschiebung.","Wiener Zeitung","15.12.2026"],
+  ["f","In der Migrationsforschung bezeichnet „Remigration“ eigentlich Rückwanderung, zum Beispiel die freiwillige Rückkehr verfolgter Juden nach Deutschland.","SRF","Jan. 2024"],
+  ["f","Die Jury der sprachkritischen Aktion „Unwort des Jahres“ wählte „Remigration“ zum Unwort 2023: Es sei ein rechter Kampfbegriff und eine beschönigende Tarnvokabel.","Pressemitteilung Unwort des Jahres; Volksstimme (dpa)","15.01.2024"],
+  ["f","In rechtsextremen Kreisen meint „Remigration“ laut Berichten eine notfalls erzwungene Ausweisung vieler Menschen ausländischer Herkunft, teils auch deutscher Staatsbürger.","Berliner Kurier (dpa); taz","2024; 15.12.2026"],
+  ["f","Der österreichische Rechtsextremist Martin Sellner legte in der Wahlwoche ein Papier vor, das Sachsen-Anhalt zum „Remigrationsmusterland“ machen soll. Eine der Zielgruppen darin sind ausdrücklich deutsche Staatsbürger mit Migrationsgeschichte. Die Landes-AfD beantwortete Fragen dazu nicht.","Wiener Zeitung","15.12.2026"],
+  ["f","Die AfD betont, es gehe um eine „gesetzeskonforme Rückführung“ ausreisepflichtiger Ausländer.","bluewin (dpa)","15.12.2026"],
+  ["f","Von deutschen Staatsbürgern mit Migrationsgeschichte ist in der Regierungserklärung nicht die Rede.","Regierungserklärung, sachsen-anhalt.de","15.12.2026"]],
+ stimmen:[
+  {wer:"Ulrich Siegmund (AfD)",rolle:"Ministerpräsident von Sachsen-Anhalt",txt:"Wir werden unverzüglich eine Koordinierungsstelle für Remigration in der Staatskanzlei einrichten.",datum:"15.12.2026",quelle:"Regierungserklärung im Landtag"},
+  {wer:"Jury „Unwort des Jahres“",rolle:"Sprecherin Constanze Spieß, Sprachwissenschaftlerin",txt:"„Remigration“ sei ein „rechter Kampfbegriff“ und eine „beschönigende Tarnvokabel“. (teils sinngemäß)",datum:"15.01.2024",quelle:"laut Volksstimme (dpa)"},
+  {wer:"Natalie Pawlik (SPD)",rolle:"Integrationsbeauftragte der Bundesregierung",txt:"In so einer Situation kann man nicht zu Gelassenheit aufrufen und zur Normalität zurückkehren.",datum:"15.12.2026",quelle:"laut taz"}],
+ these:"„Remigration“ ist ein sachlicher Begriff, den eine Landesregierung verwenden darf.",
+ imp:{
+  P:["In der Forschung bedeutet Remigration schlicht Rückwanderung. Ein Wort wird nicht schlecht, weil Extremisten es benutzen.","Die Landesregierung erklärt, was sie meint: Rückführung Ausreisepflichtiger, freiwillige Rückkehr, Rückholung von Fachkräften. Das ist gesetzlich erlaubt.","Wer Wörter verbietet, löst kein Problem. Man sollte über Maßnahmen streiten, nicht über Vokabeln.","Die AfD wurde gewählt und darf ihr Programm mit ihren Worten benennen."],
+  C:["Die Unwort-Jury nennt den Begriff einen rechten Kampfbegriff und eine Tarnvokabel. Wer ihn in einen Behördennamen schreibt, macht ihn amtlich.","Im rechtsextremen Gebrauch meint das Wort auch Deutsche mit Migrationsgeschichte. Das schwingt mit, egal wie die Regierung es erklärt.","Für Rückführung und Abschiebung gibt es neutrale Wörter. Wer trotzdem „Remigration“ wählt, sendet ein Signal.","Wer zwei sehr verschiedene Dinge, Abschiebung und Rückkehr von Fachkräften, unter ein Wort packt, macht es schwerer, genau hinzusehen."],
+  M:["Nicht beim Wort stehen bleiben: Nachfragen, welche Maßnahme konkret gemeint ist.","Taten prüfen: Was macht die Stelle tatsächlich, und ist das rechtmäßig?","Behörden sollten neutrale Fachwörter verwenden, damit niemand rätseln muss, wer gemeint ist."]},
+ stufe:{
+  s4:{eigen:["P0","P1","P2"],gegen:["C0","C1","C2"]},
+  s3:{eigen:["P1","P2","M0"],gegen:["C0","C2","C3"]},
+  s1:{eigen:["C0","C2","M2"],gegen:["P0","P1","P2"]},
+  s0:{eigen:["C0","C1","C2"],gegen:["P0","P1","P3"]}},
+ fuchs:{
+  s4:["Wenn das Wort so harmlos ist, warum nicht einfach „Rückführung“ sagen?","Wie gehst du damit um, dass Rechtsextreme das Wort anders verwenden?","Woran würdest du merken, dass mehr gemeint ist als die Regierungserklärung sagt?"],
+  s3:["Welches Gegenargument findest du am stärksten?","Spielt es eine Rolle, wer ein Wort zuerst benutzt hat?","Was müsste passieren, damit du deine Meinung änderst?"],
+  s2:["Unentschieden ist ehrlich. Was ist auf jeder Seite das stärkste Argument?","Kann ein Wort selbst etwas tun, oder nur die Menschen, die es benutzen?","Welche Frage würdest du der Landesregierung stellen?"],
+  s1:["Was sagst du jemandem, der meint: Über Wörter zu streiten lenkt nur von den Problemen ab?","Ist Rückwanderung von Fachkräften nicht etwas Gutes?","Welches neutrale Wort würdest du vorschlagen?"],
+  s0:["Wie erklärst du jemandem, warum ein einzelnes Wort so viel Streit auslöst?","Was ist der Unterschied zwischen einem Fachbegriff und einem Kampfbegriff?","Darf eine gewählte Regierung Wörter wählen, die andere verletzen?"]}
+});
+try{render();}catch(e){}
+
 /* 🗳️ AKTUELLE RUNDE: Sachsen-Anhalt nach der Wahl (Stand 8.12.2026, abends) */
 var SAZ=[["6. September 2026","Landtagswahl: Die AfD wird mit 43,8 Prozent stärkste Kraft und bekommt 39 von 83 Sitzen. Für eine eigene Mehrheit fehlen ihr drei Sitze."],
 ["Oktober 2026","Der neue Landtag wählt mit Tobias Rausch erstmals einen AfD-Politiker zum Landtagspräsidenten."],
@@ -9971,6 +10016,37 @@ viewAkt=(function(old){return function(){var h=old.apply(this,arguments);
   if(AKTSEL==="sa")h=h.replace(/<span>Sechs Thesen zur Einstimmigkeit[^<]*<\/span>/,'<span>Hysterie oder angemessene Sorge? Streite darüber in der Thesenarena.</span>');
   return h;};})(viewAkt);
 AKTSEL="sa";
+try{render();}catch(e){}
+
+/* 🗳️ AKTUELLE RUNDE Sachsen-Anhalt, Fortschreibung 15.12.2026: Koordinierungsstelle für „Remigration“ – was darf ein Land? */
+SAZ.push(["15. Dezember 2026","Erste Regierungserklärung: Siegmund kündigt eine „Koordinierungsstelle für Remigration“ in der Staatskanzlei an. Die AfD regiert als Minderheitsregierung und wirbt um Zusammenarbeit: „Meine Hand ist ausgestreckt.“"]);
+var SAK=[["Was angekündigt wurde","Über alle Ministerien hinweg sollen Fehlanreize für illegale Migration abgeschafft, bestehende Möglichkeiten ausgeschöpft und Rückführungen vollziehbar ausreisepflichtiger Personen beschleunigt werden. Zugleich will die Regierung ausgewanderte Fachkräfte zurückgewinnen und nennt auch das „Remigration“. Von deutschen Staatsbürgern mit Migrationsgeschichte ist in der Regierungserklärung nicht die Rede."],
+["Das kann das Land allein","Die Stelle in der eigenen Staatskanzlei einrichten. Abschiebungen ausreisepflichtiger Menschen vollziehen: Das Recht macht der Bund, ausführen müssen es die Länder mit ihren Ausländerbehörden. Dort und in der Härtefallkommission gibt es viele Ermessensspielräume, die großzügig oder sehr streng ausgelegt werden können. Außerdem kann das Land Rückkehrprogramme fördern und um Rückkehrer werben."],
+["Das entscheidet der Bund","Wer in Deutschland bleiben darf und wer ausreisepflichtig ist, regeln Bundesgesetze wie das Aufenthaltsgesetz. Über Asylanträge entscheidet das Bundesamt für Migration und Flüchtlinge. Auch das Staatsangehörigkeitsrecht ist Bundessache."],
+["Das darf niemand","Das Grundgesetz verbietet, Deutschen die Staatsangehörigkeit zu entziehen (Artikel 16). Verloren gehen kann sie nur in eng begrenzten, gesetzlich geregelten Fällen, und nie so, dass jemand staatenlos wird. Niemand darf wegen seiner Herkunft benachteiligt werden (Artikel 3), und die Menschenwürde gilt für alle (Artikel 1). Laut Wiener Zeitung hat das Bundesverwaltungsgericht 2025 ein Remigrationskonzept, das auch Staatsbürger einschließt, als menschenwürdewidrig bewertet."]];
+var SAK_W=[["AfD","Siegmund sagt, Remigration sei „viel mehr“ als Abschiebung, etwa auch die Rückkehr ausgewanderter Fachkräfte. Die AfD betont, es gehe um eine „gesetzeskonforme Rückführung“ ausreisepflichtiger Ausländer."],
+["Bundesregierung","Die Integrationsbeauftragte Natalie Pawlik (SPD) nennt die Ankündigung furchtbar und befürchtet, es könnten Deutsche zweiter Klasse entstehen. Sie widerspricht Kanzler Merz (CDU), der aus ihrer Sicht zur Normalität zurückkehren will: Man könne jetzt nicht zur Gelassenheit aufrufen."],
+["Sprachkritik","Die Jury „Unwort des Jahres“ wählte „Remigration“ 2023 zum Unwort, als rechten Kampfbegriff und beschönigende Tarnvokabel. Über den Begriff selbst streitet der Aufreger der Woche."]];
+SAD.unshift("Was kann eine „Koordinierungsstelle für Remigration“ tatsächlich bewirken, wenn das Aufenthaltsrecht Bundessache ist? Echte Veränderung oder Symbolpolitik?",
+ "Abschiebung Ausreisepflichtiger und Rückkehr von Fachkräften: Warum fasst eine Regierung zwei so verschiedene Dinge unter ein Wort?",
+ "Föderalismus: Sollten die Länder in der Migrationspolitik mehr oder weniger Spielraum haben als heute?");
+SAN.push(["Ausreisepflicht und Duldung","Wer kein Aufenthaltsrecht (mehr) hat, ist ausreisepflichtig. Kann die Abschiebung vorübergehend nicht durchgeführt werden, etwa wegen fehlender Papiere oder Krankheit, bekommt die Person eine Duldung."],
+ ["Härtefallkommission","Ein Gremium des Landes, das in Einzelfällen empfehlen kann, ausreisepflichtigen Menschen aus humanitären Gründen ein Bleiberecht zu geben. Die Entscheidung trifft dann die Landesregierung."],
+ ["Vollzug von Bundesrecht","Viele Bundesgesetze führen die Länder aus, mit eigenen Behörden. Beim Aufenthaltsrecht sind das die Ausländerbehörden. Deshalb kann ein Land streng oder großzügig handeln, ohne die Gesetze selbst zu ändern."],
+ ["„Remigration“","Ursprünglich ein Begriff der Migrationsforschung für Rückwanderung. Im rechtsextremen Gebrauch meint er die notfalls erzwungene Ausweisung vieler Menschen ausländischer Herkunft, teils auch deutscher Staatsbürger. Unwort des Jahres 2023."]);
+if(typeof AKTQ!=="undefined"&&AKTQ.sa)AKTQ.sa.push(
+ {q:"Wer entscheidet in Deutschland über Asylanträge?",o:["Das Bundesamt für Migration und Flüchtlinge","Die Staatskanzlei des Landes","Der Landtag"],r:0,e:"Asyl ist Bundessache. Die Länder führen danach mit ihren Ausländerbehörden aus, was das Bundesrecht vorgibt, etwa Abschiebungen."},
+ {q:"Darf eine Landesregierung Deutschen die Staatsangehörigkeit entziehen?",o:["Nein, das verbietet das Grundgesetz","Ja, mit Mehrheit im Landtag","Ja, wenn der Bundesrat zustimmt"],r:0,e:"Artikel 16 des Grundgesetzes verbietet den Entzug. Ein Verlust ist nur in eng geregelten Fällen per Bundesgesetz möglich und darf niemanden staatenlos machen."},
+ {q:"Wo hat ein Land in der Migrationspolitik den größten Spielraum?",o:["Beim Vollzug, etwa in Ausländerbehörden und Härtefallkommission","Beim Ändern des Aufenthaltsgesetzes","Bei Asylentscheidungen"],r:0,e:"Die Gesetze macht der Bund, ausführen müssen sie die Länder. Dabei gibt es Ermessen, das großzügig oder streng genutzt werden kann."});
+if(typeof AKTUAL!=="undefined"){AKTUAL.forEach(function(a){if(a.id==="akt:sa"){a.n="Aktuelle Runde: Sachsen-Anhalt nach der Ministerpräsidentenwahl, mit Remigrations-Stelle";a.stand="2026-12-15";a.pruef="2026-12-29";a.q+="; Regierungserklärung, taz, Wiener Zeitung, bluewin (dpa), 15.12.2026";}});}
+viewAktSA=(function(old){return function(){var h=old.apply(this,arguments);
+ var p='<div class="panel aktneu"><span class="rbadge">🆕 15.12.2026</span><h3>Eine Stelle für „Remigration“: Was darf ein Land?</h3><p>In seiner ersten Regierungserklärung hat Siegmund angekündigt, „unverzüglich eine Koordinierungsstelle für Remigration in der Staatskanzlei einzurichten“. Doch Migrationsrecht ist vor allem Sache des Bundes. Was kann ein Land also wirklich tun?</p>'
+  +SAK.map(function(z){return '<p><b>'+esc(z[0])+':</b> '+esc(z[1])+'</p>';}).join("")
+  +'<h4>Wer sagt was?</h4>'+SAK_W.map(function(z){return '<p><b>'+esc(z[0])+':</b> '+esc(z[1])+'</p>';}).join("")
+  +'<p><button class="btn alt" data-rfgo="aufreger">🔥 Zum Aufreger: Fachbegriff oder Kampfbegriff?</button></p>'
+  +'<p class="muted">Quellen: Regierungserklärung vom 15.12.2026 (sachsen-anhalt.de); taz, Wiener Zeitung, bluewin (dpa), 20 Minuten, alle 15.12.2026; Pressemitteilung „Unwort des Jahres“ (15.01.2024); Grundgesetz Art. 1, 3, 16. Eine Einordnung für die Diskussion, keine Rechtsberatung.</p></div>';
+ var i=h.indexOf('<div class="panel"><h3>🧭 Wie kam es dazu?');
+ return i>0?h.slice(0,i)+p+h.slice(i):h+p;};})(viewAktSA);
 try{render();}catch(e){}
 
 /* Aktuelle Runde: Verbrenner-Aus (9.12.2026) */
@@ -16275,11 +16351,11 @@ var ZI_Q=[
 /* Seit 15.12.2026: Die Ideen-Reise ist in die Schwarze Box gezogen (Comic und Quiz dort). Diese Station ist nur noch die Tür.
    Die vollständige frühere Fassung liegt im Archiv (zideen_full_2026-12-15.js). */
 function viewZeitIdeen(S){return '<button class="back" data-zr="home">‹ Zeitreise</button><div class="zrhead"><span>💡 Von Amsterdam bis ins Labor · 1641 bis heute</span><b>Woher kommen die Ideen?</b></div>'
- +'<p class="zrscene">Descartes, Locke, Leibniz, Hume und Kant warten nicht hier, sondern in einem eigenen Raum: in der Schwarzen Box. Dort klopfen sie an, und du entscheidest, wer recht hat. Am Ende: sechs Bilder und ein Quiz.</p>'
+ +'<p class="zrscene">Locke, Leibniz, Hume und Kant warten nicht hier, sondern in einem eigenen Raum: in Marys Zimmer. Dort streiten sie über ein berühmtes Gedankenexperiment, und du entscheidest, wer recht hat. Am Ende: sechs Bilder und ein Quiz.</p>'
  +'<div class="zicomic">'+ZI_COMIC.slice(0,2).map(ziPanel).join("")+'</div>'
- +'<div class="sxcol">'+sxBtn('data-go="box"','🕳️ Zur Schwarzen Box','big')+'<button class="btn alt" data-zr="home">⏳ Zur Zeitreise</button></div>';}
+ +'<div class="sxcol">'+sxBtn('data-go="box"','🍅 Zu Marys Zimmer','big')+'<button class="btn alt" data-zr="home">⏳ Zur Zeitreise</button></div>';}
 viewZeit=(function(old){return function(){var S=ST.zr=ST.zr||{st:null};if(S.st==="ideen")return viewZeitIdeen(S);return old.apply(this,arguments);};})(viewZeit);
-try{SU_KW.box=(SU_KW.box||"")+" truman wissen descartes locke leibniz hume kant erkenntnis erkenntnistheorie ideen angeboren erfahrung rationalismus empirismus tabula rasa leeres blatt marmor billard kausalität unendlich einhorn philosophie quiz";}catch(e){}
+try{SU_KW.box=(SU_KW.box||"")+" mary marys zimmer tomate jackson qualia farbe schwarz weiß box truman wissen descartes locke leibniz hume kant erkenntnis erkenntnistheorie ideen angeboren erfahrung rationalismus empirismus tabula rasa leeres blatt marmor billard kausalität unendlich einhorn philosophie quiz";}catch(e){}
 
 /* =====================================================================
    🕳️ DIE SCHWARZE BOX: Woher kommen unsere Ideen? (15.12.2026)
@@ -16300,7 +16376,7 @@ function bxFoxG(on){var f=typeof foxSVG==="function"?foxSVG("neutral"):"";if(!on
  var i=f.lastIndexOf("</svg>");return i>0?f.slice(0,i)+g+f.slice(i):f;}
 function bxWho(n,ic,t){return '<div class="zisay bxwho"><span class="ziic">'+ic+'</span><div><small>'+n+' <span class="bxnach">🎭 nachgestellt</span></small><p>'+t+'</p></div></div>';}
 function bxNav(s,ok,lbl,hint){return '<div class="sxcol"><button class="btn'+(ok?'':' bxlock')+'" data-bx="next"'+(ok?'':' disabled')+'>'+(lbl||"Weiter ›")+'</button>'+(ok?'':'<p class="small muted bxneed">'+(hint||"Erst die Aufgabe oben lösen, dann geht es weiter.")+'</p>')+(s.i>0?'<button class="btn alt" data-bx="prev">‹ Zurück</button>':'')+'</div>';}
-var BX_TT=["Die Box","Descartes","Locke","Leibniz","Hume","Schiedsrichter","Kant","Kleist","Chandos","Deine Rede","Quiz"];
+var BX_TT=["Marys Zimmer","Descartes","Locke","Leibniz","Hume","Schiedsrichter","Kant","Kleist","Chandos","Deine Rede","Quiz"];
 function bxDots(s){var h='<div class="bxdots">';for(var k=0;k<BX_N;k++)h+='<button class="'+(k<s.i?'d':k===s.i?'c':'')+'" data-bx="go:'+k+'" title="'+BX_TT[k]+'" aria-label="Zu Szene '+(k+1)+': '+BX_TT[k]+'"></button>';return h+'</div><p class="bxtt">'+(s.i+1)+' / '+BX_N+' · '+BX_TT[s.i]+'</p>';}
 function bxWords(t){return (t||"").trim().split(/\s+/).filter(Boolean).length;}
 
@@ -16315,22 +16391,26 @@ var BX_RF=[
 var BX_WORDS=["WAHRHEIT","FREIHEIT","GERECHTIGKEIT","HEIMAT","RESPEKT","GLÜCK"];
 
 function bxScene(s){var i=s.i,d=s.d,h="";
- if(i===0){
-  h+='<div class="bxbox"><div class="bxslit"></div><div class="bxyou">du</div></div>';
-  h+='<p class="zrscene">Stell dir vor: Du lebst seit deiner Geburt in einer schwarzen Box. Kein Licht, kein Ton, keine anderen Menschen. Nur ein schmaler Schlitz, der immer geschlossen war.</p>';
-  h+='<div class="panel"><b>✍️ Dein Brief aus der Box</b><p class="small muted">Was wüsstest du? Was wüsstest du nicht? Zwei, drei Sätze, ganz ehrlich.</p><textarea class="grta bxta" data-bxt="brief" rows="4" placeholder="In meiner Box wüsste ich …">'+esc(s.t.brief||"")+'</textarea></div>';
-  var ok=bxWords(s.t.brief)>=8;
-  if(ok)h+=bxFox("Merk dir deinen Brief. Gleich klopfen vier berühmte Denker an deine Box, und jeder sagt etwas anderes darüber, woher deine Ideen kommen.");
-  return h+bxNav(s,ok,"🚪 Es klopft ›","Schreib mindestens 8 Wörter, dann klopft es.");}
- if(i===1){var z=d.zw||{},all=BX_ZW.slice(0,4).every(function(x){return z[x[0]];});
-  h+=bxWho("Descartes · 1641","♾️","Ich bin René Descartes. Ich zweifle an allem, was wackelt. Mach mit: Streich alles durch, woran man zweifeln kann. Die Box könnte ein Traum sein, der Zettel eine Täuschung …");
-  h+='<div class="bxzw">'+BX_ZW.map(function(x){var on=z[x[0]];return '<button class="bxzi'+(on?' x':'')+(x[0]==="ich"&&d.zwich?' wack':'')+'" data-bx="zw:'+x[0]+'">'+(on?'❌ ':'')+esc(x[1])+'</button>';}).join("")+'</div>';
-  if(d.zwich)h+=bxWho("Descartes","♾️","Versuch es ruhig. Wer zweifelt, ob er zweifelt, zweifelt schon wieder. Das lässt sich nicht durchstreichen: <b>Ich denke, also bin ich.</b>");
-  if(all&&!d.zwich)h+='<p class="small muted">Und das Letzte? Tipp es an.</p>';
-  return h+(d.zwich?zrOrig("Ich denke, also bin ich.","René Descartes, Abhandlung über die Methode, 4. Teil (1637)"):"")+bxNav(s,!!d.zwich);}
+ if(i===0){var my=d.my;
+  h+='<svg class="bxmary'+(my?' open':'')+'" viewBox="0 0 220 150" aria-label="Marys schwarz-weißes Zimmer"><rect x="10" y="10" width="200" height="130" rx="8" fill="#e6e6e6" stroke="#555" stroke-width="3"/><rect x="24" y="24" width="56" height="40" rx="3" fill="#bdbdbd" stroke="#555" stroke-width="2"/><path d="M32 54l10-12 8 8 10-14 12 18" fill="none" stroke="#777" stroke-width="2"/><circle cx="110" cy="72" r="11" fill="#9e9e9e"/><path d="M92 128c0-26 8-40 18-40s18 14 18 40z" fill="#9e9e9e"/><rect class="bxdoor" x="158" y="48" width="40" height="80" fill="#7a7a7a" stroke="#555" stroke-width="2"/><g class="bxtom"><circle cx="178" cy="98" r="13" fill="#d9381e"/><path d="M172 86l6 4 6-4-3 6z" fill="#3c8d2f"/></g></svg>';
+  h+='<p class="zrscene">Mary ist eine brillante Forscherin. Sie weiß alles, was man physikalisch über Farben wissen kann: Wellenlängen, Augen, Nerven, Gehirn. Aber sie hat ihr ganzes Leben in einem schwarz-weißen Zimmer verbracht und die Welt nur über einen Schwarz-Weiß-Bildschirm erforscht. Eines Tages öffnet sie die Tür und sieht zum ersten Mal eine reife Tomate.</p>';
+  h+='<p class="small muted">Ein berühmtes Gedankenexperiment des australischen Philosophen Frank Jackson („Epiphenomenal Qualia“, 1982), hier in eigenen Worten nacherzählt.</p>';
+  h+='<div class="panel"><b>Lernt Mary in diesem Moment etwas Neues?</b><div class="esk erq bxmy"><button class="'+(my==="ja"?'on':'')+'" data-bx="my:ja">Ja</button><button class="'+(my==="nein"?'on':'')+'" data-bx="my:nein">Nein</button></div>';
+  if(my)h+='<p class="small muted">Begründe in zwei, drei Sätzen. Was genau lernt sie, oder warum nichts?</p><textarea class="grta bxta" data-bxt="brief" rows="4" placeholder="'+(my==="ja"?"Mary lernt etwas Neues, weil …":"Mary lernt nichts Neues, weil …")+'">'+esc(s.t.brief||"")+'</textarea>';
+  h+='</div>';
+  var ok=!!my&&bxWords(s.t.brief)>=8;
+  if(ok)h+=bxFox("Merk dir dein Urteil. Gleich melden sich die großen Denker, und jeder hätte Mary etwas anderes zu sagen. Am Ende schauen wir, ob du bei deinem Urteil bleibst.");
+  return h+bxNav(s,ok,"Weiter ›",my?"Schreib mindestens 8 Wörter, dann geht es weiter.":"Wähle zuerst: Ja oder Nein?");}
+ if(i===1){
+  h+=bxWho("Descartes · 1641","♾️","Mich kennt ihr schon. Ich habe an allem gezweifelt, bis nur eines übrig blieb.");
+  h+=zrOrig("Ich denke, also bin ich.","René Descartes, Abhandlung über die Methode, 4. Teil (1637)");
+  h+=bxFox("Für Mary heißt das: Dass sie denkt, wusste sie schon im schwarz-weißen Zimmer. Aber woher kommt ihre Idee von Rot? Genau darüber streiten die Nächsten.");
+  return h+bxNav(s,true);}
  if(i===2){var lo=d.lo||{},n=0;BX_LO.forEach(function(x){if(lo[x[0]]===x[2])n++;});
   h+=bxWho("Locke · 1689","📄","Ich bin John Locke. Unsinn, angeboren! Dein Geist war ein leeres Blatt. Alles kommt aus Erfahrung, und zwar aus zwei Richtungen: von draußen durch die Sinne, oder von drinnen, wenn du dir selbst beim Denken zusiehst.");
-  h+='<p class="small">Tipp jedes Wort an, bis es auf der richtigen Seite steht.</p><div class="bxlo"><div class="bxcol"><b>🌍 durch den Schlitz</b><span class="small muted">Sinne, „Sensation“</span>'+BX_LO.filter(function(x){return lo[x[0]]==="s";}).map(function(x){return '<button class="bxw'+(x[2]==="s"?' ok':' no')+'" data-bx="lo:'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div><div class="bxcol"><b>🪞 von innen beobachtet</b><span class="small muted">„Reflexion“</span>'+BX_LO.filter(function(x){return lo[x[0]]==="r";}).map(function(x){return '<button class="bxw'+(x[2]==="r"?' ok':' no')+'" data-bx="lo:'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div></div>';
+  h+=zrOrig("Wenn ein Kind an einem Ort gehalten würde, an dem es nichts als Schwarz und Weiß sähe, bis es erwachsen ist, so hätte es keine Ideen von Scharlachrot oder Grün.","John Locke, Versuch über den menschlichen Verstand, Buch II, Kap. 1, § 6 (1690), eigene Übersetzung, gekürzt");
+  h+=bxFox("Das ist Mary, fast 300 Jahre vor Frank Jackson! Für Locke ist die Sache klar: Rot lernt man nicht aus Büchern, nur durch Sehen.");
+  h+='<p class="small">Tipp jedes Wort an, bis es auf der richtigen Seite steht.</p><div class="bxlo"><div class="bxcol"><b>🌍 durch die Sinne</b><span class="small muted">Sinne, „Sensation“</span>'+BX_LO.filter(function(x){return lo[x[0]]==="s";}).map(function(x){return '<button class="bxw'+(x[2]==="s"?' ok':' no')+'" data-bx="lo:'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div><div class="bxcol"><b>🪞 von innen beobachtet</b><span class="small muted">„Reflexion“</span>'+BX_LO.filter(function(x){return lo[x[0]]==="r";}).map(function(x){return '<button class="bxw'+(x[2]==="r"?' ok':' no')+'" data-bx="lo:'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div></div>';
   var open=BX_LO.filter(function(x){return !lo[x[0]];});
   if(open.length)h+='<div class="bxpool">'+open.map(function(x){return '<button class="bxw" data-bx="lo:'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';
   var done=n===BX_LO.length;
@@ -16360,7 +16440,7 @@ function bxScene(s){var i=s.i,d=s.d,h="";
   return h+bxNav(s,ok5,null,"Wähle einen Sieger und begründe in mindestens 6 Wörtern.");}
  if(i===6){var g=!!d.gl,wd=!!d.wd;
   h+='<div class="bxkant'+(g?' green':'')+'"><div class="bxfox">'+bxFoxG(g)+'</div><div class="bxworld"><span>🌳</span><span>🏠</span><span>☀️</span></div></div>';
-  h+=bxWho("Kant · 1781","🧩","Ich bin Immanuel Kant. Ihr fragt alle, was durch den Schlitz hereinkommt. Ich frage: Durch welche Brille schaust du eigentlich?");
+  h+=bxWho("Kant · 1781","🧩","Ich bin Immanuel Kant. Ihr fragt alle, was durch Marys Tür hereinkommt. Ich frage: Durch welche Brille schaust du eigentlich?");
   if(!g)return h+'<div class="sxcol"><button class="btn" data-bx="gl">🕶️ Dem Fuchs die Brille aufsetzen</button></div>'+bxNav(s,false);
   h+=bxWho("Kant","🧩","Jetzt sieht der Fuchs alles grün. Und nun versuch, sie ihm wieder abzunehmen.");
   if(!d.glx)return h+'<div class="sxcol"><button class="btn alt" data-bx="glx">Brille abnehmen</button></div>'+bxNav(s,false);
@@ -16394,10 +16474,10 @@ function bxScene(s){var i=s.i,d=s.d,h="";
   var R=[["box","Ich beginne in der Box"],["denk","Ich nenne mindestens einen Denker"],["bild","Ich nutze ein Bild: Blatt, Marmor, Billard oder Brille"],["selbst","Ich schließe mit meiner eigenen Antwort"]],rc=d.rc||{};
   h+='<ul class="wgcheck">'+R.map(function(x){return '<li><button class="'+(rc[x[0]]?'on':'')+'" data-bx="rc:'+x[0]+'">'+(rc[x[0]]?'✅':'○')+' '+x[1]+'</button></li>';}).join("")+'</ul></div>';
   var all9=R.every(function(x){return rc[x[0]];});
-  if(all9)h+=bxFox("Ausgefuchst! Du bist durch die Box, durch fünf Köpfe, durch die grüne Brille und hast ein Wort gerettet. Und jetzt weißt du: Woher Ideen kommen, ist eine echte Streitfrage, und du kannst mitstreiten.");
-  if(all9&&!UK.f.box){UK.f.box={d:Date.now()};try{ukSave();}catch(x){}setTimeout(function(){try{azParty(["sk","box","Aus der Box gedacht"]);}catch(x){}},150);}
+  if(all9)h+=bxFox("Ausgefuchst! Du warst in Marys Zimmer, in fünf Köpfen, durch die grüne Brille und hast ein Wort gerettet. Und jetzt weißt du: Woher Ideen kommen, ist eine echte Streitfrage, und du kannst mitstreiten.");
+  if(all9&&!UK.f.box){UK.f.box={d:Date.now()};try{ukSave();}catch(x){}setTimeout(function(){try{azParty(["sk","box","Aus dem Zimmer gedacht"]);}catch(x){}},150);}
   h+='<div class="sxcol"><button class="btn alt" data-bx="reset">↺ Noch einmal von vorn</button><button class="btn" data-bx="next">❓ Zum Quiz: sechs Bilder, zwölf Fragen</button></div>';
-  return h+(s.t.brief?'<details class="panel"><summary>📜 Dein Brief vom Anfang</summary><p>'+esc(s.t.brief)+'</p><p class="small muted">Würdest du heute etwas anders schreiben?</p></details>':'');}
+  return h+(s.t.brief?'<details class="panel"><summary>🍅 Dein Urteil über Mary</summary><p>'+esc(s.t.brief)+'</p><p class="small muted">Lernt Mary etwas Neues? Würdest du heute etwas anders sagen? Übrigens: Frank Jackson selbst hat seine Meinung Ende der 1990er-Jahre geändert.</p></details>':'');}
  if(i===10){var q=d.q=d.q||{},n=Object.keys(q).length,okq=ZI_Q.filter(function(x,k){return q[k]===x[2];}).length;
   h+='<p class="zrscene">Die Reise in sechs Bildern. Wisch dich durch, dann teste dich.</p><div class="zicomic">'+ZI_COMIC.map(ziPanel).join("")+'</div>';
   h+='<p class="pwstep">Quiz · '+n+' von '+ZI_Q.length+' beantwortet</p>';
@@ -16408,7 +16488,7 @@ function bxScene(s){var i=s.i,d=s.d,h="";
 var BX_T0=0,BX_IV=null;
 function bxTick(){var el=document.querySelector(".bxtime"),l=BX_T0?Math.max(0,60-Math.floor((Date.now()-BX_T0)/1000)):60;if(el)el.textContent=l>0?"0:"+("0"+l).slice(-2):"Danke! 👏";if(l<=0){clearInterval(BX_IV);BX_IV=null;BX_T0=0;}}
 
-function viewBox(){var s=bxS();return '<div class="bxwrap"><h1>🕳️ Die schwarze Box</h1><p class="lead">Woher kommen unsere Ideen? Ein Gedankenexperiment für alle, ganz ohne Vorwissen.</p><p class="small muted bxhint">🎭 Die Denker sprechen hier in nachgestellten Szenen, sinngemäß nach ihren Schriften. Wörtlich zitiert wird nur im 📜-Kasten mit Fundstelle.</p>'+bxDots(s)+bxScene(s)+'</div>';}
+function viewBox(){var s=bxS();return '<div class="bxwrap"><h1>🍅 Marys Zimmer</h1><p class="lead">Woher kommen unsere Ideen? Ein berühmtes Gedankenexperiment, ganz ohne Vorwissen.</p><p class="small muted bxhint">🎭 Die Denker sprechen hier in nachgestellten Szenen, sinngemäß nach ihren Schriften. Wörtlich zitiert wird nur im 📜-Kasten mit Fundstelle.</p>'+bxDots(s)+bxScene(s)+'</div>';}
 viewInfo=(function(old){return function(){if(ST.tab==="box")return viewBox();return old.apply(this,arguments);};})(viewInfo);
 
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bx]");if(!b||ST.tab!=="box")return;e.preventDefault();e.stopPropagation();
@@ -16416,6 +16496,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  if(k==="go"){s.i=Math.max(0,Math.min(BX_N-1,+p[1]));top=1;}
  else if(k==="next"&&s.i<BX_N-1){s.i++;top=1;}
  else if(k==="prev"&&s.i>0){s.i--;top=1;}
+ else if(k==="my"){d.my=p[1];}
  else if(k==="zw"){d.zw=d.zw||{};if(p[1]==="ich"){d.zwich=1;try{toast("🦊 Unbezweifelbar!");}catch(x){}}else d.zw[p[1]]=!d.zw[p[1]];}
  else if(k==="lo"){d.lo=d.lo||{};var c=d.lo[p[1]];d.lo[p[1]]=!c?"s":c==="s"?"r":"s";var all=BX_LO.every(function(x){return d.lo[x[0]]===x[2];});if(all){try{toast("🦊 Fuchsig sortiert!");}catch(x){}}}
  else if(k==="mb"){d.mb=Math.min(3,(d.mb||0)+1);}
@@ -16440,9 +16521,9 @@ document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttrib
  var need={brief:8,rfw:6,kl:15}[key];if(!need)return;var bt=document.querySelector('.bxwrap [data-bx="next"]'),hn=document.querySelector(".bxwrap .bxneed"),w=bxWords(t.value),ok=w>=need&&(key!=="rfw"||s.d.rfw);
  if(bt){bt.disabled=!ok;bt.classList.toggle("bxlock",!ok);}
  if(hn)hn.textContent=ok?"":(key==="rfw"&&!s.d.rfw?"Wähle oben noch einen Sieger.":"Noch "+(need-w)+" Wörter.");});
-try{RFR.push({id:"box",ic:"🕳️",n:"Die schwarze Box: Woher kommen unsere Ideen?",reg:"S",d:2,go:'data-go="box"',tab:"box",e:"Ein Gedankenexperiment für alle: Du lebst in einer schwarzen Box. Descartes, Locke, Leibniz, Hume und Kant klopfen an, Kleist verzweifelt an der grünen Brille, und am Ende rettest du ein Wort vor dem Zerfall.",t:"Denken statt anklicken: zweifeln, sortieren, Schiedsrichter sein, antworten, ein Wort konkret machen, frei reden.",w:"Als Einstieg in die Erkenntnistheorie, oder einfach so."});}catch(e){}
-try{AZ.push(["sk","box","Aus der Box gedacht"]);}catch(e){}
-try{VZ_HOOK.box="Du lebst seit deiner Geburt in einer schwarzen Box. Was wüsstest du?";VZ_NEU.push("box");}catch(e){}
+try{RFR.push({id:"box",ic:"🍅",n:"Marys Zimmer: Woher kommen unsere Ideen?",reg:"S",d:2,go:'data-go="box"',tab:"box",e:"Ein berühmtes Gedankenexperiment: Mary weiß alles über Farben, hat aber nie eine gesehen. Dann streiten Locke, Leibniz, Hume und Kant, Kleist verzweifelt an der grünen Brille, und am Ende rettest du ein Wort vor dem Zerfall.",t:"Denken statt anklicken: urteilen, sortieren, Schiedsrichter sein, antworten, ein Wort konkret machen, frei reden.",w:"Als Einstieg in die Erkenntnistheorie, oder einfach so."});}catch(e){}
+try{AZ.push(["sk","box","Aus dem Zimmer gedacht"]);}catch(e){}
+try{VZ_HOOK.box="Mary weiß alles über Farben, hat aber nie eine gesehen. Lernt sie etwas Neues, wenn sie die erste Tomate sieht?";VZ_NEU.push("box");}catch(e){}
 try{SU_KW.box="box schwarze box gedankenexperiment ideen erkenntnis descartes locke leibniz hume kant kleist grüne gläser brille chandos hofmannsthal sprachkrise philosophie wahrheit";}catch(e){}
 try{vzSecs=(function(old){return function(){var S=old.apply(this,arguments);try{var x=S[S.length-1];if(x&&x.l&&x.l.indexOf("box")<0)x.l.push("box");}catch(e){}return S;};})(vzSecs);}catch(e){}
 /* Wischen (15.12.2026): In der Box mit dem Finger nach links/rechts zur nächsten/vorigen Station. Nicht in Textfeldern und im Comic. */
