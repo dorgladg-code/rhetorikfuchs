@@ -7621,6 +7621,7 @@ html body .prbox h2{color:#fff!important;-webkit-text-fill-color:#fff}
 .pwfbopt{display:flex;flex-wrap:wrap;gap:8px}.pwutime{font-size:1.6em;font-weight:800;text-align:center;margin:4px 0}
 .pwrw{width:100%;box-sizing:border-box}
 .pwbig{font-size:1.25em}.pwbig .pwtime{font-size:3.4em}.pwbig .pwteam{font-size:2em}.pwbig .pwvb{padding:20px}
+.pwth{align-items:center;margin-bottom:10px}
 .zitr{font-size:2rem;display:inline-block;width:56px;text-align:center}
 .zicomic{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
 .zicp{margin:0;background:#FDFAF5;border:2px solid #2D2A33;border-radius:14px;padding:8px;scroll-snap-align:start}
@@ -9180,7 +9181,7 @@ viewZitate=(function(old){return function(){var A=mtByK("zitat"),l=mtLevel(mtPts
   return old.apply(this,arguments).replace(/<p class="zdwpts dark">[\s\S]*?<\/p>/,bd+'<p class="zdwpts dark">'+zdwMeisterLine()+'. Punkte: 3 fürs Deuten, 3 für den Redeanfang, 1 für den Zitat-Detektiv, dazu das Zitatlabor.</p>');};})(viewZitate);
 try{mtCheck();render();}catch(e){}
 
-TEXTSTAND="05.12.2026";
+TEXTSTAND="16.12.2026";
 /* =====================================================================
    GARTENSCHERE: Ballast ausblenden (nichts gelöscht, alles zurückholbar)
    Zum Zurückholen einfach eine id aus RFHIDE entfernen.
@@ -16291,6 +16292,54 @@ try{AZ.push(["av","pitch","Fair rückgemeldet, gut verteidigt"]);}catch(e){}
 try{VZ_HOOK.pitch="„Euer Logo ist hässlich.“ Geht das auch besser? Und wie verteidigst du dein Produkt?";VZ_NEU.push("pitch");}catch(e){}
 try{SU_KW.pitch="pitch pitchen feedback rückmeldung rückmelden kritik konstruktiv wertschätzend verteidigen jury abstimmung vergabe stimmen voting mentimeter board smartboard jugendherberge 2030 wirtschaft planungsbüro präsentation bewertung zuschlag";}catch(e){}
 try{vzSecs=(function(old){return function(){var S=old.apply(this,arguments);try{var x=S[S.length-1];if(x&&x.l&&x.l.indexOf("pitch")<0)x.l.push("pitch");}catch(e){}return S;};})(vzSecs);}catch(e){}
+
+/* PITCH & FEEDBACK, Ausbau 16.12.2026: Üben jetzt auch allgemein (jede Präsentation), mit Grenzfällen,
+   und ein dritter Block „Rückmeldefragen für jede Präsentation“. Jugendherberge bleibt als Thema wählbar. */
+var PW_FB_JH=PW_FB,PW_DQ_JH=PW_DQ;
+var PW_FB_ALL=[
+ ["Man merkt, dass ihr euch richtig Mühe gegeben habt!","vage","Klingt nett, ist aber vage: Gelobt wird die Mühe, nicht der Inhalt. Was genau war gut?"],
+ ["Euer Beispiel mit dem Handyverbot in Frankreich hat mich überzeugt. Die Zahlen auf Folie 3 konnte ich aber von hinten nicht lesen.","gut","Erst konkrete Wertschätzung, dann ein konkreter Hinweis, den das Team sofort umsetzen kann."],
+ ["Für eine 7. Klasse echt gut gemacht.","verl","Klingt wie ein Lob, ist aber herablassend: Es misst die Leistung am Alter, nicht am Inhalt."],
+ ["Habt ihr eigentlich mal an die Kosten gedacht?","verl","Sieht aus wie eine Frage, ist aber ein versteckter Vorwurf: Es unterstellt, dass sie es nicht getan haben. Besser: „Wie wollt ihr das finanzieren?“"],
+ ["Ich persönlich hätte ein ganz anderes Thema genommen.","vage","Das sagt etwas über deinen Geschmack, nicht über die Präsentation. Damit kann das Team nichts anfangen."],
+ ["Du hast so schnell gesprochen, dass ich bei den Zahlen nicht mitkam. Eine kurze Pause nach jeder Zahl würde helfen.","gut","Klingt hart, ist aber gute Kritik: konkret, begründet und mit einem Vorschlag."],
+ ["Alles super, nichts zu verbessern!","vage","Freundlich, aber ohne Inhalt. Auch eine starke Präsentation hat eine Stelle, die noch besser werden kann."],
+ ["Die Einstiegsfrage hat sofort alle wach gemacht. Vielleicht könnt ihr am Ende noch einmal darauf zurückkommen?","gut","Konkretes Lob und ein Vorschlag als Frage. So bleibt das Team offen für den Hinweis."],
+ ["Das war viel zu lang und langweilig.","verl","Ein Urteil ohne Grund, das kränkt. Besser: Wo hast du abgeschaltet, und was hätte dich wieder geholt?"],
+ ["Der Schluss kam sehr plötzlich. Ich hätte gern noch einmal eure These in einem Satz gehört.","gut","Benennt eine Stelle und sagt, was gefehlt hat. Genau so lernt das Team etwas."]];
+var PW_DQ_ALL=["Was ist euer stärkstes Argument, in einem Satz?","Woher habt ihr diese Zahl?","Was sagt ihr jemandem, der genau das Gegenteil behauptet?","Was würdet ihr weglassen, wenn ihr nur eine Minute hättet?","Das klingt gut, aber ist das nicht unrealistisch?","Wem nützt euer Vorschlag am meisten, und wem gar nicht?","Habt ihr das nicht einfach aus dem Internet?","Was war bei der Vorbereitung am schwierigsten?"];
+var PW_RF=[["📌 Inhalt",["Was war die wichtigste Aussage?","Welches Beispiel ist dir hängen geblieben?","Welche Behauptung bräuchte noch einen Beleg?"]],
+ ["🧭 Aufbau",["Hat der Einstieg neugierig gemacht? Wodurch?","War der rote Faden zu erkennen?","Hat der Schluss etwas gebracht oder nur wiederholt?"]],
+ ["🎤 Auftritt",["Wann hast du am besten zugehört, und warum?","Wie waren Tempo, Pausen und Blickkontakt?","Wo hätte eine Pause gutgetan?"]],
+ ["💡 Wirkung",["Was nimmst du mit?","Was würdest du als Erstes ändern?","Welche Frage ist offen geblieben?"]]];
+var PW_RS=["Mir ist besonders aufgefallen, dass …","Überzeugt hat mich …, weil …","Ich habe mich gefragt, …","Ein Vorschlag: …","Wenn ich nur eins ändern dürfte, dann …"];
+function pwTheme(th){if(th==="jh"){PW_FB=PW_FB_JH;PW_DQ=PW_DQ_JH;}else{PW_FB=PW_FB_ALL;PW_DQ=PW_DQ_ALL;}}
+(function(){try{var u=pwU();pwTheme(u.th||"all");}catch(e){pwTheme("all");}})();
+var PW_RFPICK=null;
+pwUeben=(function(old){return function(){var u=pwU(),th=u.th||"all";pwTheme(th);var h=old.apply(this,arguments);
+ if(th!=="jh")h=h.replace("Wie ist diese Rückmeldung zu einem Herbergs-Pitch?","Wie ist diese Rückmeldung zu einer Präsentation?").replace("Stell dir vor, die Jury fragt.","Stell dir vor, jemand aus dem Publikum fragt.").replace("So verteidigst du dein Produkt","So verteidigst du deine Präsentation");
+ var chips='<div class="klchips pwth"><span class="small muted">Thema:</span><button class="'+(th!=="jh"?'on':'')+'" data-pwth="all">🌐 Jede Präsentation</button><button class="'+(th==="jh"?'on':'')+'" data-pwth="jh">🏨 Jugendherberge 2030</button></div>';
+ var all=[];PW_RF.forEach(function(g){g[1].forEach(function(q){all.push(q);});});
+ var rf='<div class="panel pwrf"><b>3. Rückmeldefragen für jede Präsentation</b> <span class="small muted">Such dir beim Zuhören eine oder zwei Fragen aus. Danach antwortest du in ganzen Sätzen.</span>'
+  +'<div class="wgbtns"><button class="btn" data-pwrfpick="1">🎲 Zieh eine Frage</button></div>'+(PW_RFPICK!=null?'<p class="pwfbq">„'+esc(all[PW_RFPICK])+'“</p>':'')
+  +PW_RF.map(function(g){return '<details class="ewbsp"><summary>'+esc(g[0])+'</summary><ul>'+g[1].map(function(q){return '<li>'+esc(q)+'</li>';}).join("")+'</ul></details>';}).join("")
+  +'<details class="ewbsp"><summary>✍️ Satzanfänge für deine Rückmeldung</summary><ul>'+PW_RS.map(function(q){return '<li>'+esc(q)+'</li>';}).join("")+'</ul></details>'
+  +'<p class="small muted">🦊 Fuchs-Tipp: Eine Stärke, ein Vorschlag. Mehr muss eine gute Rückmeldung nicht sein.</p></div>';
+ return chips+h+rf;};})(pwUeben);
+pwRw=(function(old){return function(t){var u=pwU();if((u.th||"all")==="jh")return old.apply(this,arguments);
+ var l=(t||"").toLowerCase(),bad=/(hässlich|langweilig|keine ahnung|doof|blöd|dumm|peinlich|mies|scheiß|müll|schlecht)/.test(l),
+ wert=/(gefallen|gefällt|überzeugt|stark|gut|toll|schön|mag|klasse|super|spannend|danke|aufgefallen|gelungen)/.test(l),
+ kon=/(vorschlag|könntet|könnt|vielleicht|statt|wäre|würde|frage|\?|warum|wie |was |hilft|helfen)/.test(l),
+ konk=/(einstieg|beispiel|schluss|argument|these|stimme|tempo|pause|blick|folie|grafik|zahl|bild|aufbau|quelle|beleg|satz|anfang|ende|frage|stelle|teil)/.test(l),
+ w=l.split(/\s+/).filter(Boolean).length;
+ if(bad)return [0,"Da steckt noch ein abwertendes Wort drin. Sag, was du ändern würdest, nicht, was du blöd findest."];
+ if(w<7)return [1,"Noch zu kurz. Nenn eine bestimmte Stelle und sag, warum."];
+ var m=[];if(!konk)m.push("Worauf genau beziehst du dich? Nenn eine Stelle: Einstieg, Beispiel, Folie, Schluss.");if(!wert)m.push("Fang mit etwas an, das gelungen ist.");if(!kon)m.push("Gib eine Frage oder einen Vorschlag mit.");
+ return m.length?[1,m.join(" ")]:[2,"Konkret, wertschätzend und hilfreich. So hilft Rückmeldung wirklich. Ausgefuchst!"];};})(pwRw);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-pwth],[data-pwrfpick]");if(!b||ST.tab!=="pitch")return;e.preventDefault();e.stopPropagation();var y=window.scrollY;
+ if(b.hasAttribute("data-pwth")){var u=pwU();u.th=b.getAttribute("data-pwth");u.i=0;u.q=0;u.a=null;u.rw="";u.rf=null;pwUSv(u);pwTheme(u.th);}
+ else{var n=0;PW_RF.forEach(function(g){n+=g[1].length;});var k;do{k=Math.floor(Math.random()*n);}while(n>1&&k===PW_RFPICK);PW_RFPICK=k;}
+ render();window.scrollTo(0,y);},true);
 
 /* =====================================================================
    ⏳ ZEITREISE Station: „Woher kommen die Ideen?“ (15.12.2026)
