@@ -7662,6 +7662,11 @@ html body .prbox h2{color:#fff!important;-webkit-text-fill-color:#fff}
 .ffr{background:#F6EADB}
 .fftxt{margin:-4px 0 8px 54px}
 .fflist li{margin:4px 0}
+.fabig{font-size:19px;line-height:1.5}
+.fatime{font-family:Fredoka,Nunito,sans-serif;font-size:56px;color:#C4561D;text-align:center;margin:8px 0}
+.fagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.facard p{margin:4px 0 0}
+.fafx{background:#F6EADB}
 .bxdots{display:flex;gap:6px;justify-content:center;margin:6px 0 12px}.bxdots button{width:22px;height:22px;padding:0;border:none;border-radius:50%;background:#eadfce;cursor:pointer;background-clip:content-box;border:5px solid transparent}.bxdots button.d{background-color:#C4561D;opacity:.55}.bxdots button.c{background-color:#C4561D;transform:scale(1.25)}.bxdots button:hover{opacity:1}
 .bxtt{text-align:center;font-size:.85rem;font-weight:700;color:#C4561D;margin:0 0 10px}
 .bxbox{position:relative;width:200px;height:150px;margin:12px auto;background:#1d1b22;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:bxin .8s ease-out both}
@@ -9221,7 +9226,7 @@ viewZitate=(function(old){return function(){var A=mtByK("zitat"),l=mtLevel(mtPts
   return old.apply(this,arguments).replace(/<p class="zdwpts dark">[\s\S]*?<\/p>/,bd+'<p class="zdwpts dark">'+zdwMeisterLine()+'. Punkte: 3 fürs Deuten, 3 für den Redeanfang, 1 für den Zitat-Detektiv, dazu das Zitatlabor.</p>');};})(viewZitate);
 try{mtCheck();render();}catch(e){}
 
-TEXTSTAND="16.12.2026";
+TEXTSTAND="17.12.2026";
 /* =====================================================================
    GARTENSCHERE: Ballast ausblenden (nichts gelöscht, alles zurückholbar)
    Zum Zurückholen einfach eine id aus RFHIDE entfernen.
@@ -10103,6 +10108,37 @@ viewAktSA=(function(old){return function(){var h=old.apply(this,arguments);
   +'<p class="muted">Quellen: Regierungserklärung vom 15.12.2026 (sachsen-anhalt.de); Volksstimme (dpa, 24.11.2026); CORRECTIV (Sept. 2026); Handelsblatt, t-online (dpa, 15.12.2026); BVerwG, Urteil vom 24.06.2025 (6 A 4.24) und Pressemitteilung 48/2025; taz, Wiener Zeitung, bluewin (dpa), 20 Minuten, alle 15.12.2026; Pressemitteilung „Unwort des Jahres“ (15.01.2024); Grundgesetz Art. 1, 3, 16. Eine Einordnung für die Diskussion, keine Rechtsberatung.</p></div>';
  var i=h.indexOf('<div class="panel"><h3>🧭 Wie kam es dazu?');
  return i>0?h.slice(0,i)+p+h.slice(i):h+p;};})(viewAktSA);
+try{render();}catch(e){}
+
+/* 🇪🇺 AKTUELLE RUNDE EU, Fortschreibung 17.12.2026: Haushaltsgipfel vertagt, Freihandelsabkommen EU–Indien unterzeichnet (16.12.2026). */
+var AEI_MU=[["Hyperbel","Eine bewusste Übertreibung. Kein Abkommen ist wörtlich die „Mutter“ aller anderen. Der Satz will Größe zeigen, nicht messen."],["Metapher","Auch richtig: Die „Mutter“ ist ein Bild für Ursprung und Bedeutung. Meist sagt man: eine übertreibende Metapher."],["Alliteration","Nein. Eine Alliteration wäre ein gleicher Anfangslaut, etwa „Milch und Mehl“. Hier geht es um das Bild und die Übertreibung."]];
+var AEI_SEL=-1;
+viewAktEU=(function(old){return function(){var h=old.apply(this,arguments).replace("🇪🇺 EU · Stand 6.12.2026","🇪🇺 EU · Stand 17.12.2026")
+  .replace("Neuer Anlauf beim <b>Europäischen Rat am 17. und 18. Dezember</b>.","Neuer Anlauf war für den Europäischen Rat am 17. und 18. Dezember geplant. <b>Inzwischen vertagt auf Januar 2027</b>, siehe oben.");
+ var p='<div class="panel aktneu"><span class="rbadge">🆕 16.12.2026</span><h3>Ein Gipfel ohne Haushalt, aber mit Indien</h3>'
+  +'<h4>💶 Der Haushaltsgipfel fällt aus</h4>'
+  +'<p>Eigentlich wollten sich die Staats- und Regierungschefs am 17. und 18. Dezember auf den EU-Haushalt für 2028 bis 2034 einigen. Dann schrieb <b>Pedro Sánchez</b>, der nur noch geschäftsführend regierende spanische Ministerpräsident, an Ratspräsident <b>António Costa</b>: Er könne keinem langfristigen Haushalt zustimmen, der künftige Regierungen bindet. Costa vertagte die Verhandlungen auf die <b>zweite Januarhälfte 2027</b>. Auch die Entscheidung über einen neuen Kredit von 45 Milliarden Euro für die Ukraine wurde verschoben. Vom Gipfel blieb ein Abendessen am 16. Dezember.</p>'
+  +'<p><b>Reaktionen:</b> Bundeskanzler Friedrich Merz bedauerte die Vertagung, sieht aber eine Chance auf Einigung im neuen Jahr. Österreichs Europaministerin Bauer nannte sie „mehr als ärgerlich“.</p>'
+  +'<h4>🤝 Freihandel mit Indien unterzeichnet</h4>'
+  +'<p>Beim selben Treffen haben die EU und Indien ihr <b>Freihandelsabkommen</b> unterzeichnet. Verhandelt wurde seit 2007. Es entsteht eine Freihandelszone mit rund <b>zwei Milliarden Menschen</b>, fast einem Viertel der Weltwirtschaft.</p>'
+  +'<ul><li><b>Zölle:</b> Auf 96,6 % der EU-Warenexporte nach Indien sollen Zölle sinken oder wegfallen, teils schrittweise. Die Kommission rechnet mit rund 4 Milliarden Euro Ersparnis pro Jahr.</li>'
+  +'<li><b>Autos:</b> Bisher bis zu 110 % Zoll. Für bis zu 250.000 Autos im Jahr soll er schrittweise auf 10 % sinken.</li>'
+  +'<li><b>Ausgenommen:</b> Rind- und Geflügelfleisch, Reis und Zucker. Darauf hatten indische Bauern gedrängt, aus Sorge vor subventionierten EU-Produkten.</li>'
+  +'<li><b>Noch nicht in Kraft:</b> Europaparlament und Rat müssen noch zustimmen.</li></ul>'
+  +'<h4>Wer sagt was?</h4>'
+  +'<p><b>EU-Kommission:</b> Ursula von der Leyen nannte Indien einen der wichtigsten strategischen Partner der EU und den Tag einen weiteren Meilenstein.</p>'
+  +'<p><b>Indien:</b> Premierminister Narendra Modi sprach von einem „historischen Wendepunkt“. Schon bei der Einigung im Januar hatte er laut Medienberichten von der „Mutter aller Deals“ gesprochen.</p>'
+  +'<p><b>Autoindustrie:</b> VDA-Präsidentin Hildegard Müller sieht in Indien einen strategisch wichtigen Markt mit enormem Zukunftspotenzial.</p>'
+  +'<p><b>Europaparlament:</b> Der Vorsitzende des Handelsausschusses, Bernd Lange (SPD), kündigte eine zügige, aber gründliche Prüfung an und fordert Fortschritte bei Klimaschutz, Arbeitnehmer- und Menschenrechten.</p>'
+  +'<p><b>Kritik:</b> Die globalisierungskritische Organisation Attac befürchtet einen verschärften Wettlauf um die billigsten Produktionsstandorte. Ökonomen der Commerzbank geben zu bedenken, dass Bürokratie, Korruption und Wechselkursrisiken in Indien bleiben.</p>'
+  +'<div class="panel"><h4>🎤 Rhetorik-Check: „Mutter aller Deals“</h4><p>Welches Stilmittel steckt in Modis Satz?</p><div class="klchips">'+AEI_MU.map(function(m,i){return '<button class="'+(AEI_SEL===i?'on':'')+'" data-aei="'+i+'">'+m[0]+'</button>';}).join("")+'</div>'
+  +(AEI_SEL>=0?'<p class="grfb s'+(AEI_SEL<2?2:1)+'">'+(AEI_SEL<2?'✅ ':'❌ ')+esc(AEI_MU[AEI_SEL][1])+'</p><p class="small">🦊 Und jetzt du: Erfinde einen ebenso großen Satz für die Gegenseite. Wie würde Attac das Abkommen in vier Wörtern nennen?</p>':'')+'</div>'
+  +'<h4>💬 Zum Streiten</h4><ul><li>Nützt das Abkommen mehr, als es schadet? Für wen?</li><li>Darf eine geschäftsführende Regierung künftige Regierungen sieben Jahre lang an einen Haushalt binden?</li><li>Freihandel soll „Abhängigkeiten von anderen Staaten“ verringern. Von welchen, und schafft er neue?</li></ul>'
+  +'<p class="muted">Quellen: dpa über onvista, finanzen.net und Südtirol News (16.12.2026); Euronews (16.12.2026); Der Standard (10. und 16.12.2026); Handelsblatt (10.12.2026); hasepost (10.12.2026); rapporteur (10.12.2026); exxtra24 (11.12.2026). Stand: 17.12.2026.</p></div>';
+ var i=h.indexOf('<div class="panel"><h3>🆕 Neu seit 2.12.');if(i<0)i=h.indexOf('<div class="panel"><h3>🧭 Wie kam es dazu?');
+ return i>=0?h.slice(0,i)+p+h.slice(i):h+p;};})(viewAktEU);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-aei]");if(!b)return;e.preventDefault();e.stopPropagation();AEI_SEL=+b.getAttribute("data-aei");var y=window.scrollY;render();window.scrollTo(0,y);},true);
+(function(){try{var A=AKTUAL.filter(function(x){return x.id==="akt:eu";})[0];if(A){A.stand="2026-12-17";A.pruef="2027-01-20";A.n="Aktuelle Runde: EU-Haushalt vertagt, Freihandel mit Indien";A.q+="; Gipfel 16.12.2026 (dpa, Euronews, Der Standard)";}}catch(e){}})();
 try{render();}catch(e){}
 
 /* Aktuelle Runde: Verbrenner-Aus (9.12.2026) */
@@ -15909,7 +15945,8 @@ var EW_Z=[["Man kann nicht zweimal in denselben Fluss steigen.","Heraklit, sinng
  ["Wanderer, es gibt keinen Weg. Der Weg entsteht beim Gehen.","Antonio Machado, Campos de Castilla (1912)"],
  ["Ich weiß nicht, ob es besser wird, wenn es anders wird. Aber es muss anders werden, wenn es gut werden soll.","Georg Christoph Lichtenberg, Sudelbücher"],
  ["Ich wollte immer glückliche Menschen zeichnen.","Jean-Jacques Sempé, Zeichner, zitiert nach dem Diogenes-Zitatkalender"],
- ["Eier. Wir brauchen Eier!","Oliver Kahn, Interview nach der Niederlage des FC Bayern gegen Schalke 04, November 2003"]];
+ ["Eier. Wir brauchen Eier!","Oliver Kahn, Interview nach der Niederlage des FC Bayern gegen Schalke 04, November 2003"],
+ ["Freude ist das Leben, durch einen Sonnenstrahl gesehen.","Carmen Sylva (Elisabeth zu Wied, Königin von Rumänien), zitiert nach dem Diogenes-Zitatkalender"]];
 var EW_M=["Dein Weg heute Morgen","Das Wetter gerade","Ein Geräusch, das du jetzt hörst","Was du heute zuerst gesehen hast","Ein kurzer Streit, den du mitbekommen hast","Ein Moment, in dem du gewartet hast"];
 var EW_B=[{w:"❓ Rätselfrage",g:"Moabit ist besser als sein Ruf",t:"Sylt ist schön, aber waren Sie schon mal in Moabit? Moabit ist komplett vom Wasser umgeben. Naja, am Urlaubsziel arbeiten wir noch.",q:"🦊 Aus der Werkstatt der Füchsin"},{w:"👣 Moment",g:"Freiheit hat Grenzen",t:"Eigentlich wollte ich heute frei laufen. Aber was begegnet mir? Matsch, nasse Füße, Regen, der sich mit Schnee vermischt. Und Leute von rechts, von links, von vorne. Nur Begrenzung. Nur Enge.",q:"Beim Laufen im Dezember"},
  {w:"👣 Moment",g:"Wer zuhört, gewinnt",t:"Dunkelheit. Nur ab und zu ein Laut: ein fernes Auto, ein leises Raunen in den Blättern. Der Fluss singt leise sein Lied. Doch heute kann ich ihm nicht zuhören. Denn es liegt die Kälte zwischen uns.",q:"Beim Laufen am Fluss"},
@@ -15950,7 +15987,7 @@ function ewMat(s){var h="";
   if(s.mat==="k"&&KS){h+='<div class="ewkarte">'+(typeof klKarte==="function"?klKarte(KS.img,KS.titel,KS.z,""):'')+'</div>'+(typeof rdFig==="function"?rdFig("fox","Dein Satz zum Bild steht schon. Jetzt kommt der Trick: Sag ihn nicht zuerst. Lass dein Publikum erst das Bild sehen, mit zwei, drei Dingen, die man wirklich erkennt. Dann kommt die Wendung, und erst am Ende dein Satz."):'');}
   else if(s.mat&&s.mat[0]==="b"&&G[+s.mat.slice(1)])h+='<img class="ewbig" src="'+G[+s.mat.slice(1)].src+'" alt="">';}
  if(s.weg==="zitat")h='<p class="small muted">Wähl einen Satz. Nenn ihn, und dann erzähl, wo er dir begegnet ist oder wo er nicht stimmt.</p>'+EW_Z.map(function(z,i){return '<button class="ewz'+(s.mat==="z"+i?' on':'')+'" data-ewmat="z'+i+'">„'+esc(z[0])+'“<small>'+esc(z[1])+'</small></button>';}).join("");
- if(s.weg==="mom")h='<p class="small muted">Kein Ausdenken: Nimm etwas, das wirklich passiert ist. Ich-Form, Gegenwart, ganz schlicht.</p><div class="klchips">'+EW_M.concat((s.sz||[]).slice(0,6).map(function(z){return z.t;})).concat(s.mat&&EW_M.indexOf(s.mat)<0&&!(s.sz||[]).some(function(z){return z.t===s.mat;})?[s.mat]:[]).map(function(m){return '<button class="'+(s.mat===m?'on':'')+'" data-ewmat="'+esc(m)+'">'+esc(m)+'</button>';}).join("")+'</div>';
+ if(s.weg==="mom")h=(typeof rdFig==="function"?'<div class="ewfuchs">'+rdFig("fox","<b>🦊 Fuchs-Tipp:</b> Erklär ein Gefühl nicht, lass es auftreten. Wie bewegt es sich? Was hat es in der Hand?<br><i>„Die Freude kam mir heute mit einem Kaffeebecher entgegen.“</i><br><br>Welches Gefühl ist dir heute begegnet? Was hatte es in der Hand?")+rdFig("fox","Eine Königin hat die Freude schon vor über hundert Jahren als Sonnenstrahl auftreten lassen:")+(typeof zrOrig==="function"?zrOrig(EW_Z[EW_Z.length-1][0],EW_Z[EW_Z.length-1][1]):"")+'</div>':"")+'<p class="small muted">Kein Ausdenken: Nimm etwas, das wirklich passiert ist. Ich-Form, Gegenwart, ganz schlicht.</p><div class="klchips">'+EW_M.concat((s.sz||[]).slice(0,6).map(function(z){return z.t;})).concat(s.mat&&EW_M.indexOf(s.mat)<0&&!(s.sz||[]).some(function(z){return z.t===s.mat;})?[s.mat]:[]).map(function(m){return '<button class="'+(s.mat===m?'on':'')+'" data-ewmat="'+esc(m)+'">'+esc(m)+'</button>';}).join("")+'</div>';
  return h;}
 var EW_MU=[
  {id:"frage",ty:"⚔️ Angriff",k:"Empörte Frage",n:"Die Frage, die angreift",wer:"Cicero, Erste Rede gegen Catilina, Senat in Rom, 63 v. Chr.",q:"Wie lange noch, Catilina, willst du unsere Geduld missbrauchen?",w:"Kein Gruß, keine Ansage. Cicero beginnt mitten im Streit, und jeder im Saal fühlt sich angesprochen.",a:"Fang mit einer direkten Frage an dein Publikum an.",ok:"Du packst dein Publikum mit einer Frage, wie Cicero.",no:"Dein erster Satz ist noch keine Frage. Frag dein Publikum direkt, ruhig auch ein bisschen empört."},
@@ -16571,7 +16608,7 @@ function ffNorm(t){return (t||"").toLowerCase().replace(/[„“"'.,;:!?()]/g," 
 function ffWord(O,i,n){var a=i,b=i+n,W=/[A-Za-zÄÖÜäöüß\-]/;while(a>0&&W.test(O.charAt(a-1)))a--;while(b<O.length&&W.test(O.charAt(b)))b++;return O.slice(a,b).trim();}
 function ffQ(w){return "„"+esc(w)+"“";}
 function ffFB(id,text,ctx){var F=FF[id];if(!F)return null;var l=" "+ffNorm(text)+" ",best=null,bs=0,bw="";ctx=ctx||{};
- var O=" "+(text||"")+" ";F.ty.forEach(function(T){if(T.my&&T.my!==ctx.my)return;var n=0,w="";T.kw.forEach(function(re){var m=l.match(re);if(m){n++;if(!w)w=ffWord(O,m.index,m[0].length);}});if(n>bs){bs=n;best=T;bw=w;}});
+ var O=" "+(text||"")+" ";F.ty.forEach(function(T){if(T.my&&T.my!==ctx.my)return;var n=0,w="";T.kw.forEach(function(re){var m=l.match(re);if(m){n++;if(!w){var lead=m[0].length-m[0].replace(/^\s+/,"").length;w=ffWord(O,m.index+lead,m[0].length-lead);}}});if(n>bs){bs=n;best=T;bw=w;}});
  if(!best){var fb=F.fb[ctx.my]||F.fb.all,k=(text||"").length%fb.length;return {hit:false,t:fb[k]};}
  return {hit:true,k:best.k,t:(best.say?best.say.replace("{w}",ffQ(bw)):""),z:best.z,r:best.r};}
 function ffHTML(R){if(!R)return "";var h=(typeof rdFig==="function"?rdFig("fox",R.t+(R.hit?"":' <span class="small muted">Diese Antwort ist neu für mich. Ich merke sie mir, ohne Namen, damit ich dazulerne.</span>')):'<p>'+R.t+'</p>');
@@ -16649,6 +16686,61 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 try{RFHIDE.push("futter");}catch(e){}
 try{RFR.push({id:"futter",ic:"🦊",n:"Futterkiste: Was der Fuchs noch lernen muss",reg:"P",d:1,go:'data-go="futter"',tab:"futter",e:"Für Lehrkräfte: Antworten, die der Fuchs noch nicht einordnen konnte.",t:"Den Fuchs mit typischen Antworten füttern.",w:"Nach einer Stunde, auf dem Gerät, auf dem gearbeitet wurde."});}catch(e){}
 try{SU_KW.futter="futterkiste fuchsfutter fuchs füttern rückmeldung antworten lehrkraft";}catch(e){}
+
+/* ✊ DIE FAUST (16.12.2026): Aufwärmübung im Debattenraum. Zwingen, Überreden, Locken, List, Überzeugen.
+   Gruppe: Lehrkraft leitet am Board (Fuchs tritt zurück). Danach allein: der Fuchs fragt nach (Fuchsfutter „faust“).
+   Begriffe angelehnt an den Dreischritt Zwingen – Überreden – Überzeugen (Reclam, Logisches Argumentieren, Kap. 2), in eigenen Worten.
+   Die Ball-Geschichte stammt von der Füchsin (Doreen Glass) selbst. Nichts wird gespeichert außer dem eigenen Text auf dem Gerät. */
+var FA_W=[
+ ["✊","Zwingen","Druck, Drohung, Erpressung: „Sonst rede ich nicht mehr mit dir.“ Wirkt schnell, hält aber nur, solange der Druck bleibt.",["„Wenn du nicht aufmachst, rede ich nicht mehr mit dir.“","„Mach auf, sonst gibt's Ärger.“"]],
+ ["🎭","Überreden","Gefühle statt Gründe: schmeicheln, betteln, begeistern, sich auf Autoritäten berufen.",["„Du hast so schöne Hände, zeig mal!“","„Bitte, sonst verliere ich.“","„Die Lehrerin hat gesagt, du sollst.“","Grimassen schneiden, bis der andere lacht"]],
+ ["🎁","Locken","Eine Belohnung versprechen. Das Spiegelbild der Drohung: Ist das noch Überzeugen?",["„Mach auf, dann kriegst du ein Gummibärchen.“"]],
+ ["🤾","List","Den Willen umgehen, zum Beispiel über einen Reflex. Die Hand geht auf, aber wollte der andere das?",["einen Ball zuwerfen","die Hand zum Händeschütteln ausstrecken","„Guck mal, da oben!“"]],
+ ["💡","Überzeugen","Gründe, die der andere selbst prüfen und annehmen kann. Der schwerste Weg, und er beginnt mit einer Frage.",["„Warum hältst du sie eigentlich zu?“","einen Grund finden, der für beide zählt","vorangehen: „Ich öffne meine zuerst.“"]]];
+var FA={ph:0,T0:0,IV:null};
+function faStop(){FA.T0=0;if(FA.IV){clearInterval(FA.IV);FA.IV=null;}}
+function faTick(){var el=document.querySelector(".fatime");if(!el){faStop();return;}var l=Math.max(0,60-Math.floor((Date.now()-FA.T0)/1000));el.textContent=l+" s";if(!l){faStop();el.textContent="Zeit! Hand auf oder zu?";}}
+function faS(){var s=ld("faust",null);return s&&typeof s==="object"?s:{t:""};}
+var FA_PH=["Die Regel","60 Sekunden","Sortieren","Wie fühlt sich das an?","Auflösung","🦊 Allein: Was hat bei dir funktioniert?"];
+function viewFaust(){var p=FA.ph,h='<div class="fawrap"><h1>✊ Die Faust: Zwingen, Überreden, Überzeugen</h1>';
+ h+='<div class="spsteps festeps">'+FA_PH.map(function(n,i){return '<button class="'+(p===i?'on':'')+'" data-fa="go:'+i+'">'+(i+1)+' · '+n+'</button>';}).join("")+'</div>';
+ if(p===0)h+='<p class="lead">Eine Aufwärmübung für die Gruppe, bevor gestritten wird. Handys weg.</p><div class="panel fabig"><p><b>Zu zweit.</b> A ballt eine Faust. B hat 60 Sekunden, um A dazu zu bringen, die Hand zu öffnen.</p><p><b>Einzige Regel:</b> keine Gewalt, kein Anfassen.</p><p>Danach tauschen.</p></div><div class="sxcol"><button class="btn" data-fa="go:1">Los geht\'s ›</button></div>';
+ if(p===1)h+='<div class="panel fabig"><p class="fatime">'+(FA.T0?'':'60 s')+'</p>'+(FA.T0?'':'<button class="btn" data-fa="timer">▶ Start</button>')+'<p class="small muted">Nach der ersten Runde: tauschen und noch einmal.</p></div><div class="sxcol"><button class="btn alt" data-fa="go:2">Weiter: Was habt ihr versucht? ›</button></div>';
+ if(p===2)h+='<div class="panel"><b>Was habt ihr versucht?</b><p class="small muted">Sammelt alle Versuche und ordnet sie einem Weg zu. Wo seid ihr euch nicht einig?</p></div><div class="fagrid">'+FA_W.map(function(w){return '<div class="panel facard"><b>'+w[0]+' '+w[1]+'</b><p class="small">'+esc(w[2])+'</p></div>';}).join("")+'</div><div class="sxcol"><button class="btn alt" data-fa="go:3">Weiter ›</button></div>';
+ if(p===3)h+='<div class="panel fabig"><p><b>Fragt die, die die Faust gemacht haben:</b></p><ul><li>Wie hast du dich gefühlt, je nachdem, was B versucht hat?</li><li>Bei welchem Versuch hättest du am ehesten <i>freiwillig</i> aufgemacht?</li><li>Gibt es Menschen, die man nicht überzeugen kann? Was macht man dann: weiterreden, Pause machen oder akzeptieren?</li></ul></div><div class="sxcol"><button class="btn alt" data-fa="go:4">Zur Auflösung ›</button></div>';
+ if(p===4){h+=FA_W.map(function(w){return '<details class="panel"><summary><b>'+w[0]+' '+w[1]+'</b></summary><p>'+esc(w[2])+'</p><ul>'+w[3].map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></details>';}).join("");
+  h+='<div class="panel fafx"><span class="ewlab">🦊 Aus der Werkstatt der Füchsin</span><p>Bei dieser Übung saß mir einmal jemand gegenüber, der die Faust auf keinen Fall öffnen wollte. Nichts half, keine Bitte, kein Grund. Dann habe ich der Person einfach einen Ball zugeworfen. Die Hand ging auf. Und die Person war beleidigt.</p><p><b>Die Hand war offen, die Person war zu.</b></p></div>';
+  h+=(typeof rdFig==="function"?rdFig("fox","Zwei Dinge habe ich daraus gelernt. Erstens: Überzeugen braucht zwei, einen, der Gründe gibt, und einen, der bereit ist, sie zu prüfen. Zweitens: Wer mit List gewinnt, verliert oft die Beziehung. Und fast niemand fragt in der Übung zuerst: „Warum hältst du sie eigentlich zu?“"):'');
+  h+='<div class="sxcol"><button class="btn" data-fa="go:5">📱 Jetzt allein weiter ›</button></div>';}
+ if(p===5){var s=faS(),R=s.fb&&typeof ffFB==="function"?ffFB("faust",s.fb,{}):null,w5=bxW(s.t)>=5;
+  h+=(typeof rdFig==="function"?rdFig("fox","Jetzt du, ganz für dich: Was hat bei dir funktioniert, oder was nicht? Und war das Überzeugen?"):'');
+  h+='<div class="panel"><textarea class="grta fata" rows="4" placeholder="Bei mir hat … funktioniert, weil …">'+esc(s.t||"")+'</textarea><div class="sxcol"><button class="btn fafb'+(w5?'':' bxlock')+'" data-fa="fb"'+(w5?'':' disabled')+'>🦊 Was sagt der Fuchs dazu?</button></div></div>';
+  if(R)h+=ffHTML(R);}
+ return h+'</div>';}
+function bxW(t){return ((t||"").trim().match(/\S+/g)||[]).length;}
+viewInfo=(function(old){return function(){if(ST.tab==="faust")return viewFaust();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fa]");if(!b||ST.tab!=="faust")return;e.preventDefault();e.stopPropagation();
+ var p=b.getAttribute("data-fa").split(":"),k=p[0],top=0,y=window.scrollY;
+ if(k==="go"){faStop();FA.ph=+p[1];top=1;}
+ else if(k==="timer"){FA.T0=Date.now();if(FA.IV)clearInterval(FA.IV);FA.IV=setInterval(faTick,250);}
+ else if(k==="fb"){var s=faS();s.fb=s.t;sv("faust",s);if(typeof ffRun==="function")ffRun("faust",s.fb,{});try{addPts("faust_fb",1);}catch(x){}}
+ render();window.scrollTo(0,top?0:y);},true);
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains("fata"))return;var s=faS();s.t=t.value;sv("faust",s);var bt=document.querySelector(".fafb"),ok=bxW(t.value)>=5;if(bt){bt.disabled=!ok;bt.classList.toggle("bxlock",!ok);}});
+
+/* Fuchsfutter: Was hat bei dir funktioniert? */
+try{FF.faust={q:"Die Faust: Was hat bei dir funktioniert, und war es Überzeugen?",ty:[
+ {k:"zwang",kw:[/droh\w*/,/sonst/,/erpress\w*/,/druck/,/gezwungen/,/zwang/],say:"Du schreibst {w}: Das war Druck. Hat er gewirkt? Und wenn ja: Hätte die Hand auch ohne Druck aufgemacht?",r:"Was passiert beim nächsten Mal, wenn der Druck fehlt?"},
+ {k:"ueberreden",kw:[/bitte\w*/,/gebettelt/,/bettel\w*/,/schmeichel\w*/,/kompliment\w*/,/lustig/,/gelacht/,/witz\w*/,/grimasse\w*/,/überredet/,/überreden/],say:"Du schreibst {w}: Das ist Überreden. Gefühle statt Gründe. Oft klappt das sogar.",r:"Hat die andere Person die Hand aufgemacht, weil sie es richtig fand, oder weil es angenehm war?"},
+ {k:"locken",kw:[/belohn\w*/,/geschenk\w*/,/gummibär\w*/,/süßigkeit\w*/,/versprochen/,/angebot/,/geld/,/dafür bekommst/],say:"Du schreibst {w}: Du hast gelockt. Eine Belohnung ist das Spiegelbild der Drohung.",r:"Ist Locken für dich schon Überzeugen? Wo ist die Grenze?"},
+ {k:"list",kw:[/ (ball|bälle)\w*/,/trick\w*/,/reflex\w*/,/abgelenkt/,/ablenk\w*/,/händeschütteln/,/hand gegeben/,/überlistet/,/list/],say:"Du schreibst {w}: Eine List. Die Hand geht auf, aber der Wille wurde umgangen. Genau das ist der Füchsin passiert, und ihr Gegenüber war danach beleidigt.",r:"Hat die Person freiwillig aufgemacht? Und würde sie dir beim nächsten Mal noch zuhören?"},
+ {k:"fragen",kw:[/gefragt/,/frage\w*/,/warum/,/wieso/,/zugehört/,/verstehen/],say:"Du schreibst {w}: Du hast zuerst gefragt. Das tun in dieser Übung die wenigsten, und genau damit beginnt Überzeugen.",r:"Was hat die Antwort der anderen Person dir verraten, und wie hast du sie genutzt?"},
+ {k:"grund",kw:[/argument\w*/,/grund/,/gründe/,/weil/,/erklärt/,/sinn/,/beide/,/vertrau\w*/,/zuerst geöffnet/,/meine zuerst/],say:"Du schreibst {w}: Du hast mit einem Grund gearbeitet. Das ist der schwerste Weg.",r:"War es ein Grund, der für die andere Person zählte, oder nur für dich?"},
+ {k:"stur",kw:[/nicht geklappt/,/nichts geklappt/,/nichts funktioniert/,/stur/,/wollte nicht/,/blieb zu/,/keine chance/,/unmöglich/],say:"Du schreibst {w}: Die Faust blieb zu. Das ist kein Scheitern. Überzeugen braucht zwei, und wer nicht will, den erreicht kein Argument.",r:"Was hättest du gebraucht: mehr Zeit, eine Frage oder die Einsicht, dass ein Nein auch eine Antwort ist?"},
+ {k:"gefuehl",kw:[/beleidigt/,/sauer/,/genervt/,/unangenehm/,/komisch/,/unfair/,/gemein/],say:"Du schreibst {w}: Du achtest darauf, wie es der anderen Person ging. Das vergessen viele, die nur gewinnen wollen.",r:"Welcher Weg hätte die Hand geöffnet, ohne dass sich jemand schlecht fühlt?"}],
+ fb:{all:["Erzähl mir genauer: Was hast du konkret gesagt oder getan?","Welcher der fünf Wege war das: Zwingen, Überreden, Locken, List oder Überzeugen?"]}};}catch(e){}
+try{RFR.push({id:"faust",ic:"✊",n:"Die Faust: Zwingen, Überreden, Überzeugen",reg:"D",d:1,go:'data-go="faust"',tab:"faust",e:"Aufwärmübung für die Gruppe: Bring dein Gegenüber dazu, die Faust zu öffnen, ohne Gewalt. Dann sortiert ihr: Zwingen, Überreden, Locken, List oder Überzeugen?",t:"Den Unterschied zwischen Überreden und Überzeugen am eigenen Leib erleben.",w:"Vor einer Debatte, als Einstieg in Rhetorik."});}catch(e){}
+try{RFG.forEach(function(g){if(g.id==="deb"){g.m.splice(1,0,"faust");g.kn.faust="Aufwärmen: Die Faust";}});}catch(e){}
+try{SU_KW.faust="faust hand öffnen zwingen überreden überzeugen list locken manipulation aufwärmen übung gruppe";}catch(e){}
 
 /* =====================================================================
    🕳️ DIE SCHWARZE BOX: Woher kommen unsere Ideen? (15.12.2026)
