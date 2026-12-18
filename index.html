@@ -17867,7 +17867,7 @@ try{if(typeof FAV_ZU!=="undefined")FAV_ZU.daen="zur Dänischen Debatte";}catch(e
 /* ✨ Neu-Karte auf der Startseite: der Wikingerfuchs lädt in die Dänische Debatte ein (18.12.2026) */
 favHTML=(function(old){return function(){var h=old.apply(this,arguments);
  var c='<button class="dkneu" data-go="daen"><span class="dkneuav">'+dkFox("sieg")+'</span><span class="dkneutx"><small>✨ Neu</small><b>🇩🇰 Die Dänische Debatte</b><span>Hej! Zwei gegen zwei, mit Humor, Bildern und Zwischenfragen. Ich bin euer Wikinger. Traut ihr euch?</span></span></button>';
- return h.indexOf('<input class="favin')>=0?h.replace('<input class="favin',c+'<input class="favin'):h.replace('<div class="favres">',c+'<div class="favres">');};})(favHTML);
+ return h.replace('<div class="favres">',c+'<div class="favres">');};})(favHTML);
 
 /* 🦊 HEUTE BEIM FUCHS (18.12.2026): Fuchs am Rednerpult mit dem Satz der Woche + Tagesquiz, eine Karte auf der Startseite.
    Übergabe Abschnitt 11. Nur geprüfte Zitate mit Fundstelle, sonst „sinngemäß“ oder Sprichwort. Wechselt wöchentlich, bis es ~30 Karten gibt. */
