@@ -7870,6 +7870,11 @@ body.onstart #subtn{display:none!important}
 .dkneuav{flex:none;width:74px;background:#fff;border-radius:50%;height:74px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.dkneuav svg{width:66px;height:72px;display:block}
 .dkneutx small{display:block;font:800 12px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.85}.dkneutx b{display:block;font:600 20px/1.2 Fredoka,Nunito,sans-serif;margin:2px 0 4px}.dkneutx span{display:block;font-size:14px;line-height:1.35}
 .dkneu:hover{filter:brightness(1.06)}
+.enlist{display:grid;gap:8px;margin:10px 0}
+.encard{position:relative;background:#fff;border:2px solid #EADFCF;border-radius:14px;padding:10px 44px 10px 12px;cursor:pointer;min-height:48px}
+.encard.on{border-color:#C8102E}.ende{display:block;font-size:15px;color:#5d5c7c}.enen{display:block;font:600 18px/1.3 Fredoka,Nunito,sans-serif;color:#2B2A4C;margin-top:2px}
+.enhint{font-size:12px;color:#b0a99c}.ensay{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:22px;cursor:pointer}
+.raopts .enok{border-color:#0d6b61!important}.raopts .enno{border-color:#a8323f!important}
 .pultcard{background:#fff;border:2px solid #FF8A3D;border-radius:18px;padding:12px 14px;margin:14px 0 6px;color:#2B2A4C;text-align:left;box-shadow:0 3px 0 #F6EADB}
 .pultlab{font:600 17px Fredoka,Nunito,sans-serif;margin:0 0 6px;color:#C4561D}
 .pultrow{display:flex;gap:10px;align-items:flex-start}.pultbild{flex:none;width:92px}.pultsvg{width:92px;height:104px;display:block}
@@ -17842,7 +17847,7 @@ function dkGrRun(){var g=DK.grp,len=dkGrLen(g.n),pr=len>=300?60:len>=120?30:0;dk
 function viewDaen(){var h='<div class="dkwrap"><div class="kbhead"><h1>🇩🇰 Dänische Debatte</h1><button class="ewsm" data-dk="grp">'+(DK.mode==="grp"?'🦊 Allein':'👥 Gruppe')+'</button></div><p class="lead">Die Brücke von Jugend debattiert zur eigenen Rede: zwei gegen zwei, mit Humor, Bildern und schnellen Erwiderungen.</p>';
  if(DK.mode==="grp")return h+dkGroup()+'</div>';
  h+='<div class="dknav">'+DK_ST.map(function(s){return '<button class="'+(DK.st===s[0]?'on':'')+'" data-dk="st:'+s[0]+'">'+s[1]+'</button>';}).join("")+'</div>';
- var f={start:dkStart,warm:dkWarm,ein:dkEin,pee:dkPee,erw:dkErw,zw:dkZw,team:dkTeam,sieg:dkSieg}[DK.st]||dkStart;
+ var f={start:dkStart,english:(typeof dkEnglish==="function"?dkEnglish:dkStart),warm:dkWarm,ein:dkEin,pee:dkPee,erw:dkErw,zw:dkZw,team:dkTeam,sieg:dkSieg}[DK.st]||dkStart;
  return h+f()+'</div>';}
 viewInfo=(function(old){return function(){if(ST.tab==="daen")return viewDaen();return old.apply(this,arguments);};})(viewInfo);
 function dkVal(id){var e=document.getElementById(id);return e?e.value:"";}
@@ -17889,6 +17894,36 @@ try{if(typeof FAV_ZU!=="undefined")FAV_ZU.daen="zur Dänischen Debatte";}catch(e
 favHTML=(function(old){return function(){var h=old.apply(this,arguments);
  var c='<button class="dkneu" data-go="daen"><span class="dkneuav">'+dkFox("sieg")+'</span><span class="dkneutx"><small>✨ Neu</small><b>🇩🇰 Die Dänische Debatte</b><span>Hej! Zwei gegen zwei, mit Humor, Bildern und Zwischenfragen. Ich bin euer Wikinger. Traut ihr euch?</span></span></button>';
  return h.replace('<div class="favres">',c+'<div class="favres">');};})(favHTML);
+
+/* 🇬🇧 ENGLISH CORNER in der Dänischen Debatte (18.12.2026): Wendungen für Debatten auf Englisch, zur Vorbereitung auf den Austausch mit Dänemark.
+   Karten zum Aufdecken, Vorlesen per Sprachausgabe des Geräts, kleines Quiz. Eigene Zusammenstellung. */
+var EN_G=[
+ ["🎬 Anfang","Opening",[["Dieses Haus würde …","This house would …"],["Sehr geehrte Jury, liebe Gegner …","Honourable judges, dear opponents …"],["Stellt euch vor …","Imagine …"],["Heute zeigen wir euch drei Dinge.","Today we will show you three things."]]],
+ ["💬 Meinung","Opinion",[["Ich finde …","I think …"],["Meiner Meinung nach …","In my view …"],["Ich stimme zu, weil …","I agree because …"],["Ich bin anderer Meinung.","I disagree."]]],
+ ["🧱 Begründen","Arguing",[["weil","because"],["zum Beispiel","for example"],["Das zeigt, dass …","This shows that …"],["Das ist wichtig, weil …","This matters because …"]]],
+ ["🥊 Erwidern","Rebuttal",[["Mein Gegenüber behauptet …, aber …","My opponent claims …, but …"],["Das stimmt so nicht.","That is not true."],["Das ist nicht unbedingt so.","That is not necessarily the case."],["Selbst wenn das stimmt, …","Even if that is true, …"],["Viel wichtiger ist …","What matters much more is …"]]],
+ ["✋ Zwischenfrage","Point of information",[["Zwischenfrage?","Point of information?"],["Ja bitte, kurz.","Yes please, briefly."],["Nein danke, gleich.","No thank you, not now."],["Stimmt es nicht, dass …?","Isn't it true that …?"]]],
+ ["🤝 Team","Teamwork",[["Zurück zum Punkt meiner Partnerin …","Let me come back to my partner's point …"],["Erstens … Zweitens … Zum Schluss …","First … Second … Finally …"],["Wie meine Partnerin gezeigt hat …","As my partner has shown …"]]],
+ ["🏁 Schluss","Closing",[["Zum Schluss …","To sum up …"],["Deshalb bitten wir euch, für … zu stimmen.","That is why we ask you to vote for …"],["Danke.","Thank you."]]],
+ ["🆘 Notfall","Help!",[["Kannst du das bitte wiederholen?","Could you say that again, please?"],["Was meinst du mit …?","What do you mean by …?"],["Mir fällt das Wort nicht ein.","I can't think of the word."],["Langsamer bitte.","Could you speak more slowly, please?"]]]];
+var EN={g:0,open:{},quiz:null};
+function enSay(t){try{if(!window.speechSynthesis)return;var u=new SpeechSynthesisUtterance(t.replace(/…/g,""));u.lang="en-GB";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function enQuiz(){var all=[];EN_G.forEach(function(g){g[2].forEach(function(p){all.push(p);});});var q=[];for(var i=0;i<5;i++){var p=all[Math.floor(Math.random()*all.length)],o=[p[1]];while(o.length<3){var x=all[Math.floor(Math.random()*all.length)][1];if(o.indexOf(x)<0)o.push(x);}o.sort(function(){return Math.random()-.5;});q.push({de:p[0],en:p[1],o:o,a:null});}return {q:q,n:0,ok:0};}
+function dkEnglish(){var h=dkSay('Hej! Wenn wir mit den Dänen debattieren, reden alle Englisch, auch ich. Keine Panik: Mit diesen Sätzen kommst du durch jede Debatte. Tipp auf eine Karte, dann siehst du das Englische. Mit 🔊 hörst du es.');
+ h+='<div class="dknav engr">'+EN_G.map(function(g,i){return '<button class="'+(EN.g===i?'on':'')+'" data-en="g:'+i+'">'+g[0]+'</button>';}).join("")+'</div>';
+ var G=EN_G[EN.g];h+='<div class="enlist">'+G[2].map(function(p,j){var k=EN.g+"_"+j,o=EN.open[k];return '<div class="encard'+(o?' on':'')+'" data-en="c:'+k+'"><span class="ende">'+esc(p[0])+'</span>'+(o?'<span class="enen">'+esc(p[1])+'</span><button class="ensay" data-en="s:'+k+'" aria-label="Vorlesen">🔊</button>':'<span class="enhint">antippen</span>')+'</div>';}).join("")+'</div>';
+ h+='<div class="sxcol"><button class="lnk" data-en="all">Alle aufdecken</button><button class="btn alt" data-en="quiz">🎯 Kurzes Quiz: 5 Sätze</button></div>';
+ var Q=EN.quiz;if(Q){if(Q.n<Q.q.length){var c=Q.q[Q.n];h+='<div class="dkcard"><p><b>Wie sagt man auf Englisch:</b> „'+esc(c.de)+'“</p><div class="raopts">'+c.o.map(function(o,i){return '<button data-en="a:'+i+'"'+(c.a!==null?' disabled':'')+' class="'+(c.a!==null&&o===c.en?'enok':c.a===i?'enno':'')+'">'+esc(o)+'</button>';}).join("")+'</div>'+(c.a!==null?'<p class="dksay '+(c.o[c.a]===c.en?'ok':'no')+'">'+(c.o[c.a]===c.en?'Skål! Genau.':'Fast. Richtig ist: „'+esc(c.en)+'“')+'</p><button class="btn sm" data-en="next">Weiter ›</button>':'')+'</div>';}
+  else h+='<p class="dksay ok">'+Q.ok+' von 5 gewusst. '+(Q.ok>=4?'Du bist bereit für Kopenhagen.':'Noch ein, zwei Runden, dann sitzt es.')+'</p>';}
+ return h+'<p class="small muted">Die Aussprache kommt von der Sprachausgabe deines Geräts. Nichts wird aufgenommen oder verschickt.</p>';}
+DK_ST.splice(1,0,["english","🇬🇧 English"]);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-en]");if(!b||ST.tab!=="daen")return;e.preventDefault();e.stopPropagation();var p=b.getAttribute("data-en").split(":"),k=p[0];
+ if(k==="g")EN.g=+p[1];else if(k==="c")EN.open[p[1]]=!EN.open[p[1]];else if(k==="s"){var ij=p[1].split("_");enSay(EN_G[+ij[0]][2][+ij[1]][1]);return;}
+ else if(k==="all")EN_G[EN.g][2].forEach(function(_,j){EN.open[EN.g+"_"+j]=true;});else if(k==="quiz")EN.quiz=enQuiz();
+ else if(k==="a"){var c=EN.quiz.q[EN.quiz.n];c.a=+p[1];if(c.o[c.a]===c.en){EN.quiz.ok++;try{addPts("daen_en",1);}catch(x){}}enSay(c.en);}else if(k==="next")EN.quiz.n++;
+ var y=window.scrollY;render();window.scrollTo(0,y);},true);
+try{SU_KW.daen+=" englisch english phrases wendungen vokabeln debate";}catch(e){}
+try{FXNAV.unshift({re:/(englisch\w*|english|auf englisch)/i,r:["daen"],s:"In der Dänischen Debatte gibt es die English Corner: Sätze für Debatten auf Englisch, zum Aufdecken und Anhören."});}catch(e){}
 
 /* 🦊 HEUTE BEIM FUCHS (18.12.2026): Fuchs am Rednerpult mit dem Satz der Woche + Tagesquiz, eine Karte auf der Startseite.
    Übergabe Abschnitt 11. Nur geprüfte Zitate mit Fundstelle, sonst „sinngemäß“ oder Sprichwort. Wechselt wöchentlich, bis es ~30 Karten gibt. */
