@@ -7815,6 +7815,9 @@ body.onstart #subtn{display:none!important}
 .fvteams{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .fvteam{background:#fff;border-radius:14px;padding:10px;text-align:center}
 .fvdot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#EADFCF;margin:6px 2px}.fvdot.on{background:#FF8A3D}
+.tqcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid #FF8A3D;border-radius:16px;padding:12px 14px;margin:12px 0 4px;cursor:pointer;color:#2B2A4C;font:inherit;box-shadow:0 3px 0 #F6EADB}
+.tqcard:hover{background:#FFF3E6}.tqic{font-size:30px;line-height:1}.tqcard b{display:block;font:600 18px/1.2 Fredoka,Nunito,sans-serif;color:#2B2A4C}.tqcard small{display:block;font:400 14px/1.35 Nunito,sans-serif;color:#5d5c7c;margin-top:2px}
+.tqneu{background:#FFF3E6;border-radius:12px;padding:8px 12px;font-weight:700;color:#a84a10;margin:0 0 10px}
 .mfwrap h2{font:600 22px/1.2 Fredoka,Nunito,sans-serif;margin:12px 0 2px}
 .mfwrap .hint{margin:0 0 10px;color:#5d5c7c}
 .mftabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
@@ -7838,6 +7841,62 @@ body.onstart #subtn{display:none!important}
 .mfgo{width:100%;margin-top:6px}
 .mfgopts li{font-size:18px;margin-bottom:8px}.mfgopts li.r{font-weight:800;color:#0d6b61}
 @media(max-width:700px){.mfmap{max-height:130px}.mfclaim{font-size:17px;padding:10px 14px}.mfbig{font-size:21px}.mfwrap h2{font-size:19px}}
+.dkwrap h3{font:600 19px/1.2 Fredoka,Nunito,sans-serif;margin:16px 0 6px}
+.dknav{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:6px}
+.dknav button{flex:none;font:700 14px Nunito,sans-serif;color:#2B2A4C;background:#fff;border:2px solid #EADFCF;border-radius:999px;padding:7px 12px;min-height:40px;cursor:pointer;white-space:nowrap}
+.dknav button.on{background:#C8102E;border-color:#C8102E;color:#fff}
+.dkfig{display:flex;gap:10px;align-items:flex-end;margin:8px 0 12px}.dkav{flex:none;width:78px}.dkav svg{width:78px;height:84px;display:block}
+.dkbub{background:#fff;border:2px solid #C8102E;border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:16px;line-height:1.4;color:#2B2A4C}
+.dkcard{background:#fff;border:1.5px solid #EADFCF;border-radius:16px;padding:12px 14px;margin:10px 0}.dkcard summary{font-weight:800;cursor:pointer;min-height:32px}
+.dkanek{border-color:#C8102E;background:#FFF6F6}
+.dktab{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px}.dktab th,.dktab td{border-bottom:1px solid #EADFCF;padding:6px 4px;text-align:left;vertical-align:top}.dktab th:last-child,.dktab td:last-child{color:#a00d24;font-weight:700}
+.dkord{padding-left:22px}.dkord li{margin:3px 0}
+.dkmot{background:#2B2A4C;color:#fff;border-radius:14px;padding:10px 14px;margin:6px 0 12px;font:500 18px/1.3 Fredoka,Nunito,sans-serif}.dkmot span{display:block;font:700 12px Nunito,sans-serif;opacity:.7;text-transform:uppercase;letter-spacing:.05em}.dkmot .lnk{color:#FFD9B8;display:block;margin-top:4px;padding:0;font-size:14px}
+.dklab{display:block;font-weight:800;margin:12px 0 4px}
+.dkta{width:100%;box-sizing:border-box;font:16px/1.4 Nunito,sans-serif;border:2px solid #EADFCF;border-radius:14px;padding:10px 12px;min-height:84px;margin:0 0 8px}.dkta.s{min-height:58px}
+.dksay{background:#F6EADB;border-radius:14px;padding:10px 14px;margin:8px 0;line-height:1.45}.dksay.ok{background:#E3F4EF}.dksay.no{background:#FBE7E7}.dksay ul{margin:6px 0 0;padding-left:18px}.dksay li{margin:4px 0}
+.dkclaim{background:#fff;border:2px solid #FF8A3D;border-radius:16px;padding:12px 16px;font:500 19px/1.3 Fredoka,Nunito,sans-serif;margin:6px 0 8px}
+.dkclock{font:600 40px/1 Fredoka,Nunito,sans-serif;text-align:center;margin:8px 0;color:#2B2A4C}.dkclock.big{font-size:64px}.dkclock.dklow{color:#C8102E}
+.dkways{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.dkway{font:700 14px Nunito,sans-serif;background:#fff;border:2px solid #EADFCF;border-radius:999px;padding:7px 12px;min-height:40px;cursor:pointer;color:#2B2A4C}.dkway.on{background:#2B2A4C;color:#fff;border-color:#2B2A4C}
+.dkfoul{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.dkf{font:700 14px Nunito,sans-serif;background:#fff;border:2px solid #EADFCF;border-radius:12px;padding:8px 10px;min-height:40px;cursor:pointer}.dkf b{color:#C8102E}
+.dkspeech{background:#fff;border-left:5px solid #C8102E;border-radius:10px;padding:8px 14px;min-height:80px}.dkspeech p{margin:4px 0}
+.dkprot,.dkgprot{text-align:center;font-weight:800;margin:8px 0;padding:6px;border-radius:10px;min-height:20px}.prot{background:#FBE7E7;color:#a00d24}.frei{background:#E3F4EF;color:#0d6b61}
+.dkknock{background:#C8102E!important;border-color:#C8102E!important;color:#fff!important}
+.dkex p{margin:6px 0}
+.dkgr select{font:700 16px Nunito,sans-serif;padding:4px 8px;border-radius:8px}
+.dkgrl li{color:#8a8799}.dkgrl li.on{color:#C8102E;font-weight:800}.dkgrl li.done{text-decoration:line-through}.dkgrl span{font-weight:400;font-size:13px}
+.dkbig{text-align:center;background:#fff;border:2px solid #C8102E;border-radius:18px;padding:12px;margin:10px 0}.dkgname{font:600 22px Fredoka,Nunito,sans-serif;margin:0}
+.pultcard{background:#fff;border:2px solid #FF8A3D;border-radius:18px;padding:12px 14px;margin:14px 0 6px;color:#2B2A4C;text-align:left;box-shadow:0 3px 0 #F6EADB}
+.pultlab{font:600 17px Fredoka,Nunito,sans-serif;margin:0 0 6px;color:#C4561D}
+.pultrow{display:flex;gap:10px;align-items:flex-start}.pultbild{flex:none;width:92px}.pultsvg{width:92px;height:104px;display:block}
+.pulttxt{flex:1;min-width:0}.pulttxt p{margin:0 0 6px}.pultan{font-size:13px;color:#5d5c7c;font-style:italic}
+.pultz{font:500 15px/1.35 Nunito,sans-serif;color:#5d5c7c}.pultde{font:600 17px/1.35 Fredoka,Nunito,sans-serif}.pultq{font-size:12px;color:#8a8799;line-height:1.35}
+.pultf{background:#F6EADB;border-radius:12px;padding:8px 12px;margin:8px 0 4px;font-size:15px;line-height:1.4}
+.pultquiz{margin:10px 0 0!important;box-shadow:none!important}
+.pultsz{width:100%;margin:6px 0 0;background:#2B2A4C!important;border-color:#2B2A4C!important;color:#fff!important}
+.pszt{font:600 22px/1.2 Fredoka,Nunito,sans-serif;margin:10px 0 0}
+.pszintro{font-size:17px;line-height:1.5;margin:10px 0}
+.pszcic{background:#fff;border-left:5px solid #C4561D;border-radius:10px;padding:10px 14px;margin:8px 0}
+.pszch{background:#2B2A4C;color:#fff;border-radius:14px;padding:10px 14px;margin:12px 0 6px;font-size:16px}
+.pszyou{font-style:italic;margin:10px 0 4px}
+.pszreal{background:#fff;border:2px solid #EADFCF;border-radius:14px;padding:10px 14px;margin:10px 0}
+.pulthit{cursor:pointer;border-radius:12px}.pulthit:hover .pultf{background:#FFE7CF}.pulthit:focus-visible{outline:3px solid #FF8A3D;outline-offset:3px}
+.pultlab span{float:right;font-size:22px;line-height:1}
+.smwrap h1{font:600 30px/1.1 Fredoka,Nunito,sans-serif;margin:0 0 6px}
+.smtexts,.smtools{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.smtexts button,.smtools button{font:700 14px Nunito,sans-serif;color:#2B2A4C;background:#fff;border:2px solid #EADFCF;border-radius:999px;padding:7px 12px;min-height:40px;cursor:pointer}
+.smtexts button.on,.smtools button.on{background:#2B2A4C;border-color:#2B2A4C;color:#fff}
+.smtools button b{color:#C4561D}.smtools button.on b{color:#FFD9B8}
+.smpart{background:#fff;border:2px solid #EADFCF;border-radius:16px;padding:14px;font:19px/2.1 Nunito,sans-serif;color:#2B2A4C}
+.smw{cursor:pointer;border-radius:6px;padding:2px 1px}.smw:hover{background:#FFF3E6}
+.smp{color:#C8102E;font-weight:900;margin-left:2px}
+.sm-schnell{background:#E3F4EF;box-shadow:inset 0 -3px 0 #19B5A5}.sm-langsam{background:#EDE7FF;box-shadow:inset 0 -3px 0 #7C5CFF}
+.sm-laut{font-weight:900;font-size:1.12em}.sm-leise{opacity:.55;font-size:.9em}.sm-bet{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:#C4561D}
+.smrec{margin:14px 0;display:flex;flex-direction:column;gap:8px;align-items:stretch}.smrec audio{width:100%}
+.smlvlbox{height:12px;background:#F6EADB;border-radius:6px;overflow:hidden}.smlvl{height:100%;width:0;background:#C4561D;transition:width .05s}
+.smstop{background:#C8102E!important;border-color:#C8102E!important;color:#fff!important}
+.smstory{background:#fff;border-left:5px solid #FF8A3D;border-radius:10px;padding:12px 14px;font-size:18px;line-height:1.6;margin:8px 0}
+.smhid{background:#F6EADB;border-radius:12px;padding:16px;text-align:center;font-weight:700;margin:8px 0}
 </style>
 <script>
 /* =====================================================================
@@ -17420,6 +17479,30 @@ try{RFR.push({id:"voraus",ic:"🏃",n:"Dem Fuchs voraus: das Quiz",reg:"P",d:1,g
 try{SU_KW.voraus="quiz wissen fragen fuchs voraus jagd verfolgung allgemeinwissen erklären eselsbrücke kurios begründen teams";}catch(e){}
 try{FAV_ZU.voraus="zum Quiz";}catch(e){}
 
+/* 🗞️ SCHNELLER ALS DER FUCHS? DAS TAGESQUIZ (18.12.2026)
+   Neuer Name für „Dem Fuchs voraus“, Karte auf der Startseite, Tagesfragen aus quiz.json (falls vorhanden).
+   quiz.json: {"stand":"2026-12-18","fragen":[{"q":"Frage?","a":["richtig","falsch","falsch"],"e":"Erklärung.","src":"Quelle"}]}
+   Ohne quiz.json läuft das Quiz mit dem festen Grundstock. Tagesfragen kommen nicht in die Wiederholungskiste. */
+var FV_BASE=FV_Q.length,FV_TAG=null;
+function tqDatum(s){var m=String(s||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+"."+m[2]+"."+m[1]:"";}
+function tqLoad(){try{if(!window.fetch||location.protocol==="file:")return;var d=new Date(),k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+ fetch("quiz.json?v="+k,{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j||!j.fragen||!j.fragen.length||FV_TAG)return;var n=0;
+  j.fragen.slice(0,10).forEach(function(f){if(!f||typeof f.q!=="string"||!f.a||f.a.length!==3||!f.e)return;FV_Q.push([f.q,[String(f.a[0]),String(f.a[1]),String(f.a[2])],String(f.e)+(f.src?" (Quelle: "+String(f.src)+(j.stand?", Stand "+tqDatum(j.stand):"")+")":"")]);n++;});
+  if(n){FV_TAG={stand:j.stand||"",n:n};try{if(ST.tab==="start"||ST.tab==="voraus")render();}catch(e){}}}).catch(function(){});}catch(e){}}
+fvOrder=(function(old){return function(){var o=old.apply(this,arguments),tag=[],base=[];o.forEach(function(i){if(i>=FV_BASE)tag.push(i);else base.push(i);});return tag.concat(base);};})(fvOrder);
+var tqKisteOld=typeof fvKiste==="function"?fvKiste:null;
+if(tqKisteOld)fvKiste=function(){var K=tqKisteOld.apply(this,arguments);Object.keys(K).forEach(function(i){if(+i>=FV_BASE)delete K[i];});return K;};
+viewVoraus=(function(old){return function(){var h=old.apply(this,arguments).replace("<h1>🏃 Dem Fuchs voraus</h1>","<h1>🏃 Schneller als der Fuchs?</h1>");
+ if(FV_TAG&&(!FV.mode||FV.ph==="menu"))h=h.replace(/(<div class="kbhead">[\s\S]*?<\/div>)/,function(a){return a+'<p class="tqneu">🗞️ Heute neu: '+FV_TAG.n+' Fragen aus den Nachrichten'+(FV_TAG.stand?' (Stand '+tqDatum(FV_TAG.stand)+')':'')+'</p>';});
+ return h;};})(viewVoraus);
+try{RFR.forEach(function(r){if(r.id==="voraus"){r.n="Schneller als der Fuchs? Das Tagesquiz";r.e="Das Tagesquiz: Der Fuchs ist dir auf den Fersen. Mit neuen Fragen aus den Nachrichten, bei kuriosen Fragen machst du deine Antwort stark, und am Ende erklärst du dem Fuchs eine Frage in 60 Sekunden.";}});}catch(e){}
+try{SU_KW.voraus=(SU_KW.voraus||"")+" tagesquiz quiz nachrichten nachrichtenquiz schneller als der fuchs fragen des tages";}catch(e){}
+try{if(typeof FAV_ZU!=="undefined")FAV_ZU.voraus="zum Tagesquiz";}catch(e){}
+favHTML=(function(old){return function(){var h=old.apply(this,arguments);
+ var c='<button class="tqcard" data-go="voraus"><span class="tqic">🏃</span><span><b>Schneller als der Fuchs? Das Tagesquiz</b><small>'+(FV_TAG?'Heute '+(FV_TAG.n===1?'eine neue Frage':FV_TAG.n+' neue Fragen')+' aus den Nachrichten. ':'')+'7 Schritte, der Fuchs ist dir auf den Fersen.</small></span></button>';
+ return h.replace('<div class="favres">',c+'<div class="favres">');};})(favHTML);
+tqLoad();
+
 /* 🪜 MATHEFUCHS (17.12.2026): Zahlentreppe in sieben Stufen + „Fuchs, prüf meine Zahl“.
    Übernommen aus dem Probespiel „Mathefuchs“ (Übergabe 17.12.2026), ES5-Fassung. Kapitel in „Zahlen & Statistik“.
    Allein: Fuchs voll präsent. Gruppe: Aufgabe groß, Lösung auf Klick, der Fuchs tritt zurück.
@@ -17566,6 +17649,364 @@ try{RFR.push({id:"mathe",ic:"🪜",n:"Mathefuchs: Zahlentreppe",reg:"A",d:2,go:'
 try{RFG.forEach(function(g){if(g.id==="stat"){g.m=["mathe","stat","zahl"];g.kn.mathe="Mathefuchs";}});}catch(e){}
 try{SU_KW.mathe="mathe mathefuchs zahlen zahlentreppe rechnen prozent prozentpunkte runden pro kopf durchschnitt statistik umfrage überschlag kopfrechnen zahl prüfen";}catch(e){}
 try{if(typeof FAV_ZU!=="undefined")FAV_ZU.mathe="zum Mathefuchs";}catch(e){}
+
+/* 🇩🇰 DÄNISCHE DEBATTE (18.12.2026): die Brücke von „Jugend debattiert“ zur eigenen Rede.
+   Format und Übungsfolge nach Charlotte Ib, emu.dk (dänisches Schulportal): 2 gegen 2, packender Einstieg, PEE,
+   Erwiderung, Ansagen, Zwischenfragen mit geschützter Zeit, Wertung Argument für Argument. Texte und Übungen hier eigene Fassung.
+   Der Fuchs tritt als Wikinger auf. Allein voll präsent, in der Gruppe nur Uhr und Signal. Anekdoten nur belegte. */
+var DK_M=[
+ "Dieses Haus würde den Montag abschaffen.",
+ "Dieses Haus hat mehr Mitleid mit dem Wolf als mit Rotkäppchen.",
+ "Dieses Haus glaubt, dass Superhelden mehr schaden als nützen.",
+ "Dieses Haus würde Hausaufgaben durch Projekte ersetzen.",
+ "Dieses Haus würde Handys im Unterricht erlauben.",
+ "Dieses Haus würde Noten in der Mittelstufe abschaffen.",
+ "Dieses Haus würde das Wahlalter bei Bundestagswahlen auf 16 senken.",
+ "Dieses Haus würde jeder Schule einen Schulgarten vorschreiben."];
+var DK_A=[ /* Anekdoten: nur Belegtes */
+ ["Mein Helm hat Hörner. Echte Wikinger hatten keine. Die Hörner kamen erst im 19. Jahrhundert mit Bühnenkostümen, etwa für Wagners „Ring“. Ich trage sie trotzdem: Ein starkes Bild schlägt jede Fußnote. Genau deshalb musst du Bilder prüfen.","Zum Hörnerhelm: Kostümentwürfe von Carl Emil Doepler für die Bayreuther Uraufführung von Wagners „Ring des Nibelungen“, 1876"],
+ ["LEGO ist dänisch und kommt von „leg godt“: spiel gut. Bei uns ist Spielen eine ernste Sache. Debattieren auch, aber man darf dabei lachen.","Firmenname LEGO aus dänisch „leg godt“, Billund"],
+ ["Euer Bluetooth heißt nach einem Dänenkönig: Harald Blauzahn. Der hat Stämme miteinander verbunden. Das Gerät verbindet Geräte. Eine gute Debatte verbindet Argumente.","Harald Blauzahn (Harald Gormsson), König von Dänemark im 10. Jahrhundert"],
+ ["Unsere Flagge, der Dannebrog, ist der Legende nach 1219 vom Himmel gefallen. Ob das stimmt? Legende eben. Merk dir den Unterschied zwischen Legende und Beleg.","Dannebrog-Legende, Schlacht bei Lyndanise 1219"],
+ ["Wir haben ein Wort für Gemütlichkeit mit anderen: hygge. Auch eine harte Debatte kann hyggelig sein, wenn man fair streitet.","Dänisch „hygge“"],
+ ["In Dänemark gibt es Heimvolkshochschulen, die Folkehøjskoler. Die Idee geht auf Grundtvig im 19. Jahrhundert zurück: Lernen im Gespräch, ohne Prüfungen. Wir reden halt gern.","N. F. S. Grundtvig, dänische Folkehøjskole"]];
+var DK_K=[ /* Fuchs-Behauptungen für die Speed-Erwiderung, erfundene Beispiele */
+ "Ohne Montag wäre die Woche entspannter. Also lernen alle besser.",
+ "Der Wolf hatte einfach Hunger. Hunger ist kein Verbrechen.",
+ "Superhelden machen bei jedem Kampf die halbe Stadt kaputt. Die Versicherung zahlt nie.",
+ "Hausaufgaben sind nur Wiederholung. Projekte machen klüger.",
+ "Mit Handys im Unterricht kann man alles sofort nachschlagen. Also lernt man mehr.",
+ "Noten machen nur Druck. Ohne Noten lernen alle freiwillig.",
+ "Wer mit 16 Steuern auf sein Taschengeld zahlt, darf auch wählen.",
+ "Ein Schulgarten kostet nichts und macht alle gesünder."];
+var DK_W=[["nicht","Stimmt nicht","Zeig, warum die Behauptung falsch ist."],["egal","Nicht unbedingt gut oder schlecht","Zeig, dass die Folge nicht automatisch gut oder schlimm ist."],["loest","Löst das Problem nicht","Zeig, dass der Vorschlag das Problem nicht löst oder die Alternative schlimmer ist."],["klein","Schaden ist kleiner","Zeig, dass der Schaden kleiner ist, als behauptet."],["wichtiger","Etwas anderes ist wichtiger","Zeig, was in dieser Debatte schwerer wiegt."]];
+var DK_ST=[["start","⚔️ Willkommen"],["warm","🔥 Aufwärmen"],["ein","😂 Einstieg"],["pee","🧱 PEE"],["erw","🥊 Erwidern"],["zw","✋ Zwischenfrage"],["team","🤝 Team"],["sieg","🏆 Wer gewinnt?"]];
+var DK_SG=[ /* Wer hat das Argument gewonnen? erfundene Wortwechsel */
+ {a:"Pro: Ohne Montag sind alle ausgeruhter, weil das Wochenende länger ist. Zum Beispiel sind montags viele müde.",b:"Contra: Dann ist eben der Dienstag der neue Montag. Die Müdigkeit wandert nur.",c:"",w:"contra",e:"Contra hat den Punkt angegriffen, und Pro hat nicht geantwortet. Ein unbeantworteter Angriff gewinnt das Argument."},
+ {a:"Contra: Handys lenken ab, weil ständig Nachrichten kommen.",b:"Pro: Der Flugmodus löst das. Man kann nachschlagen, ohne Nachrichten.",c:"Contra: Den Flugmodus schaltet niemand ein, wenn keiner kontrolliert. Zum Beispiel …",w:"contra",e:"Pro hat erwidert, Contra hat die Erwiderung wieder angegriffen und verteidigt. Das letzte gute Wort hat hier Contra."},
+ {a:"Pro: Projekte machen klüger, weil man selbst forscht. Zum Beispiel erinnert man sich an das eigene Plakat noch Jahre später.",b:"Contra: Projekte sind anstrengend.",c:"Pro: Anstrengend heißt nicht schlecht. Gerade das Anstrengende bleibt hängen.",w:"pro",e:"Contras Angriff war dünn, und Pro hat ihn sauber beantwortet. Pro hält das Argument."}];
+var DK={mode:"",st:"start",an:0,m:0,ein:"",aus:"",einR:null,ausR:null,pp:"",pe:"",px:"",peeR:null,k:0,way:"",erw:"",erwR:null,tm:null,t0:0,zwT:null,zwP:0,zwQ:"",zwR:null,zwOpen:0,team:"",teamR:null,sg:0,sgA:"",sgR:null,
+ wm:0,wf:0,wfc:{},wt:"",wtR:null,grp:{n:0,min:4,run:0,t:0,left:0},jury:""};
+function dkFox(p,cls){if(typeof foxSVG!=="function")return "";var s=foxSVG(p||"neutral",cls||"");
+ var dk='<path d="M20 86c0-14 9-22 20-22s20 8 20 22z" fill="#C8102E"/><rect x="31" y="65" width="4.5" height="21" fill="#fff"/><rect x="21" y="73" width="38" height="4.5" fill="#fff"/>';
+ var hat='<path d="M22 31Q22 12 40 11Q58 12 58 31z" fill="#9aa3ad"/><path d="M22 31Q22 12 40 11" fill="none" stroke="#c5ccd3" stroke-width="2"/><rect x="20" y="28" width="40" height="5" rx="2" fill="#6b7480"/><rect x="38" y="11" width="4" height="20" fill="#6b7480"/>'
+  +'<path d="M23 24Q8 20 6 4Q13 14 25 18z" fill="#f3e9d2" stroke="#b9a98a" stroke-width="1"/><path d="M57 24Q72 20 74 4Q67 14 55 18z" fill="#f3e9d2" stroke="#b9a98a" stroke-width="1"/>';
+ return s.replace(/<\/svg>$/,dk+hat+'</svg>').replace('aria-label="Fuchs: ','aria-label="Wikingerfuchs: ');}
+function dkSay(txt,p){return '<div class="dkfig"><div class="dkav">'+dkFox(p)+'</div><div class="dkbub">'+txt+'</div></div>';}
+function dkW(O,re){var m=re.exec(O);re.lastIndex=0;if(!m)return "";return typeof ffWord==="function"?ffWord(O,m.index,m[0].length):m[0];}
+function dkTimer(sec,id,done){dkStop();DK.t0=Date.now();DK.tm=setInterval(function(){var el=document.getElementById(id);if(!el||ST.tab!=="daen"){dkStop();return;}var l=Math.max(0,sec-Math.floor((Date.now()-DK.t0)/1000));el.textContent=Math.floor(l/60)+":"+("0"+l%60).slice(-2);if(l<=10)el.classList.add("dklow");if(l<=0){dkStop();if(done)done();}},250);}
+function dkStop(){if(DK.tm){clearInterval(DK.tm);DK.tm=null;}}
+function dkMot(){return '<div class="dkmot"><span>Antrag</span>„'+esc(DK_M[DK.m])+'“<button class="lnk" data-dk="mot">🎲 anderer Antrag</button></div>';}
+
+/* ---- Prüfungen ---- */
+function dkEinCheck(t,schluss){t=(t||"").trim();var w=t.split(/\s+/).filter(Boolean).length;if(w<5)return {c:"no",x:"Das ist mir zu kurz. Ein packender "+(schluss?"Schluss":"Einstieg")+" braucht ein, zwei volle Sätze."};
+ var dull=/(ich (möchte|will|werde) (heute |euch |ihnen )?(über|etwas|von)|mein thema (ist|lautet)|heute (geht es|rede ich)|zum schluss (möchte|will)|das war (meine|unsere) rede|danke für (die|eure|ihre) aufmerksamkeit)/i;
+ if(dull.test(t))return {c:"no",x:"„"+dkW(t,dull)+"“: Das ist eine Ansage, kein "+(schluss?"Schluss, der hängen bleibt":"Einstieg")+". "+(schluss?"Hör mit deinem stärksten Bild auf, nicht mit Danke.":"Fang mit dem Bild an. Die Ansage kommt danach.")};
+ var T=[[/stell (dir|euch|dich|sie sich) vor|wie ein\w*\b|als ob|als wäre/i,"ein Bild","Bilder bleiben. Siehst du es selbst vor dir? Dann sieht es der Saal auch."],
+  [/\d/,"eine Zahl","Eine Zahl am Anfang wirkt. Prüf sie, sonst nimmt dich die Gegenseite in der Erwiderung auseinander."],
+  [/[„"»].{3,}[“"«]|\bsagte\b|\bsagt\b|\bschrieb\b/i,"ein Zitat","Ein Zitat leiht dir fremde Stimme. Sag dazu, von wem, und warum das hier passt."],
+  [/\?/,"eine Frage","Eine Frage holt den Saal ins Boot. Warte nach der Frage kurz, bevor du weitersprichst."],
+  [/\b(ich|mir|mich|neulich|gestern|letzte woche|als ich|meine \w+)\b/i,"etwas Persönliches","Persönliches macht dich glaubwürdig. Halt es kurz und führ es dann zum Antrag."],
+  [/(haha|lustig|witz|stell dir|zum glück|leider|übrigens|ehrlich gesagt|peinlich|katze|hund|pizza|montag)/i,"einen Witz oder ein Augenzwinkern","Humor ist bei uns Dänen erlaubt. Lies es jemandem vor. Wenn er schmunzelt, bleibt es drin."]];
+ var hit=null;for(var i=0;i<T.length;i++){var w2=dkW(t,T[i][0]);if(w2){hit={w:w2,k:T[i][1],tip:T[i][2]};break;}}
+ if(!hit)return {c:"",x:"Ich erkenne noch keine Sorte: kein Bild, keine Zahl, keine Frage, kein Zitat. Probier eins davon. Am leichtesten: „Stell dir vor …“"};
+ return {c:"ok",x:"„"+esc(hit.w)+"“: Du nimmst "+hit.k+". "+hit.tip};}
+function dkPeeCheck(){var p=DK.pp.trim(),e=DK.pe.trim(),x=DK.px.trim(),out=[],ok=0;
+ if(!p)out.push("Point fehlt: Was ist dein Grund?");else if(!/\b(weil|denn|da)\b/i.test(p))out.push("Point: „"+esc(p.split(/\s+/).slice(0,4).join(" "))+" …“ Wo ist das „weil“? Ohne Grund ist es nur eine Meinung.");else ok++;
+ if(!e)out.push("Evidence fehlt: Gib mir ein Beispiel.");else if(!/(zum beispiel|z\.\s?b\.|beispielsweise|etwa|wie bei|stell dir vor|\d)/i.test(e))out.push("Evidence: Ich sehe kein „zum Beispiel“ und keine Zahl. Was genau ist passiert, wo, wem?");else ok++;
+ if(!x)out.push("Explanation fehlt: Was zeigt dein Beispiel?");else if(!/(das zeigt|daran sieht man|deshalb|daraus folgt|das heißt|also|dadurch|somit)/i.test(x))out.push("Explanation: Sag ausdrücklich „das zeigt …“. Sonst muss der Saal den Schluss selbst ziehen, und das macht er nicht.");else ok++;
+ var who=/(schüler\w*|menschen|eltern|kinder|jugendliche|lehrer\w*|wir|alle|jeder|familie\w*|leute|bürger\w*)/i;if(x&&ok===3){var w=dkW(p+" "+e+" "+x,who);out.push(w?"„"+esc(w)+"“: Gut, du sagst, wen es betrifft. Das macht Schaden oder Nutzen greifbar.":"Letzter Schliff: Wen betrifft das? Nenn die Leute, dann wird es greifbar.");}
+ return {c:ok===3?"ok":"no",h:ok===3?"Tak! Das Argument steht.":"Noch nicht ganz.",x:out};}
+function dkErwCheck(){var t=DK.erw.trim(),k=DK_K[DK.k],w=t.split(/\s+/).filter(Boolean).length,out=[];if(!DK.way)return {c:"no",x:["Wähl zuerst einen der fünf Wege."]};if(w<6)return {c:"no",x:["Das ist mir zu kurz. Ein, zwei Sätze, mit Grund."]};
+ var kw=k.toLowerCase().replace(/[^a-zäöüß ]/g," ").split(/\s+/).filter(function(x){return x.length>4;}),hit="";for(var i=0;i<kw.length;i++){var re=new RegExp(kw[i].slice(0,Math.max(5,kw[i].length-2)),"i");var h=dkW(t,re);if(h){hit=h;break;}}
+ out.push(hit?"„"+esc(hit)+"“: Du greifst mein Wort auf. So merkt der Saal, dass du zugehört hast.":"Du antwortest, aber ich höre mein Wort nicht. Nimm einen Begriff aus meiner Behauptung auf, dann trifft es.");
+ var WK={nicht:/(stimmt nicht|falsch|gar nicht|eben nicht|nicht so|im gegenteil)/i,egal:/(nicht unbedingt|nicht automatisch|heißt nicht|muss nicht|kann auch)/i,loest:/(löst|lösung|problem|bleibt|verschiebt|wandert|schlimmer)/i,klein:/(kaum|selten|wenige|klein|nur|gering|halb so)/i,wichtiger:/(wichtiger|entscheidend|viel mehr|eigentlich geht es|wiegt|vor allem)/i};
+ var ww=dkW(t,WK[DK.way]);out.push(ww?"„"+esc(ww)+"“: Der Weg ist klar zu hören.":"Ich höre deinen Weg noch nicht deutlich. Sag es offen, etwa: „"+{nicht:"Das stimmt so nicht, denn …",egal:"Das heißt nicht automatisch …",loest:"Das Problem bleibt, denn …",klein:"Das betrifft nur wenige …",wichtiger:"Viel wichtiger ist aber …"}[DK.way]+"“");
+ if(!/\b(weil|denn|da|zum beispiel|z\. ?b\.)\b/i.test(t))out.push("Und gib einen Grund dazu. Eine Erwiderung ohne „weil“ ist nur Widerspruch.");
+ return {c:hit&&ww?"ok":"",x:out};}
+function dkTeamCheck(){var t=DK.team.trim(),w=t.split(/\s+/).filter(Boolean).length,out=[];if(w<6)return {c:"no",x:["Zu kurz. Dein Partner braucht mehr als einen Halbsatz."]};
+ var p=dkW(t,/(meine? (partner\w*|kolleg\w*|teamkolleg\w*|vorredner\w*)|wie (mein|meine) \w+|(er|sie) (hat|sagte) (doch|vorhin)|zurück zu|noch einmal zu|lea|tom)/i),a=dkW(t,/(schulgarten|kostet|geld|zeit|gesünder|gesund|gemüse|pflege|ferien)/i);
+ out.push(p?"„"+esc(p)+"“: Du sagst, wessen Punkt du verteidigst. So hört der Saal, dass ihr ein Team seid.":"Sag ausdrücklich, dass du den Punkt deines Partners verteidigst, etwa: „Zurück zu Leas Argument …“");
+ out.push(a?"„"+esc(a)+"“: Du bleibst beim Thema des Angriffs.":"Antworte direkt auf den Angriff: Worum ging es da genau?");
+ if(!/(weil|denn|zum beispiel|z\. ?b\.|das zeigt)/i.test(t))out.push("Gib einen Grund oder ein Beispiel. Sonst steht der Punkt nur auf einem Bein.");
+ return {c:p&&a?"ok":"",x:out};}
+
+/* ---- Stationen ---- */
+function dkStart(){var a=DK_A[DK.an%DK_A.length];
+ return dkSay('Hej! Ich bin heute euer Wikinger. Bei uns in Dänemark debattiert man zwei gegen zwei, mit Humor, Bildern und schnellen Erwiderungen. Ablesen? Nej tak.')
+ +'<div class="dkcard dkanek"><b>🦊 Dänen-Geschichte</b><p>'+esc(a[0])+'</p><p class="small muted">Beleg: '+esc(a[1])+'</p><button class="lnk" data-dk="anek">Noch eine Geschichte</button></div>'
+ +'<h3>Was anders ist als bei Jugend debattiert</h3><table class="dktab"><tr><th></th><th>Jugend debattiert</th><th>🇩🇰 Dänisch</th></tr>'
+ +'<tr><td>Frage</td><td>„Soll …?“</td><td>„Dieses Haus …“, gern schräg</td></tr><tr><td>Redner</td><td>4 Einzelne</td><td>2 Teams zu zweit</td></tr>'
+ +'<tr><td>Einstieg</td><td>sachlich</td><td>packend: Bild, Witz, Provokation</td></tr><tr><td>Mitten in der Rede</td><td>keine Unterbrechung</td><td>Zwischenfragen der Gegenseite</td></tr>'
+ +'<tr><td>Am Schluss</td><td>Schlussrunde</td><td>1 Minute reine Erwiderung</td></tr><tr><td>Wertung</td><td>vier Kriterien</td><td>Argument für Argument</td></tr></table>'
+ +'<h3>Der Ablauf</h3><ol class="dkord"><li><b>Pro 1</b> eröffnet (Redezeit minus 1 Minute)</li><li><b>Contra 1</b></li><li><b>Pro 2</b></li><li><b>Contra 2</b></li><li><b>Pro 1</b> noch einmal: 1 Minute nur Erwiderung</li></ol>'
+ +'<p class="hint">Jede Rede: packender Einstieg → Überblick → Erwiderung → 1 bis 3 Argumente nach PEE → packender Schluss. Und immer ansagen, wo du gerade bist.</p>'
+ +'<button class="btn" data-dk="st:warm">Los, aufwärmen 🔥</button><button class="lnk" data-dk="st:ein">Direkt zum Einstieg</button>'
+ +'<p class="small muted">Format und Übungsfolge nach Charlotte Ib, Unterrichtsmaterial für dänische Gymnasien auf emu.dk, eigene Fassung.</p>';}
+var DK_WT=["dein Lieblingsessen","Regen","der Schulweg","Hausaufgaben","Katzen oder Hunde","das perfekte Wochenende","Socken","Musik beim Lernen","Pizza mit Ananas","das Klassenzimmer"];
+var DK_WG=["einen Regenschirm mit Loch","einen einzelnen Socken","eine leere Brotdose","einen stumpfen Bleistift","eine Wäscheklammer","einen alten Wecker","einen Gummistiefel","eine Tüte Luft"];
+function dkWarm(){var h=dkSay('Erst warm werden. Bei uns machen das alle, auch die Profis. Drei kurze Spiele.');
+ h+='<div class="dkcard"><h3>⏱️ Eine Minute</h3><p>Sprich eine Minute über <b>'+esc(DK_WT[DK.wm%DK_WT.length])+'</b>. Verboten: „ähm“, Wiederholungen, Abschweifen, lange Pausen. Allein zählst du selbst, zu zweit stoppt dich der Partner.</p>'
+  +'<p class="dkclock" id="dkwclk">1:00</p><div class="sxcol"><button class="btn" data-dk="wgo">Start</button><button class="lnk" data-dk="wneu">anderes Thema</button></div><div class="dkfoul">'
+  +[["aeh","ähm"],["wied","Wiederholung"],["ab","abgeschweift"],["pause","Pause"]].map(function(f){return '<button class="dkf" data-dk="foul:'+f[0]+'">'+f[1]+' <b>'+(DK.wfc[f[0]]||0)+'</b></button>';}).join("")+'</div>'
+  +(DK.wf?'<p class="dksay">🦊 „'+(function(){var s=0;for(var k in DK.wfc)s+=DK.wfc[k];return s===0?"Null Fouls. Das schaffen nicht mal dänische Nachrichtensprecher.":s<3?s+" Fouls. Das ist ehrlich gezählt, und ehrlich ist der Anfang.":s+" Fouls. Nächste Runde langsamer sprechen: Wer langsam ist, braucht kein „ähm“.";})()+'“</p>':'')+'</div>';
+ h+='<div class="dkcard"><h3>👑 Wenn ich die Schule leiten würde</h3><p>Was würdest du ändern? Ernst oder witzig, aber immer mit Grund. Ich widerspreche dir, und dann bist du dran.</p>'
+  +'<textarea id="dkwt" class="dkta" placeholder="Wenn ich die Schule leiten würde, würde ich … weil …">'+esc(DK.wt)+'</textarea><button class="btn" data-dk="wtchk">🦊 Widersprich mir</button>'+(DK.wtR?'<p class="dksay">'+DK.wtR+'</p>':'')+'</div>';
+ h+='<div class="dkcard"><h3>🛍️ Verkauf mir was</h3><p>Du hast 30 Sekunden, um <b>'+esc(DK_WG[DK.wm%DK_WG.length])+'</b> zu verkaufen. Achte auf Körpersprache, Stimme, ein Beispiel, ein starkes Adjektiv.</p><p class="dkclock" id="dkgclk">0:30</p><div class="sxcol"><button class="btn" data-dk="ggo">Start</button><button class="lnk" data-dk="wneu">anderer Gegenstand</button></div></div>';
+ return h+'<button class="btn" data-dk="st:ein">Weiter: der packende Einstieg 😂</button>';}
+function dkWtFox(t){t=(t||"").trim();if(t.split(/\s+/).length<5)return "🦊 „Erzähl mehr. Was genau würdest du ändern?“";
+ if(!/\b(weil|denn|da)\b/i.test(t))return "🦊 „Halt! Bei uns gilt: Keine Idee ohne Grund. Wo ist dein „weil“?“";
+ var w=dkW(t,/(abschaff\w*|einführ\w*|verbiet\w*|erlaub\w*|ändern|streich\w*|mehr|weniger|länger|kürzer|später|früher)/i)||t.split(/\s+/).slice(0,3).join(" ");
+ return "🦊 „‚"+esc(w)+"‘: Da widerspreche ich, weil dann alle anderen Schulen sofort das Gleiche fordern, und wer bezahlt das? Jetzt du: Antworte mir und bring gleich die nächste Idee mit Grund.“";}
+function dkEin(){var h=dkSay('Bei uns heißt das „snappy intro“: ein Einstieg, der zuschnappt. Erlaubt ist alles, was den Saal wach macht: ein Bild, ein Gefühl, eine Zahl, ein Zitat, eine Frage, ein Witz.')+dkMot();
+ h+='<details class="dkcard"><summary>Sechs Sorten Einstieg, mit Beispielen</summary><ul><li><b>Bild:</b> „Stell dir vor, es ist Montag, 7:45 Uhr, und niemand muss aufstehen.“</li><li><b>Gefühl:</b> „Kennt ihr das Ziehen im Bauch am Sonntagabend?“</li><li><b>Zahl:</b> „Ein Jahr hat 52 Montage. Ich will euch heute 52 schenken.“</li><li><b>Zitat:</b> Ein echtes Zitat mit Quelle, passend zum Thema.</li><li><b>Frage:</b> „Wer von euch hat sich je auf einen Montag gefreut?“</li><li><b>Witz:</b> „Der Montag ist der einzige Wochentag, der sich selbst nicht leiden kann.“</li></ul><p class="small muted">Beispiele zum Montag-Antrag, alle erfunden.</p></details>';
+ h+='<label class="dklab" for="dkein">Dein Einstieg (1 bis 2 Sätze)</label><textarea id="dkein" class="dkta" placeholder="Stell dir vor …">'+esc(DK.ein)+'</textarea><button class="btn" data-dk="einchk">🦊 Schnappt er zu?</button>'+(DK.einR?'<p class="dksay '+DK.einR.c+'">🦊 '+DK.einR.x+'</p>':'');
+ h+='<label class="dklab" for="dkaus">Und der Schluss: Komm auf dein Bild zurück</label><textarea id="dkaus" class="dkta" placeholder="Also: …">'+esc(DK.aus)+'</textarea><button class="btn alt" data-dk="auschk">🦊 Bleibt er hängen?</button>'+(DK.ausR?'<p class="dksay '+DK.ausR.c+'">🦊 '+DK.ausR.x+'</p>':'');
+ return h+'<button class="btn" data-dk="st:pee">Weiter: Argumente bauen 🧱</button>';}
+function dkPee(){var h=dkSay('In Dänemark baut man Argumente wie LEGO: drei Steine, die halten. Point mit „weil“, Evidence mit „zum Beispiel“, Explanation mit „das zeigt“.')+dkMot();
+ h+='<label class="dklab" for="dkpp">P · Point: Dein Grund, mit „weil“</label><textarea id="dkpp" class="dkta s" placeholder="… weil …">'+esc(DK.pp)+'</textarea>'
+  +'<label class="dklab" for="dkpe">E · Evidence: Zum Beispiel …</label><textarea id="dkpe" class="dkta s" placeholder="Zum Beispiel …">'+esc(DK.pe)+'</textarea>'
+  +'<label class="dklab" for="dkpx">E · Explanation: Das zeigt …</label><textarea id="dkpx" class="dkta s" placeholder="Das zeigt …">'+esc(DK.px)+'</textarea><button class="btn" data-dk="peechk">🦊 Hält das Argument?</button>';
+ var R=DK.peeR;if(R)h+='<div class="dksay '+R.c+'"><b>'+R.h+'</b><ul>'+R.x.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div>';
+ return h+'<p class="hint">Hängst du? Denk an die Bereiche, die ein Thema berührt: Politik, Wirtschaft, Werte, Minderheiten, Umwelt, Bildung, Gesellschaft.</p><button class="btn" data-dk="st:erw">Weiter: Erwidern 🥊</button>';}
+function dkErw(){var k=DK_K[DK.k%DK_K.length],h=dkSay('Jetzt wird es dänisch. Ich werfe dir eine Behauptung hin. Du hast 60 Sekunden für die Antwort. Wähl einen der fünf Wege.');
+ h+='<div class="dkclaim">„'+esc(k)+'“</div><div class="sxcol"><button class="btn alt" data-dk="egoclk">⏱️ 60 Sekunden starten</button><p class="dkclock" id="dkeclk">1:00</p></div><div class="dkways">'
+  +DK_W.map(function(w){return '<button class="dkway'+(DK.way===w[0]?' on':'')+'" data-dk="way:'+w[0]+'" title="'+esc(w[2])+'">'+esc(w[1])+'</button>';}).join("")+'</div>'
+  +(DK.way?'<p class="hint">'+esc(DK_W.filter(function(w){return w[0]===DK.way;})[0][2])+'</p>':'')
+  +'<textarea id="dkerw'+DK.k+'" class="dkta" placeholder="Das stimmt so nicht, denn …">'+esc(DK.erw)+'</textarea><button class="btn" data-dk="erwchk">🦊 Trifft es?</button>';
+ var R=DK.erwR;if(R)h+='<div class="dksay '+R.c+'"><ul>'+R.x.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div>';
+ return h+'<div class="sxcol"><button class="lnk" data-dk="kneu">🎲 nächste Behauptung</button><button class="btn" data-dk="st:zw">Weiter: Zwischenfrage ✋</button></div>';}
+var DK_ZW=["Liebe Jury, liebe Gegner: Der Montag muss weg.","Erstens: Montags sind alle müde. Das sieht jeder in der ersten Stunde.","Zweitens: Mit vier Schultagen bleibt mehr Zeit für Sport, Freunde und Schlaf.","Drittens: Viele Firmen testen schon die Viertagewoche.","Und wer sagt, dann fehle Unterrichtszeit: Die Stunden kann man auf die anderen Tage verteilen.","Kurz: Weniger Montag, mehr Leben. Skål!"];
+function dkZw(){var h=dkSay('Bei uns darf die Gegenseite mitten in die Rede hinein fragen. Aber nicht am Anfang und nicht am Ende: Das ist geschützte Zeit. Ich halte jetzt eine Rede für den Montag-Antrag. Klopf, wenn du fragen willst.');
+ h+='<div class="dkspeech" id="dkspeech">'+(DK.zwP?DK_ZW.slice(0,DK.zwP).map(function(s){return '<p>'+esc(s)+'</p>';}).join(""):'<p class="muted">Die Rede beginnt, wenn du startest. Sie dauert 36 Sekunden. Die ersten und letzten 6 Sekunden sind geschützt.</p>')+'</div>'
+  +'<div class="dkprot" id="dkprot">'+(DK.zwT?'':'')+'</div><div class="sxcol"><button class="btn alt" data-dk="zwgo">▶ Rede starten</button><button class="btn dkknock" data-dk="knock">✊ Klopf klopf!</button></div>';
+ if(DK.zwOpen)h+='<label class="dklab" for="dkzwq">Deine Zwischenfrage (kurz!)</label><textarea id="dkzwq" class="dkta s" placeholder="Was ist mit …?">'+esc(DK.zwQ)+'</textarea><button class="btn" data-dk="zwchk">Frage stellen</button>';
+ if(DK.zwR)h+='<p class="dksay '+DK.zwR.c+'">🦊 '+DK.zwR.x+'</p>';
+ return h+'<button class="btn" data-dk="st:team">Weiter: Teamstrategie 🤝</button>';}
+function dkTeam(){var h=dkSay('Ihr seid zu zweit. Das heißt auch: Wenn dein Partner angegriffen wird, verteidigst du ihn. Wer seinen Partner hängen lässt, verliert das Argument.');
+ h+='<div class="dkcard"><p><b>Antrag:</b> „Dieses Haus würde jeder Schule einen Schulgarten vorschreiben.“</p><p><b>Deine Partnerin Lea (Pro 1):</b> „Ein Schulgarten macht gesünder, weil man Gemüse selbst anbaut und dann auch isst.“</p><p><b>Contra 1 greift an:</b> „Wer gießt den Garten in den Sommerferien? Nach sechs Wochen ist alles vertrocknet. Und das kostet Zeit und Geld.“</p><p class="small muted">Erfundenes Beispiel.</p></div>'
+  +'<label class="dklab" for="dkteam">Du bist Pro 2. Verteidige Leas Punkt.</label><textarea id="dkteam" class="dkta" placeholder="Zurück zu Leas Argument: …">'+esc(DK.team)+'</textarea><button class="btn" data-dk="teamchk">🦊 Steht ihr zusammen?</button>';
+ var R=DK.teamR;if(R)h+='<div class="dksay '+R.c+'"><ul>'+R.x.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div>';
+ return h+'<button class="btn" data-dk="st:sieg">Weiter: Wer gewinnt? 🏆</button>';}
+function dkSieg(){var s=DK_SG[DK.sg%DK_SG.length],h=dkSay('Bei uns zählt die Jury nicht nach vier Kriterien, sondern Argument für Argument. Faustregel: Wer einen Angriff gut abwehrt, behält das Argument. Bleibt ein Angriff unbeantwortet, gewinnt ihn der Angreifer.');
+ h+='<div class="dkcard dkex"><p>'+esc(s.a)+'</p><p>'+esc(s.b)+'</p>'+(s.c?'<p>'+esc(s.c)+'</p>':'')+'<p class="small muted">Erfundener Wortwechsel.</p></div><p><b>Wer hat das Argument gewonnen?</b></p><div class="sxcol">'
+  +['pro','contra'].map(function(x){return '<button class="btn'+(DK.sgA===x?'':' alt')+'" data-dk="sg:'+x+'">'+(x==="pro"?"Pro":"Contra")+'</button>';}).join("")+'</div>';
+ if(DK.sgA)h+='<p class="dksay '+(DK.sgA===s.w?'ok':'no')+'">🦊 '+(DK.sgA===s.w?'Rigtigt! Richtig. ':'Ich sehe es anders. ')+esc(s.e)+'</p><button class="lnk" data-dk="sgneu">Nächster Wortwechsel</button>';
+ return h+dkSay('Skål auf dein Argument! Jetzt bist du bereit für die echte Debatte zu viert. Holt euch drei Mitspieler und stellt oben auf 👥 Gruppe.','sieg');}
+/* ---- Gruppe: Uhr mit geschützter Zeit + Jurybogen ---- */
+var DK_GR=["Pro 1: Eröffnung","Contra 1","Pro 2","Contra 2","Pro 1: Erwiderung"];
+function dkGrLen(i){var m=DK.grp.min;return i===0?(m-1)*60:i===4?60:m*60;}
+function dkGroup(){var g=DK.grp,i=g.n,len=dkGrLen(i),pr=len>=300?60:len>=120?30:0;
+ var h=dkMot()+'<div class="dkgr"><label>Redezeit <select data-dkmin="1">'+[2,3,4,5].map(function(m){return '<option'+(m===g.min?' selected':'')+'>'+m+'</option>';}).join("")+'</select> Minuten</label></div>';
+ h+='<ol class="dkord dkgrl">'+DK_GR.map(function(n,j){return '<li class="'+(j===i?'on':j<i?'done':'')+'">'+n+' <span>'+Math.round(dkGrLen(j)/60*10)/10+' min</span></li>';}).join("")+'</ol>';
+ h+='<div class="dkbig"><p class="dkgname">'+DK_GR[i]+'</p><p class="dkclock big" id="dkgclock">'+Math.floor(len/60)+':'+("0"+len%60).slice(-2)+'</p><p class="dkgprot" id="dkgprot">'+(pr?'Zwischenfragen erlaubt außer in der ersten und letzten '+(pr===60?'Minute':'halben Minute'):'Ohne Zwischenfragen')+'</p></div>'
+  +'<div class="sxcol"><button class="btn" data-dk="ggo2">▶ Start</button><button class="btn alt" data-dk="gnext">Nächste Rede ›</button></div><p class="small muted">Höchstens 20 Sekunden über die Zeit. Bei geschützter Zeit klopft die Zeitwächterin oder klatscht einmal.</p>';
+ h+='<details class="dkcard" open><summary>🏆 Jurybogen: Argument für Argument</summary><p class="hint">Für jedes Argument notieren: Wer hat es gebracht, wurde es angegriffen, wurde es verteidigt? Am Ende einigt sich die Jury auf das Siegerteam. Dazu Stil: Blickkontakt, Körpersprache, Stimme.</p>'
+  +'<textarea id="dkjury" class="dkta" placeholder="Argument 1 (Pro): … angegriffen von … verteidigt? ja/nein → Punkt für …">'+esc(DK.jury)+'</textarea></details>';
+ return h;}
+function dkGrRun(){var g=DK.grp,len=dkGrLen(g.n),pr=len>=300?60:len>=120?30:0;dkStop();DK.t0=Date.now();
+ DK.tm=setInterval(function(){var el=document.getElementById("dkgclock"),pp=document.getElementById("dkgprot");if(!el||ST.tab!=="daen"){dkStop();return;}var e=Math.floor((Date.now()-DK.t0)/1000),l=len-e;
+  el.textContent=(l<0?"+":"")+Math.floor(Math.abs(l)/60)+":"+("0"+Math.abs(l)%60).slice(-2);el.classList.toggle("dklow",l<=10);
+  if(pp&&pr){var prot=e<pr||l<pr;pp.textContent=prot?"🔒 Geschützte Zeit: keine Zwischenfragen":"✋ Zwischenfragen erlaubt";pp.className="dkgprot "+(prot?"prot":"frei");}
+  if(l<=-20){el.textContent="Stopp!";dkStop();}},250);}
+/* ---- Ansicht ---- */
+function viewDaen(){var h='<div class="dkwrap"><div class="kbhead"><h1>🇩🇰 Dänische Debatte</h1><button class="ewsm" data-dk="grp">'+(DK.mode==="grp"?'🦊 Allein':'👥 Gruppe')+'</button></div><p class="lead">Die Brücke von Jugend debattiert zur eigenen Rede: zwei gegen zwei, mit Humor, Bildern und schnellen Erwiderungen.</p>';
+ if(DK.mode==="grp")return h+dkGroup()+'</div>';
+ h+='<div class="dknav">'+DK_ST.map(function(s){return '<button class="'+(DK.st===s[0]?'on':'')+'" data-dk="st:'+s[0]+'">'+s[1]+'</button>';}).join("")+'</div>';
+ var f={start:dkStart,warm:dkWarm,ein:dkEin,pee:dkPee,erw:dkErw,zw:dkZw,team:dkTeam,sieg:dkSieg}[DK.st]||dkStart;
+ return h+f()+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="daen")return viewDaen();return old.apply(this,arguments);};})(viewInfo);
+function dkVal(id){var e=document.getElementById(id);return e?e.value:"";}
+function dkGrab(){if(document.getElementById("dkein"))DK.ein=dkVal("dkein");if(document.getElementById("dkaus"))DK.aus=dkVal("dkaus");if(document.getElementById("dkpp")){DK.pp=dkVal("dkpp");DK.pe=dkVal("dkpe");DK.px=dkVal("dkpx");}
+ var ee=document.getElementById("dkerw"+DK.k);if(ee)DK.erw=ee.value;if(document.getElementById("dkteam"))DK.team=dkVal("dkteam");if(document.getElementById("dkzwq"))DK.zwQ=dkVal("dkzwq");if(document.getElementById("dkwt"))DK.wt=dkVal("dkwt");if(document.getElementById("dkjury"))DK.jury=dkVal("dkjury");}
+function dkZwRun(){dkStop();DK.zwP=0;DK.zwR=null;DK.zwOpen=0;DK.t0=Date.now();var L=36,P=6;
+ DK.tm=setInterval(function(){var sp=document.getElementById("dkspeech"),pr=document.getElementById("dkprot");if(!sp||ST.tab!=="daen"){dkStop();return;}var e=(Date.now()-DK.t0)/1000,n=Math.min(DK_ZW.length,Math.floor(e/6)+1);
+  if(n!==DK.zwP){DK.zwP=n;sp.innerHTML=DK_ZW.slice(0,n).map(function(s){return '<p>'+esc(s)+'</p>';}).join("");}
+  if(pr){var prot=e<P||e>L-P;pr.textContent=e>=L?"Rede vorbei.":prot?"🔒 Geschützte Zeit":"✋ Jetzt darfst du klopfen";pr.className="dkprot "+(e>=L?"":prot?"prot":"frei");}
+  if(e>=L)dkStop();},200);}
+document.addEventListener("change",function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-dkmin")&&ST.tab==="daen"){dkGrab();DK.grp.min=+t.value;dkStop();var y=window.scrollY;render();window.scrollTo(0,y);}},true);
+document.addEventListener("click",function(e){var bt=e.target.closest&&e.target.closest("[data-dk]");if(!bt||ST.tab!=="daen")return;e.preventDefault();e.stopPropagation();dkGrab();
+ var p=bt.getAttribute("data-dk").split(":"),k=p[0],top=0,say=0;
+ if(k==="st"){dkStop();DK.st=p[1];top=1;}
+ else if(k==="grp"){dkStop();DK.mode=DK.mode==="grp"?"":"grp";top=1;}
+ else if(k==="anek")DK.an++;
+ else if(k==="mot")DK.m=(DK.m+1)%DK_M.length;
+ else if(k==="wneu"){DK.wm++;DK.wfc={};DK.wf=0;dkStop();}
+ else if(k==="wgo"){DK.wfc={};DK.wf=0;dkTimer(60,"dkwclk",function(){DK.wf=1;var y=window.scrollY;render();window.scrollTo(0,y);});return;}
+ else if(k==="foul"){DK.wfc[p[1]]=(DK.wfc[p[1]]||0)+1;var b=bt.querySelector("b");if(b)b.textContent=DK.wfc[p[1]];return;}
+ else if(k==="ggo"){dkTimer(30,"dkgclk");return;}
+ else if(k==="wtchk"){DK.wtR=dkWtFox(DK.wt);say=1;}
+ else if(k==="einchk"){DK.einR=dkEinCheck(DK.ein,0);say=1;}
+ else if(k==="auschk"){var r=dkEinCheck(DK.aus,1);if(r.c!=="no"&&DK.ein){var ew=DK.ein.toLowerCase().match(/[a-zäöüß]{5,}/g)||[],hit="";for(var i=0;i<ew.length;i++){var ix=DK.aus.toLowerCase().indexOf(ew[i]);if(ix>=0){hit=DK.aus.substr(ix,ew[i].length);break;}}r.x+=hit?" Und du greifst „"+esc(hit)+"“ vom Anfang wieder auf. So schließt sich der Kreis.":" Tipp: Nimm ein Wort aus deinem Einstieg wieder auf, dann schließt sich der Kreis.";}DK.ausR=r;say=1;try{if(r.c==="ok")addPts("daen_ein",2);}catch(x){}}
+ else if(k==="peechk"){DK.peeR=dkPeeCheck();say=1;try{if(DK.peeR.c==="ok")addPts("daen_pee",3);}catch(x){}}
+ else if(k==="way")DK.way=p[1];
+ else if(k==="egoclk"){dkTimer(60,"dkeclk");return;}
+ else if(k==="erwchk"){dkStop();DK.erwR=dkErwCheck();say=1;try{if(DK.erwR.c==="ok")addPts("daen_erw",3);}catch(x){}}
+ else if(k==="kneu"){DK.k=(DK.k+1)%DK_K.length;DK.erw="";DK.erwR=null;DK.way="";dkStop();}
+ else if(k==="zwgo"){dkZwRun();return;}
+ else if(k==="knock"){var el=(Date.now()-DK.t0)/1000;if(!DK.t0||!DK.tm){DK.zwR={c:"",x:"Erst die Rede starten. Klopfen ins Leere ist bei uns unhöflich."};}else if(el<6||el>30){DK.zwR={c:"no",x:"„Geschützte Zeit! Selbst Wikinger warten, bis der Redner warm ist."+(el>30?" Und am Ende lässt man ihn landen.":"")+"“"};}else{DK.zwOpen=1;DK.zwR={c:"ok",x:"„Bitte, eine Frage.“ (Der Fuchs hält kurz inne.) Schreib sie auf, aber kurz."};}say=1;}
+ else if(k==="zwchk"){var q=DK.zwQ.trim(),n=q.split(/\s+/).filter(Boolean).length;DK.zwR=!q?{c:"no",x:"Ich warte noch auf die Frage."}:n>15?{c:"no",x:n+" Wörter. Eine Zwischenfrage hat höchstens einen Atemzug, also etwa 15 Wörter. Kürzen!"}:!/\?\s*$/.test(q)?{c:"",x:"Kurz ist gut. Aber mach eine echte Frage draus, mit Fragezeichen. Fragen sind schwerer abzuwehren als Behauptungen."}:{c:"ok",x:"„"+esc(q)+"“ Gute Frage. Ich muss kurz nachdenken, und genau das soll eine Zwischenfrage bewirken: den Redner aus dem Takt bringen. Tak!"};say=1;try{if(DK.zwR.c==="ok")addPts("daen_zw",2);}catch(x){}}
+ else if(k==="teamchk"){DK.teamR=dkTeamCheck();say=1;try{if(DK.teamR.c==="ok")addPts("daen_team",3);}catch(x){}}
+ else if(k==="sg"){DK.sgA=p[1];say=1;}
+ else if(k==="sgneu"){DK.sg++;DK.sgA="";}
+ else if(k==="ggo2"){dkGrRun();return;}
+ else if(k==="gnext"){dkStop();DK.grp.n=(DK.grp.n+1)%5;}
+ var y=window.scrollY;render();window.scrollTo(0,top?0:y);if(say){var s=document.querySelectorAll(".dksay");if(s.length)s[s.length-1].scrollIntoView({block:"nearest",behavior:"smooth"});}},true);
+try{RFR.push({id:"daen",ic:"🇩🇰",n:"Dänische Debatte: die Brücke",reg:"D",d:3,go:'data-go="daen"',tab:"daen",e:"Nach Jugend debattiert: zwei gegen zwei wie an dänischen Schulen. Packender Einstieg, Argumente wie LEGO, Speed-Erwiderung, Zwischenfragen, Teamstrategie. Mit dem Wikingerfuchs.",t:"Freier, witziger, schlagfertiger debattieren und fertige Reden bauen.",w:"Wenn Jugend debattiert sitzt und du mehr willst."});}catch(e){}
+try{RFG.forEach(function(g){if(g.id==="deb"){if(g.m.indexOf("daen")<0)g.m.splice(1,0,"daen");g.kn.daen="Dänische Debatte";}});}catch(e){}
+try{SU_KW.daen="dänisch dänische debatte dänemark wikinger this house dieses haus zwischenfrage erwiderung rebuttal pee snappy intro einstieg team zwei gegen zwei jugend debattiert brücke";}catch(e){}
+try{if(typeof FAV_ZU!=="undefined")FAV_ZU.daen="zur Dänischen Debatte";}catch(e){}
+
+/* 🦊 HEUTE BEIM FUCHS (18.12.2026): Fuchs am Rednerpult mit dem Satz der Woche + Tagesquiz, eine Karte auf der Startseite.
+   Übergabe Abschnitt 11. Nur geprüfte Zitate mit Fundstelle, sonst „sinngemäß“ oder Sprichwort. Wechselt wöchentlich, bis es ~30 Karten gibt. */
+var PULT=[
+ {z:"Quo usque tandem abutere, Catilina, patientia nostra?",de:"Wie lange noch, Catilina, willst du unsere Geduld missbrauchen?",q:"Cicero, Erste Rede gegen Catilina, Abschnitt 1 (63 v. Chr.), eigene Übersetzung",f:"So fängt man eine Rede an: mitten hinein, mit einer Frage, die keiner überhört. Womit fängst du an?",
+  sz:{titel:"Mitten in der Szene: Rom, 63 v. Chr.",intro:"Rom, 63 vor Christus. Der Senat tagt im Tempel des Jupiter. Neben einem Mann bleiben die Plätze leer: Catilina. Man wirft ihm vor, einen Umsturz zu planen. Da steht Cicero auf und beginnt:",
+   ch:"Du bist Catilina. Alle schauen dich an. Antworte Cicero, ein Satz.",sec:20,
+   real:"Nach dem Bericht des Historikers Sallust hat Catilina im Senat seine vornehme Familie betont und Cicero persönlich herabgesetzt: einen „Zugezogenen“, keinen echten Römer. Die Senatoren schrien ihn nieder und nannten ihn einen Feind des Staates. Catilina verließ wütend den Saal und kurz darauf die Stadt.",
+   lat:"M. Tullius, inquilinus civis urbis Romae",lat_de:"Marcus Tullius, ein zugezogener Bürger der Stadt Rom",
+   src:"Sallust, Die Verschwörung des Catilina, 31,7–8; eigene Übersetzung. Ciceros Satz: Erste Rede gegen Catilina, 1.",
+   moral:"Siehst du? Catilina greift die Person an, nicht das Argument. Und verliert den ganzen Saal. Ein Foul bringt dir keinen einzigen Verbündeten."}},
+ {z:"Poeta nascitur, orator fit.",de:"Ein Dichter wird geboren, ein Redner wird gemacht.",q:"Lateinisches Sprichwort. Wird oft Cicero zugeschrieben, eine Fundstelle bei ihm ist nicht bekannt.",f:"Der Satz ist so gut, dass ihn alle Cicero zuschreiben. Gefunden hat ihn bei ihm keiner. Also: Sprichwort. Und die gute Nachricht steckt drin: Reden kann man lernen. Was übst du heute?"},
+ {z:"nos vicesimum iam diem patimur hebescere aciem horum auctoritatis",de:"Wir aber lassen es schon den zwanzigsten Tag zu, dass die Schärfe ihrer Autorität stumpf wird.",q:"Cicero, Erste Rede gegen Catilina, Abschnitt 4, eigene Übersetzung",f:"Cicero wirft die Zahl nicht einfach hin. Er sagt gleich, verglichen womit: Früher keine Nacht, heute zwanzig Tage. Wie würdest du eine Zahl so einbauen?"},
+ {z:"",de:"Sokrates hielt sich für ein wenig weiser als andere, weil er nicht glaubte zu wissen, was er nicht wusste.",q:"Sinngemäß nach Platon, Apologie des Sokrates, 21d",f:"Das beruhigt mich. Ich weiß ziemlich viel nicht. Was weißt du sicher nicht?"}];
+function pultWoche(){var d=new Date(),j=new Date(d.getFullYear(),0,1);return Math.floor(((d-j)/864e5+j.getDay())/7)+d.getFullYear()*53;}
+function pultFox(){var f=typeof foxSVG==="function"?foxSVG("melden").replace("<svg ",'<svg x="22" y="0" width="56" height="60" '):"";
+ return '<svg class="pultsvg" viewBox="0 0 100 112" role="img" aria-label="Der Fuchs steht auf einem Bücherstapel hinter dem Rednerpult">'
+ +f.replace('y="0"','y="-6"')
+ +'<rect x="27" y="52" width="46" height="7" rx="1.5" fill="#C4561D"/><rect x="30" y="59" width="40" height="7" rx="1.5" fill="#19B5A5"/><rect x="26" y="66" width="48" height="7" rx="1.5" fill="#7C5CFF"/>'
+ +'<path d="M18 78h64l-7 32H25z" fill="#8a5a36"/><path d="M12 72h76v7H12z" fill="#6e4426"/><rect x="40" y="86" width="20" height="12" rx="3" fill="#F6EADB" opacity=".9"/><path d="M44 90h12M44 94h9" stroke="#8a5a36" stroke-width="1.5"/></svg>';}
+function pultHTML(){var c=PULT[((pultWoche()-107428)%PULT.length+PULT.length)%PULT.length];
+ var h='<div class="pultcard"><div class="pulthit"'+(c.sz?' data-go="pultsz" role="button" tabindex="0" aria-label="Heute beim Fuchs: in die Szene"':'')+'><p class="pultlab">🦊 Heute beim Fuchs'+(c.sz?' <span>›</span>':'')+'</p><div class="pultrow"><div class="pultbild">'+pultFox()+'</div><div class="pulttxt"><p class="pultan">„Achtung, ich hab was gelesen.“</p>'
+  +(c.z?'<p class="pultz"><i>'+esc(c.z)+'</i></p>':'')+'<p class="pultde">'+(c.z?'„'+esc(c.de)+'“':esc(c.de))+'</p><p class="pultq">'+esc(c.q)+'</p></div></div>'
+  +'<p class="pultf">'+esc(c.f)+'</p></div>'
+  +'<button class="tqcard pultquiz" data-go="voraus"><span class="tqic">🏃</span><span><b>Schneller als der Fuchs? Das Tagesquiz</b><small>'+(typeof FV_TAG!=="undefined"&&FV_TAG?'🗞️ Tagesaktuell: '+(FV_TAG.n===1?'eine Frage':FV_TAG.n+' Fragen')+' aus den Nachrichten von heute. Der Fuchs hat die Zeitung auch gelesen. Angeblich. ':'')+'7 Schritte, der Fuchs ist dir auf den Fersen.</small></span></button></div>';
+ return h;}
+favHTML=(function(old){return function(){var h=old.apply(this,arguments);
+ return h.replace(/<button class="tqcard" data-go="voraus">[\s\S]*?<\/button>/,pultHTML());};})(favHTML);
+/* Beim ersten Laden ist die Startseite schon gezeichnet, bevor diese Karte dazukommt: einmal neu zeichnen. */
+try{var pultFb=document.querySelector("main .favbox");if(pultFb&&!pultFb.querySelector(".pultcard"))pultFb.parentNode.removeChild(pultFb);if(ST.tab==="start")render();}catch(e){}
+
+/* 🎬 Mitten in der Szene: kurze Herausforderung zur Karte des Fuchses am Pult */
+var PSZ={a:"",res:null,show:0,tm:null,t0:0};
+function pszCur(){for(var i=0;i<PULT.length;i++)if(PULT[i].sz)return PULT[i];return null;}
+function pszCheck(t){t=(t||"").trim();if(t.split(/\s+/).filter(Boolean).length<3)return {c:"no",x:"Das ist mir zu wenig. Ein ganzer Satz, Catilina! Der Senat wartet."};
+ var F=[[/(du bist|ihr seid|zugezogen\w*|emporkömmling\w*|aufsteiger\w*|lügner\w*|idiot\w*|feigling\w*|clown\w*|wer bist du|ausgerechnet du|niemand\w*|bauer\w*|neuling\w*)/i,"no","Foul! Du greifst Cicero an, nicht seinen Vorwurf. Mal sehen, wie das beim Senat ankommt …"],
+  [/\?\s*$/,"ok","Eine Gegenfrage. Du drehst den Spieß um und zwingst Cicero, sich zu erklären. Gefährlich gut."],
+  [/(beweis\w*|beleg\w*|zeug\w*)/i,"ok","Du forderst Beweise. Sachlich, und jetzt muss Cicero liefern."],
+  [/(stimmt nicht|falsch|unschuldig|lüge|verleumd\w*|gerücht\w*|haltlos)/i,"ok","Du bestreitest den Vorwurf. Gut, aber ohne Gegenbeweis steht Wort gegen Wort. Was zeigt, dass du recht hast?"],
+  [/(familie|vorfahren|herkunft|ehre|adel\w*|patrizier\w*|verdienst\w*)/i,"","Du verweist auf deine Herkunft und Ehre. Das beeindruckt vielleicht, beantwortet aber nicht den Vorwurf."],
+  [/(übrigens|wetter|essen|anderes thema|wie dem auch sei|lass uns)/i,"","Du lenkst ab. Das merkt der Senat sofort."],
+  [/(geduld|missbrauch\w*|wie lange)/i,"ok","Du greifst Ciceros eigene Worte auf. So zeigst du: Ich habe zugehört, und ich habe eine Antwort."]];
+ for(var i=0;i<F.length;i++){var m=F[i][0].exec(t);if(m){var w=typeof ffWord==="function"?ffWord(t,m.index,m[0].length):m[0];return {c:F[i][1],x:(i!==1&&w?"‚"+esc(w)+"‘: ":"")+F[i][2]};}}
+ try{if(typeof ffLog==="function")ffLog("pultsz",t);}catch(e){}
+ return {c:"",x:"Interessant. Du bleibst ruhig und sprichst zum Saal. Ob das reicht? Schau, was der echte Catilina gemacht hat."};}
+function viewPultSz(){var c=pszCur();if(!c)return '<p>Gerade keine Szene.</p>';var z=c.sz,h='<div class="pszwrap"><div class="pultrow"><div class="pultbild">'+pultFox()+'</div><div class="pulttxt"><h1 class="pszt">🎬 '+esc(z.titel)+'</h1></div></div>';
+ h+='<p class="pszintro">'+esc(z.intro)+'</p><div class="pszcic"><p class="pultz"><i>'+esc(c.z)+'</i></p><p class="pultde">„'+esc(c.de)+'“</p></div>';
+ h+='<div class="pszch"><b>Deine Herausforderung:</b> '+esc(z.ch)+'</div>';
+ if(!PSZ.res){h+='<p class="dkclock" id="pszclk">0:'+z.sec+'</p><textarea id="pszin" class="dkta s" placeholder="Cicero, …">'+esc(PSZ.a)+'</textarea><div class="sxcol"><button class="btn alt" data-psz="go">⏱️ '+z.sec+' Sekunden starten</button><button class="btn" data-psz="send">Antworten</button></div>';}
+ else{h+='<p class="pszyou">Du: „'+esc(PSZ.a)+'“</p><p class="dksay '+PSZ.res.c+'">🦊 '+PSZ.res.x+'</p>';
+  if(!PSZ.show)h+='<button class="btn" data-psz="real">Und was hat der echte Catilina gesagt? ›</button>';
+  else h+='<div class="pszreal"><p>'+esc(z.real)+'</p><p class="pultz"><i>„'+esc(z.lat)+'“</i></p><p class="pultde">„'+esc(z.lat_de)+'“</p><p class="pultq">'+esc(z.src)+'</p></div><p class="dksay">🦊 '+esc(z.moral)+'</p><div class="sxcol"><button class="lnk" data-psz="neu">Noch einmal antworten</button><button class="btn alt" data-go="start">Zurück zur Startseite</button></div>';}
+ return h+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="pultsz")return viewPultSz();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-psz]");if(!b||ST.tab!=="pultsz")return;e.preventDefault();var k=b.getAttribute("data-psz"),a=document.getElementById("pszin");if(a)PSZ.a=a.value;
+ if(k==="go"){var c=pszCur();if(PSZ.tm)clearInterval(PSZ.tm);PSZ.t0=Date.now();PSZ.tm=setInterval(function(){var el=document.getElementById("pszclk");if(!el||ST.tab!=="pultsz"){clearInterval(PSZ.tm);return;}var l=Math.max(0,c.sz.sec-Math.floor((Date.now()-PSZ.t0)/1000));el.textContent="0:"+("0"+l).slice(-2);if(l<=5)el.classList.add("dklow");if(l<=0){clearInterval(PSZ.tm);el.textContent="Zeit!";}},250);return;}
+ if(k==="send"){if(PSZ.tm)clearInterval(PSZ.tm);PSZ.res=pszCheck(PSZ.a);try{addPts("pultsz",2);}catch(x){}}
+ else if(k==="real")PSZ.show=1;
+ else if(k==="neu"){PSZ.res=null;PSZ.show=0;PSZ.a="";}
+ var y=window.scrollY;render();window.scrollTo(0,y);},true);
+function pultOpen(e){var h=e.target.closest&&e.target.closest(".pulthit[data-go]");if(!h)return;if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;e.preventDefault();PSZ.res=null;PSZ.show=0;PSZ.a="";ST.tab="pultsz";render();window.scrollTo(0,0);}
+document.addEventListener("click",pultOpen,true);document.addEventListener("keydown",pultOpen,true);
+
+/* 🎙️ STIMME (18.12.2026): Vorlesen mit Partitur, Aufnehmen, Nacherzählen.
+   Idee nach einem Arbeitsblatt „Stimmlicher Ausdruck“ aus Doreens Rhetorikbuch (Titel nachtragen). Texte hier eigene, erfundene.
+   Aufnahme bleibt nur im Arbeitsspeicher, wird nie gespeichert oder verschickt. Der Fuchs misst nur Dauer, Pausen und Lautstärkewechsel. */
+var SM_T=[
+ {n:"Der verschwundene Schlüssel",t:"Jeden Morgen dasselbe. Der Schlüssel ist weg. Nicht in der Jacke, nicht in der Tasche, nicht auf dem Tisch. Ich suche, ich fluche, ich werde zu spät kommen. Und dann, ganz leise, klingelt es in meiner Hand. Ich habe ihn die ganze Zeit festgehalten."},
+ {n:"Die Meldung vom Dachs",t:"In einer kleinen Stadt hat ein Dachs drei Nächte lang die Schule besucht. Er kam immer um zwei Uhr, fraß die Reste aus der Mensa und verschwand. Die Hausmeisterin stellte eine Kamera auf. Seitdem hat der Dachs viele Fans und einen Namen: Herr Direktor."},
+ {n:"Der letzte Satz",t:"Sie stand auf, ging nach vorn und vergaß alles. Jeden Satz, jedes Beispiel. Die Klasse wartete. Dann atmete sie einmal tief durch und sagte nur: Ich habe Angst. Und genau das war der Anfang der besten Rede des Jahres."}];
+var SM_TOOLS=[["p1","/","kurze Pause"],["p2","//","Atempause"],["schnell","»","schneller"],["langsam","«","langsamer"],["laut","▲","lauter"],["leise","▼","leiser"],["bet","_","betonen"]];
+var SM={st:"part",ti:0,own:"",tool:"p1",mk:{},rec:null,res:{},nach:{hide:0},fx:""};
+function smText(){if(SM.ti===-1)return SM.own.trim()||"Füge oben deinen Text ein und tippe auf „Text übernehmen“.";return (SM_T[SM.ti]||SM_T[0]).t;}
+function smWords(){return smText().split(/\s+/).filter(Boolean);}
+function smPart(){var W=smWords(),h='<div class="smpart">';W.forEach(function(w,i){var m=SM.mk[i]||{},c="smw";["schnell","langsam","laut","leise","bet"].forEach(function(k){if(m[k])c+=" sm-"+k;});
+  h+='<span class="'+c+'" data-smw="'+i+'">'+esc(w)+'</span>'+(m.p2?'<b class="smp">//</b>':m.p1?'<b class="smp">/</b>':'')+' ';});return h+'</div>';}
+function smCount(){var a=0,b=0;for(var k in SM.mk){if(SM.mk[k].p1)a++;if(SM.mk[k].p2)b++;}return {p1:a,p2:b};}
+function smSay(t){return typeof rdFig==="function"?rdFig("fox",t):'<p class="dksay">🦊 '+t+'</p>';}
+/* Aufnahme mit einfacher Messung: Dauer, Pausen (Stille ab 0,3 s / 0,8 s), Lautstärkewechsel */
+function smRecStart(key){if(SM.rec)return;if(!navigator.mediaDevices||!window.MediaRecorder){SM.fx="Dein Gerät lässt mich hier nicht aufnehmen. Nimm die Sprachmemo-App deines Handys und hör dich danach an.";smRe();return;}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){var mr=new MediaRecorder(stream),ch=[],AC=window.AudioContext||window.webkitAudioContext,ac=AC?new AC():null,an=null,buf=null,lv=[],t0=Date.now(),iv=null;
+  if(ac){var src=ac.createMediaStreamSource(stream);an=ac.createAnalyser();an.fftSize=1024;src.connect(an);buf=new Float32Array(an.fftSize);
+   iv=setInterval(function(){an.getFloatTimeDomainData(buf);var s=0;for(var i=0;i<buf.length;i++)s+=buf[i]*buf[i];lv.push(Math.sqrt(s/buf.length));var el=document.getElementById("smlvl");if(el)el.style.width=Math.min(100,lv[lv.length-1]*600)+"%";},50);}
+  mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data);};
+  mr.onstop=function(){clearInterval(iv);stream.getTracks().forEach(function(t){t.stop();});try{if(ac)ac.close();}catch(x){}
+   var dur=(Date.now()-t0)/1000,url=ch.length?URL.createObjectURL(new Blob(ch,{type:mr.mimeType||"audio/webm"})):"",r=smMeasure(lv,dur);r.url=url;if(SM.res[key]&&SM.res[key].url)try{URL.revokeObjectURL(SM.res[key].url);}catch(x){}
+   SM.res[key]=r;SM.rec=null;SM.fx=smFeedback(key);try{addPts("stimme_"+key,2);}catch(x){}smRe();};
+  SM.rec={mr:mr,key:key};mr.start();smRe();}).catch(function(){SM.fx="Ich darf das Mikrofon nicht benutzen. Erlaube es im Browser, oder nimm die Sprachmemo-App deines Handys.";smRe();});}
+function smRecStop(){if(SM.rec)try{SM.rec.mr.stop();}catch(e){SM.rec=null;}}
+function smMeasure(lv,dur){if(!lv.length)return {dur:dur,p1:0,p2:0,wechsel:0};var srt=lv.slice().sort(function(a,b){return a-b;}),noise=srt[Math.floor(srt.length*.15)],peak=srt[Math.floor(srt.length*.9)],thr=noise+(peak-noise)*.18,p1=0,p2=0,run=0,started=false,lastVoice=0;
+ for(var i=0;i<lv.length;i++){if(lv[i]>thr){if(started&&run>=6){if(run>=16)p2++;else p1++;}run=0;started=true;lastVoice=i;}else if(started)run++;}
+ var v=lv.filter(function(x){return x>thr;}),m=v.reduce(function(a,b){return a+b;},0)/(v.length||1),sd=Math.sqrt(v.reduce(function(a,b){return a+(b-m)*(b-m);},0)/(v.length||1));
+ var spoken=Math.max(1,(lastVoice+1)*0.05);return {dur:Math.round(Math.min(dur,spoken+1)),p1:p1,p2:p2,wechsel:m?sd/m:0};}
+function smFeedback(key){var r=SM.res[key];if(!r)return "";var W=smWords().length,wpm=key==="nach"?0:Math.round(W/Math.max(1,r.dur)*60),C=smCount(),out=[];
+ if(r.dur<3)return "Das war sehr kurz. Ist die Aufnahme abgebrochen? Probier es noch einmal.";
+ if(wpm>320)return "So schnell kann niemand "+W+" Wörter lesen. Hast du den ganzen Text aufgenommen? Probier es noch einmal von Anfang bis Ende.";
+ if(wpm){out.push("Du hast für "+W+" Wörter etwa "+r.dur+" Sekunden gebraucht, rund "+wpm+" Wörter pro Minute.");
+  out.push(wpm>165?"Das ist flott. Meine Faustregel: Wenn ich beim Zuhören nicht mitschreiben könnte, ist es zu schnell. Mach die Pausen länger.":wpm<95?"Das ist sehr ruhig. Gut für Spannung, aber pass auf, dass es nicht zäh wird.":"Ein Tempo, bei dem man gut zuhören kann.");}
+ else out.push("Deine freie Erzählung dauerte etwa "+r.dur+" Sekunden.");
+ out.push("Ich habe "+r.p1+" kurze und "+r.p2+" lange Pausen gehört"+(key==="lesen"&&(C.p1||C.p2)?". Eingezeichnet hattest du "+C.p1+" kurze und "+C.p2+" lange.":"."));
+ if(key==="lesen"&&C.p1+C.p2>0&&r.p1+r.p2<(C.p1+C.p2)/2)out.push("Viele Pausen hast du übersprungen. Halte an den Strichen wirklich an, auch wenn es sich lang anfühlt. Für den Saal ist es nie zu lang.");
+ out.push(r.wechsel>.45?"Deine Lautstärke wechselt deutlich. So bleibt man wach.":"Deine Lautstärke war ziemlich gleich. Probier eine Stelle bewusst leiser, dann horcht der Saal auf.");
+ if(key==="nach"&&SM.res.lesen){var a=SM.res.lesen,b=r;out.push("Vergleich: Beim Vorlesen "+(a.p1+a.p2)+" Pausen, beim freien Erzählen "+(b.p1+b.p2)+". "+((b.p1+b.p2)>(a.p1+a.p2)?"Frei machst du von selbst mehr Pausen. Nimm sie mit ins Vorlesen.":(b.p1+b.p2)<(a.p1+a.p2)?"Beim Vorlesen pausierst du sogar mehr. Dann trau dich beim freien Sprechen auch, kurz still zu sein.":"Gleich viele Pausen. Hör genau hin: Sitzen sie an denselben Stellen?"));}
+ return out.join(" ")+" Ich messe nur Zeit und Lautstärke. Ob es gut klingt, entscheidest du beim Anhören.";}
+function smRecUI(key,label){var on=SM.rec&&SM.rec.key===key,r=SM.res[key];
+ return '<div class="smrec">'+(on?'<div class="smlvlbox"><div id="smlvl" class="smlvl"></div></div><button class="btn smstop" data-sm="stop">■ Aufnahme beenden</button>':'<button class="btn" data-sm="rec:'+key+'">🎙️ '+label+'</button>')
+  +(r&&r.url&&!on?'<audio controls src="'+r.url+'"></audio>':'')+'</div>';}
+function viewStimme(){var h='<div class="smwrap"><h1>🎙️ Stimme</h1><p class="lead">Wie du etwas sagst, entscheidet, ob es ankommt. Plan dein Sprechen, nimm dich auf, hör hin, sprich noch einmal.</p>'
+ +'<div class="dknav"><button class="'+(SM.st==="part"?'on':'')+'" data-sm="st:part">1 · Vorlesen mit Partitur</button><button class="'+(SM.st==="nach"?'on':'')+'" data-sm="st:nach">2 · Nacherzählen</button></div>';
+ h+='<div class="smtexts">'+SM_T.map(function(t,i){return '<button class="'+(SM.ti===i?'on':'')+'" data-sm="ti:'+i+'">'+esc(t.n)+'</button>';}).join("")+'<button class="'+(SM.ti===-1?'on':'')+'" data-sm="ti:-1">✏️ eigener Text</button></div>';
+ if(SM.ti===-1)h+='<textarea id="smown" class="dkta" placeholder="Füge einen kurzen Text ein: einen Absatz aus einem Buch, eine Zeitungsmeldung, deine Rede …">'+esc(SM.own)+'</textarea><button class="lnk" data-sm="ownok">Text übernehmen</button>';
+ if(SM.st==="part"){
+  h+=smSay(SM.fx?esc(SM.fx):"Erst planen, dann sprechen. Überleg: Wem würdest du das vorlesen, und wo? Dann zeichne dir Zeichen in den Text, wie Noten. Tipp ein Werkzeug an, dann die Wörter.");
+  h+='<div class="smtools">'+SM_TOOLS.map(function(t){return '<button class="'+(SM.tool===t[0]?'on':'')+'" data-sm="tool:'+t[0]+'"><b>'+t[1]+'</b> '+t[2]+'</button>';}).join("")+'<button data-sm="clear">↺ löschen</button></div>';
+  h+=smPart()+'<p class="small muted">Pausen stehen hinter dem Wort, das du antippst. Noch mal tippen nimmt das Zeichen weg.</p>';
+  h+=smRecUI("lesen","Vorlesen und aufnehmen");
+  h+='<p class="hint">Hör dich an: Hast du die Pausen gemacht? Wo warst du schneller, wo leiser? Sprich noch einmal, bis du zufrieden bist.</p><button class="btn alt" data-sm="st:nach">Weiter: Nacherzählen ›</button>';}
+ else{var t=smText();
+  h+=smSay(SM.fx?esc(SM.fx):"Lies die Geschichte einmal. Dann verstecke ich sie, und du erzählst sie mit deinen eigenen Worten. Danach vergleichen wir: Klingst du beim freien Sprechen anders als beim Vorlesen?");
+  h+=SM.nach.hide?'<div class="smhid">📖 Text versteckt. Erzähl frei, wie einer Freundin.</div><button class="lnk" data-sm="show">Text noch einmal zeigen</button>':'<div class="smstory">'+esc(t)+'</div><button class="btn alt" data-sm="hide">Gelesen, Text verstecken</button>';
+  h+=smRecUI("nach","Frei erzählen und aufnehmen");
+  if(!SM.res.lesen)h+='<p class="small muted">Für den Vergleich nimm den Text vorher in Teil 1 einmal vorgelesen auf.</p>';
+  h+='<p class="hint">Wo liegen die Unterschiede zwischen Lesen und freiem Sprechen? Sprich erneut, bis du zufrieden bist.</p>';}
+ return h+'<p class="small muted">Deine Aufnahme bleibt nur auf diesem Gerät und nur, solange die Seite offen ist. Nichts wird gespeichert oder verschickt. Alle Texte sind erfunden.</p></div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="stimme")return viewStimme();return old.apply(this,arguments);};})(viewInfo);
+function smRe(){if(ST.tab!=="stimme")return;var y=window.scrollY;render();window.scrollTo(0,y);}
+document.addEventListener("click",function(e){var w=e.target.closest&&e.target.closest("[data-smw]");if(w&&ST.tab==="stimme"){var i=+w.getAttribute("data-smw"),m=SM.mk[i]||(SM.mk[i]={}),k=SM.tool;
+  if(k==="p1"||k==="p2"){var had=m[k];m.p1=m.p2=false;m[k]=!had;}else if(k==="schnell"||k==="langsam"){var h2=m[k];m.schnell=m.langsam=false;m[k]=!h2;}else if(k==="laut"||k==="leise"){var h3=m[k];m.laut=m.leise=false;m[k]=!h3;}else m[k]=!m[k];smRe();return;}
+ var bt=e.target.closest&&e.target.closest("[data-sm]");if(!bt||ST.tab!=="stimme")return;e.preventDefault();var p=bt.getAttribute("data-sm").split(":"),k2=p[0];
+ var oa=document.getElementById("smown");if(oa)SM.own=oa.value;
+ if(k2==="st"){SM.st=p[1];SM.fx="";smRecStop();window.scrollTo(0,0);render();return;}
+ if(k2==="ti"){SM.ti=+p[1];SM.mk={};SM.res={};SM.fx="";SM.nach.hide=0;}
+ else if(k2==="ownok"){SM.mk={};SM.res={};SM.fx="";}
+ else if(k2==="tool")SM.tool=p[1];
+ else if(k2==="clear")SM.mk={};
+ else if(k2==="rec"){SM.fx="";smRecStart(p[1]);return;}
+ else if(k2==="stop"){smRecStop();return;}
+ else if(k2==="hide")SM.nach.hide=1;
+ else if(k2==="show")SM.nach.hide=0;
+ smRe();},true);
+try{RFR.push({id:"stimme",ic:"🎙️",n:"Stimme: Vorlesen und Nacherzählen",reg:"S",d:1,go:'data-go="stimme"',tab:"stimme",e:"Plan dein Sprechen wie eine Partitur: Pausen, Tempo, Lautstärke. Nimm dich auf, hör hin, sprich noch einmal. Danach frei nacherzählen und vergleichen.",t:"Abwechslungsreich und ausdrucksstark sprechen.",w:"Vor jeder Rede, jedem Referat, jeder Debatte."});}catch(e){}
+try{RFG.forEach(function(g){if(g.id==="rede"&&g.m.indexOf("stimme")<0){g.m.push("stimme");g.kn.stimme="Stimme";}});}catch(e){}
+try{SU_KW.stimme="stimme sprechen vorlesen nacherzählen aufnahme aufnehmen pause betonung tempo lautstärke ausdruck sprechtechnik vortragen";}catch(e){}
+try{if(typeof FAV_ZU!=="undefined")FAV_ZU.stimme="zur Stimme";}catch(e){}
+
+/* FUCHSSPUR ERGÄNZT (18.12.2026): neue Räume auf der Spur, mit „neu“-Schild. */
+vzSecs=(function(old){return function(){var S=old.apply(this,arguments);
+ function put(sec,id,after){if(!S[sec]||!rfRoom(id))return;for(var i=0;i<S.length;i++)if(S[i].l.indexOf(id)>=0)return;var l=S[sec].l,k=after?l.indexOf(after):-1;if(after===null)l.unshift(id);else if(k>=0)l.splice(k+1,0,id);else l.push(id);}
+ put(7,"daen","deb");put(1,"konter","sch");put(2,"mathe",null);put(5,"rueck","reden");put(5,"stimme","rueck");put(6,"ehrlich","disput");put(S.length-1,"voraus");
+ return S;};})(vzSecs);
+try{["daen","konter","mathe","rueck","ehrlich","voraus","stimme"].forEach(function(id){if(VZ_NEU.indexOf(id)<0)VZ_NEU.push(id);});}catch(e){}
 
 
 </script></body></html>
