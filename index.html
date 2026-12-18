@@ -7905,6 +7905,8 @@ body.onstart #subtn{display:none!important}
 .rakinds{display:grid;gap:6px;margin:10px 0}.rakinds div{background:#fff;border:1.5px solid #EADFCF;border-radius:12px;padding:8px 12px}.rakinds b{display:block;font:600 16px Fredoka,Nunito,sans-serif}.rakinds span{font-size:14px;color:#5d5c7c}
 .raquote{background:#fff;border-left:5px solid #FF8A3D;border-radius:10px;padding:12px 14px;font-size:18px;line-height:1.5;margin:10px 0;font-style:italic}
 .raopts{display:grid;gap:8px}.raopts button{font:700 16px Nunito,sans-serif;color:#2B2A4C;background:#fff;border:2px solid #EADFCF;border-radius:14px;padding:12px;min-height:48px;cursor:pointer;text-align:left}.raopts button:hover{border-color:#FF8A3D}
+body .zdwcard,body .smrow,body .smfrei{display:none!important}
+body.rfkenn .prbox{display:none!important}
 </style>
 <script>
 /* =====================================================================
@@ -18056,6 +18058,12 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 try{RFR.push({id:"redeart",ic:"🎯",n:"Welche Rede ist das?",reg:"S",d:1,go:'data-go="redeart"',tab:"redeart",e:"Informieren, überzeugen oder einen Anlass würdigen: Erkenne am ersten Satz, welche Rede kommt. Dann schreib zu einem Thema alle drei.",t:"Das Ziel einer Rede erkennen und danach planen.",w:"Bevor du eine Rede oder ein Referat planst."});}catch(e){}
 try{RFG.forEach(function(g){if(g.id==="rede"&&g.m.indexOf("redeart")<0){g.m.push("redeart");g.kn.redeart="Redearten";}});}catch(e){}
 try{SU_KW.redeart="redeart redearten informativ persuasiv situativ gelegenheitsrede festrede trauerrede referat präsentation vortrag ziel der rede";}catch(e){}
+
+/* ✂️ STARTSEITE SCHLANKER (18.12.2026, Wunsch von Doreen): Doppeltes und Erstbesuchs-Texte ausblenden.
+   Zitat der Woche (macht jetzt der Fuchs am Pult), Deine Stärken (im Profil), Themenwelten-Link, „Werde Rhetorikprofi“ nur beim ersten Besuch. */
+function slMark(){try{var v=ld("favraum",{}),n=0;for(var k in v)n++;document.body.classList.toggle("rfkenn",n>0);}catch(e){}}
+render=(function(old){return function(){var r=old.apply(this,arguments);slMark();return r;};})(render);
+slMark();
 
 /* FUCHSSPUR ERGÄNZT (18.12.2026): neue Räume auf der Spur, mit „neu“-Schild. */
 vzSecs=(function(old){return function(){var S=old.apply(this,arguments);
