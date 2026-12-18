@@ -7922,6 +7922,9 @@ body.rfkenn .smwrap{display:none!important}
 .fpart{border-bottom:1px solid #D9CDBB;padding:10px 0 12px}.fpart h2{font:700 20px/1.25 Georgia,serif;margin:0 0 6px}.fplead h2{font-size:26px}.fpart p{font-size:16px;line-height:1.55;margin:0 0 6px}
 .fpsrc{font:12px Nunito,sans-serif!important;color:#8a8799}.fpfx{font:15px/1.4 Nunito,sans-serif!important;background:#F6EADB;border-radius:10px;padding:6px 10px}
 .fpbtns{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}.fpart .dkta,.fpart .dksay{font-family:Nunito,sans-serif}
+.wofox{flex:none;width:64px;height:68px;background:#FDFAF5;border-radius:14px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.wofox svg{width:60px;height:66px;display:block}
+.fphead{display:flex;gap:10px;align-items:flex-end;margin:0 0 10px}.fpfoxbig{flex:none;width:96px}.fpfoxbig svg{width:96px;height:104px;display:block}
+.fpbub{font:15px/1.45 Nunito,sans-serif;background:#fff;border:2px solid #2B2A4C;border-radius:16px 16px 16px 4px;padding:8px 12px;margin:0}
 </style>
 <script>
 /* =====================================================================
@@ -18149,7 +18152,7 @@ function fpCheck(t){t=(t||"").trim();var w=t.split(/\s+/).filter(Boolean).length
 function viewZeitung(){var d=new Date(),tage=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
  var h='<div class="fpwrap"><div class="fpmast"><span>Ausgabe '+tage[d.getDay()]+', '+d.toLocaleDateString("de-DE")+'</span><h1>Die Fuchspost</h1><span>Wochenrückblick · Stand '+woDatum(WO.stand)+' · Kommentieren erwünscht</span></div>';
  WO.h.forEach(function(c,i){var R=FP.r[i];h+='<article class="fpart'+(i===0?' fplead':'')+'"><h2>'+c.ic+' '+esc(c.t)+'</h2><p>'+esc(c.x)+'</p><p class="fpsrc">'+esc(c.src)+'</p>'
-  +'<p class="fpfx">🦊 '+esc(c.f)+'</p>'
+  +'<p class="fpfx">Fuchs fragt: '+esc(c.f)+'</p>'
   +(FP.open===i?'<label class="dklab" for="fpk'+i+'_'+WO.stand+'">✍️ Mein Kommentar</label><textarea id="fpk'+i+'_'+WO.stand+'" class="dkta" placeholder="Ich finde …, weil … Zwar …, aber … Deshalb …">'+esc(FP.k[i]||"")+'</textarea><button class="btn sm" data-fp="chk:'+i+'">🦊 Ist das ein Kommentar?</button>'
    +(R?'<div class="dksay '+R.c+'"><ul>'+R.x.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul><p>🦊 '+esc(R.f||"")+'</p></div>':'')
    :'<div class="fpbtns"><button class="btn sm" data-fp="open:'+i+'">✍️ Kommentieren</button>'+(c.go&&rfRoom(c.go)?'<button class="lnk" data-go="'+c.go+'">'+esc(c.gl||"Mehr dazu")+' ›</button>':'')+'</div>')+'</article>';});
@@ -18164,6 +18167,13 @@ woHTML=function(){var h=WO.h;if(!h||!h.length)return "";return '<button class="w
 try{RFR.push({id:"zeitung",ic:"📰",n:"Die Fuchspost: Highlights der Woche",reg:"P",d:1,go:'data-go="zeitung"',tab:"zeitung",e:"Die wichtigsten Meldungen der Woche als kleine Zeitung. Lesen und kommentieren: Meinung, Grund, Gegenseite, Schluss.",t:"Nachrichten verstehen und einen Kommentar schreiben.",w:"Jede Woche neu."});}catch(e){}
 try{SU_KW.zeitung="zeitung fuchspost nachrichten news highlights woche kommentar kommentieren meinung";}catch(e){}
 try{FXNAV.unshift({re:/(kommentar\w*|meinung schreiben|zeitung|news)/i,r:["zeitung","akt"],s:"In der Fuchspost liest du die Meldungen der Woche und schreibst deinen eigenen Kommentar."});}catch(e){}
+/* Der Fuchs hält die Zeitung (eigenes Bild aus foxSVG) */
+function fpFox(){if(typeof foxSVG!=="function")return "";var f=foxSVG("neutral");
+ var paper='<g transform="rotate(-6 40 70)"><rect x="14" y="54" width="52" height="30" rx="2" fill="#FDFAF5" stroke="#2B2A4C" stroke-width="1.5"/><rect x="18" y="58" width="44" height="6" fill="#2B2A4C"/><text x="40" y="63" text-anchor="middle" font-family="Georgia,serif" font-size="5" font-weight="700" fill="#FDFAF5">FUCHSPOST</text><path d="M18 68h20M18 72h20M18 76h20M18 80h14" stroke="#8a8799" stroke-width="1.4"/><rect x="42" y="67" width="20" height="14" fill="#F6EADB" stroke="#C4561D" stroke-width="1"/></g>'
+  +'<ellipse cx="15" cy="70" rx="4" ry="5" fill="#FF8A3D"/><ellipse cx="65" cy="66" rx="4" ry="5" fill="#FF8A3D"/>';
+ return f.replace(/<\/svg>$/,paper+'</svg>').replace('aria-label="Fuchs: ','aria-label="Fuchs hält die Zeitung, ');}
+woHTML=function(){var h=WO.h;if(!h||!h.length)return "";return '<button class="wocard" data-wo="zeitung"><span class="wofox">'+fpFox()+'</span><span><b>Die Fuchspost</b><small>Die Highlights der Woche: '+h.length+' Meldungen in einer Minute. Lesen, mitreden, kommentieren.</small></span><span class="wogo">›</span></button>';};
+viewZeitung=(function(old){return function(){return old.apply(this,arguments).replace('<div class="fpmast">','<div class="fphead"><div class="fpfoxbig">'+fpFox()+'</div><p class="fpbub">„Frisch gedruckt! Ich hab die Woche für dich gelesen. Und jetzt will ich wissen, was <b>du</b> dazu meinst.“</p></div><div class="fpmast">');};})(viewZeitung);
 woLoad();try{if(ST.tab==="start")woPlace();}catch(e){}
 
 /* FUCHSSPUR ERGÄNZT (18.12.2026): neue Räume auf der Spur, mit „neu“-Schild. */
