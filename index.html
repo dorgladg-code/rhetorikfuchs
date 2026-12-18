@@ -7901,6 +7901,10 @@ body.onstart #subtn{display:none!important}
 .smstop{background:#C8102E!important;border-color:#C8102E!important;color:#fff!important}
 .smstory{background:#fff;border-left:5px solid #FF8A3D;border-radius:10px;padding:12px 14px;font-size:18px;line-height:1.6;margin:8px 0}
 .smhid{background:#F6EADB;border-radius:12px;padding:16px;text-align:center;font-weight:700;margin:8px 0}
+.rawrap h1{font:600 28px/1.15 Fredoka,Nunito,sans-serif;margin:0 0 6px}
+.rakinds{display:grid;gap:6px;margin:10px 0}.rakinds div{background:#fff;border:1.5px solid #EADFCF;border-radius:12px;padding:8px 12px}.rakinds b{display:block;font:600 16px Fredoka,Nunito,sans-serif}.rakinds span{font-size:14px;color:#5d5c7c}
+.raquote{background:#fff;border-left:5px solid #FF8A3D;border-radius:10px;padding:12px 14px;font-size:18px;line-height:1.5;margin:10px 0;font-style:italic}
+.raopts{display:grid;gap:8px}.raopts button{font:700 16px Nunito,sans-serif;color:#2B2A4C;background:#fff;border:2px solid #EADFCF;border-radius:14px;padding:12px;min-height:48px;cursor:pointer;text-align:left}.raopts button:hover{border-color:#FF8A3D}
 </style>
 <script>
 /* =====================================================================
@@ -18009,12 +18013,56 @@ try{RFG.forEach(function(g){if(g.id==="rede"&&g.m.indexOf("stimme")<0){g.m.push(
 try{SU_KW.stimme="stimme sprechen vorlesen nacherzählen aufnahme aufnehmen pause betonung tempo lautstärke ausdruck sprechtechnik vortragen";}catch(e){}
 try{if(typeof FAV_ZU!=="undefined")FAV_ZU.stimme="zur Stimme";}catch(e){}
 
+/* 🎯 WELCHE REDE IST DAS? (18.12.2026): drei Redearten unterscheiden: informativ, persuasiv, situativ.
+   Einteilung nach Doreens Rhetorik-Lehrbuch, Kap. 3 „Präsentation – Vortrag – Rede“ (Titel nachtragen). Redeanfänge hier alle erfunden. */
+var RA_K={i:["📘","informativ","Informieren: Wissen, Fakten, Ergebnisse. Referat, Präsentation, Vortrag."],p:["📣","persuasiv","Überzeugen: Meinung bilden oder bestärken. Politische Rede, Kommentar, Debatte."],s:["🎉","situativ","Zum Anlass: Feier, Abschied, Jubiläum. Der Anlass bestimmt Inhalt und Ton."]};
+var RA_Q=[
+ {t:"Heute erkläre ich euch, wie ein Gesetz im Bundestag entsteht. Es gibt drei Lesungen, und die erste …",ok:["i"],e:"Hier soll niemand überzeugt werden. Es geht um Wissen."},
+ {t:"Liebe Oma, achtzig Jahre! Als du so alt warst wie ich, gab es bei euch noch nicht mal ein Telefon im Haus …",ok:["s"],e:"Der Geburtstag ist der Anlass. Er bestimmt, was gesagt wird und wie."},
+ {t:"Wer jeden Morgen mit dem Auto zur Schule gebracht wird, obwohl der Bus vor der Tür hält, der sollte sich mal fragen …",ok:["p"],e:"Hier will jemand eine Meinung ändern. Das „sollte“ verrät es."},
+ {t:"Unser Projekt hat drei Ergebnisse. Erstens: Zwei Drittel der Befragten …",ok:["i"],e:"Ergebnisse vorstellen ist informativ, typisch für die Präsentation."},
+ {t:"Wir sind heute hier, um Abschied zu nehmen. Sie war Lehrerin, Nachbarin, Freundin …",ok:["s"],e:"Eine Trauerrede: Der Anlass gibt alles vor."},
+ {t:"Stimmt am Freitag für den freien Montag! Denn wer ausgeschlafen ist, lernt mehr.",ok:["p"],e:"Ein Aufruf mit Grund. Das ist überzeugen wollen."},
+ {t:"Herzlich willkommen zur Eröffnung unserer neuen Mensa! Ein Jahr Baulärm liegt hinter uns …",ok:["s"],e:"Eröffnung, Begrüßung, Feier: eine Gelegenheitsrede."},
+ {t:"Die Fotosynthese läuft in zwei Schritten ab. Im ersten Schritt fängt das Blatt Licht ein …",ok:["i"],e:"Ein Sachvortrag wie aus dem Bio-Unterricht."},
+ {t:"Eine Studie zeigt: Jugendliche schlafen im Schnitt zu wenig. Deshalb fordere ich: Die Schule muss später anfangen!",ok:["p"],mix:1,e:"Gemischt: Es gibt Information, aber sie dient dem Ziel, zu überzeugen. Die Forderung überwiegt, also persuasiv."},
+ {t:"Liebe Abschlussklasse, ihr habt es geschafft! Und weil ihr bald wählen dürft, bitte ich euch: Geht hin!",ok:["s","p"],mix:1,e:"Gemischt: Anlass ist die Abschlussfeier, aber mittendrin steckt ein Appell. Ich sage: Der Anlass überwiegt. Wer persuasiv gewählt hat, hat aber einen Punkt."}];
+var RA={n:0,ans:null,score:0,done:{},tri:{i:"",p:"",s:""},triR:null,order:null};
+function raOrder(){if(!RA.order){var a=RA_Q.map(function(_,i){return i;});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}RA.order=a;}return RA.order;}
+function raTri(){var R={i:/(erkläre|zeige|stelle .{0,20}vor|gibt es|besteht aus|erstens|funktioniert|zahlen|studie|fakten|ergebnis\w*)/i,p:/(sollte\w*|müss\w*|fordere|deshalb|lasst uns|stimmt|ich bin (dafür|dagegen)|überzeug\w*|bitte (euch|sie)|weg mit|schluss mit)/i,s:/(liebe\w*|herzlich|willkommen|feiern|danke\w*|abschied|jubiläum|geburtstag|glückwunsch|heute ist ein|zum abschluss)/i},out=[],ok=0;
+ ["i","p","s"].forEach(function(k){var t=(RA.tri[k]||"").trim();if(!t){out.push(RA_K[k][0]+" "+RA_K[k][1]+": fehlt noch.");return;}var m=R[k].exec(t);if(m){ok++;out.push(RA_K[k][0]+" ‚"+esc(m[0])+"‘: Das klingt "+RA_K[k][1]+".");}else{var other=["i","p","s"].filter(function(x){return x!==k&&R[x].test(t);})[0];out.push(RA_K[k][0]+" "+(other?"Klingt für mich eher "+RA_K[other][1]+". Was müsste anders sein, damit es "+RA_K[k][1]+" wird?":"Ich erkenne die Redeart noch nicht sicher. Lies es laut: Informierst du, überzeugst du, oder feierst du?"));}});
+ return {c:ok===3?"ok":"",x:out,f:ok===3?"Dreimal dasselbe Thema, dreimal eine andere Rede. Genau so hängt es vom Ziel ab, was du sagst.":""};}
+function viewRedeart(){var o=raOrder(),h='<div class="rawrap"><h1>🎯 Welche Rede ist das?</h1><p class="lead">Jede Rede hat ein Ziel: informieren, überzeugen oder einen Anlass würdigen. Wer das Ziel kennt, weiß, was er sagen muss.</p>';
+ h+='<div class="rakinds">'+["i","p","s"].map(function(k){return '<div><b>'+RA_K[k][0]+' '+RA_K[k][1]+'</b><span>'+esc(RA_K[k][2])+'</span></div>';}).join("")+'</div>';
+ if(RA.n<o.length){var q=RA_Q[o[RA.n]];
+  h+=(typeof rdFig==="function"?rdFig("fox",RA.n===0&&!RA.ans?"Ich lese dir Redeanfänge vor. Du sagst, welche Rede das wird. Achtung, manche sind gemischt. Dann fragst du: Was überwiegt?":"Redeanfang "+(RA.n+1)+" von "+o.length+"."):'');
+  h+='<div class="raquote">„'+esc(q.t)+'“</div>';
+  if(!RA.ans)h+='<div class="raopts">'+["i","p","s"].map(function(k){return '<button data-ra="a:'+k+'">'+RA_K[k][0]+' '+RA_K[k][1]+'</button>';}).join("")+'</div>';
+  else{var right=q.ok.indexOf(RA.ans)>=0;h+='<p class="dksay '+(right?'ok':'no')+'">🦊 '+(right?(q.ok.length>1?'Ja, das kann man so sehen. ':'Genau. '):'Ich sehe das anders. ')+esc(q.e)+'</p><button class="btn" data-ra="next">'+(RA.n+1<o.length?'Nächster Redeanfang ›':'Zur Auswertung ›')+'</button>';}}
+ else{h+='<p class="dksay ok">🦊 '+RA.score+' von '+o.length+' richtig erkannt. '+(RA.score>=8?'Du hörst das Ziel einer Rede schon am ersten Satz.':'Achte auf die Verben: erklären, fordern, feiern. Sie verraten das Ziel.')+'</p><button class="lnk" data-ra="again">Noch eine Runde</button>';
+  h+='<h3>✍️ Ein Thema, drei Reden</h3><p class="hint">Thema: <b>Handys in der Schule</b>. Schreib je einen ersten Satz für jede Redeart.</p>'
+   +["i","p","s"].map(function(k){return '<label class="dklab" for="ratri'+k+'">'+RA_K[k][0]+' '+RA_K[k][1]+'</label><textarea id="ratri'+k+'" class="dkta s" placeholder="'+(k==="i"?'Heute zeige ich euch …':k==="p"?'Handys gehören …, denn …':'Liebe … zum … ')+'">'+esc(RA.tri[k])+'</textarea>';}).join("")
+   +'<button class="btn" data-ra="tri">🦊 Erkennst du die drei?</button>';
+  if(RA.triR)h+='<div class="dksay '+RA.triR.c+'"><ul>'+RA.triR.x.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>'+(RA.triR.f?'<p>🦊 '+RA.triR.f+'</p>':'')+'</div>';}
+ return h+'<p class="small muted">Einteilung in drei Redearten nach einem Rhetorik-Lehrbuch. In der Praxis mischen sich die Formen oft. Dann zählt, was überwiegt. Alle Redeanfänge sind erfunden.</p></div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="redeart")return viewRedeart();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ra]");if(!b||ST.tab!=="redeart")return;e.preventDefault();var p=b.getAttribute("data-ra").split(":"),k=p[0];
+ ["i","p","s"].forEach(function(x){var t=document.getElementById("ratri"+x);if(t)RA.tri[x]=t.value;});
+ if(k==="a"){RA.ans=p[1];var q=RA_Q[raOrder()[RA.n]];if(q.ok.indexOf(p[1])>=0)RA.score++;}
+ else if(k==="next"){RA.n++;RA.ans=null;if(RA.n>=RA_Q.length)try{addPts("redeart",RA.score>=8?4:2);}catch(x){}}
+ else if(k==="again"){RA.n=0;RA.ans=null;RA.score=0;RA.order=null;}
+ else if(k==="tri"){RA.triR=raTri();}
+ var y=window.scrollY;render();window.scrollTo(0,y);},true);
+try{RFR.push({id:"redeart",ic:"🎯",n:"Welche Rede ist das?",reg:"S",d:1,go:'data-go="redeart"',tab:"redeart",e:"Informieren, überzeugen oder einen Anlass würdigen: Erkenne am ersten Satz, welche Rede kommt. Dann schreib zu einem Thema alle drei.",t:"Das Ziel einer Rede erkennen und danach planen.",w:"Bevor du eine Rede oder ein Referat planst."});}catch(e){}
+try{RFG.forEach(function(g){if(g.id==="rede"&&g.m.indexOf("redeart")<0){g.m.push("redeart");g.kn.redeart="Redearten";}});}catch(e){}
+try{SU_KW.redeart="redeart redearten informativ persuasiv situativ gelegenheitsrede festrede trauerrede referat präsentation vortrag ziel der rede";}catch(e){}
+
 /* FUCHSSPUR ERGÄNZT (18.12.2026): neue Räume auf der Spur, mit „neu“-Schild. */
 vzSecs=(function(old){return function(){var S=old.apply(this,arguments);
  function put(sec,id,after){if(!S[sec]||!rfRoom(id))return;for(var i=0;i<S.length;i++)if(S[i].l.indexOf(id)>=0)return;var l=S[sec].l,k=after?l.indexOf(after):-1;if(after===null)l.unshift(id);else if(k>=0)l.splice(k+1,0,id);else l.push(id);}
- put(7,"daen","deb");put(1,"konter","sch");put(2,"mathe",null);put(5,"rueck","reden");put(5,"stimme","rueck");put(6,"ehrlich","disput");put(S.length-1,"voraus");
+ put(7,"daen","deb");put(1,"konter","sch");put(2,"mathe",null);put(5,"rueck","reden");put(5,"stimme","rueck");put(5,"redeart","stimme");put(6,"ehrlich","disput");put(S.length-1,"voraus");
  return S;};})(vzSecs);
-try{["daen","konter","mathe","rueck","ehrlich","voraus","stimme"].forEach(function(id){if(VZ_NEU.indexOf(id)<0)VZ_NEU.push(id);});}catch(e){}
+try{["daen","konter","mathe","rueck","ehrlich","voraus","stimme","redeart"].forEach(function(id){if(VZ_NEU.indexOf(id)<0)VZ_NEU.push(id);});}catch(e){}
 
 
 </script></body></html>
