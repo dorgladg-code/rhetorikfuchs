@@ -18121,10 +18121,28 @@ try{var navFb=document.querySelector("main .favbox"),navIn=navFb&&navFb.querySel
 /* ✨ HIGHLIGHTS DER WOCHE (18.12.2026): kleiner Appetizer auf der Startseite. Antippen, dann vier Meldungen der Woche zum Durchblättern,
    je mit einer Frage des Fuchses und einem Weg in den passenden Raum. Nur geprüfte Fakten mit Quelle. Später lädt woche.json neue Highlights nach. */
 var WO={stand:"2026-12-18",h:[
- {ic:"📱",t:"EU bestraft TikTok mit 1,91 Milliarden Euro",x:"Die EU-Kommission wirft der App ein süchtig machendes Design vor. Erlaubt wären bis zu 6 Prozent des weltweiten Jahresumsatzes.",f:"1,91 Milliarden. Ist das viel? Verglichen womit?",go:"mathe",gl:"Zum Zahlenfuchs",src:"ZDFheute, 17.12.2026"},
- {ic:"🤝",t:"EU und Indien unterzeichnen Freihandelsabkommen",x:"Nach Verhandlungen seit 2007 entsteht eine Freihandelszone für rund zwei Milliarden Menschen. Zustimmen müssen noch Europaparlament und Rat.",f:"Wer gewinnt bei so einem Abkommen, und wer könnte verlieren?",go:"akt",gl:"Zur Aktuellen Runde",src:"Euronews, 16.12.2026; dpa"},
- {ic:"🇪🇺",t:"EU-Haushaltsgipfel abgesagt",x:"Der Gipfel zum langfristigen EU-Haushalt wurde verschoben, auf die zweite Januarhälfte 2027.",f:"Warum ist es so schwer, wenn 27 Länder sich auf ein Budget einigen müssen?",go:"akt",gl:"Zur Aktuellen Runde",src:"dpa, Euronews, Der Standard, 16.12.2026"},
- {ic:"🪖",t:"Fast fünfmal so viele Kriegsdienstverweigerer",x:"Bis Ende November 2026 gingen 18.189 Anträge ein, im ganzen Jahr 2025 waren es 3.879.",f:"Drücken sich die Jungen, oder nehmen sie ihr Gewissen ernst?",go:"aufreger",gl:"Zum Aufreger",src:"ZDFheute, 09.12.2026"}]};
+ {ic:"📱",t:"EU bestraft TikTok mit 1,91 Milliarden Euro",x:"Die EU-Kommission wirft der App ein süchtig machendes Design vor. Erlaubt wären bis zu 6 Prozent des weltweiten Jahresumsatzes.",f:"1,91 Milliarden. Ist das viel? Verglichen womit?",go:"mathe",gl:"Zum Zahlenfuchs",src:"ZDFheute, 17.12.2026",ty:[{kw:["sücht\\w*","sucht\\w*","abhängig\\w*","scroll\\w*"],say:"{w}: Genau darum geht es der Kommission, ums Design, das einen weiterscrollen lässt. Ist das ein Fehler der App oder eine Frage der Selbstkontrolle?",r:"Wer trägt mehr Verantwortung: die App oder wir?"},
+  {kw:["zu wenig","zu niedrig","peanuts","lächerlich","umsatz","milliard\\w*"],say:"{w}: Du rechnest mit. Erlaubt wären bis zu 6 Prozent des weltweiten Jahresumsatzes. Die Frage ist: Tut die Strafe dem Konzern weh?",r:"Was müsste passieren, damit sich wirklich etwas ändert?"},
+  {kw:["verbiet\\w*","verbot\\w*","abschalten","sperren"],say:"{w}: Das wäre der härteste Schritt. Die Kommission will aber erst einmal, dass TikTok das Design ändert.",r:"Was ginge verloren, wenn TikTok verboten würde?"},
+  {kw:["jugend\\w*","kinder\\w*","minderjährig\\w*","schüler\\w*"],say:"{w}: Um die geht es vor allem. Die Kommission sagt, TikTok habe die Risiken für Kinder nicht genug geprüft.",r:"Ab welchem Alter sollte man so eine App nutzen dürfen?"},
+  {kw:["freiheit","selbst schuld","eigenverantwort\\w*","bevormund\\w*"],say:"{w}: Das ist das stärkste Gegenargument. Darf der Staat entscheiden, was zu viel ist?",r:"Wo ist für dich die Grenze zwischen Schutz und Bevormundung?"},
+  {kw:["dsa","gesetz\\w*","digital\\w*","regel\\w*"],say:"{w}: Grundlage ist das Gesetz über digitale Dienste, der DSA. Es gilt für alle großen Plattformen in der EU.",r:"Sollten für alle Apps dieselben Regeln gelten?"}]},
+ {ic:"🤝",t:"EU und Indien unterzeichnen Freihandelsabkommen",x:"Nach Verhandlungen seit 2007 entsteht eine Freihandelszone für rund zwei Milliarden Menschen. Zustimmen müssen noch Europaparlament und Rat.",f:"Wer gewinnt bei so einem Abkommen, und wer könnte verlieren?",go:"akt",gl:"Zur Aktuellen Runde",src:"Euronews, 16.12.2026; dpa",ty:[{kw:["zoll\\w*","zölle"],say:"{w}: Darum geht es im Kern. Zölle machen Waren teurer. Fallen sie weg, wird Handel billiger.",r:"Wer merkt das am Ende im Geldbeutel?"},
+  {kw:["auto\\w*","industrie","export\\w*"],say:"{w}: Gerade die Autoindustrie hofft. Die indischen Zölle auf Autos aus der EU sollen deutlich sinken.",r:"Und was bekommt Indien im Gegenzug?"},
+  {kw:["bauer\\w*","landwirt\\w*","rind\\w*","reis","zucker","geflügel"],say:"{w}: Gute Stelle. Genau das ist ausgenommen: Rind, Geflügel, Reis und Zucker. Damit wollte man Proteste der Landwirte vermeiden.",r:"Ist das fair, oder schützt sich da jeder nur selbst?"},
+  {kw:["arbeitspl\\w*","jobs?"],say:"{w}: Das versprechen beide Seiten. Ob es stimmt, sieht man erst in ein paar Jahren.",r:"Woran würdest du merken, ob es Jobs gebracht hat?"},
+  {kw:["menschenrecht\\w*","klima\\w*","umwelt\\w*","arbeitsbeding\\w*"],say:"{w}: Das sagen auch Kritiker im Europaparlament: Handel ja, aber mit Standards.",r:"Darf man mit einem Land handeln, das andere Standards hat?"},
+  {kw:["china","usa","amerika","abhängig\\w*","trump"],say:"{w}: Genau, die EU will sich breiter aufstellen und weniger abhängig sein.",r:"Wird man durch mehr Partner unabhängiger oder nur anders abhängig?"}]},
+ {ic:"🇪🇺",t:"EU-Haushaltsgipfel abgesagt",x:"Der Gipfel zum langfristigen EU-Haushalt wurde verschoben, auf die zweite Januarhälfte 2027.",f:"Warum ist es so schwer, wenn 27 Länder sich auf ein Budget einigen müssen?",go:"akt",gl:"Zur Aktuellen Runde",src:"dpa, Euronews, Der Standard, 16.12.2026",ty:[{kw:["streit\\w*","einig\\w*","einstimmig\\w*","27"],say:"{w}: Genau das ist das Problem. 27 Länder mit 27 Interessen, und beim Haushalt müssen alle zustimmen.",r:"Sollte die Mehrheit reichen, auch wenn ein Land dagegen ist?"},
+  {kw:["geld","euro","milliard\\w*","kosten","zahl\\w*"],say:"{w}: Ums Geld geht es immer. Die Frage ist, wer wie viel gibt und wofür.",r:"Wofür sollte die EU mehr Geld ausgeben, wofür weniger?"},
+  {kw:["ukraine","krieg\\w*"],say:"{w}: Auch das hängt am Haushalt, zum Beispiel ein großer Kredit für die Ukraine.",r:"Wie würdest du erklären, warum das alle in der EU betrifft?"},
+  {kw:["verschieb\\w*","abgesagt","peinlich","chaos"],say:"{w}: So kann man es sehen. Man kann auch sagen: Lieber verschieben als einen schlechten Kompromiss.",r:"Was spricht dafür, sich mehr Zeit zu lassen?"}]},
+ {ic:"🪖",t:"Fast fünfmal so viele Kriegsdienstverweigerer",x:"Bis Ende November 2026 gingen 18.189 Anträge ein, im ganzen Jahr 2025 waren es 3.879.",f:"Drücken sich die Jungen, oder nehmen sie ihr Gewissen ernst?",go:"aufreger",gl:"Zum Aufreger",src:"ZDFheute, 09.12.2026",ty:[{kw:["gewissen\\w*"],say:"{w}: Darum geht es im Kern. Das Grundgesetz schützt die Gewissensentscheidung ausdrücklich.",r:"Wie kann man ein Gewissen eigentlich prüfen?"},
+  {kw:["grundgesetz","grundrecht\\w*","artikel 4","verfassung"],say:"{w}: Genau, Artikel 4 Absatz 3. Niemand darf gegen sein Gewissen zum Kriegsdienst mit der Waffe gezwungen werden.",r:"Warum steht so ein Recht wohl in der Verfassung?"},
+  {kw:["drück\\w*","feig\\w*","faul\\w*","bequem\\w*"],say:"{w}: Das ist der Vorwurf. Die Gegenseite sagt: Ein Grundrecht zu nutzen ist kein Drücken.",r:"Woran würdest du den Unterschied erkennen?"},
+  {kw:["frau\\w*","männer","gleichberecht\\w*","gerecht\\w*"],say:"{w}: Ein wichtiger Punkt. Fragebogen und Musterung sind nur für Männer Pflicht.",r:"Sollte es für alle gleich sein?"},
+  {kw:["pflicht\\w*","wehrpflicht","zwang"],say:"{w}: Die Wehrpflicht ist seit 2011 ausgesetzt. Der Dienst bleibt freiwillig, die Musterung wird für Männer Pflicht.",r:"Pflicht oder freiwillig: Was bringt mehr Leute zur Bundeswehr?"},
+  {kw:["zivil\\w*","ersatzdienst","sozial\\w*","pflege","rettung\\w*"],say:"{w}: Viele schlagen einen Dienst für alle vor, mit freier Wahl zwischen Bundeswehr und zivilem Dienst.",r:"Würdest du so einen Dienst machen?"}]}]};
 var WOS={open:0,i:0};
 function woLoad(){try{if(!window.fetch||location.protocol==="file:")return;fetch("woche.json?v="+Date.now().toString().slice(0,-5),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j||!j.h||!j.h.length||!j.stand)return;if(j.stand>WO.stand){WO=j;try{if(ST.tab==="start")render();}catch(e){}}}).catch(function(){});}catch(e){}}
 function woDatum(s){var m=String(s).match(/(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+"."+m[2]+".":"";}
@@ -18143,25 +18161,26 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 /* 📰 DIE FUCHSPOST: die Highlights als kleine Zeitung, jede Meldung kann man kommentieren (Kommentar = Meinung, Grund, Gegenseite, Schluss).
    Kommentare bleiben nur auf diesem Gerät (Heft). Nichts wird veröffentlicht. */
 var FP={k:{},r:{},open:-1};
-function fpCheck(t){t=(t||"").trim();var w=t.split(/\s+/).filter(Boolean).length,out=[],ok=0;if(w<8)return {c:"no",x:["Ein Kommentar braucht mehr als einen Halbsatz. Zwei, drei Sätze reichen."]};
- var T=[["Meinung",/(ich finde|meiner meinung|ich bin (dafür|dagegen|der meinung)|meines erachtens|sollte\w*|müss\w*|richtig|falsch|gut so|schlecht)/i,"Deine Meinung ist klar.","Ich weiß noch nicht, was du meinst. Sag es offen: Ich finde …"],
-  ["Grund",/(\bweil\b|\bdenn\b|\bda\b|deshalb|darum|schließlich)/i,"Du begründest.","Wo ist dein „weil“? Ohne Grund ist es nur ein Bauchgefühl."],
-  ["Gegenseite",/(zwar|allerdings|natürlich|einerseits|andere sagen|kritiker|man könnte einwenden|auch wenn|trotzdem)/i,"Du nimmst die Gegenseite ernst. Das macht einen Kommentar stark.","Ein guter Kommentar nimmt die Gegenseite mit: „Zwar …, aber …“."],
-  ["Schluss",/(deshalb|also|darum|fordere|sollten wir|es wird zeit|am ende)/i,"Du landest bei einem Schluss.","Zum Schluss ein Satz, der hängen bleibt: Was folgt daraus?"]];
- T.forEach(function(x){var m=x[1].exec(t);if(m){ok++;out.push("‚"+esc(typeof ffWord==="function"?ffWord(t,m.index,m[0].length):m[0])+"‘: "+x[2]);}else out.push(x[3]);});
- return {c:ok>=3?"ok":"",x:out,f:ok===4?"Das ist ein richtiger Kommentar. Lies ihn jemandem vor und frag: Überzeugt dich das?":ok>=2?"Fast. Ein Baustein fehlt noch.":"Fang mit deiner Meinung an, dann das Weil."};}
+function fpCheck(t,i){t=(t||"").trim();var c=WO.h[i]||{};if(!t)return {c:"",x:["Ein Wort reicht mir schon. Was fällt dir dazu ein?"]};
+ /* 1. Fachfutter zur Meldung (aus woche.json: ty:[{kw:["zoll\\w*"],say:"… {w} …",r:"Rückfrage"}]) */
+ var T=c.ty||[];for(var j=0;j<T.length;j++){var kw=T[j].kw||[];for(var q=0;q<kw.length;q++){var re;try{re=new RegExp(kw[q],"i");}catch(e){continue;}var m=re.exec(t);if(m){var w=typeof ffWord==="function"?ffWord(t,m.index,m[0].length):m[0];return {c:"ok",x:[esc(String(T[j].say||"").replace(/\{w\}/g,"‚"+w+"‘"))],r:T[j].r||""};}}}
+ /* 2. Nichts erkannt: ehrlich nachfragen und für das Fuchstraining merken */
+ try{if(typeof ffLog==="function")ffLog("fuchspost",t,{news:c.t||""});}catch(e){}
+ var lw=(t.match(/[A-Za-zÄÖÜäöüß]{5,}/g)||[]).sort(function(x,y){return y.length-x.length;})[0];
+ var F=["Da hake ich nach: Was genau meinst du mit "+(lw?"‚"+esc(lw)+"‘":"deinem Satz")+"?","Das muss ich mir merken"+(lw?", ‚"+esc(lw)+"‘":"")+". Wer würde dir da widersprechen, und warum?","Interessanter Punkt. Woran machst du das fest?"];
+ return {c:"",x:[F[Math.floor(Math.random()*F.length)]],r:""};}
 function viewZeitung(){var d=new Date(),tage=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
  var h='<div class="fpwrap"><div class="fpmast"><span>Ausgabe '+tage[d.getDay()]+', '+d.toLocaleDateString("de-DE")+'</span><h1>Die Fuchspost</h1><span>Wochenrückblick · Stand '+woDatum(WO.stand)+' · Kommentieren erwünscht</span></div>';
  WO.h.forEach(function(c,i){var R=FP.r[i];h+='<article class="fpart'+(i===0?' fplead':'')+'"><h2>'+c.ic+' '+esc(c.t)+'</h2><p>'+esc(c.x)+'</p><p class="fpsrc">'+esc(c.src)+'</p>'
   +'<p class="fpfx">Fuchs fragt: '+esc(c.f)+'</p>'
-  +(FP.open===i?'<label class="dklab" for="fpk'+i+'_'+WO.stand+'">✍️ Mein Kommentar</label><textarea id="fpk'+i+'_'+WO.stand+'" class="dkta" placeholder="Ich finde …, weil … Zwar …, aber … Deshalb …">'+esc(FP.k[i]||"")+'</textarea><button class="btn sm" data-fp="chk:'+i+'">🦊 Ist das ein Kommentar?</button>'
-   +(R?'<div class="dksay '+R.c+'"><ul>'+R.x.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul><p>🦊 '+esc(R.f||"")+'</p></div>':'')
+  +(FP.open===i?'<label class="dklab" for="fpk'+i+'_'+WO.stand+'">✍️ Dein Kommentar</label><textarea id="fpk'+i+'_'+WO.stand+'" class="dkta" placeholder="Was meinst du dazu? Ein Satz oder ein Stichwort reicht.">'+esc(FP.k[i]||"")+'</textarea><button class="btn sm" data-fp="chk:'+i+'">Dem Fuchs sagen</button>'
+   +(R?'<div class="dksay">'+R.x.map(function(x){return '<p>'+x+'</p>';}).join("")+(R.r?'<p><b>'+esc(R.r)+'</b></p>':'')+'</div>':'')
    :'<div class="fpbtns"><button class="btn sm" data-fp="open:'+i+'">✍️ Kommentieren</button>'+(c.go&&rfRoom(c.go)?'<button class="lnk" data-go="'+c.go+'">'+esc(c.gl||"Mehr dazu")+' ›</button>':'')+'</div>')+'</article>';});
- return h+'<p class="small muted">Deine Kommentare bleiben auf diesem Gerät und landen in deinem Heft. Nichts wird veröffentlicht. In der Klasse: vorlesen und abstimmen, welcher Kommentar am meisten überzeugt.</p></div>';}
+ return h+'<p class="small muted">Deine Kommentare bleiben auf diesem Gerät und landen in deinem Heft. Nichts wird veröffentlicht.</p></div>';}
 viewInfo=(function(old){return function(){if(ST.tab==="zeitung")return viewZeitung();return old.apply(this,arguments);};})(viewInfo);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fp]");if(!b||ST.tab!=="zeitung")return;e.preventDefault();var p=b.getAttribute("data-fp").split(":"),k=p[0],i=+p[1];
  var ta=document.getElementById("fpk"+FP.open+"_"+WO.stand);if(ta)FP.k[FP.open]=ta.value;
- if(k==="open"){FP.open=i;}else if(k==="chk"){FP.r[i]=fpCheck(FP.k[i]);try{if(FP.r[i].c==="ok")addPts("fuchspost",3);}catch(x){}}
+ if(k==="open"){FP.open=i;}else if(k==="chk"){FP.r[i]=fpCheck(FP.k[i],i);try{addPts("fuchspost",1);}catch(x){}}
  var y=window.scrollY;render();window.scrollTo(0,y);var t=document.getElementById("fpk"+i+"_"+WO.stand);if(k==="open"&&t)t.focus();},true);
 /* Die Highlights-Karte öffnet jetzt die Zeitung */
 woHTML=function(){var h=WO.h;if(!h||!h.length)return "";return '<button class="wocard" data-wo="zeitung"><span class="woic">📰</span><span><b>Die Fuchspost: Highlights der Woche</b><small>'+h.length+' Meldungen in einer Minute. Lesen, mitreden, kommentieren.</small></span><span class="wogo">›</span></button>';};
@@ -18174,7 +18193,7 @@ function fpFox(){if(typeof foxSVG!=="function")return "";var f=foxSVG("neutral")
   +'<ellipse cx="15" cy="70" rx="4" ry="5" fill="#FF8A3D"/><ellipse cx="65" cy="66" rx="4" ry="5" fill="#FF8A3D"/>';
  return f.replace(/<\/svg>$/,paper+'</svg>').replace('aria-label="Fuchs: ','aria-label="Fuchs hält die Zeitung, ');}
 woHTML=function(){var h=WO.h;if(!h||!h.length)return "";return '<button class="wocard" data-wo="zeitung"><span class="wofox">'+fpFox()+'</span><span><b>Die Fuchspost</b><small>Die Highlights der Woche: '+h.length+' Meldungen in einer Minute. Lesen, mitreden, kommentieren.</small></span><span class="wogo">›</span></button>';};
-viewZeitung=(function(old){return function(){return old.apply(this,arguments).replace('<div class="fpmast">','<div class="fphead"><div class="fpfoxbig">'+fpFox()+'</div><p class="fpbub">„Frisch gedruckt! Ich hab die Woche für dich gelesen. Und jetzt will ich wissen, was <b>du</b> dazu meinst.“</p></div><div class="fpmast">');};})(viewZeitung);
+viewZeitung=(function(old){return function(){return old.apply(this,arguments).replace('<div class="fpmast">','<div class="fphead"><div class="fpfoxbig">'+fpFox()+'</div><p class="fpbub">„Frisch gedruckt! Ich hab die Woche für dich gelesen. Sag mir kurz, was <b>du</b> dazu meinst, ein Stichwort reicht.“</p></div><div class="fpmast">');};})(viewZeitung);
 woLoad();try{if(ST.tab==="start")woPlace();}catch(e){}
 
 /* FUCHSSPUR ERGÄNZT (18.12.2026): neue Räume auf der Spur, mit „neu“-Schild. */
