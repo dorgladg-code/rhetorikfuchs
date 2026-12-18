@@ -17766,7 +17766,7 @@ function dkTeamCheck(){var t=DK.team.trim(),w=t.split(/\s+/).filter(Boolean).len
 
 /* ---- Stationen ---- */
 function dkStart(){var a=DK_A[DK.an%DK_A.length];
- return dkSay('Hej! Ich bin heute euer Wikinger. Bei uns in Dänemark debattiert man zwei gegen zwei, mit Humor, Bildern und schnellen Erwiderungen. Ablesen? Nej tak.')
+ return dkSay('Hej! Ich bin heute euer Wikinger. Bei uns in Dänemark debattiert man zwei gegen zwei, mit Humor, Bildern und schnellen Erwiderungen. Ablesen? Nej tak. Und mein Traum: Bald fahren wir selbst zu den Dänen und schauen uns da ein paar Debatten an. Vielleicht debattieren wir sogar mit.')
  +'<div class="dkcard dkanek"><b>🦊 Dänen-Geschichte</b><p>'+esc(a[0])+'</p><p class="small muted">Beleg: '+esc(a[1])+'</p><button class="lnk" data-dk="anek">Noch eine Geschichte</button></div>'
  +'<h3>Was anders ist als bei Jugend debattiert</h3><table class="dktab"><tr><th></th><th>Jugend debattiert</th><th>🇩🇰 Dänisch</th></tr>'
  +'<tr><td>Frage</td><td>„Soll …?“</td><td>„Dieses Haus …“, gern schräg</td></tr><tr><td>Redner</td><td>4 Einzelne</td><td>2 Teams zu zweit</td></tr>'
@@ -17909,7 +17909,7 @@ var EN_G=[
 var EN={g:0,open:{},quiz:null};
 function enSay(t){try{if(!window.speechSynthesis)return;var u=new SpeechSynthesisUtterance(t.replace(/…/g,""));u.lang="en-GB";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 function enQuiz(){var all=[];EN_G.forEach(function(g){g[2].forEach(function(p){all.push(p);});});var q=[];for(var i=0;i<5;i++){var p=all[Math.floor(Math.random()*all.length)],o=[p[1]];while(o.length<3){var x=all[Math.floor(Math.random()*all.length)][1];if(o.indexOf(x)<0)o.push(x);}o.sort(function(){return Math.random()-.5;});q.push({de:p[0],en:p[1],o:o,a:null});}return {q:q,n:0,ok:0};}
-function dkEnglish(){var h=dkSay('Hej! Wenn wir mit den Dänen debattieren, reden alle Englisch, auch ich. Keine Panik: Mit diesen Sätzen kommst du durch jede Debatte. Tipp auf eine Karte, dann siehst du das Englische. Mit 🔊 hörst du es.');
+function dkEnglish(){var h=dkSay('Hej! Wenn wir mit den Dänen debattieren, reden alle Englisch, auch ich. Keine Panik: Mit diesen Sätzen kommst du durch jede Debatte. Und wenn wir bald selbst nach Dänemark fahren, bist du vorbereitet. Tipp auf eine Karte, dann siehst du das Englische. Mit 🔊 hörst du es.');
  h+='<div class="dknav engr">'+EN_G.map(function(g,i){return '<button class="'+(EN.g===i?'on':'')+'" data-en="g:'+i+'">'+g[0]+'</button>';}).join("")+'</div>';
  var G=EN_G[EN.g];h+='<div class="enlist">'+G[2].map(function(p,j){var k=EN.g+"_"+j,o=EN.open[k];return '<div class="encard'+(o?' on':'')+'" data-en="c:'+k+'"><span class="ende">'+esc(p[0])+'</span>'+(o?'<span class="enen">'+esc(p[1])+'</span><button class="ensay" data-en="s:'+k+'" aria-label="Vorlesen">🔊</button>':'<span class="enhint">antippen</span>')+'</div>';}).join("")+'</div>';
  h+='<div class="sxcol"><button class="lnk" data-en="all">Alle aufdecken</button><button class="btn alt" data-en="quiz">🎯 Kurzes Quiz: 5 Sätze</button></div>';
