@@ -7907,6 +7907,7 @@ body.onstart #subtn{display:none!important}
 .raopts{display:grid;gap:8px}.raopts button{font:700 16px Nunito,sans-serif;color:#2B2A4C;background:#fff;border:2px solid #EADFCF;border-radius:14px;padding:12px;min-height:48px;cursor:pointer;text-align:left}.raopts button:hover{border-color:#FF8A3D}
 body .zdwcard,body .smrow,body .smfrei{display:none!important}
 body.rfkenn .prbox{display:none!important}
+body.rfkenn .smwrap{display:none!important}
 .navbox{background:#FFF6EC;border:2px solid #FF8A3D;border-radius:16px;padding:10px 12px;margin:8px 0}
 .navfox{margin:0 0 8px;font-size:15px;line-height:1.45;color:#2B2A4C}
 .navrow{background:#fff!important}.navmore{margin:8px 0 4px}
@@ -16927,17 +16928,17 @@ function favRes(q){if(!q||!q.trim())return "";var n=suNorm(q).trim(),w=n.split(/
  try{AKTUAL.forEach(function(a){if(hit(a.n+" "+(a.q||"")+" "+(a.tags||"")))out.push('<button class="surow" data-wlink="'+a.id+'"><span class="suic">🗞️</span><span><b>'+esc(a.n)+'</b><small>Aktuelle Runde</small></span></button>');});}catch(x){}
  try{DEB.forEach(function(d,i){if(hit((d.frage||"")+" "+(d.kurz||"")))out.push('<button class="surow" data-wlink="deb:'+i+'"><span class="suic">🎤</span><span><b>'+esc(d.frage||d.kurz)+'</b><small>Debattenraum</small></span></button>');});}catch(x){}
  var L=suList(q).slice(0,6);out=L.map(function(r){return '<button class="surow" data-suid="'+r.id+'"><span class="suic">'+(r.ic||"🚪")+'</span><span><b>'+esc(r.n)+'</b>'+(r.e?'<small>'+esc(r.e)+'</small>':'')+'</span></button>';}).concat(out).slice(0,8);
- if(!out.length){try{ffLog("suche",q,{});}catch(x){}return '<p class="small muted">🦊 Dazu habe ich noch nichts. Ich merke mir das Wort, damit ich dazulerne.</p><button class="surow" data-go="karte"><span class="suic">🧭</span><span><b>Alle Räume auf der Landkarte</b><small>Stöbern statt suchen</small></span></button>';}
+ if(!out.length){try{ffLog("suche",q,{});}catch(x){}return '<p class="small muted">Dazu habe ich noch nichts. Ich merke mir das Wort, damit ich dazulerne.</p><button class="surow" data-go="karte"><span class="suic">🧭</span><span><b>Alle Räume auf der Landkarte</b><small>Stöbern statt suchen</small></span></button>';}
  return out.join("");}
 var FAV_WER={stil:"Cicero",zahl:"Cicero",sch:"Schopenhauer",reden:"Cicero und Marie Juchacz",zfrage:"Sokrates",esc:"Sokrates",sprech:"Habermas",fehl:"Aristoteles",kunst:"Hannah Arendt",esprit:"Cicero",einstieg:"Cicero",box:"Mary"};
 var FAV_ZU={zitate:"zu den Zitaten",akt:"zur Aktuellen Runde",aufreger:"zum Aufreger",deb:"in den Debattenraum",kunst:"ins Kunstlabor",box:"in Marys Zimmer",einstieg:"in die Einstiegs-Werkstatt",rueck:"zur Rückmeldung",reden:"zu den Großen Reden",stil:"in Ciceros Stilwerkstatt",mc:"zu Schlagfertig",thesen:"in die Thesenarena",konter:"in den Konterraum"};
 function favZu(r){return FAV_ZU[r.id]||'in „'+esc(r.n.replace(/:.*$/,""))+'“';}
 function favHallo(){var F=favAll(),ids=Object.keys(F).filter(function(id){return rfRoom(id)&&F[id].t;});
- if(!ids.length)return '<div class="favhi"><p>🦊 <b>Hi, ich bin der Rhetorikfuchs.</b> Schön, dich kennenzulernen!</p></div>';
+ if(!ids.length)return '<div class="favhi"><p><b>Hi, ich bin der Rhetorikfuchs.</b> Schön, dich kennenzulernen!</p></div>';
  ids.sort(function(a,b){return F[b].t-F[a].t;});var r=rfRoom(ids[0]),r2=ids[1]?rfRoom(ids[1]):null,wer=FAV_WER[r.id],gut=(F[ids[0]].lp||0)>0;
  var fr=gut?'Du warst ja in der letzten Runde ziemlich ausgefuchst. Willst du da weitermachen'+(r2?' oder wieder '+favZu(r2)+'?':'?')
   :(wer?'Machen wir mit '+esc(wer)+' weiter?':'Willst du wieder '+favZu(r)+'?')+(r2?' Oder wieder '+favZu(r2)+'?':'');
- return '<div class="favhi"><p>🦊 <b>Schön, dich wiederzusehen!</b> '+fr+'</p><div class="favchips"><button class="favchip favgo" '+r.go+'>▶ Weitermachen</button>'+(r2?'<button class="favchip" '+r2.go+'>'+r2.ic+' '+esc(r2.n.replace(/:.*$/,""))+'</button>':'')+'</div></div>';}
+ return '<div class="favhi"><p><b>Schön, dich wiederzusehen!</b> '+fr+'</p><div class="favchips"><button class="favchip favgo" '+r.go+'>▶ Weitermachen</button>'+(r2?'<button class="favchip" '+r2.go+'>'+r2.ic+' '+esc(r2.n.replace(/:.*$/,""))+'</button>':'')+'</div></div>';}
 try{addPts=(function(old){return function(k,p){var before=(typeof PR!=="undefined"&&PR.pts)||0,res=old.apply(this,arguments);try{var gain=((typeof PR!=="undefined"&&PR.pts)||0)-before;if(gain>0&&FAV_LAST){var F=favAll(),e=F[FAV_LAST];if(e){e.lp=(e.lp||0)+gain;sv("favraum",F);}}}catch(x){}return res;};})(addPts);}catch(e){}
 function favHTML(){var T=favTop(),h='<div class="favbox">'+favHallo()+'<input class="favin" type="search" placeholder="Stichwort, z. B. Rede, Zitat, EU, Debatte …" autocomplete="off" aria-label="Suchen">';
  h+='<p class="favlab">⭐ Deine Lieblingsräume</p>'+(T.length?'<div class="favchips">'+T.map(function(r){return '<button class="favchip" '+r.go+'><span>'+r.ic+'</span> '+esc(r.n.replace(/:.*$/,""))+'</button>';}).join("")+'</div>':'<p class="small muted favleer">Noch leer. Sobald du Räume besuchst, merke ich sie mir hier.</p>');
@@ -17894,7 +17895,7 @@ function pultFox(){var f=typeof foxSVG==="function"?foxSVG("melden").replace("<s
  +'<rect x="27" y="52" width="46" height="7" rx="1.5" fill="#C4561D"/><rect x="30" y="59" width="40" height="7" rx="1.5" fill="#19B5A5"/><rect x="26" y="66" width="48" height="7" rx="1.5" fill="#7C5CFF"/>'
  +'<path d="M18 78h64l-7 32H25z" fill="#8a5a36"/><path d="M12 72h76v7H12z" fill="#6e4426"/><rect x="40" y="86" width="20" height="12" rx="3" fill="#F6EADB" opacity=".9"/><path d="M44 90h12M44 94h9" stroke="#8a5a36" stroke-width="1.5"/></svg>';}
 function pultHTML(){var c=PULT[((pultWoche()-107428)%PULT.length+PULT.length)%PULT.length];
- var h='<div class="pultcard"><div class="pulthit"'+(c.sz?' data-go="pultsz" role="button" tabindex="0" aria-label="Heute beim Fuchs: in die Szene"':'')+'><p class="pultlab">🦊 Heute beim Fuchs'+(c.sz?' <span>›</span>':'')+'</p><div class="pultrow"><div class="pultbild">'+pultFox()+'</div><div class="pulttxt"><p class="pultan">„Achtung, ich hab was gelesen.“</p>'
+ var h='<div class="pultcard"><div class="pulthit"'+(c.sz?' data-go="pultsz" role="button" tabindex="0" aria-label="Heute beim Fuchs: in die Szene"':'')+'><p class="pultlab">Heute beim Fuchs'+(c.sz?' <span>›</span>':'')+'</p><div class="pultrow"><div class="pultbild">'+pultFox()+'</div><div class="pulttxt"><p class="pultan">„Achtung, ich hab was gelesen.“</p>'
   +(c.z?'<p class="pultz"><i>'+esc(c.z)+'</i></p>':'')+'<p class="pultde">'+(c.z?'„'+esc(c.de)+'“':esc(c.de))+'</p><p class="pultq">'+esc(c.q)+'</p></div></div>'
   +'<p class="pultf">'+esc(c.f)+'</p></div>'
   +'<button class="tqcard pultquiz" data-go="voraus"><span class="tqic">🏃</span><span><b>Schneller als der Fuchs? Das Tagesquiz</b><small>'+(typeof FV_TAG!=="undefined"&&FV_TAG?'🗞️ Tagesaktuell: '+(FV_TAG.n===1?'eine Frage':FV_TAG.n+' Fragen')+' aus den Nachrichten von heute. Der Fuchs hat die Zeitung auch gelesen. Angeblich. ':'')+'7 Schritte, der Fuchs ist dir auf den Fersen.</small></span></button></div>';
@@ -18089,7 +18090,7 @@ var FXNAV=[
  {re:/(wissen|quiz|allgemeinbildung|testen|prüfen)/i,r:["voraus","mathe"],s:"Im Tagesquiz bist du dem Fuchs auf den Fersen. Jeden Tag mit neuen Fragen."},
  {re:/(wirtschaft|unternehmen|pitch|geld|markt)/i,r:["wirt"],s:"Im Wirtschaftsraum geht es um Argumente rund um Geld, Markt und Unternehmen."}];
 function navMatch(q){var hits=[],seen={};FXNAV.forEach(function(n){var m=n.re.exec(q);if(m&&hits.length<2){hits.push({n:n,w:m[0]});}});return hits;}
-function navHTML(q){var H=navMatch(q);if(!H.length)return "";var h='<div class="navbox"><p class="navfox">🦊 ';
+function navHTML(q){var H=navMatch(q);if(!H.length)return "";var h='<div class="navbox"><p class="navfox">';
  h+=H.map(function(x,i){return (i?'Und zu ‚'+esc(x.w)+'‘: ':'‚'+esc(x.w)+'‘? Da weiß ich was. ')+esc(x.n.s);}).join(" ")+'</p>';
  var ids=[];H.forEach(function(x){x.n.r.forEach(function(id){if(ids.indexOf(id)<0&&rfRoom(id))ids.push(id);});});
  h+=ids.slice(0,4).map(function(id,i){var r=rfRoom(id);return '<button class="surow navrow" data-suid="'+id+'"><span class="suic">'+(i===0?'1️⃣':i===1?'2️⃣':i===2?'3️⃣':'4️⃣')+'</span><span><b>'+(r.ic||"🚪")+' '+esc(r.n)+'</b>'+(r.e?'<small>'+esc(r.e)+'</small>':'')+'</span></button>';}).join("");
