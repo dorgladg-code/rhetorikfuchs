@@ -17486,7 +17486,7 @@ try{FAV_ZU.voraus="zum Quiz";}catch(e){}
 var FV_BASE=FV_Q.length,FV_TAG=null;
 function tqDatum(s){var m=String(s||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+"."+m[2]+"."+m[1]:"";}
 function tqLoad(){try{if(!window.fetch||location.protocol==="file:")return;var d=new Date(),k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
- fetch("quiz.json?v="+k,{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j||!j.fragen||!j.fragen.length||FV_TAG)return;var n=0;
+ fetch("quiz.json?v="+k,{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j||!j.fragen||!j.fragen.length||FV_TAG)return;if(j.stand){var sd=new Date(j.stand+"T12:00:00");if(isFinite(sd)&&(Date.now()-sd)/864e5>1.6)return;}var n=0;
   j.fragen.slice(0,10).forEach(function(f){if(!f||typeof f.q!=="string"||!f.a||f.a.length!==3||!f.e)return;FV_Q.push([f.q,[String(f.a[0]),String(f.a[1]),String(f.a[2])],String(f.e)+(f.src?" (Quelle: "+String(f.src)+(j.stand?", Stand "+tqDatum(j.stand):"")+")":"")]);n++;});
   if(n){FV_TAG={stand:j.stand||"",n:n};try{if(ST.tab==="start"||ST.tab==="voraus")render();}catch(e){}}}).catch(function(){});}catch(e){}}
 fvOrder=(function(old){return function(){var o=old.apply(this,arguments),tag=[],base=[];o.forEach(function(i){if(i>=FV_BASE)tag.push(i);else base.push(i);});return tag.concat(base);};})(fvOrder);
