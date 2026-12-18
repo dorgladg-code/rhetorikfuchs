@@ -7917,6 +7917,11 @@ body.rfkenn .smwrap{display:none!important}
 .woitem{background:#fff;color:#2B2A4C;border-radius:12px;padding:10px 12px}.wot{font:600 18px/1.25 Fredoka,Nunito,sans-serif;margin:0 0 6px}.wox{margin:0 0 8px;font-size:15px;line-height:1.45}
 .wof{background:#F6EADB;border-radius:10px;padding:8px 10px;margin:0 0 6px;font-size:15px}.wosrc{font-size:12px;color:#8a8799;margin:0}
 .wobtns{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.wobtns .lnk{color:#FFD9B8}
+.fpwrap{font-family:Georgia,"Times New Roman",serif}
+.fpmast{text-align:center;border-top:3px double #2B2A4C;border-bottom:3px double #2B2A4C;padding:8px 0;margin:0 0 14px}.fpmast h1{font:700 38px/1.05 Georgia,serif;margin:4px 0;letter-spacing:.02em}.fpmast span{display:block;font:600 12px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#5d5c7c}
+.fpart{border-bottom:1px solid #D9CDBB;padding:10px 0 12px}.fpart h2{font:700 20px/1.25 Georgia,serif;margin:0 0 6px}.fplead h2{font-size:26px}.fpart p{font-size:16px;line-height:1.55;margin:0 0 6px}
+.fpsrc{font:12px Nunito,sans-serif!important;color:#8a8799}.fpfx{font:15px/1.4 Nunito,sans-serif!important;background:#F6EADB;border-radius:10px;padding:6px 10px}
+.fpbtns{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}.fpart .dkta,.fpart .dksay{font-family:Nunito,sans-serif}
 </style>
 <script>
 /* =====================================================================
@@ -18128,8 +18133,37 @@ function woPlace(){if(ST.tab!=="start")return;var v=document.querySelector("main
  var w=v.querySelector(".rfweek");if(w)w.parentNode.insertBefore(d,w.nextSibling);else{var a=v.querySelector(".aufpaper");if(a)a.parentNode.insertBefore(d,a);else v.appendChild(d);}}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{woPlace();}catch(e){}return r;};})(render);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-wo]");if(!b)return;e.preventDefault();var k=b.getAttribute("data-wo");
+ if(k==="zeitung"){FP.open=-1;ST.tab="zeitung";render();window.scrollTo(0,0);return;}
  if(k==="open"){WOS.open=1;WOS.i=0;}else if(k==="next")WOS.i=Math.min(WO.h.length-1,WOS.i+1);else if(k==="prev")WOS.i=Math.max(0,WOS.i-1);else if(k==="close")WOS.open=0;
  woPlace();var bx=document.querySelector(".wobox");if(bx)bx.scrollIntoView({block:"nearest",behavior:"smooth"});},true);
+/* 📰 DIE FUCHSPOST: die Highlights als kleine Zeitung, jede Meldung kann man kommentieren (Kommentar = Meinung, Grund, Gegenseite, Schluss).
+   Kommentare bleiben nur auf diesem Gerät (Heft). Nichts wird veröffentlicht. */
+var FP={k:{},r:{},open:-1};
+function fpCheck(t){t=(t||"").trim();var w=t.split(/\s+/).filter(Boolean).length,out=[],ok=0;if(w<8)return {c:"no",x:["Ein Kommentar braucht mehr als einen Halbsatz. Zwei, drei Sätze reichen."]};
+ var T=[["Meinung",/(ich finde|meiner meinung|ich bin (dafür|dagegen|der meinung)|meines erachtens|sollte\w*|müss\w*|richtig|falsch|gut so|schlecht)/i,"Deine Meinung ist klar.","Ich weiß noch nicht, was du meinst. Sag es offen: Ich finde …"],
+  ["Grund",/(\bweil\b|\bdenn\b|\bda\b|deshalb|darum|schließlich)/i,"Du begründest.","Wo ist dein „weil“? Ohne Grund ist es nur ein Bauchgefühl."],
+  ["Gegenseite",/(zwar|allerdings|natürlich|einerseits|andere sagen|kritiker|man könnte einwenden|auch wenn|trotzdem)/i,"Du nimmst die Gegenseite ernst. Das macht einen Kommentar stark.","Ein guter Kommentar nimmt die Gegenseite mit: „Zwar …, aber …“."],
+  ["Schluss",/(deshalb|also|darum|fordere|sollten wir|es wird zeit|am ende)/i,"Du landest bei einem Schluss.","Zum Schluss ein Satz, der hängen bleibt: Was folgt daraus?"]];
+ T.forEach(function(x){var m=x[1].exec(t);if(m){ok++;out.push("‚"+esc(typeof ffWord==="function"?ffWord(t,m.index,m[0].length):m[0])+"‘: "+x[2]);}else out.push(x[3]);});
+ return {c:ok>=3?"ok":"",x:out,f:ok===4?"Das ist ein richtiger Kommentar. Lies ihn jemandem vor und frag: Überzeugt dich das?":ok>=2?"Fast. Ein Baustein fehlt noch.":"Fang mit deiner Meinung an, dann das Weil."};}
+function viewZeitung(){var d=new Date(),tage=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+ var h='<div class="fpwrap"><div class="fpmast"><span>Ausgabe '+tage[d.getDay()]+', '+d.toLocaleDateString("de-DE")+'</span><h1>Die Fuchspost</h1><span>Wochenrückblick · Stand '+woDatum(WO.stand)+' · Kommentieren erwünscht</span></div>';
+ WO.h.forEach(function(c,i){var R=FP.r[i];h+='<article class="fpart'+(i===0?' fplead':'')+'"><h2>'+c.ic+' '+esc(c.t)+'</h2><p>'+esc(c.x)+'</p><p class="fpsrc">'+esc(c.src)+'</p>'
+  +'<p class="fpfx">🦊 '+esc(c.f)+'</p>'
+  +(FP.open===i?'<label class="dklab" for="fpk'+i+'_'+WO.stand+'">✍️ Mein Kommentar</label><textarea id="fpk'+i+'_'+WO.stand+'" class="dkta" placeholder="Ich finde …, weil … Zwar …, aber … Deshalb …">'+esc(FP.k[i]||"")+'</textarea><button class="btn sm" data-fp="chk:'+i+'">🦊 Ist das ein Kommentar?</button>'
+   +(R?'<div class="dksay '+R.c+'"><ul>'+R.x.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul><p>🦊 '+esc(R.f||"")+'</p></div>':'')
+   :'<div class="fpbtns"><button class="btn sm" data-fp="open:'+i+'">✍️ Kommentieren</button>'+(c.go&&rfRoom(c.go)?'<button class="lnk" data-go="'+c.go+'">'+esc(c.gl||"Mehr dazu")+' ›</button>':'')+'</div>')+'</article>';});
+ return h+'<p class="small muted">Deine Kommentare bleiben auf diesem Gerät und landen in deinem Heft. Nichts wird veröffentlicht. In der Klasse: vorlesen und abstimmen, welcher Kommentar am meisten überzeugt.</p></div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="zeitung")return viewZeitung();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fp]");if(!b||ST.tab!=="zeitung")return;e.preventDefault();var p=b.getAttribute("data-fp").split(":"),k=p[0],i=+p[1];
+ var ta=document.getElementById("fpk"+FP.open+"_"+WO.stand);if(ta)FP.k[FP.open]=ta.value;
+ if(k==="open"){FP.open=i;}else if(k==="chk"){FP.r[i]=fpCheck(FP.k[i]);try{if(FP.r[i].c==="ok")addPts("fuchspost",3);}catch(x){}}
+ var y=window.scrollY;render();window.scrollTo(0,y);var t=document.getElementById("fpk"+i+"_"+WO.stand);if(k==="open"&&t)t.focus();},true);
+/* Die Highlights-Karte öffnet jetzt die Zeitung */
+woHTML=function(){var h=WO.h;if(!h||!h.length)return "";return '<button class="wocard" data-wo="zeitung"><span class="woic">📰</span><span><b>Die Fuchspost: Highlights der Woche</b><small>'+h.length+' Meldungen in einer Minute. Lesen, mitreden, kommentieren.</small></span><span class="wogo">›</span></button>';};
+try{RFR.push({id:"zeitung",ic:"📰",n:"Die Fuchspost: Highlights der Woche",reg:"P",d:1,go:'data-go="zeitung"',tab:"zeitung",e:"Die wichtigsten Meldungen der Woche als kleine Zeitung. Lesen und kommentieren: Meinung, Grund, Gegenseite, Schluss.",t:"Nachrichten verstehen und einen Kommentar schreiben.",w:"Jede Woche neu."});}catch(e){}
+try{SU_KW.zeitung="zeitung fuchspost nachrichten news highlights woche kommentar kommentieren meinung";}catch(e){}
+try{FXNAV.unshift({re:/(kommentar\w*|meinung schreiben|zeitung|news)/i,r:["zeitung","akt"],s:"In der Fuchspost liest du die Meldungen der Woche und schreibst deinen eigenen Kommentar."});}catch(e){}
 woLoad();try{if(ST.tab==="start")woPlace();}catch(e){}
 
 /* FUCHSSPUR ERGÄNZT (18.12.2026): neue Räume auf der Spur, mit „neu“-Schild. */
