@@ -7907,6 +7907,9 @@ body.onstart #subtn{display:none!important}
 .raopts{display:grid;gap:8px}.raopts button{font:700 16px Nunito,sans-serif;color:#2B2A4C;background:#fff;border:2px solid #EADFCF;border-radius:14px;padding:12px;min-height:48px;cursor:pointer;text-align:left}.raopts button:hover{border-color:#FF8A3D}
 body .zdwcard,body .smrow,body .smfrei{display:none!important}
 body.rfkenn .prbox{display:none!important}
+.navbox{background:#FFF6EC;border:2px solid #FF8A3D;border-radius:16px;padding:10px 12px;margin:8px 0}
+.navfox{margin:0 0 8px;font-size:15px;line-height:1.45;color:#2B2A4C}
+.navrow{background:#fff!important}.navmore{margin:8px 0 4px}
 </style>
 <script>
 /* =====================================================================
@@ -18064,6 +18067,40 @@ try{SU_KW.redeart="redeart redearten informativ persuasiv situativ gelegenheitsr
 function slMark(){try{var v=ld("favraum",{}),n=0;for(var k in v)n++;document.body.classList.toggle("rfkenn",n>0);}catch(e){}}
 render=(function(old){return function(){var r=old.apply(this,arguments);slMark();return r;};})(render);
 slMark();
+
+/* 🧭 FUCHS-NAVIGATOR (18.12.2026): „Ich will … lernen“ → der Fuchs empfiehlt 1 bis 3 Räume in sinnvoller Reihenfolge, mit Grund.
+   Erkennt Lernziele an Wörtern; findet er keins, greift die normale Stichwortsuche. */
+var FXNAV=[
+ {re:/(schlagfertig|kontern|konter\w*|provozier\w*|angegriffen|sprachlos|mir fällt nichts ein|zurückschlagen)/i,r:["konter","mc","sch"],s:"Schlagfertig wird man in drei Schritten: erst richtig zuhören, dann die Schwachstelle finden, dann zurückwerfen. Genau so gehen die Räume."},
+ {re:/(angst|nervös|aufgeregt|lampenfieber|zittern|vor der klasse|vor (allen|leuten|publikum)|frei sprechen|stimme|laut sprechen|vorlesen)/i,r:["stimme","einstieg","rede"],s:"Erst die Stimme, dann ein Einstieg, der dich trägt. Wer den ersten Satz sicher hat, ist die halbe Angst los."},
+ {re:/(referat|präsentation|vortrag|rede (halten|schreiben|vorbereiten)|eine rede|meine rede)/i,r:["redeart","einstieg","rede"],s:"Erst klären, was für eine Rede es wird. Dann ein starker Anfang, dann der Aufbau."},
+ {re:/(debatt\w*|jugend debattiert|streiten|diskutier\w*|diskussion|pro und contra)/i,r:["deb","daen","konter"],s:"Im Debattenraum lernst du die Regeln, in der Dänischen Debatte das Spielen damit, im Konterraum das Zurückschlagen."},
+ {re:/(argument\w*|begründ\w*|überzeug\w*|these\w*|meinung vertreten)/i,r:["thesen","mc","fehl"],s:"Erst Thesen bauen, dann prüfen, ob sie einer Nachfrage standhalten. Und zum Schluss die Denkfehler der anderen erkennen."},
+ {re:/(zahl\w*|statistik\w*|prozent\w*|mathe|rechnen|grafik|diagramm)/i,r:["mathe","zfrage","stat"],s:"Bei Zahlen fangen wir klein an: Treppe hoch, dann Zahlen hinterfragen, dann im Duell anwenden."},
+ {re:/(erörterung|aufsatz|schreiben|einleitung|klausur)/i,r:["einstieg"],s:"In der Einstiegs-Werkstatt gibt es unter „Schriftlich: Erörterung“ alles von der Einleitung bis zum Schluss."},
+ {re:/(zitat\w*|sprüche|sprichwort)/i,r:["zitate","kunst"],s:"Im Zitatraum deutest du Zitate, im Kunstlabor bringst du sie mit Bildern zusammen."},
+ {re:/(philosoph\w*|erkenntnis|kant|locke|descartes|hume|ethik)/i,r:["box","insel","disput"],s:"Marys Zimmer ist der Einstieg in die Erkenntnistheorie. Auf der Insel geht es um Staat und Gesellschaft."},
+ {re:/(politik|staat|gesellschaft|demokratie|wahl\w*|nachrichten|aktuell\w*|eu\b|europa)/i,r:["akt","aufreger","insel"],s:"In der Aktuellen Runde geht es um das, was gerade passiert. Beim Aufreger beziehst du Stellung. Auf der Insel baust du selbst einen Staat."},
+ {re:/(fake|lüge|manipul\w*|wahr oder falsch|quelle\w*|propaganda)/i,r:["fakt","wahr","fehl"],s:"Erst Fakes erkennen, dann fragen, wer da spricht, dann die Tricks hinter dem Argument sehen."},
+ {re:/(rückmeldung|feedback|kritik geben|loben)/i,r:["rueck"],s:"Rückmeldung geben ist eine eigene Kunst: Stärke mit den Worten des anderen, eine Übung, ein Mut-Satz."},
+ {re:/(gespräch\w*|heikel\w*|konflikt\w*|streit schlichten|peinlich\w*|ehrlich)/i,r:["ehrlich","rueck"],s:"Heikle Momente üben, bevor sie passieren. Und danach fair zurückmelden."},
+ {re:/(witz\w*|humor|pointe|lustig)/i,r:["esprit","einstieg"],s:"Humor hat Regeln. Im Esprit-Raum lernst du, wie eine Pointe sitzt."},
+ {re:/(wort\w*|ausdruck|formulier\w*|stil\w*|stilmittel|metapher)/i,r:["stil","treff","wortgesch"],s:"In Ciceros Stilwerkstatt lernst du die Werkzeuge, bei „Sag es treffender“ setzt du sie ein."},
+ {re:/(wissen|quiz|allgemeinbildung|testen|prüfen)/i,r:["voraus","mathe"],s:"Im Tagesquiz bist du dem Fuchs auf den Fersen. Jeden Tag mit neuen Fragen."},
+ {re:/(wirtschaft|unternehmen|pitch|geld|markt)/i,r:["wirt"],s:"Im Wirtschaftsraum geht es um Argumente rund um Geld, Markt und Unternehmen."}];
+function navMatch(q){var hits=[],seen={};FXNAV.forEach(function(n){var m=n.re.exec(q);if(m&&hits.length<2){hits.push({n:n,w:m[0]});}});return hits;}
+function navHTML(q){var H=navMatch(q);if(!H.length)return "";var h='<div class="navbox"><p class="navfox">🦊 ';
+ h+=H.map(function(x,i){return (i?'Und zu ‚'+esc(x.w)+'‘: ':'‚'+esc(x.w)+'‘? Da weiß ich was. ')+esc(x.n.s);}).join(" ")+'</p>';
+ var ids=[];H.forEach(function(x){x.n.r.forEach(function(id){if(ids.indexOf(id)<0&&rfRoom(id))ids.push(id);});});
+ h+=ids.slice(0,4).map(function(id,i){var r=rfRoom(id);return '<button class="surow navrow" data-suid="'+id+'"><span class="suic">'+(i===0?'1️⃣':i===1?'2️⃣':i===2?'3️⃣':'4️⃣')+'</span><span><b>'+(r.ic||"🚪")+' '+esc(r.n)+'</b>'+(r.e?'<small>'+esc(r.e)+'</small>':'')+'</span></button>';}).join("");
+ return h+'</div>';}
+favRes=(function(old){return function(q){if(!q||!q.trim())return old.apply(this,arguments);var nv=navHTML(q);
+ if(!nv)return old.apply(this,arguments);var o=suList(q).length?old.apply(this,arguments):"";return nv+(o?'<p class="small muted navmore">Weitere Treffer:</p>'+o:"");};})(favRes);
+favHTML=(function(old){return function(){var h=old.apply(this,arguments).replace(/placeholder="Stichwort[^"]*"/,'placeholder="Was willst du lernen? z. B. schlagfertig werden"');
+ /* Treffer direkt unter das Suchfeld, nicht unter die Karten */
+ var m=h.match(/<div class="favres">([\s\S]*?)<\/div>(?=[^]*$)/);var fr='<div class="favres"></div>';if(h.indexOf(fr)>=0){h=h.replace(fr,'');h=h.replace(/(<input class="favin"[^>]*>)/,'$1'+fr);}
+ return h;};})(favHTML);
+try{var navFb=document.querySelector("main .favbox"),navIn=navFb&&navFb.querySelector(".favin");if(navIn&&navIn.placeholder.indexOf("Stichwort")===0){navFb.parentNode.removeChild(navFb);if(ST.tab==="start")render();}}catch(e){}
 
 /* FUCHSSPUR ERGÄNZT (18.12.2026): neue Räume auf der Spur, mit „neu“-Schild. */
 vzSecs=(function(old){return function(){var S=old.apply(this,arguments);
