@@ -7911,6 +7911,12 @@ body.rfkenn .smwrap{display:none!important}
 .navbox{background:#FFF6EC;border:2px solid #FF8A3D;border-radius:16px;padding:10px 12px;margin:8px 0}
 .navfox{margin:0 0 8px;font-size:15px;line-height:1.45;color:#2B2A4C}
 .navrow{background:#fff!important}.navmore{margin:8px 0 4px}
+.wocard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#2B2A4C;color:#fff;border:0;border-radius:16px;padding:12px 14px;margin:6px 0 12px;cursor:pointer;font:inherit}
+.wocard .woic{font-size:28px}.wocard b{display:block;font:600 18px Fredoka,Nunito,sans-serif}.wocard small{display:block;font-size:14px;opacity:.85;line-height:1.35}.wogo{margin-left:auto;font-size:24px}
+.wocard.open{display:block;cursor:default}.wotop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.wotop span{font-size:13px;opacity:.7}
+.woitem{background:#fff;color:#2B2A4C;border-radius:12px;padding:10px 12px}.wot{font:600 18px/1.25 Fredoka,Nunito,sans-serif;margin:0 0 6px}.wox{margin:0 0 8px;font-size:15px;line-height:1.45}
+.wof{background:#F6EADB;border-radius:10px;padding:8px 10px;margin:0 0 6px;font-size:15px}.wosrc{font-size:12px;color:#8a8799;margin:0}
+.wobtns{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.wobtns .lnk{color:#FFD9B8}
 </style>
 <script>
 /* =====================================================================
@@ -18102,6 +18108,29 @@ favHTML=(function(old){return function(){var h=old.apply(this,arguments).replace
  var m=h.match(/<div class="favres">([\s\S]*?)<\/div>(?=[^]*$)/);var fr='<div class="favres"></div>';if(h.indexOf(fr)>=0){h=h.replace(fr,'');h=h.replace(/(<input class="favin"[^>]*>)/,'$1'+fr);}
  return h;};})(favHTML);
 try{var navFb=document.querySelector("main .favbox"),navIn=navFb&&navFb.querySelector(".favin");if(navIn&&navIn.placeholder.indexOf("Stichwort")===0){navFb.parentNode.removeChild(navFb);if(ST.tab==="start")render();}}catch(e){}
+
+/* ✨ HIGHLIGHTS DER WOCHE (18.12.2026): kleiner Appetizer auf der Startseite. Antippen, dann vier Meldungen der Woche zum Durchblättern,
+   je mit einer Frage des Fuchses und einem Weg in den passenden Raum. Nur geprüfte Fakten mit Quelle. Später lädt woche.json neue Highlights nach. */
+var WO={stand:"2026-12-18",h:[
+ {ic:"📱",t:"EU bestraft TikTok mit 1,91 Milliarden Euro",x:"Die EU-Kommission wirft der App ein süchtig machendes Design vor. Erlaubt wären bis zu 6 Prozent des weltweiten Jahresumsatzes.",f:"1,91 Milliarden. Ist das viel? Verglichen womit?",go:"mathe",gl:"Zum Zahlenfuchs",src:"ZDFheute, 17.12.2026"},
+ {ic:"🤝",t:"EU und Indien unterzeichnen Freihandelsabkommen",x:"Nach Verhandlungen seit 2007 entsteht eine Freihandelszone für rund zwei Milliarden Menschen. Zustimmen müssen noch Europaparlament und Rat.",f:"Wer gewinnt bei so einem Abkommen, und wer könnte verlieren?",go:"akt",gl:"Zur Aktuellen Runde",src:"Euronews, 16.12.2026; dpa"},
+ {ic:"🇪🇺",t:"EU-Haushaltsgipfel abgesagt",x:"Der Gipfel zum langfristigen EU-Haushalt wurde verschoben, auf die zweite Januarhälfte 2027.",f:"Warum ist es so schwer, wenn 27 Länder sich auf ein Budget einigen müssen?",go:"akt",gl:"Zur Aktuellen Runde",src:"dpa, Euronews, Der Standard, 16.12.2026"},
+ {ic:"🪖",t:"Fast fünfmal so viele Kriegsdienstverweigerer",x:"Bis Ende November 2026 gingen 18.189 Anträge ein, im ganzen Jahr 2025 waren es 3.879.",f:"Drücken sich die Jungen, oder nehmen sie ihr Gewissen ernst?",go:"aufreger",gl:"Zum Aufreger",src:"ZDFheute, 09.12.2026"}]};
+var WOS={open:0,i:0};
+function woLoad(){try{if(!window.fetch||location.protocol==="file:")return;fetch("woche.json?v="+Date.now().toString().slice(0,-5),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j||!j.h||!j.h.length||!j.stand)return;if(j.stand>WO.stand){WO=j;try{if(ST.tab==="start")render();}catch(e){}}}).catch(function(){});}catch(e){}}
+function woDatum(s){var m=String(s).match(/(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+"."+m[2]+".":"";}
+function woHTML(){var h=WO.h;if(!h||!h.length)return "";
+ if(!WOS.open)return '<button class="wocard" data-wo="open"><span class="woic">✨</span><span><b>Highlights der Woche</b><small>'+h.length+' Dinge, die diese Woche passiert sind. Tipp drauf, in einer Minute weißt du Bescheid.</small></span><span class="wogo">›</span></button>';
+ var c=h[WOS.i];return '<div class="wocard open"><div class="wotop"><b>✨ Highlights der Woche</b><span>'+(WOS.i+1)+' / '+h.length+'</span></div>'
+  +'<div class="woitem"><p class="wot">'+c.ic+' '+esc(c.t)+'</p><p class="wox">'+esc(c.x)+'</p><p class="wof">Fuchs fragt: „'+esc(c.f)+'“</p><p class="wosrc">'+esc(c.src)+'</p></div>'
+  +'<div class="wobtns">'+(WOS.i>0?'<button class="lnk" data-wo="prev">‹ zurück</button>':'<span></span>')+(c.go&&rfRoom(c.go)?'<button class="btn alt sm" data-go="'+c.go+'">'+esc(c.gl||"Mehr dazu")+'</button>':'')+(WOS.i<h.length-1?'<button class="btn sm" data-wo="next">Weiter ›</button>':'<button class="lnk" data-wo="close">Fertig</button>')+'</div></div>';}
+function woPlace(){if(ST.tab!=="start")return;var v=document.querySelector("main > .view");if(!v)return;var old=v.querySelector(".wobox");if(old)old.parentNode.removeChild(old);var d=document.createElement("div");d.className="wobox";d.innerHTML=woHTML();
+ var w=v.querySelector(".rfweek");if(w)w.parentNode.insertBefore(d,w.nextSibling);else{var a=v.querySelector(".aufpaper");if(a)a.parentNode.insertBefore(d,a);else v.appendChild(d);}}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{woPlace();}catch(e){}return r;};})(render);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-wo]");if(!b)return;e.preventDefault();var k=b.getAttribute("data-wo");
+ if(k==="open"){WOS.open=1;WOS.i=0;}else if(k==="next")WOS.i=Math.min(WO.h.length-1,WOS.i+1);else if(k==="prev")WOS.i=Math.max(0,WOS.i-1);else if(k==="close")WOS.open=0;
+ woPlace();var bx=document.querySelector(".wobox");if(bx)bx.scrollIntoView({block:"nearest",behavior:"smooth"});},true);
+woLoad();try{if(ST.tab==="start")woPlace();}catch(e){}
 
 /* FUCHSSPUR ERGÄNZT (18.12.2026): neue Räume auf der Spur, mit „neu“-Schild. */
 vzSecs=(function(old){return function(){var S=old.apply(this,arguments);
