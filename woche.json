@@ -1,0 +1,176 @@
+{
+ "stand": "2026-12-19",
+ "h": [
+  {
+   "ic": "🇪🇺",
+   "t": "Ungarn gibt Veto auf: Ukraine und Moldau rücken näher an die EU",
+   "x": "Beim EU-Gipfel hat Ungarns Regierungschef Péter Magyar seine Blockade aufgegeben. Damit können bis Jahresende die letzten Verhandlungsbereiche geöffnet werden, darunter die Landwirtschaft.",
+   "f": "Ein einziges Land konnte das lange blockieren. Sollte die EU solche Entscheidungen mit Mehrheit treffen dürfen?",
+   "go": "akt",
+   "gl": "Zur Aktuellen Runde",
+   "src": "Euronews, 17.12.2026",
+   "ty": [
+    {
+     "kw": [
+      "einstimmig\\w*",
+      "veto",
+      "blockier\\w*",
+      "mehrheit"
+     ],
+     "say": "{w}: Genau darum geht es. Bei Beitritten muss bisher jedes Land zustimmen. Das schützt kleine Länder, macht die EU aber langsam.",
+     "r": "Was wäre dir wichtiger: Schutz für jedes Land oder Tempo?"
+    },
+    {
+     "kw": [
+      "landwirt\\w*",
+      "bauer\\w*",
+      "agrar\\w*"
+     ],
+     "say": "{w}: Gute Stelle. Die Landwirtschaft war der heikelste Teil, weil die Ukraine ein sehr großer Agrarproduzent ist.",
+     "r": "Wer hätte Grund, sich Sorgen zu machen, und wer Grund zur Freude?"
+    },
+    {
+     "kw": [
+      "krieg\\w*",
+      "russland",
+      "sicherheit"
+     ],
+     "say": "{w}: Der Krieg spielt mit. Für die einen ist der Beitritt ein Signal der Solidarität, für andere ein Risiko.",
+     "r": "Sollte ein Land im Krieg schneller in die EU dürfen?"
+    }
+   ]
+  },
+  {
+   "ic": "🏛️",
+   "t": "Bundesrat lässt ein mögliches AfD-Verbotsverfahren prüfen",
+   "x": "Die Länderkammer hat am 18. Dezember beschlossen, dass eine Bund-Länder-Arbeitsgruppe Belege sammelt und die Erfolgsaussichten prüft. Einen Verbotsantrag stellen könnten nur Bundestag, Bundesrat oder Bundesregierung.",
+   "f": "„Prüfen heißt nicht verbieten“, sagen die einen. „Politisch stellen statt verbieten“, sagen die anderen. Was überzeugt dich mehr, und warum?",
+   "go": "deb",
+   "gl": "Zum Debattenraum",
+   "src": "tagesschau.de, 19.12.2026; epd, 08.12.2026",
+   "ty": [
+    {
+     "kw": [
+      "demokratie",
+      "verfassung\\w*",
+      "grundgesetz",
+      "wehrhaft\\w*"
+     ],
+     "say": "{w}: Das Grundgesetz sieht Parteiverbote ausdrücklich vor, als Schutz der Demokratie. Die Hürden sind aber sehr hoch.",
+     "r": "Woran würdest du festmachen, ob eine Partei die Demokratie gefährdet?"
+    },
+    {
+     "kw": [
+      "wähler\\w*",
+      "stimmen",
+      "gewählt",
+      "meinungsfreiheit"
+     ],
+     "say": "{w}: Das ist das Argument der Kritiker: Viele Menschen haben diese Partei gewählt. Befürworter sagen: Auch Gewählte müssen sich an die Verfassung halten.",
+     "r": "Wie würdest du beide Seiten in einem Satz zusammenbringen?"
+    },
+    {
+     "kw": [
+      "opfer\\w*",
+      "märtyrer\\w*",
+      "stärker",
+      "nützt"
+     ],
+     "say": "{w}: Genau das befürchten manche: dass ein Verfahren die Partei eher stärkt.",
+     "r": "Was spräche dagegen?"
+    },
+    {
+     "kw": [
+      "gericht\\w*",
+      "karlsruhe",
+      "beweis\\w*",
+      "belege"
+     ],
+     "say": "{w}: Richtig, entscheiden würde am Ende das Bundesverfassungsgericht. Deshalb sammelt die Arbeitsgruppe zuerst Belege.",
+     "r": "Warum ist es wohl sinnvoll, erst zu prüfen und dann zu entscheiden?"
+    }
+   ]
+  },
+  {
+   "ic": "📱",
+   "t": "EU bestraft TikTok mit 1,91 Milliarden Euro",
+   "x": "Die EU-Kommission wirft der App ein süchtig machendes Design vor. Erlaubt wären bis zu 6 Prozent des weltweiten Jahresumsatzes.",
+   "f": "1,91 Milliarden. Ist das viel? Verglichen womit?",
+   "go": "mathe",
+   "gl": "Zum Zahlenfuchs",
+   "src": "ZDFheute, 17.12.2026",
+   "ty": [
+    {
+     "kw": [
+      "sücht\\w*",
+      "sucht\\w*",
+      "abhängig\\w*",
+      "scroll\\w*"
+     ],
+     "say": "{w}: Genau darum geht es der Kommission, ums Design, das einen weiterscrollen lässt.",
+     "r": "Wer trägt mehr Verantwortung: die App oder wir?"
+    },
+    {
+     "kw": [
+      "zu wenig",
+      "peanuts",
+      "lächerlich",
+      "umsatz",
+      "milliard\\w*"
+     ],
+     "say": "{w}: Du rechnest mit. Erlaubt wären bis zu 6 Prozent des weltweiten Jahresumsatzes.",
+     "r": "Was müsste passieren, damit sich wirklich etwas ändert?"
+    },
+    {
+     "kw": [
+      "freiheit",
+      "selbst schuld",
+      "eigenverantwort\\w*",
+      "bevormund\\w*"
+     ],
+     "say": "{w}: Das ist das stärkste Gegenargument. Darf der Staat entscheiden, was zu viel ist?",
+     "r": "Wo ist für dich die Grenze zwischen Schutz und Bevormundung?"
+    }
+   ]
+  },
+  {
+   "ic": "🤝",
+   "t": "EU und Indien unterzeichnen Freihandelsabkommen",
+   "x": "Nach Verhandlungen seit 2007 entsteht eine Freihandelszone für rund zwei Milliarden Menschen. Zustimmen müssen noch Europaparlament und Rat.",
+   "f": "Wer gewinnt bei so einem Abkommen, und wer könnte verlieren?",
+   "go": "wirt",
+   "gl": "Zum Wirtschaftsraum",
+   "src": "Euronews, 16.12.2026; dpa",
+   "ty": [
+    {
+     "kw": [
+      "zoll\\w*",
+      "zölle"
+     ],
+     "say": "{w}: Darum geht es im Kern. Zölle machen Waren teurer. Fallen sie weg, wird Handel billiger.",
+     "r": "Wer merkt das am Ende im Geldbeutel?"
+    },
+    {
+     "kw": [
+      "bauer\\w*",
+      "landwirt\\w*",
+      "rind\\w*",
+      "reis",
+      "zucker"
+     ],
+     "say": "{w}: Genau das ist ausgenommen: Rind, Geflügel, Reis und Zucker.",
+     "r": "Ist das fair, oder schützt sich da jeder nur selbst?"
+    },
+    {
+     "kw": [
+      "menschenrecht\\w*",
+      "klima\\w*",
+      "umwelt\\w*"
+     ],
+     "say": "{w}: Das sagen auch Kritiker im Europaparlament: Handel ja, aber mit Standards.",
+     "r": "Darf man mit einem Land handeln, das andere Standards hat?"
+    }
+   ]
+  }
+ ]
+}

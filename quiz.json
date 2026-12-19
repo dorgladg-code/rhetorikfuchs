@@ -1,7 +1,55 @@
-{"stand":"2026-12-18","fragen":[
-{"q":"Die EU-Kommission hat gegen TikTok eine Strafe verhängt. Wie hoch ist sie?","a":["1,91 Milliarden Euro","191 Millionen Euro","19,1 Milliarden Euro"],"e":"Die Kommission verhängte 1,91 Milliarden Euro, gestützt auf das Gesetz über digitale Dienste (DSA).","src":"ZDFheute, 17.12.2026"},
-{"q":"Was wirft die EU-Kommission TikTok vor allem vor?","a":["Ein süchtig machendes Design der App","Steuerhinterziehung in Irland","Verstöße gegen das Urheberrecht von Musik"],"e":"Die Kommission bemängelt ein süchtig machendes Design und dass TikTok die Risiken für die Gesundheit, besonders von Kindern, nicht genug geprüft habe.","src":"ZDFheute, 17.12.2026"},
-{"q":"Wie hoch darf eine Strafe nach dem Gesetz über digitale Dienste (DSA) höchstens sein?","a":["6 Prozent des weltweiten Jahresumsatzes","1 Prozent des Gewinns in Europa","50 Prozent des Jahresumsatzes"],"e":"Erlaubt sind bis zu 6 Prozent des weltweiten Jahresumsatzes. Die TikTok-Strafe liegt deutlich darunter.","src":"ZDFheute, 17.12.2026"},
-{"q":"Die EU und Indien haben ein Freihandelsabkommen unterzeichnet. Für wie viele Menschen entsteht damit eine Freihandelszone?","a":["Rund 2 Milliarden","Rund 500 Millionen","Rund 5 Milliarden"],"e":"Zusammen kommen die EU und Indien auf rund zwei Milliarden Menschen. Unterzeichnet wurde am 16. Dezember 2026 in Brüssel.","src":"Euronews, 16.12.2026"},
-{"q":"Seit wann wurde über das Freihandelsabkommen zwischen der EU und Indien verhandelt?","a":["Seit 2007","Seit 2017","Seit 1997"],"e":"Die Verhandlungen begannen 2007. In Kraft treten kann es erst, wenn das Europäische Parlament und der Rat zustimmen.","src":"cash.ch (dpa), 16.12.2026"}
-]}
+{
+ "stand": "2026-12-19",
+ "fragen": [
+  {
+   "q": "Ungarn hat beim EU-Gipfel sein Veto aufgegeben. Welche beiden Länder kommen damit ihrem EU-Beitritt einen Schritt näher?",
+   "a": [
+    "Ukraine und Moldau",
+    "Serbien und Kosovo",
+    "Türkei und Georgien"
+   ],
+   "e": "Nach Ungarns Zustimmung kann die EU bis Jahresende die letzten Verhandlungsbereiche mit der Ukraine und Moldau öffnen, darunter die Landwirtschaft.",
+   "src": "Euronews, 17.12.2026"
+  },
+  {
+   "q": "In wie viele thematische Blöcke (Cluster) sind EU-Beitrittsverhandlungen gegliedert?",
+   "a": [
+    "6",
+    "33",
+    "12"
+   ],
+   "e": "Die Verhandlungen bestehen aus 33 Kapiteln, die in sechs Cluster gegliedert sind. Der erste Block umfasst die Grundlagen wie Rechtsstaat und Justiz.",
+   "src": "Berliner Zeitung, Juni 2026"
+  },
+  {
+   "q": "Was hat der Bundesrat am 18. Dezember zur AfD beschlossen?",
+   "a": [
+    "Eine Bund-Länder-Arbeitsgruppe soll ein mögliches Verbotsverfahren prüfen",
+    "Die AfD ist ab sofort verboten",
+    "Neuwahlen in Sachsen-Anhalt"
+   ],
+   "e": "Die Länderkammer will prüfen lassen, ob ein Verbotsantrag Aussicht auf Erfolg hätte. Befürworter sagen „Prüfen heißt nicht verbieten“, Kritiker wie Hessens Ministerpräsident Rhein wollen die AfD lieber politisch stellen.",
+   "src": "tagesschau.de, 19.12.2026; epd, 08.12.2026"
+  },
+  {
+   "q": "Wer darf beim Bundesverfassungsgericht beantragen, eine Partei zu verbieten?",
+   "a": [
+    "Bundestag, Bundesrat oder Bundesregierung",
+    "Jede andere Partei",
+    "Der Bundespräsident allein"
+   ],
+   "e": "Antragsberechtigt sind nur diese drei Verfassungsorgane. Entscheiden würde dann das Bundesverfassungsgericht.",
+   "src": "Volksstimme (dpa), 12.2026"
+  },
+  {
+   "q": "Die Handball-EM der Frauen geht am Wochenende zu Ende. In wie vielen Ländern wurde sie ausgetragen?",
+   "a": [
+    "In fünf Ländern",
+    "In einem Land",
+    "In zwei Ländern"
+   ],
+   "e": "Erstmals gab es fünf Gastgeber: Polen, Rumänien, Tschechien, die Slowakei und die Türkei. Die Finalrunde findet in Kattowitz statt.",
+   "src": "ran.de, 12.2026"
+  }
+ ]
+}
