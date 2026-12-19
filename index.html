@@ -8011,6 +8011,13 @@ body.onstart .rfweek:empty{display:none}
 .dwkurz{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff8ef;border:2px solid #c8642a;border-radius:14px;padding:8px 12px;cursor:pointer;font:inherit;color:#2B2A4C!important;margin:6px 0}
 .dwkurz>span:first-child{font-size:26px}.dwkurz small{display:block;font-size:12.5px;color:#6b6688}.dwkurz b{display:block;font:600 17px Fredoka,Nunito,sans-serif}.dwkurz em{display:block;font-style:normal;font-size:13px}.dwkurz .tqgo{margin-left:auto;font-size:24px;color:#c8642a}
 .dwsu{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #d9c3ad;border-radius:12px;padding:10px 12px;font:inherit;color:#6b6688;margin:6px 0 10px;cursor:pointer}
+.zlgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.zlcard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#fff;border:1.5px solid #e6d7c6;border-radius:14px;padding:10px;font:inherit;color:#2B2A4C;cursor:pointer}
+.zlcard.on{border:2.5px solid #c8642a;background:#fff8ef}.zlic{font-size:26px}.zlcard b{font:600 16px/1.2 Fredoka,Nunito,sans-serif}.zlcard small{font-size:12.5px;color:#6b6688}.zlcard em{font-style:normal;font-size:12px;color:#c8642a;font-weight:700;margin-top:4px}
+.zlhead{display:flex;gap:10px;align-items:center;margin-top:14px}.zlhead>span{font-size:34px}.zlhead b{display:block;font:600 22px Fredoka,Nunito,sans-serif}.zlhead small{color:#6b6688}
+.zlleben{font-size:14px;background:#eef4fa;border-radius:10px;padding:8px 10px}.zlkann{display:block;font-size:13.5px;color:#4a4760;margin-top:2px}
+.zldip{margin:18px 0;border-top:1px solid #e6d7c6;padding-top:8px}.zldip summary{cursor:pointer;font-weight:700;color:#c8642a;padding:6px 0}
+.zlban{background:#fff8ef;border:1.5px solid #ecd2b8;border-radius:12px;padding:8px 12px;margin:6px 0 10px;font-size:13.5px;line-height:1.45}
+.zlart{margin:14px 0;background:#fff;border:1px solid #e6d7c6;border-radius:14px;padding:10px 12px}.zlart>b{font:600 17px Fredoka,Nunito,sans-serif}.zlart small{display:block;color:#6b6688;font-size:13px}
 </style>
 <script>
 /* =====================================================================
@@ -19108,6 +19115,54 @@ try{SU_KW.gedanken=(SU_KW.gedanken||"")+" ring gyges platon unsichtbar gerechtig
 /* Gedankenlabor als eigene Welt im Fuchsbau (Doreen fand es dort nicht) */
 try{if(typeof RFW!=="undefined"&&!RFW.labor){RFW.labor={n:"Das Gedankenlabor",ic:"🔭",c:"#2E5E8C",bg:"#E6F0FA",kurz:"Gedankenexperimente durchdenken und prüfen",hi:"Willkommen im Gedankenlabor! Hier denkst du Experimente durch, die es nur im Kopf gibt.",ziel:"Du prüfst Gedankenexperimente: Frage, Szenario, Intuition, Schluss und den Haken.",r:["labor"]};var oi=RFWO.indexOf("akt");RFWO.splice(oi>=0?oi:RFWO.length,0,"labor");}}catch(e){}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-fwelt="labor"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="gedanken";GL.s="";render();window.scrollTo(0,0);},true);
+
+/* 🎯 ZIELE STATT WELTEN (19.12.2026, Doreen per Sprachnachricht): „Was willst du lernen?“ Fünf Ziele, je 6 Level quer durch die Räume.
+   Bei jedem Level steht, was du danach kannst. Jeder Raum zeigt oben, welche Kompetenz er trainiert und wofür man sie im Leben braucht. */
+var ZIELE=[
+ {id:"rede",ic:"🎤",n:"Redeprofi werden",kurz:"Reden schreiben und halten",leben:"Referate, Präsentationen, mündliche Prüfungen, Bewerbungen, Festreden.",lv:[
+  ["redeart","Du weißt vor dem Schreiben, ob du informieren, überzeugen oder feiern willst."],["einstieg","Du baust einen Einstieg, der alle aufhorchen lässt."],["treff","Du formulierst präzise, ohne Füllwörter und Übertreibung."],["stil","Du setzt Stilmittel gezielt ein, damit Sätze hängen bleiben."],["stimme","Du trägst frei, laut genug und mit Pausen vor."],["boss_rede","Du weckst jedes Publikum. Endgegner geschafft."]]},
+ {id:"deb",ic:"⚔️",n:"Debattieren lernen",kurz:"für Wettbewerbe, Unterricht und Uni",leben:"Jugend debattiert, Debattierclubs, Diskussionen im Unterricht, Seminare an der Uni.",lv:[
+  ["lw_m8","Du baust ein Argument aus Behauptung, Begründung und Beispiel."],["thesen","Du gehst auf Gegenargumente ein, statt nur zu wiederholen."],["konter","Du erfasst erst das Argument des anderen, dann konterst du."],["deb","Du führst eine ganze Debatte selbstständig."],["daen","Du debattierst frei, witzig und schlagfertig."],["","Endgegner: Die Dauerrednerin. Kommt bald."]]},
+ {id:"struktur",ic:"🔍",n:"Argumente durchschauen",kurz:"die Struktur bei anderen erkennen",leben:"Textanalyse und Klausuren, Zeitungskommentare, Werbung und Social Media kritisch lesen.",lv:[
+  ["sprech","Du beschreibst sicher, was ein Autor tut: behaupten, begründen, einräumen."],["news","Du erkennst die These in einem Text."],["fehl","Du findest den versteckten Fehler im Bauplan eines Arguments."],["stat","Du prüfst Zahlen und Belege, bevor du ihnen glaubst."],["duel","Du analysierst fremde Argumente und widerlegst sie."],["","Endgegner: Der Spin-Doktor. Kommt bald."]]},
+ {id:"schlag",ic:"⚡",n:"Schlagfertig werden",kurz:"ruhig und treffend reagieren",leben:"Provokationen, Stammtisch, Familienfeier, Klassenrat, Streit in der Gruppe.",lv:[
+  ["mc","Du bleibst ruhig, wenn dich jemand provoziert."],["stamm2","Du antwortest sachlich, auch auf Unsinn."],["sch","Du erkennst unfaire Kniffe und konterst sie."],["zfrage","Du lässt dich von Zahlen nicht aus dem Konzept bringen."],["fehl","Du benennst Fehlschlüsse, ohne laut zu werden."],["boss_sch","Du konterst jede Parole aus. Endgegner geschafft."]]},
+ {id:"urteil",ic:"⚖️",n:"Gut urteilen",kurz:"selbst denken, bevor man entscheidet",leben:"Entscheidungen treffen, Fake News erkennen, in Ethik und Philosophie selbst denken.",lv:[
+  ["fakt","Du prüfst, bevor du glaubst und weitererzählst."],["gedanken","Du spielst eine Behauptung im Kopf durch, bevor du ihr glaubst."],["box","Du fragst, woher deine eigenen Ideen kommen."],["urteil","Du unterscheidest Recht und Gerechtigkeit."],["insel","Du vergleichst Gesellschaftsmodelle und beurteilst sie begründet."],["","Endgegner: Der Skeptiker. Kommt bald."]]}];
+/* Doreen: trennen in Kompetenztraining, Mitreden und Spiel und Spaß. Alles ist okay. */
+var ZL_MIT=["akt","zeitung","aufreger","news"],ZL_SPASS=["voraus","esc","reise","wortgesch","begriff","esprit","kunst","gemein"];
+function zlList(a){return '<div class="wgml">'+a.filter(function(id){return rfRoom(id);}).map(function(id){var r=rfRoom(id);return '<button class="wgmr" '+r.go+'>'+(r.ic||'')+' '+esc(r.n)+'</button>';}).join("")+'</div>';}
+function zlDone(id){if(!id)return false;if(id==="gedanken"){try{return GL_ST.filter(glDone).length>=2;}catch(e){return false;}}try{return ukDone(id);}catch(e){return false;}}
+function zlCnt(Z){return Z.lv.filter(function(l){return zlDone(l[0]);}).length;}
+function zlCur(){var z=ld("ziel","");return ZIELE.filter(function(x){return x.id===z;})[0]||null;}
+function zlPath(Z){var n=zlCnt(Z),h='<div class="zlhead"><span>'+Z.ic+'</span><div><b>'+esc(Z.n)+'</b><small>'+esc(Z.kurz)+'</small></div></div><p class="zlleben">💼 <b>Wofür du das brauchst:</b> '+esc(Z.leben)+'</p><p class="wgst"><b>Level '+n+' von 6</b></p><div class="wgbar"><i style="width:'+Math.round(100*n/6)+'%"></i></div><ol class="wgpath">';
+ var nx=-1;Z.lv.forEach(function(l,i){if(nx<0&&l[0]&&!zlDone(l[0]))nx=i;});
+ Z.lv.forEach(function(l,i){var r=l[0]?rfRoom(l[0]):null,d=zlDone(l[0]),boss=i===5;
+  h+='<li class="wglv'+(d?' ok':i===nx?' auf':'')+(boss?' boss':'')+(!l[0]?' zu':'')+'"><span class="wgnr">'+(d?'✓':boss?'👑':(i+1))+'</span><div class="wglt"><b>Level '+(i+1)+(r?': '+esc(r.n.split(":")[0]):'')+'</b><small class="zlkann">'+(d?'✅ ':'🎯 ')+esc(l[1])+'</small>';
+  if(r&&!d)h+='<button class="btn'+(i===nx?'':' ghost')+'" '+r.go+'>'+(i===nx?'Los ›':'Öffnen')+'</button>';
+  h+='</div></li>';});
+ h+='</ol>';
+ if(n>=5)h+='<div class="glend"><b>🌱 Das kannst du jetzt</b><ul>'+Z.lv.filter(function(l){return zlDone(l[0]);}).map(function(l){return '<li>'+esc(l[1])+'</li>';}).join("")+'</ul></div>';
+ return h;}
+function viewZiele(){var C=zlCur(),h='<div class="zlwrap"><h1>🎯 Was willst du lernen?</h1><p class="lead">Wähl dein Ziel. Dann zeigt dir der Fuchs deinen Weg in 6 Leveln, vom Leichten zum Schweren, und bei jedem Level, was du danach kannst.</p><div class="zlgrid">';
+ ZIELE.forEach(function(Z){var n=zlCnt(Z),on=C&&C.id===Z.id;h+='<button class="zlcard'+(on?' on':'')+'" data-zl="'+Z.id+'"><span class="zlic">'+Z.ic+'</span><b>'+esc(Z.n)+'</b><small>'+esc(Z.kurz)+'</small><em>Level '+n+' von 6</em></button>';});
+ h+='</div>';if(C)h+='<div class="zlpath">'+zlPath(C)+'</div>';else h+='<p class="muted">Tipp auf ein Ziel, um deinen Weg zu sehen.</p>';
+ h+='<div class="zlart"><b>🗞️ Mitreden</b><small>Nicht zum Lernen, sondern um bei dem mitzureden, was gerade passiert.</small>'+zlList(ZL_MIT)+'</div>';
+ h+='<div class="zlart"><b>🎲 Spiel und Spaß</b><small>Einfach so, weil es Freude macht.</small>'+zlList(ZL_SPASS)+'</div>';
+ h+='<details class="zldip"><summary>🎓 Dein Weg zum Rhetorik-Diplom</summary>'+(typeof viewDWeg==="function"?viewDWeg().replace('<h1>🐾 Die Fuchsspur</h1>',''):'')+'</details>';
+ return h+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="spur"&&!ST.dwalt)return viewZiele();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-zl]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();sv("ziel",b.getAttribute("data-zl"));ST.tab="spur";ST.dwalt=0;render();var p=document.querySelector(".zlpath");if(p)p.scrollIntoView({block:"start"});},true);
+/* Startseite: Dein Ziel statt Etappe */
+if(typeof etKurz==="function")etKurz=(function(old){return function(){var C=zlCur();if(!C)return '<button class="dwkurz" data-dwgo="1"><span>🎯</span><span><small>Dein Weg</small><b>Was willst du lernen?</b><em>Redeprofi, Debattieren, Argumente durchschauen, Schlagfertig, Gut urteilen</em></span><span class="tqgo">›</span></button>';
+ var n=zlCnt(C),nx=null;C.lv.forEach(function(l){if(!nx&&l[0]&&!zlDone(l[0]))nx=l;});
+ return '<button class="dwkurz" data-dwgo="1"><span>'+C.ic+'</span><span><small>Dein Ziel · Level '+n+' von 6</small><b>'+esc(C.n)+'</b><em>'+(nx?'Als Nächstes: '+esc(nx[1]):'Alle Level geschafft!')+'</em></span><span class="tqgo">›</span></button>';};})(etKurz);
+/* In jedem Raum oben: Warum bin ich hier? */
+function zlBanner(){var R=null;try{R=rfCurRoom();}catch(e){}if(!R||!R.t)return;var v=document.querySelector("#app > .view, main > .view");if(!v||v.querySelector(".zlban"))return;
+ var C=zlCur(),lv=-1;if(C)C.lv.forEach(function(l,i){if(l[0]===R.id)lv=i;});
+ var art=ZL_MIT.indexOf(R.id)>=0?'🗞️ Zum Mitreden':ZL_SPASS.indexOf(R.id)>=0?'🎲 Spiel und Spaß':'';var d=document.createElement("div");d.className="zlban";d.innerHTML=(art?'<b>'+art+'</b><br>':'')+'<b>'+(art?'Darum geht’s:':'🎯 Hier trainierst du:')+'</b> '+esc(R.t)+(R.w?'<br><b>💼 Das bringt dir:</b> '+esc(R.w):'')+(lv>=0?'<br><b>'+C.ic+' '+esc(C.n)+', Level '+(lv+1)+':</b> '+esc(C.lv[lv][1]):'');
+ v.insertBefore(d,v.firstChild);}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab!=="start"&&ST.tab!=="spur")zlBanner();}catch(e){}return r;};})(render);
 
 
 </script></body></html>
