@@ -7953,6 +7953,12 @@ body.rfkenn .smwrap{display:none!important}
 .glchat{margin:10px 0}.glme{margin:8px 0 8px 18%;padding:8px 12px;border-radius:14px;background:#fff;border:1px solid var(--line,#ddd);font-style:italic}
 .glin textarea{width:100%;box-sizing:border-box}
 .glheute{background:#eef4fa;border-radius:12px;padding:10px 14px;margin:12px 0}.glheute p{margin:6px 0}.gltor{max-width:220px}.gllinks{font-size:.88em}.gllinks a{color:#c8642a}
+.glend{background:#fff;border:2px solid #c8642a;border-radius:14px;padding:10px 14px;margin:12px 0}.glend p{margin:6px 0}.glend ul{margin:4px 0 6px;padding-left:20px}.glstamp{font-weight:700;color:#c8642a}
+.glpass{background:#fff8ef;border-radius:14px;padding:10px 12px;margin:10px 0}.glpfeld{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.glpf{display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;border:2px dashed #d8c3ad;border-radius:50%;font-size:20px;opacity:.6}
+.glpf small{font-size:10px;line-height:1}.glpf.halb{opacity:.85;border-style:solid}.glpf.on{opacity:1;border:2px solid #c8642a;background:#fff;box-shadow:0 0 0 3px rgba(200,100,42,.15)}
+.glpk summary{cursor:pointer;font-weight:600}.glst.ok{border-color:#c8642a}
+.glnoch{font-size:14px;margin:8px 0 0}.glnoch .lnk{display:inline;padding:0}
 .rdtcard{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff8ef;border:2px solid #c8642a;border-radius:18px;padding:8px 12px;margin:10px 0;cursor:pointer;font:inherit;color:#2B2A4C!important;box-shadow:0 3px 0 #e8c9ad}.rdttx b,.rdttx span{color:#2B2A4C!important}
 .rdtpic{flex:none;width:84px}.rdtpic svg{width:84px;height:auto;display:block}
 .rdttx small{display:block;font:800 12px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#c8642a}.rdttx b{display:block;font:600 19px/1.2 Fredoka,Nunito,sans-serif;margin:2px 0 3px}.rdttx span{display:block;font-size:14px;line-height:1.35}
@@ -7968,6 +7974,10 @@ body.onstart .rfweek:empty{display:none}
 .znaz{margin:8px 0 0}.znazn{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff8ef;border:1.5px dashed #c8642a;border-radius:14px;padding:8px 12px;cursor:pointer;font:inherit;color:#2B2A4C!important}
 .znazn>span:first-child{font-size:26px}.znazn small{display:block;font-size:12.5px;color:#6b6688}.znazn b{display:block;font:600 16px Fredoka,Nunito,sans-serif;color:#2B2A4C}.znazgo{margin-left:auto;font-size:22px;color:#c8642a}
 .znazall{display:block;margin:4px 0 0 4px;font-size:13px}
+.zndip{background:#fff;border:1.5px solid #e6d7c6;border-radius:14px;padding:10px 12px;margin:8px 0 0}.zndip>b{font:600 16px Fredoka,Nunito,sans-serif}
+.zndbar{height:10px;background:#f1e7db;border-radius:6px;overflow:hidden;margin:8px 0 4px}.zndbar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a3d,#c8642a);border-radius:6px}
+.zndt{margin:2px 0;font-size:13.5px}.zndbs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0;font-size:13px}.zndb{background:#f6f1ea;border-radius:8px;padding:2px 7px}.zndb.ok{background:#ffe5d0;font-weight:700}
+.zndnote,.zndok{font-size:12.5px;color:#6b6688;margin:4px 0 0}.zndok{color:#c8642a;font-weight:700}
 .aztoast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:9999;display:flex;gap:10px;align-items:center;background:#2B2A4C;color:#fff;border:0;border-radius:16px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.25);font:inherit;cursor:pointer;text-align:left;transition:opacity .5s}
 .aztoast>span:first-child{font-size:30px}.aztoast small{display:block;font-size:12px;opacity:.85}.aztoast b{display:block;font:600 17px Fredoka,Nunito,sans-serif;color:#ffb27d}.aztoast.out{opacity:0}
 </style>
@@ -18305,7 +18315,7 @@ try{if(ST.tab==="start")fbPlace();fbFoot();}catch(e){}
 var GL={s:"",st:0,a:"",w:-1};
 var GL_KAT=[["uni","🌌","Universum"],["eth","⚖️","Ethik"],["pol","🏛️","Politische Philosophie"],["bew","🧠","Bewusstsein"],["pid","🪞","Personale Identität"],["frw","🎲","Freier Wille"],["erk","🔍","Erkenntnistheorie"]];
 /* Stationen: neue einfach hier anhängen. ext = öffnet einen bestehenden Raum. */
-var GL_ST=[{id:"archytas",k:"uni",n:"Der Speer des Archytas",q:"Ist das Universum endlich?"},
+var GL_ST=[{id:"archytas",k:"uni",n:"Der Speer des Archytas",q:"Ist das Universum endlich?",kann:["ein Gedankenexperiment in seine vier Teile zerlegen: Frage, Szenario, Feststellung, Schluss","unterscheiden, was logisch und was naturgesetzlich möglich ist","eine versteckte Annahme finden, an der ein Argument kippt"]},
  {id:"mary",k:"bew",n:"Marys Zimmer",q:"Lernt Mary etwas Neues, wenn sie zum ersten Mal Rot sieht?",ext:"box"}];
 var GL_L='fill="none" stroke="#3a2a1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"',GL_O="#c8642a",GL_F="#f6eadb";
 function glSv(vb,lab,body){return '<svg class="glpic" viewBox="'+vb+'" role="img" aria-label="'+lab+'">'+body+'</svg>';}
@@ -18333,9 +18343,10 @@ function glSay(t,kws,yes,no){t=(t||"").trim();for(var i=0;i<kws.length;i++){var 
 function viewGedanken(){var h='<div class="glwrap">';
  if(GL.s==="archytas")return h+'<button class="lnk" data-gl="hub">‹ Gedankenlabor</button>'+glEx()+'</div>';
  h+='<h1>🔭 Das Gedankenlabor</h1><p class="lead">Ein Gedankenexperiment prüft eine Behauptung an einer Situation, die es nicht gibt. Man stellt sie sich nur vor. Such dir eine Station aus.</p>';
+ h+=glPass();
  GL_KAT.forEach(function(k){var st=GL_ST.filter(function(x){return x.k===k[0];});
   h+='<div class="glkat'+(st.length?'':' leer')+'"><h3>'+k[1]+' '+k[2]+(st.length?'':' <small>folgt</small>')+'</h3>';
-  st.forEach(function(x){h+='<button class="glst" data-gl="go:'+x.id+'"><b>'+esc(x.n)+'</b><span>'+esc(x.q)+'</span></button>';});
+  st.forEach(function(x){h+='<button class="glst'+(glDone(x)?' ok':'')+'" data-gl="go:'+x.id+'"><b>'+(glDone(x)?'✅ ':'')+esc(x.n)+'</b><span>'+esc(x.q)+'</span></button>';});
   h+='</div>';});
  return h+'<p class="glbau"><b>Jedes Gedankenexperiment hat vier Teile:</b> 1. eine Frage · 2. ein Szenario, das es so nicht gibt, das aber widerspruchsfrei denkbar ist · 3. eine Feststellung, was in dem Szenario passiert · 4. eine Schlussfolgerung, die die Frage beantwortet.</p><p class="muted glbau">Nach: J. Pfister / T. Zürcher (Hg.), Gedankenexperimente in der Philosophie, Reclam 2022.</p></div>';}
 
@@ -18497,6 +18508,45 @@ function glNext(r){GL.miss=0;GL.wait=0;GL.cs++;var nx=GL_AT[GL.cs];
  if(!nx)try{addPts("gedanken",3);}catch(e){}}
 
 function glTalk(t,me){GL.c.push({m:me?1:0,t:t});}
+
+/* 🎓 Unsichtbar mitdenken (19.12.2026): Der Fuchs merkt sich still, ob man sich eingelassen hat (Fragen beantwortet, begründet, Fachbegriffe).
+   Am Ende keine Prüfung, sondern die Vorher-Nachher-Karte und „Das kannst du jetzt“. Wer sich eingelassen hat, bekommt den Stempel im Laborpass. */
+var GL_FB=/intuition|annahme|logisch|naturgesetz|widerspruch|kontrafakt|konklusion|szenario|topolog|krümm|absurd|hypothese|vorstellbar|denkbar|empiri/i;
+var GL_BEG=/\b(weil|denn|deshalb|daher|darum|deswegen|also|sonst|wenn)\b/i;
+glAnswer=(function(old){return function(t){try{var c=GL.cs;t=(t||"").trim();GL.ans=GL.ans||{};if(t&&!GL.ans[c])GL.ans[c]=t;}catch(e){}return old.apply(this,arguments);};})(glAnswer);
+function glPassLd(){var p=ld("glpass",null);return p&&typeof p==="object"?p:{};}
+function glDone(x){if(x.ext){try{return ukDone(x.ext);}catch(e){return false;}}return !!glPassLd()[x.id];}
+function glEval(){var a=GL.ans||{},n=0,all="";for(var k in a){if(a[k]&&a[k].replace(/weiß (ich )?nicht|keine ahnung|kein plan/gi,"").trim().length>3)n++;all+=" "+a[k];}
+ var fb=[],m,re=new RegExp(GL_FB.source,"gi");while((m=re.exec(all))){var w=all.slice(m.index).match(/^[A-Za-zÄÖÜäöüß-]+/)[0];if(fb.indexOf(w)<0)fb.push(w);}
+ return {n:n,beg:GL_BEG.test(all),fb:fb,ok:n>=3&&(GL_BEG.test(all)||fb.length>0)};}
+function glEnd(id){var st=GL_ST.filter(function(x){return x.id===id;})[0],e=glEval(),p=glPassLd(),neu=false;
+ if(e.ok&&!p[id]){p[id]=new Date().toISOString().slice(0,10);sv("glpass",p);neu=true;try{addPts("gedanken_"+id,5);}catch(x){}}
+ var last=(GL.ans&&(GL.ans[3]||GL.ans[2]))||"",vor=GL.a||"";
+ var h='<div class="glend"><b>🪞 Vorher und nachher</b>';
+ if(vor)h+='<p>Am Anfang hast du gesagt: <i>„'+esc(vor.slice(0,140))+'“</i></p>';
+ if(last)h+='<p>Jetzt sagst du: <i>„'+esc(last.slice(0,160))+'“</i></p>';
+ if(e.fb.length)h+='<p>Du hast mit '+e.fb.slice(0,3).map(function(w){return '‚'+esc(w)+'‘';}).join(" und ")+' gedacht, wie in der Philosophie.</p>';
+ else if(e.beg)h+='<p>Du hast deine Gedanken begründet. Genau so prüft man ein Gedankenexperiment.</p>';
+ if(e.ok){h+='<p class="glkann"><b>Das kannst du jetzt:</b></p><ul>'+(st&&st.kann||[]).map(function(k){return '<li>'+esc(k)+'</li>';}).join("")+'</ul>'
+   +'<p class="glstamp">'+(neu?'🦊 Neuer Stempel in deinem Laborpass!':'🦊 Diese Station hast du schon im Laborpass.')+'</p>';}
+ else h+='<p class="muted">Den Haken knacken wir ein andermal zusammen. Komm wieder, wenn du Lust hast.</p>';
+ h+=glFehlt();
+ return h+'</div>';}
+function glFehlt(){var rest=GL_ST.filter(function(x){return !glDone(x);}),d=GL_ST.length-rest.length;
+ if(!rest.length)return '<p class="glnoch">🏅 Laborpass voll: Abzeichen <b>Gedankenexperimentator</b>. Nächstes Ziel: dein Rhetorik-Diplom, siehe „Dein Weg“ auf der Startseite.</p>';
+ return '<p class="glnoch"><b>Was dir noch fehlt:</b> Laborpass '+d+' von '+GL_ST.length+' Stationen. Noch offen: '+rest.map(function(x){return '<button class="lnk" data-gl="go:'+x.id+'">'+esc(x.n)+'</button>';}).join(", ")+'. Dann gibt es das Abzeichen <b>Gedankenexperimentator</b>.</p>';}
+function glPass(){var tot=0,ok=0,h='<div class="glpass"><b>🎫 Dein Laborpass</b><div class="glpfeld">';
+ GL_KAT.forEach(function(k){var st=GL_ST.filter(function(x){return x.k===k[0];}),d=st.filter(glDone).length;tot+=st.length;ok+=d;
+  h+='<span class="glpf'+(st.length&&d===st.length?' on':d?' halb':'')+'" title="'+esc(k[2])+'">'+k[1]+'<small>'+(st.length?d+'/'+st.length:'–')+'</small></span>';});
+ h+='</div>';
+ var kann=[];GL_ST.forEach(function(x){if(glDone(x)&&x.kann)kann=kann.concat(x.kann);});
+ if(kann.length)h+='<details class="glpk"><summary>Das kann ich schon ('+kann.length+')</summary><ul>'+kann.map(function(k){return '<li>'+esc(k)+'</li>';}).join("")+'</ul></details>';
+ else h+='<p class="muted">Für jede Station, die du durchdacht hast, gibt es einen Stempel. Hier steht dann auch, was du schon kannst.</p>';
+ return h+glFehlt()+'</div>';}
+/* Abzeichen: alle Stationen des Labors */
+if(typeof AZ!=="undefined")AZ.push(["uk","gl:all","Gedankenexperimentator: alle Stationen im Gedankenlabor"]);
+if(typeof azHas==="function")azHas=(function(old){return function(id){if(id==="gl:all")return GL_ST.every(glDone);return old.apply(this,arguments);};})(azHas);
+if(typeof azGo==="function")azGo=(function(old){return function(id){if(id==="gl:all")return 'data-go="gedanken"';return old.apply(this,arguments);};})(azGo);
 function glHeute(){return '<div class="glheute"><b>🛰️ Die Brücke ins Heute: Wer fragt das heute?</b>'
  +'<svg class="glpic gltor" viewBox="0 0 240 90" role="img" aria-label="Ein Donut als mögliche Form des Universums"><ellipse cx="120" cy="46" rx="92" ry="34" fill="#f6eadb" stroke="#3a2a1e" stroke-width="2.2"/><path d="M78 44 C96 60 144 60 162 44" fill="none" stroke="#3a2a1e" stroke-width="2.2"/><path d="M86 50 C104 38 136 38 154 50" fill="#fff8ef" stroke="#3a2a1e" stroke-width="2.2"/><path d="M40 40 C80 4 160 4 200 40" fill="none" stroke="#c8642a" stroke-width="2" stroke-dasharray="5 5"/><circle cx="40" cy="40" r="4" fill="#c8642a"/><circle cx="200" cy="40" r="4" fill="#c8642a"/></svg>'
  +'<p><b>Die Frage ist bis heute offen.</b> Messungen des Satelliten Planck zeigen: Im Großen ist der Raum fast völlig flach. Aber auch ein flacher Raum kann unendlich sein, oder endlich und ohne Rand, wie die Oberfläche eines Donuts.</p>'
@@ -18515,7 +18565,7 @@ function glEx(){var s=GL.st,h='<div class="panel glpanel'+(s?' glsmall':'')+'">'
  if(s===1)return h+'<div class="glch"><button class="btn ghost" data-gl="w:0">Der Stab geht hinaus</button> <button class="btn ghost" data-gl="w:1">Der Stab stößt gegen etwas</button></div></div>';
  h+=glChat();
  if(GL.cs<GL_AT.length)return h+'<div class="glin"><textarea id="glb" rows="2" placeholder="Schreib dem Fuchs …"></textarea><button class="btn" data-gl="say">Antworten</button> <button class="lnk" data-gl="skip">Weiß nicht, weiter</button></div></div>';
- h+=''
+ h+=glEnd('archytas')
  +'<div class="glarg"><b>🧩 Das Experiment als Argument</b><ol><li><b>Szenario:</b> Jemand steht am Rand des Universums. Das ist denkbar, ohne Widerspruch.</li><li><b>Feststellung:</b> Dort kann er einen Stab hinausstrecken.</li><li><b>Wenn … dann:</b> Wenn man den Stab hinausstrecken kann, war das nicht das Ende.</li><li><b>Schluss:</b> Das gilt für jeden Rand. Also hat das Universum kein Ende.</li></ol><p><b>Streitfrage:</b> Ist der Schluss eine absurde Folge, die zeigt, dass eine Annahme falsch ist? Oder eine überraschende Wahrheit, die wir hinnehmen müssen? Oft hilft es, das Szenario an einer Stelle abzuändern, so wie beim Haken.</p></div>'
  +glHeute()
  +'<button class="btn ghost" data-gl="reset">Noch einmal</button> <button class="btn" data-gl="hub">Zur nächsten Station ›</button></div>';
@@ -18527,9 +18577,9 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  if(p[0]==="go"){if(glGo(p[1])){render();window.scrollTo(0,0);}return;}
  if(p[0]==="st"){var n=+p[1];if(n===1&&!GL.a.trim()){ta&&ta.focus();return;}
   GL.st=n;}
- else if(p[0]==="w"){GL.w=+p[1];GL.st=2;GL.c=[];GL.cs=0;GL.miss=0;GL.wait=0;glTalk(GL.w===0?"Hinaus? Dann ist da draußen Raum, und der Rand war gar kein Rand. Archytas’ Pointe: An jeden neuen Rand kannst du dich wieder stellen. Also geht es immer weiter.":"Er stößt an? Dann ist da etwas, das ihn aufhält. Und dieses Etwas liegt außerhalb des Randes. Archytas’ Pointe: An jeden neuen Rand kannst du dich wieder stellen. Also geht es immer weiter.");glTalk(GL_AT[0].q);}
+ else if(p[0]==="w"){GL.w=+p[1];GL.st=2;GL.c=[];GL.cs=0;GL.miss=0;GL.wait=0;GL.ans={};glTalk(GL.w===0?"Hinaus? Dann ist da draußen Raum, und der Rand war gar kein Rand. Archytas’ Pointe: An jeden neuen Rand kannst du dich wieder stellen. Also geht es immer weiter.":"Er stößt an? Dann ist da etwas, das ihn aufhält. Und dieses Etwas liegt außerhalb des Randes. Archytas’ Pointe: An jeden neuen Rand kannst du dich wieder stellen. Also geht es immer weiter.");glTalk(GL_AT[0].q);}
  else if(k==="say"||k==="skip"){var tb=document.getElementById("glb");glAnswer(k==="skip"?"":(tb?tb.value:""));}
- else if(k==="reset"){GL.st=0;GL.a="";GL.w=-1;GL.c=[];GL.cs=0;GL.wait=0;GL.miss=0;}
+ else if(k==="reset"){GL.st=0;GL.a="";GL.w=-1;GL.c=[];GL.cs=0;GL.wait=0;GL.miss=0;GL.ans={};}
 
  var y=window.scrollY;render();window.scrollTo(0,y);},true);
 try{RFR.push({id:"gedanken",ic:"🔭",n:"Das Gedankenlabor",reg:"S",d:2,go:'data-go="gedanken"',tab:"gedanken",e:"Stell dir vor … Gedankenexperimente nach Themen: Universum, Ethik, Bewusstsein, freier Wille und mehr. Zuerst: Hat das Weltall einen Rand?",t:"Gedankenexperimente bauen und prüfen.",w:"In Philosophie und immer, wenn dir ein Argument fehlt."});}catch(e){}
@@ -18569,7 +18619,9 @@ function znPlace(){if(ST.tab!=="start")return;var fb=document.querySelector(".fa
  /* Dein Weg */
  var w=document.createElement("div");w.className="znweg";var k="";try{if(typeof smKurs==="function")k=smKurs();}catch(e){}
  var f=document.querySelector(".msfort"),fl="";if(f){var a=f.querySelector(".msfr"),b=f.querySelector("small");fl='<button class="znfort" data-go="profil">'+(a?esc(a.textContent)+' · ':'')+(b?esc(b.textContent.replace(/🏅\s*\d+\s*Abzeichen/,function(){var n=0;try{n=AZ.filter(function(x){return azHas(x[1]);}).length;}catch(e){}return "🏅 "+n+" Abzeichen";})):'')+'</button>';}
- var az="";try{if(typeof azNext==="function"){var a=azNext();if(a){var bb=AZB.filter(function(x){return x.k===a[0];})[0];az='<div class="znaz"><button class="znazn" '+azGo(a[1])+'><span>🏅</span><span><small>Dein nächstes Abzeichen'+(bb?' · '+bb.ic+' '+esc(bb.n):'')+'</small><b>'+esc(a[2].split(":")[0])+'</b></span><span class="znazgo">›</span></button><button class="lnk znazall" data-go="kannst">Alle Abzeichen ansehen ›</button></div>';}}}catch(e){}
+ var az="";try{if(typeof azNext==="function"){var a=azNext();if(a){var bb=AZB.filter(function(x){return x.k===a[0];})[0];var tot=0,bs="";AZB.forEach(function(x){var c=Math.min(AZ_SICHER,azCnt(x.k));tot+=c;bs+='<span class="zndb'+(c>=AZ_SICHER?' ok':'')+'">'+x.ic+' '+c+'/'+AZ_SICHER+'</span>';});var need=AZB.length*AZ_SICHER;
+ az='<div class="zndip"><b>🎓 Dein Weg zum Rhetorik-Diplom</b><div class="zndbar"><i style="width:'+Math.round(100*tot/need)+'%"></i></div><p class="zndt"><b>'+tot+' von '+need+'</b> Abzeichen · in jedem Bereich '+AZ_SICHER+'</p><p class="zndbs">'+bs+'</p>'+(tot>=need?'<p class="zndok">Du kannst zur Diplomprüfung: ein Vortrag und Fragen, live vor einer Prüferin oder einem Prüfer.</p>':'<p class="zndnote">Danach: Diplomprüfung mit Vortrag und Fragen, live.</p>')+'</div>';
+ az+='<div class="znaz"><button class="znazn" '+azGo(a[1])+'><span>🏅</span><span><small>Dein nächstes Abzeichen'+(bb?' · '+bb.ic+' '+esc(bb.n):'')+'</small><b>'+esc(a[2].split(":")[0])+'</b></span><span class="znazgo">›</span></button><button class="lnk znazall" data-go="kannst">Alle Abzeichen ansehen ›</button></div>';}}}catch(e){}
  w.innerHTML=k+az+fl;
  if(inp){inp.parentNode.insertBefore(znLab("Dein Weg"),inp);inp.parentNode.insertBefore(w,inp);inp.parentNode.insertBefore(znLab("Stöbern"),inp);}
  /* Fuchsbau */
