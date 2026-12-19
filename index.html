@@ -7950,6 +7950,9 @@ body.rfkenn .smwrap{display:none!important}
 .glst{display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--card,#fff);cursor:pointer;font:inherit}
 .glst b{display:block}.glst span{font-size:.9em;color:var(--muted,#666)}
 .glarg{border:1px dashed #c8642a;border-radius:12px;padding:8px 12px;margin:10px 0}.glarg ol{margin:6px 0;padding-left:20px}.glarg li{margin:3px 0}.glarg p{margin:6px 0}
+.glchat{margin:10px 0}.glme{margin:8px 0 8px 18%;padding:8px 12px;border-radius:14px;background:#fff;border:1px solid var(--line,#ddd);font-style:italic}
+.glin textarea{width:100%;box-sizing:border-box}
+.glheute{background:#eef4fa;border-radius:12px;padding:10px 14px;margin:12px 0}.glheute p{margin:6px 0}.gltor{max-width:220px}.gllinks{font-size:.88em}.gllinks a{color:#c8642a}
 </style>
 <script>
 /* =====================================================================
@@ -12120,7 +12123,7 @@ function viewUrkunden(){var st=ukStufen(),cur=ukStufe(),n=ukGs().filter(function
  return h;}
 function viewUrkunde(){var g=ukG(ST.uk)||RFG[0],has=ukHas(g.id);
  var h='<button class="back" data-go="urkunden">‹ Meine Urkunden</button><h1>📜 '+esc(g.n)+'</h1>';
- if(has)h+='<p class="muted">Glückwunsch! Trag deinen Namen ein und drucke die Urkunde aus. Der Name wird nirgends gespeichert. Lass sie von deiner Lehrkraft unterschreiben.</p><p class="dipin"><input id="ukname" placeholder="Dein Name (nur für den Ausdruck)" autocomplete="off"><button class="btn" id="ukprint">🖨️ Drucken</button></p>';
+ if(has)h+='<p class="muted">Glückwunsch! Trag deinen Namen ein und drucke die Urkunde aus. Der Name wird nirgends gespeichert. Lass sie von deiner Lehrkraft unterschreiben.</p><p class="dipin"><input id="ukname" placeholder="Dein Name (nur für den Ausdruck)" autocomplete="off"><button class="btn" id="ukprint">🖨️ Drucken</button></p><p class="small muted ukmail">Kein Drucker? Wähle beim Drucken „Als PDF speichern“ und <a href="mailto:rhetorikfuchs@outlook.de?subject='+encodeURIComponent("Bitte ausdrucken: meine Urkunde")+'&body='+encodeURIComponent("Hallo Fuchs, im Anhang ist meine Urkunde. Bitte druck sie mir aus!")+'">📨 schick sie dem Fuchs</a>. Häng die PDF an die Mail an, dann druckt er sie dir aus.</p>';
  else h+='<p class="muted">So sieht deine Urkunde aus. Dafür fehlt noch:</p><ul class="ukmiss">'+g.m.map(function(id){var r=rfRoom(id);return '<li class="'+(ukDone(id)?'ok':'')+'">'+(ukDone(id)?'✔️':'○')+' Kapitel <b>'+esc(ukKn(g,id))+'</b>'+(ukDone(id)?'':' <button class="btn sm" '+(r?r.go:'')+'>Hin ›</button>')+'</li>';}).join("")+'</ul>';
  return h+ukCertHTML(g,true);}
 viewInfo=(function(old){return function(){if(ST.tab==="urkunden")return viewUrkunden();if(ST.tab==="urkunde")return viewUrkunde();return old.apply(this,arguments);};})(viewInfo);
@@ -18314,20 +18317,46 @@ function viewGedanken(){var h='<div class="glwrap">';
   st.forEach(function(x){h+='<button class="glst" data-gl="go:'+x.id+'"><b>'+esc(x.n)+'</b><span>'+esc(x.q)+'</span></button>';});
   h+='</div>';});
  return h+'<p class="glbau"><b>Jedes Gedankenexperiment hat vier Teile:</b> 1. eine Frage · 2. ein Szenario, das es so nicht gibt, das aber widerspruchsfrei denkbar ist · 3. eine Feststellung, was in dem Szenario passiert · 4. eine Schlussfolgerung, die die Frage beantwortet.</p><p class="muted glbau">Nach: J. Pfister / T. Zürcher (Hg.), Gedankenexperimente in der Philosophie, Reclam 2022.</p></div>';}
+
+/* 🦊 Gespräch mit dem Fuchs: Stufen mit Fachfutter. Erkennt er nichts, fragt er ehrlich nach und merkt sich die Antwort fürs Fuchstraining. */
+GL.c=[];GL.cs=0;GL.miss=0;
+function glVerm(t){return glSay(t,[["unendlich\\w*|kein(e|en)? (ende|rand)|ewig|immer weiter","Du tippst auf {w}. Mal sehen, ob Archytas dir recht gibt."],["endlich|rand\\w*|grenze\\w*|aufh(ö|o)r\\w*|ende","{w}, sagst du. Dann pass auf: Gleich stellt sich Archytas genau dorthin."],["weiß (ich )?nicht|keine ahnung|unsicher|vielleicht","Ehrlich ist gut. Archytas hat sich das auch gefragt."]],"","Bei {w} bin ich gespannt. Schauen wir, was Archytas dazu sagt.");}
+var GL_AT=[
+ {q:"Was sagt uns das jetzt? Was hat Archytas bewiesen?",kw:[["unendlich\\w*|kein(e|en)? (ende|rand)|immer weiter|ewig","{w}: Genau das will er zeigen. Und er zeigt es, ohne ein einziges Mal ins All zu fliegen."],["widerspruch\\w*|unmöglich|geht nicht auf","{w}: Ja, das ist der Trick. Er nimmt einen Rand an und zeigt, dass die Annahme nicht aufgeht."],["nichts|gar nicht|beweist nicht","{w}, sagst du. Ein harter Einwand. Halt ihn fest, wir brauchen ihn gleich."],["rand\\w*|grenze\\w*","{w}: Darum dreht sich alles. Er zeigt, dass jeder Rand nur ein scheinbarer ist."]],mis:"Was genau meinst du mit {w}? Sag es mit einem Satz: Das Universum ist …"},
+ {q:"Aber: Archytas war nie am Rand des Universums. Darf man aus einer bloßen Vorstellung etwas über die echte Welt schließen?",kw:[["\\bnein\\b|beweis\\w*|messen|erfahrung\\w*|forsch\\w*|wissenschaft\\w*|empiri\\w*","{w}: Das ist der Einwand der Empiriker. Wissen über die Welt brauche Beobachtung. Darauf antworten Philosophen: Das Experiment prüft nicht die Welt, sondern unsere Begriffe. Was heißt eigentlich ‚Rand‘?"],["\\bja\\b|logisch\\w*|denkbar|widerspruchsfrei|vorstell\\w*","{w}: Ja, wenn die Situation widerspruchsfrei denkbar ist, also logisch möglich. Sie muss nicht wirklich passieren. Niemand fliegt zum Rand des Alls, aber man kann es sich ohne Widerspruch denken."],["naturgesetz\\w*|physik\\w*|raumschiff\\w*","{w}: Gute Unterscheidung. Logisch möglich heißt: ohne Widerspruch. Naturgesetzlich möglich heißt: nach den Gesetzen der Physik. Archytas bleibt sogar innerhalb der Naturgesetze."]],mis:"Hm, {w}. Sag mir einfacher: Reicht Nachdenken, oder muss man hinfliegen?"},
+ {q:"Woher kommt eigentlich die Intuition, dass hinter jedem Rand noch etwas sein muss?",kw:[["wand|zimmer|haus|zaun|tür|alltag|erfahrung\\w*|kenn\\w*","{w}: Genau. Ränder kennen wir nur von Dingen im Raum: Wand, Zaun, Tischkante. Dahinter ist immer noch Raum. Archytas überträgt das aufs Ganze."],["gefühl\\w*|bauch\\w*|intuition\\w*|logik|logisch","{w}: Intuitionen sind die Messinstrumente des Gedankenexperiments. Aber Messinstrumente können falsch geeicht sein."],["gehirn|kopf|vorstell\\w*|denken","{w}: Ja, vielleicht kann unser Kopf sich ein ‚Nichts dahinter‘ gar nicht vorstellen. Ist das ein Beweis über die Welt oder über unseren Kopf?"]],mis:"{w}? Denk an einen Rand, den du kennst. Was ist dahinter?"},
+ {q:"Jetzt der Haken. Heute rechnen Physiker auch mit einem Raum, der endlich ist und trotzdem keinen Rand hat. Wie die Oberfläche einer Kugel oder eines Donuts: Du läufst ewig und stößt nirgends an. Hat Archytas sich also verrechnet?",kw:[["\\bja\\b|verrechnet|falsch|irrt\\w*","{w}: Dann hat ihn seine Intuition getäuscht. Er hat sich den Rand wie eine Wand vorgestellt. Ändert man das Szenario, kippt der Schluss."],["\\bnein\\b|recht\\b|trotzdem|stimmt","{w}: Man kann ihn verteidigen. Gegen eine Wand als Rand hat er recht. Er hat nur eine Möglichkeit übersehen, die sich damals niemand vorstellen konnte."],["kugel\\w*|krumm|gekrümmt|ball|erde|donut\\w*|torus","{w}: Genau. Auf der Erde gibt es auch keinen Rand, und trotzdem ist sie endlich. Archytas stand gedanklich auf einer flachen Scheibe."],["beides|teils|kommt darauf an","{w}: Sehr fair. Sein Argument trifft den Rand als Wand, aber nicht jedes endliche Universum."]],mis:"{w}, verstehe ich noch nicht ganz. Stell dir eine Ameise auf einem Ball vor. Findet sie je einen Rand?"}];
+function glTalk(t,me){GL.c.push({m:me?1:0,t:t});}
+function glAnswer(t){t=(t||"").trim();var st=GL_AT[GL.cs];if(!st)return;
+ if(t)glTalk(esc(t),1);
+ var r=t?glSay(t,st.kw,"",""):"";
+ if(!r&&t&&GL.miss<1){GL.miss++;try{if(typeof ffLog==="function")ffLog("gedanken",t,{station:"archytas",frage:st.q});}catch(e){}
+  var lw=(t.match(/[A-Za-zÄÖÜäöüß]{4,}/g)||[]).sort(function(x,y){return y.length-x.length;})[0];glTalk(st.mis.replace("{w}",lw?"‚"+esc(lw)+"‘":"das"));return;}
+ if(!r){if(t)try{if(typeof ffLog==="function")ffLog("gedanken",t,{station:"archytas",frage:st.q});}catch(e){}r=t?"Ich nehme das mit und denke drüber nach.":"Kein Problem, ich helfe dir weiter.";}
+ GL.miss=0;GL.cs++;var nx=GL_AT[GL.cs];glTalk(r+(nx?"<br><br><b>"+nx.q+"</b>":"<br><br>Gut gedacht! So prüft man ein Gedankenexperiment: Szenario, Intuition, Schluss, und dann den Haken suchen."));
+ if(!nx)try{addPts("gedanken",3);}catch(e){}}
+
+function glHeute(){return '<div class="glheute"><b>🛰️ Die Brücke ins Heute: Wer fragt das heute?</b>'
+ +'<svg class="glpic gltor" viewBox="0 0 240 90" role="img" aria-label="Ein Donut als mögliche Form des Universums"><ellipse cx="120" cy="46" rx="92" ry="34" fill="#f6eadb" stroke="#3a2a1e" stroke-width="2.2"/><path d="M78 44 C96 60 144 60 162 44" fill="none" stroke="#3a2a1e" stroke-width="2.2"/><path d="M86 50 C104 38 136 38 154 50" fill="#fff8ef" stroke="#3a2a1e" stroke-width="2.2"/><path d="M40 40 C80 4 160 4 200 40" fill="none" stroke="#c8642a" stroke-width="2" stroke-dasharray="5 5"/><circle cx="40" cy="40" r="4" fill="#c8642a"/><circle cx="200" cy="40" r="4" fill="#c8642a"/></svg>'
+ +'<p><b>Die Frage ist bis heute offen.</b> Messungen des Satelliten Planck zeigen: Im Großen ist der Raum fast völlig flach. Aber auch ein flacher Raum kann unendlich sein, oder endlich und ohne Rand, wie die Oberfläche eines Donuts.</p>'
+ +'<p><b>Wer forscht daran?</b> Kosmologinnen und Kosmologen. Die COMPACT-Gruppe, rund 15 Forschende aus sieben Ländern, sucht in der ältesten Strahlung des Alls nach Spuren einer solchen Form. Und das ESA-Weltraumteleskop Euclid vermisst seit 2023 Milliarden Galaxien und damit die Geometrie des Universums.</p>'
+ +'<p><b>Das Gedankenexperiment lebt weiter:</b> Wäre das All ein Donut, könnte Licht von derselben Galaxie auf zwei Wegen zu uns kommen. Wir sähen sie doppelt. Genau danach sucht man heute.</p>'
+ +'<p class="gllinks">Zum Nachlesen: <a href="https://www.dlr.de/de/ar/themen-missionen/weltraumforschung/erkundung-des-weltraums/entstehung-des-universums/euclid" target="_blank" rel="noopener">DLR: die Mission Euclid</a> · <a href="https://www.quantamagazine.org/cosmologists-try-a-new-way-to-measure-the-shape-of-the-universe-20250127/" target="_blank" rel="noopener">Quanta Magazine: Welche Form hat das Universum? (Englisch, 2025)</a></p></div>';}
+function glChat(){var h='<div class="glchat">';GL.c.forEach(function(m){h+='<div class="'+(m.m?'glme':'dksay glfox')+'">'+m.t+'</div>';});return h+'</div>';}
 function glGo(id){var x=GL_ST.filter(function(y){return y.id===id;})[0];if(!x)return false;
  if(x.ext){if(x.ext==="box"){try{var b=bxS();b.i=0;bxSv(b);}catch(e){}}ST.tab=x.ext;}else{ST.tab="gedanken";GL.s=id;}
  return true;}
 function glEx(){var s=GL.st,h='<div class="panel glpanel'+(s?' glsmall':'')+'">'+glArch()+'<p class="glwho"><b>Archytas von Tarent</b>, Philosoph und Mathematiker, etwa 435/410 bis 355/350 v. Chr.</p>'
  +'<h2>Ist das Universum endlich?</h2>';
  if(s===0)return h+'<p>Bevor Archytas zu Wort kommt: Was denkst du? Hat das Weltall einen Rand? Ein Stichwort reicht.</p><textarea id="gla" rows="2" placeholder="Ich glaube …">'+esc(GL.a)+'</textarea><button class="btn" data-gl="st:1">Meine Vermutung steht ›</button></div>';
- h+='<p class="glmine">Deine Vermutung: „'+esc(GL.a||"…")+'“</p>';
+ h+='<p class="glmine">Deine Vermutung: „'+esc(GL.a||"…")+'“</p><div class="dksay glfox">'+glVerm(GL.a)+'</div>';
  h+=glRand(s===1?-1:GL.w)+'<div class="glexp"><b>Das Gedankenexperiment</b> (sinngemäß, überliefert von Eudemos)<p>Angenommen, das Universum hat einen Rand. Archytas stellt sich an diesen äußersten Rand und streckt die Hand oder einen Stab nach außen. Was passiert?</p></div>';
  if(s===1)return h+'<div class="glch"><button class="btn ghost" data-gl="w:0">Der Stab geht hinaus</button> <button class="btn ghost" data-gl="w:1">Der Stab stößt gegen etwas</button></div></div>';
- h+='<div class="dksay glfox">'+(GL.w===0?'„Hinaus? Dann ist da draußen Raum. Und der Rand war gar kein Rand.“':'„Er stößt an? Dann ist da etwas, das ihn aufhält. Und dieses Etwas liegt außerhalb des Randes.“')+'<br>Archytas’ Pointe: An jeden neuen Rand kannst du dich wieder stellen. Also, so schließt er, geht es immer weiter.</div>';
- if(s===2)return h+'<p><b>Was sagt uns das jetzt?</b> Was hat Archytas bewiesen, und wie hat er es gemacht?</p><textarea id="glb" rows="2" placeholder="Das zeigt …"></textarea><button class="btn" data-gl="st:3">Fuchs, was meinst du?</button></div>';
- h+='<div class="dksay glfox">'+(GL.r||"")+'</div>';
- h+='<div class="glhaken"><b>🪝 Der Haken</b><p>Ein Gedankenexperiment ist nur so gut wie die Vorstellung, auf der es beruht. Archytas stellt sich den Rand wie eine Wand vor, hinter der es weitergeht. Heute rechnen Physiker auch mit einem Raum, der endlich ist und trotzdem keinen Rand hat, ähnlich wie die Oberfläche einer Kugel: Man kann ewig laufen und stößt nirgends an.</p><p><b>Deine Frage:</b> Hat Archytas sich verrechnet, oder hat er nur unsere Vorstellung gezeigt? Und traust du deiner Intuition?</p></div>'
+ h+=glChat();
+ if(GL.cs<GL_AT.length)return h+'<div class="glin"><textarea id="glb" rows="2" placeholder="Schreib dem Fuchs …"></textarea><button class="btn" data-gl="say">Antworten</button> <button class="lnk" data-gl="skip">Weiß nicht, weiter</button></div></div>';
+ h+=''
  +'<div class="glarg"><b>🧩 Das Experiment als Argument</b><ol><li><b>Szenario:</b> Jemand steht am Rand des Universums. Das ist denkbar, ohne Widerspruch.</li><li><b>Feststellung:</b> Dort kann er einen Stab hinausstrecken.</li><li><b>Wenn … dann:</b> Wenn man den Stab hinausstrecken kann, war das nicht das Ende.</li><li><b>Schluss:</b> Das gilt für jeden Rand. Also hat das Universum kein Ende.</li></ol><p><b>Streitfrage:</b> Ist der Schluss eine absurde Folge, die zeigt, dass eine Annahme falsch ist? Oder eine überraschende Wahrheit, die wir hinnehmen müssen? Oft hilft es, das Szenario an einer Stelle abzuändern, so wie beim Haken.</p></div>'
+ +glHeute()
  +'<button class="btn ghost" data-gl="reset">Noch einmal</button> <button class="btn" data-gl="hub">Zur nächsten Station ›</button></div>';
  return h;}
 viewInfo=(function(old){return function(){if(ST.tab==="gedanken")return viewGedanken();return old.apply(this,arguments);};})(viewInfo);
@@ -18336,10 +18365,10 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  if(k==="hub"){GL.s="";render();window.scrollTo(0,0);return;}
  if(p[0]==="go"){if(glGo(p[1])){render();window.scrollTo(0,0);}return;}
  if(p[0]==="st"){var n=+p[1];if(n===1&&!GL.a.trim()){ta&&ta.focus();return;}
-  if(n===3){var tb=(document.getElementById("glb")||{}).value||"";if(!tb.trim())return;GL.r=glSay(tb,[["unendlich\\w*","Du sagst {w}. Genau das will er zeigen. Und er zeigt es, ohne ein einziges Mal ins All zu fliegen."],["widerspruch\\w*|unmöglich","{w}: Ja, das ist der Trick. Er nimmt das Gegenteil an und zeigt, dass es nicht aufgeht."],["vorstell\\w*|gedank\\w*|denk\\w*","{w}: Richtig, das Labor ist der Kopf. Aber reicht eine Vorstellung als Beweis?"],["rand\\w*|grenze\\w*","{w}: Darum dreht sich alles. Was müsste ein Rand sein, damit das Argument nicht greift?"]],"","Bei {w} hake ich nach: Was genau hat Archytas damit bewiesen, und was nur behauptet?");try{addPts("gedanken",2);}catch(x){}}
   GL.st=n;}
- else if(p[0]==="w"){GL.w=+p[1];GL.st=2;}
- else if(k==="reset"){GL.st=0;GL.a="";GL.w=-1;GL.r="";}
+ else if(p[0]==="w"){GL.w=+p[1];GL.st=2;GL.c=[];GL.cs=0;GL.miss=0;glTalk(GL.w===0?"Hinaus? Dann ist da draußen Raum, und der Rand war gar kein Rand. Archytas’ Pointe: An jeden neuen Rand kannst du dich wieder stellen. Also geht es immer weiter.":"Er stößt an? Dann ist da etwas, das ihn aufhält. Und dieses Etwas liegt außerhalb des Randes. Archytas’ Pointe: An jeden neuen Rand kannst du dich wieder stellen. Also geht es immer weiter.");glTalk(GL_AT[0].q);}
+ else if(k==="say"||k==="skip"){var tb=document.getElementById("glb");glAnswer(k==="skip"?"":(tb?tb.value:""));}
+ else if(k==="reset"){GL.st=0;GL.a="";GL.w=-1;GL.c=[];GL.cs=0;}
 
  var y=window.scrollY;render();window.scrollTo(0,y);},true);
 try{RFR.push({id:"gedanken",ic:"🔭",n:"Das Gedankenlabor",reg:"S",d:2,go:'data-go="gedanken"',tab:"gedanken",e:"Stell dir vor … Gedankenexperimente nach Themen: Universum, Ethik, Bewusstsein, freier Wille und mehr. Zuerst: Hat das Weltall einen Rand?",t:"Gedankenexperimente bauen und prüfen.",w:"In Philosophie und immer, wenn dir ein Argument fehlt."});}catch(e){}
