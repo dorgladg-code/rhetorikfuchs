@@ -8018,6 +8018,9 @@ body.onstart .rfweek:empty{display:none}
 .zldip{margin:18px 0;border-top:1px solid #e6d7c6;padding-top:8px}.zldip summary{cursor:pointer;font-weight:700;color:#c8642a;padding:6px 0}
 .zlban{background:#fff8ef;border:1.5px solid #ecd2b8;border-radius:12px;padding:8px 12px;margin:6px 0 10px;font-size:13.5px;line-height:1.45}
 .zlart{margin:14px 0;background:#fff;border:1px solid #e6d7c6;border-radius:14px;padding:10px 12px}.zlart>b{font:600 17px Fredoka,Nunito,sans-serif}.zlart small{display:block;color:#6b6688;font-size:13px}
+.zldipbox{background:#fff8ef;border:1.5px solid #ecd2b8;border-radius:14px;padding:10px 12px;margin:10px 0}.zldipbox>b{font:600 17px Fredoka,Nunito,sans-serif;display:block}.zldipbox>small{display:block;color:#6b6688;font-size:13px}
+.zlabzrow{display:flex;gap:6px;overflow-x:auto;margin:8px 0 4px}.zlabz{flex:0 0 auto;width:86px;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1.5px dashed #d9c7b2;border-radius:12px;padding:6px 4px;font:inherit;color:#2B2A4C;cursor:pointer;filter:grayscale(1);opacity:.75}
+.zlabz.on{filter:none;opacity:1;border:2px solid #c8642a}.zlabz span{font-size:24px}.zlabz b{font-size:11.5px;line-height:1.15;text-align:center}.zlabz small{font-size:10.5px;color:#6b6688}.zldipst{font-size:13.5px;margin:4px 0 0}
 </style>
 <script>
 /* =====================================================================
@@ -19204,6 +19207,42 @@ try{SU_KW.boss_deb="endgegner boss dauerrednerin debatte zwischenfrage";}catch(e
 /* Ziele angepasst (Doreen, Sprachnachricht 19.12.): Debattieren Schritt für Schritt, Urteilen endet bei der Richterin */
 try{ZIELE.forEach(function(Z){if(Z.id==="deb")Z.lv=[["lw_m8","Du baust ein sauberes Argument: Behauptung, Begründung, Beispiel."],["konter","Du hörst zu, fasst zusammen und widerlegst."],["thesen","Du gehst auf Gegenargumente ein und stellst gezielte Zwischenfragen."],["deb","Du führst eine Debatte nach den Regeln von Jugend debattiert."],["daen","Du debattierst im Team, frei und schlagfertig: die Dänische Debatte."],["boss_deb","Du stoppst die Dauerrednerin fair. Endgegner geschafft."]];
  if(Z.id==="urteil")Z.lv=[["fakt","Du prüfst, bevor du glaubst und weitererzählst."],["gedanken","Du spielst eine Behauptung im Kopf durch, bevor du ihr glaubst."],["box","Du fragst, woher deine eigenen Ideen kommen."],["insel","Du vergleichst Gesellschaftsmodelle und beurteilst sie begründet."],["lw_mst","Du gewichtest Argumente und kommst zu einem eigenen Urteil."],["urteil","Endgegner: Du bist Richterin. Du hörst beide Seiten und urteilst begründet. Im Aufbau."]];});}catch(e){}
+
+/* 🏅 KOMPETENZ-ABZEICHEN → DIPLOM (20.12.2026, Doreen: „Die Abzeichen sind wichtig und führen zum Diplom.“)
+   Jedes geschaffte Ziel gibt ein Abzeichen und ein Teilzertifikat. Diplom = Pflicht Redeprofi + Debattieren, ein Wahlziel, dann die Prüfung. */
+var ZL_ABZ={rede:"Redeprofi",deb:"Debattierprofi",struktur:"Argument-Detektiv",schlag:"Schlagfertig",urteil:"Urteilskraft"},ZL_PFL=["rede","deb"];
+function zlZ(id){return ZIELE.filter(function(z){return z.id===id;})[0];}
+function zlOffen(l){var r=l[0]?rfRoom(l[0]):null;return !!(r&&!/Im Aufbau/.test(r.w||""));}
+function zlFertig(Z){var a=Z.lv.filter(zlOffen);return a.length>0&&a.every(function(l){return zlDone(l[0]);});}
+function zlAbz(){var o=ld("zlabz",null);return o&&typeof o==="object"?o:{};}
+function zlCheck(){var A=zlAbz(),neu=null;ZIELE.forEach(function(Z){if(!A[Z.id]&&zlFertig(Z)){A[Z.id]=new Date().toLocaleDateString("de-DE");neu=Z;}});
+ if(neu){sv("zlabz",A);try{if(typeof azToast==="function")setTimeout(azToast,300);}catch(e){}}return A;}
+function zlDip(){var A=zlAbz(),p=ZL_PFL.filter(function(k){return A[k];}).length,w=Object.keys(A).filter(function(k){return ZL_PFL.indexOf(k)<0;}).length;return {p:p,w:Math.min(1,w),ok:p===2&&w>=1,n:p+Math.min(1,w)};}
+function zlDipHTML(){var A=zlAbz(),D=zlDip(),h='<div class="zlabzrow">';
+ ZIELE.forEach(function(Z){var on=!!A[Z.id],pf=ZL_PFL.indexOf(Z.id)>=0;h+='<button class="zlabz'+(on?' on':'')+'" '+(on?'data-zltz="'+Z.id+'"':'data-zl="'+Z.id+'"')+'><span>'+Z.ic+'</span><b>'+ZL_ABZ[Z.id]+'</b><small>'+(on?'✓ '+esc(A[Z.id]):pf?'Pflicht':'Wahl')+'</small></button>';});
+ h+='</div><p class="zldipst"><b>Rhetorik-Diplom: '+D.n+' von 3 Abzeichen</b><br>'+(D.ok?'Alle Abzeichen da. Jetzt fehlt nur noch die Prüfung: ein Vortrag und Fragen, live vor einer Prüferin oder einem Prüfer.':
+  'Es fehlt noch: '+[!A.rede?'🎤 Redeprofi':'',!A.deb?'⚔️ Debattierprofi':'',D.w?'':'ein Wahlabzeichen (🔍, ⚡ oder ⚖️)'].filter(Boolean).join(', ')+'.')+'</p>';
+ return h;}
+function zlTZHTML(id){var Z=zlZ(id),A=zlAbz(),nm="";try{nm=ld("ukname","")||"";}catch(e){}
+ return '<div class="wgtdp"><div class="wgtdi"><p class="wgtdk">Teilzertifikat · '+Z.ic+'</p><h2>'+esc(ZL_ABZ[id])+'</h2><p>Hiermit wird bestätigt, dass</p><input id="wgname" class="wgname" placeholder="Dein Name" value="'+esc(nm)+'"><p>das Ziel „'+esc(Z.n)+'“ mit allen Leveln abgeschlossen hat.</p><p><b>Das kannst du jetzt:</b></p><ul>'+Z.lv.filter(zlOffen).map(function(l){return '<li>'+esc(l[1].replace(/ ?Endgegner geschafft\.?/,""))+'</li>';}).join("")+'</ul><p class="wgtdu"><small>Erworben am '+esc(A[id]||"")+'</small></p><p class="wgtdf">Rhetorikfuchs · Abzeichen auf dem Weg zum Rhetorik-Diplom</p></div></div><p><button class="btn" data-wgprint="1">🖨️ Drucken</button> <button class="lnk" data-zltzback="1">Zurück</button></p>';}
+/* In die Ziele-Ansicht: Abzeichen oben, Diplom-Hinweis statt alter Etappen */
+viewZiele=(function(old){return function(){zlCheck();if(ST.zltz)return zlTZHTML(ST.zltz);var h=old.apply(this,arguments);
+ h=h.replace(/<details class="zldip">[\s\S]*<\/details>/,'');
+ return h.replace('<div class="zlgrid">','<div class="zldipbox"><b>🎓 Dein Weg zum Rhetorik-Diplom</b><small>Jedes geschaffte Ziel gibt ein Abzeichen. Pflicht: Redeprofi und Debattieren. Dazu ein Ziel deiner Wahl. Dann die Prüfung.</small>'+zlDipHTML()+'</div><div class="zlgrid">');};})(viewZiele);
+/* Am Ende des Ziel-Wegs: Abzeichen zeigen */
+zlPath=(function(old){return function(Z){var h=old.apply(this,arguments),A=zlCheck();if(A[Z.id])h+='<div class="glend"><b>🏅 Abzeichen „'+esc(ZL_ABZ[Z.id])+'“ erhalten!</b><p>Der Fuchs freut sich mit dir. Das zählt für dein Rhetorik-Diplom.</p><button class="btn" data-zltz="'+Z.id+'">📜 Teilzertifikat ansehen</button></div>';
+ else{var off=Z.lv.filter(function(l){return !zlOffen(l);}).length;h+='<p class="muted small">🏅 Schaffst du alle Level'+(off?' (außer dem, der noch im Aufbau ist)':'')+', bekommst du das Abzeichen „'+esc(ZL_ABZ[Z.id])+'“. Es zählt für dein Rhetorik-Diplom.</p>';}return h;};})(zlPath);
+/* Startseite: Dein Stand */
+if(typeof dpHTML==="function")dpHTML=function(){zlCheck();var D=zlDip();return etKurz()+'<p class="zndnote">🏅 Rhetorik-Diplom: '+D.n+' von 3 Abzeichen. '+(D.ok?'Nur noch die Prüfung!':'Jedes geschaffte Ziel gibt ein Abzeichen.')+'</p>';};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-zltz],[data-zltzback]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ ST.zltz=b.hasAttribute("data-zltzback")?"":b.getAttribute("data-zltz");ST.tab="spur";ST.dwalt=0;render();window.scrollTo(0,0);},true);
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("nav [data-vzgo],[data-zl],[data-dwgo]"))ST.zltz="";},true);
+/* Alter Diplom-Text auf der Startseite */
+render=(function(old){return function(){var r=old.apply(this,arguments);try{var d=document.querySelector(".zndwie");if(d&&!d.dataset.zl){d.dataset.zl=1;d.innerHTML='<summary>So erwirbst du das Rhetorik-Diplom</summary><ol><li><b>Wähl ein Ziel</b> unter 🐾 Fuchsspur und schaff alle 6 Level. Dafür gibt es ein Abzeichen und ein Teilzertifikat.</li><li><b>Pflicht:</b> 🎤 Redeprofi und ⚔️ Debattierprofi.</li><li><b>Wahl:</b> ein weiteres Abzeichen, 🔍 Argument-Detektiv, ⚡ Schlagfertig oder ⚖️ Urteilskraft.</li><li><b>Prüfung:</b> ein Vortrag und Fragen, live vor einer Prüferin oder einem Prüfer.</li><li><b>Das Diplom:</b> mit Unterschrift und deinen Abzeichen. An der Schule kann es, wenn die Schulleitung zustimmt, auch im Zeugnis stehen.</li></ol><p>Was du frei im Fuchsbau schaffst, zählt automatisch mit.</p>';}}catch(e){}return r;};})(render);
+/* In die Abzeichen-Sammlung einreihen (mit Toast über azToast) */
+try{ZIELE.forEach(function(Z){AZ.push(["uk","zl:"+Z.id,Z.ic+" "+ZL_ABZ[Z.id]+": Ziel „"+Z.n+"“ geschafft"]);});}catch(e){}
+if(typeof azHas==="function")azHas=(function(old){return function(id){if(id.indexOf("zl:")===0)return !!zlAbz()[id.slice(3)];return old.apply(this,arguments);};})(azHas);
+if(typeof azGo==="function")azGo=(function(old){return function(id){if(id.indexOf("zl:")===0)return 'data-zl="'+id.slice(3)+'"';return old.apply(this,arguments);};})(azGo);
 
 
 </script></body></html>
