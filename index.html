@@ -17928,8 +17928,9 @@ try{RFR.push({id:"daen",ic:"🇩🇰",n:"Dänische Debatte: die Brücke",reg:"D"
 try{RFG.forEach(function(g){if(g.id==="deb"){if(g.m.indexOf("daen")<0)g.m.splice(1,0,"daen");g.kn.daen="Dänische Debatte";}});}catch(e){}
 try{SU_KW.daen="dänisch dänische debatte dänemark wikinger this house dieses haus zwischenfrage erwiderung rebuttal pee snappy intro einstieg team zwei gegen zwei jugend debattiert brücke";}catch(e){}
 try{if(typeof FAV_ZU!=="undefined")FAV_ZU.daen="zur Dänischen Debatte";}catch(e){}
-/* ✨ Neu-Karte auf der Startseite: der Wikingerfuchs lädt in die Dänische Debatte ein (18.12.2026) */
-favHTML=(function(old){return function(){var h=old.apply(this,arguments);
+/* ✨ Neu-Karte auf der Startseite (18.12.2026). Seit 19.12. aus: Die Dänische Debatte steht nur noch im Fuchsbau (Wunsch von Doreen). Zum Wiedereinschalten DK_NEU=true. */
+var DK_NEU=false;
+favHTML=(function(old){return function(){var h=old.apply(this,arguments);if(!DK_NEU)return h;
  var c='<button class="dkneu" data-go="daen"><span class="dkneuav">'+dkFox("sieg")+'</span><span class="dkneutx"><small>✨ Neu</small><b>🇩🇰 Die Dänische Debatte</b><span>Hej! Zwei gegen zwei, mit Humor, Bildern und Zwischenfragen. Ich bin euer Wikinger. Traut ihr euch?</span></span></button>';
  return h.replace('<div class="favres">',c+'<div class="favres">');};})(favHTML);
 
@@ -18568,10 +18569,15 @@ function znPlace(){if(ST.tab!=="start")return;var fb=document.querySelector(".fa
  /* Fuchsbau */
  var bau=document.createElement("button");bau.className="znbau";bau.setAttribute("data-znbau","1");bau.innerHTML='🦊 In den Fuchsbau: alle Räume <span>›</span>';
  if(res&&res.parentNode)res.parentNode.insertBefore(bau,res.nextSibling);}
-render=(function(old){return function(){var r=old.apply(this,arguments);try{znPlace();}catch(e){}return r;};})(render);
+/* Leiste unten: Start · Fuchsbau · Fuchsspur · Heft · Profil („Mitreden“ steckt jetzt in „Heute“ und im Fuchsbau) */
+function znNav(){var n=document.querySelector("nav.bar");if(n&&!n.querySelector("[data-znbau]")){var s=n.querySelector('[data-go="start"]'),b=document.createElement("button");b.setAttribute("data-znbau","1");b.innerHTML='<span>🦊</span>Fuchsbau';if(s)s.parentNode.insertBefore(b,s.nextSibling);else n.insertBefore(b,n.firstChild);}
+ var mr=document.querySelectorAll('nav.bar [data-mr]');for(var i=0;i<mr.length;i++)mr[i].style.display="none";}
+/* Am Computer (linke Spalte) genauso: Fuchsbau statt Mitreden */
+if(typeof pcsNav==="function")pcsNav=(function(old){return function(){return old.apply(this,arguments).replace(/<button class="pcsb[^"]*" data-go="akt" data-mr="1"><span>💬<\/span>Mitreden<\/button>/,'<button class="pcsb" data-znbau="1"><span>🦊</span>Fuchsbau</button>');};})(pcsNav);
+render=(function(old){return function(){var r=old.apply(this,arguments);try{znPlace();}catch(e){}try{znNav();}catch(e){}return r;};})(render);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-znbau]");if(!b)return;e.preventDefault();e.stopPropagation();
  if(typeof suOpen==="function")suOpen();else{ST.tab="fwelten";render();}},true);
-try{if(ST.tab==="start")znPlace();}catch(e){}
+try{if(ST.tab==="start")znPlace();znNav();}catch(e){}
 
 
 </script></body></html>
