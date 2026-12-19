@@ -7965,6 +7965,11 @@ body.rfkenn .smwrap{display:none!important}
 .znbau span{font-size:22px;color:#ffb27d}
 body.onstart .rfweek:empty{display:none}
 .favbox .tqstart ~ .pultcard .pultquiz{display:none}
+.znaz{margin:8px 0 0}.znazn{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff8ef;border:1.5px dashed #c8642a;border-radius:14px;padding:8px 12px;cursor:pointer;font:inherit;color:#2B2A4C!important}
+.znazn>span:first-child{font-size:26px}.znazn small{display:block;font-size:12.5px;color:#6b6688}.znazn b{display:block;font:600 16px Fredoka,Nunito,sans-serif;color:#2B2A4C}.znazgo{margin-left:auto;font-size:22px;color:#c8642a}
+.znazall{display:block;margin:4px 0 0 4px;font-size:13px}
+.aztoast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:9999;display:flex;gap:10px;align-items:center;background:#2B2A4C;color:#fff;border:0;border-radius:16px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.25);font:inherit;cursor:pointer;text-align:left;transition:opacity .5s}
+.aztoast>span:first-child{font-size:30px}.aztoast small{display:block;font-size:12px;opacity:.85}.aztoast b{display:block;font:600 17px Fredoka,Nunito,sans-serif;color:#ffb27d}.aztoast.out{opacity:0}
 </style>
 <script>
 /* =====================================================================
@@ -18563,8 +18568,9 @@ function znPlace(){if(ST.tab!=="start")return;var fb=document.querySelector(".fa
  if(first)first.parentNode.insertBefore(znLab("Heute"),first);
  /* Dein Weg */
  var w=document.createElement("div");w.className="znweg";var k="";try{if(typeof smKurs==="function")k=smKurs();}catch(e){}
- var f=document.querySelector(".msfort"),fl="";if(f){var a=f.querySelector(".msfr"),b=f.querySelector("small");fl='<button class="znfort" data-go="profil">'+(a?esc(a.textContent)+' · ':'')+(b?esc(b.textContent):'')+'</button>';}
- w.innerHTML=k+fl;
+ var f=document.querySelector(".msfort"),fl="";if(f){var a=f.querySelector(".msfr"),b=f.querySelector("small");fl='<button class="znfort" data-go="profil">'+(a?esc(a.textContent)+' · ':'')+(b?esc(b.textContent.replace(/🏅\s*\d+\s*Abzeichen/,function(){var n=0;try{n=AZ.filter(function(x){return azHas(x[1]);}).length;}catch(e){}return "🏅 "+n+" Abzeichen";})):'')+'</button>';}
+ var az="";try{if(typeof azNext==="function"){var a=azNext();if(a){var bb=AZB.filter(function(x){return x.k===a[0];})[0];az='<div class="znaz"><button class="znazn" '+azGo(a[1])+'><span>🏅</span><span><small>Dein nächstes Abzeichen'+(bb?' · '+bb.ic+' '+esc(bb.n):'')+'</small><b>'+esc(a[2].split(":")[0])+'</b></span><span class="znazgo">›</span></button><button class="lnk znazall" data-go="kannst">Alle Abzeichen ansehen ›</button></div>';}}}catch(e){}
+ w.innerHTML=k+az+fl;
  if(inp){inp.parentNode.insertBefore(znLab("Dein Weg"),inp);inp.parentNode.insertBefore(w,inp);inp.parentNode.insertBefore(znLab("Stöbern"),inp);}
  /* Fuchsbau */
  var bau=document.createElement("button");bau.className="znbau";bau.setAttribute("data-znbau","1");bau.innerHTML='🦊 In den Fuchsbau: alle Räume <span>›</span>';
@@ -18578,6 +18584,35 @@ render=(function(old){return function(){var r=old.apply(this,arguments);try{znPl
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-znbau]");if(!b)return;e.preventDefault();e.stopPropagation();
  if(typeof suOpen==="function")suOpen();else{ST.tab="fwelten";render();}},true);
 try{if(ST.tab==="start")znPlace();znNav();}catch(e){}
+
+/* 🗺️ ALLE RÄUME IM FUCHSBAU (19.12.2026): Jeder Raum hängt an einer Mission (Gruppe mit Urkunde).
+   Dazu Abzeichen fürs Dranbleiben (Tagesquiz, Bücherfuchs, Fuchspost) und ein Hinweis, sobald ein Abzeichen neu verdient ist. */
+(function(){function add(gid,id,kn,pos){RFG.forEach(function(g){if(g.id===gid&&g.m.indexOf(id)<0&&rfRoom(id)){if(pos!=null)g.m.splice(pos,0,id);else g.m.push(id);g.kn=g.kn||{};g.kn[id]=kn;}});}
+ try{
+  add("labor","box","Marys Zimmer");
+  add("sch","fehl","Fehlschluss-Labor");
+  add("stat","zfrage","Die Zahlenfrage");
+  add("akt","fakt","Fakt oder Fake?");
+  add("insel","reise","Fuchs auf Reisen");
+  if(!RFG.some(function(g){return g.id==="gespr";}))RFG.push({id:"gespr",n:"Gesprächsführung",ic:"🤝",m:[],kn:{}});
+  add("gespr","ehrlich","Heikle Momente");add("gespr","rueck","Rückmeldung geben");add("gespr","gemein","Gemeinsamkeiten finden");
+  if(typeof UKS!=="undefined"){UKS.gespr="Gespräche fair führen: heikle Momente meistern, Rückmeldung geben und Gemeinsamkeiten finden";if(!UKS.labor)UKS.labor="Gedankenexperimente durchdenken und prüfen";}
+ }catch(e){}})();
+/* Abzeichen fürs Dranbleiben: gezählt werden verschiedene Tage (nur auf diesem Gerät) */
+var DL_K={voraus:["voraus_q","voraus_sieg"],buch:["pultsz"],post:["fuchspost"]};
+function dlLoad(){var d=ld("dltage",null);return d&&typeof d==="object"?d:{};}
+function dlTage(g){var d=dlLoad(),s={};(DL_K[g]||[]).forEach(function(k){(d[k]||[]).forEach(function(t){s[t]=1;});});return Object.keys(s).length;}
+addPts=(function(old){return function(k){try{var d=dlLoad(),t=new Date(),day=t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate();d[k]=d[k]||[];if(d[k].indexOf(day)<0){d[k].push(day);if(d[k].length>60)d[k]=d[k].slice(-60);sv("dltage",d);}}catch(e){}return old.apply(this,arguments);};})(addPts);
+if(typeof AZ!=="undefined"){AZ.push(["sk","dl:voraus:5","Zeitungsfuchs: an 5 Tagen das Tagesquiz"],["av","dl:buch:5","Bücherwurm: an 5 Tagen beim Bücherfuchs"],["uk","dl:post:3","Kommentator: an 3 Tagen die Fuchspost kommentiert"]);}
+if(typeof azHas==="function")azHas=(function(old){return function(id){if(String(id).indexOf("dl:")===0){var p=id.split(":");return dlTage(p[1])>=+p[2];}return old.apply(this,arguments);};})(azHas);
+if(typeof azGo==="function")azGo=(function(old){return function(id){if(String(id).indexOf("dl:")===0){var g=id.split(":")[1];return 'data-go="'+({voraus:"voraus",buch:"pultsz",post:"zeitung"}[g]||"start")+'"';}return old.apply(this,arguments);};})(azGo);
+/* Neu verdient? Kurzer Hinweis unten */
+function azToast(){if(typeof AZ==="undefined"||typeof azHas!=="function")return;var seen=ld("azseen",null),now=AZ.filter(function(a){try{return azHas(a[1]);}catch(e){return false;}}).map(function(a){return a[1];});
+ if(!seen){sv("azseen",now);return;}var neu=now.filter(function(x){return seen.indexOf(x)<0;});if(!neu.length)return;sv("azseen",now);
+ var a=AZ.filter(function(x){return x[1]===neu[0];})[0],b=AZB.filter(function(x){return x.k===a[0];})[0],el=document.createElement("button");el.className="aztoast";el.setAttribute("data-go","kannst");
+ el.innerHTML='<span>🏅</span><span><small>Neues Abzeichen!</small><b>'+esc(a[2].split(":")[0])+'</b><small>'+(b?b.ic+' '+esc(b.n):'')+(neu.length>1?' · und '+(neu.length-1)+' weitere':'')+'</small></span>';
+ document.body.appendChild(el);setTimeout(function(){el.classList.add("out");setTimeout(function(){el.remove();},600);},5000);}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{azToast();}catch(e){}return r;};})(render);
 
 
 </script></body></html>
