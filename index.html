@@ -7987,6 +7987,19 @@ body.onstart .rfweek:empty{display:none}
 .bswrap h1{margin:6px 0}.bshead{display:flex;align-items:center;gap:14px}.bsking{width:150px;height:auto}.bshp small{display:block;font-size:12px;color:#6b6688}.bshp span{font-size:26px;color:#ddd}.bshp span.on{color:#c0392b}
 .bslog{margin:10px 0}.bsk{background:#fdf1e4;border-radius:14px 14px 14px 4px;padding:8px 12px;margin:6px 18% 6px 0}.bsme{background:#fff;border:1px solid var(--line,#ddd);border-radius:14px 14px 4px 14px;padding:8px 12px;margin:6px 0 6px 18%;font-style:italic}.bsfox{margin:6px 0;font-size:14px}
 .bsin textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line,#ddd);margin-bottom:6px}
+.wghead{display:flex;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;margin:8px 0}.wghead h1{margin:0;font-size:24px}.wghead p{margin:4px 0 0;font-size:14px}.wgic{font-size:38px}
+.wgtr{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:8px 0}.wgtrf{display:flex;flex-direction:column;align-items:center;width:92px}.wgtrf svg{width:84px;height:auto}.wgtrf.zu svg{filter:brightness(0) opacity(.25)}.wgtrf small{font-weight:700;font-size:12.5px;text-align:center}
+.wgtrt{flex:1 1 100%;margin:0;font-size:14px}
+.wgst{margin:10px 0 2px}.wgbar{height:10px;background:#f1e7db;border-radius:6px;overflow:hidden}.wgbar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a3d,#c8642a)}
+.wgpath{list-style:none;padding:0;margin:12px 0;position:relative}.wgpath:before{content:"";position:absolute;left:19px;top:10px;bottom:10px;border-left:3px dotted #d9c3ad}
+.wglv{display:flex;gap:12px;margin:0 0 14px;position:relative}.wgnr{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:#fff;border:2.5px solid #d9c3ad;z-index:1}
+.wglv.ok .wgnr{background:#c8642a;border-color:#c8642a;color:#fff}.wglv.auf .wgnr{border-color:#c8642a;box-shadow:0 0 0 5px rgba(200,100,42,.15)}.wglv.zu{opacity:.55}.wglv.boss .wgnr{font-size:20px}
+.wglt{flex:1;min-width:0;padding-top:8px}.wglt b{display:block}.wglt small{color:#6b6688}.wglt .btn{margin-top:6px}.wglt .trsay{margin:6px 0}
+.wgnote{font-size:14px}
+.wgtdp{background:#FBF8F1;border:2px solid #2B2A4C;padding:6px;border-radius:4px}.wgtdi{border:1px solid #B08A3E;padding:22px 18px;text-align:center;font-family:'EB Garamond',Georgia,serif;color:#2B2A4C}
+.wgtdk{letter-spacing:.35em;text-transform:uppercase;color:#9A7631;font-size:13px;margin:0}.wgtdi h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;margin:4px 0 10px}
+.wgname{font:600 24px 'Cormorant Garamond',Georgia,serif;text-align:center;border:0;border-bottom:1px solid #2B2A4C;background:transparent;width:80%;color:#2B2A4C}
+.wgtdi ul{text-align:left;display:inline-block;margin:8px 0}.wgtdu{margin-top:14px;font-weight:600}.wgtdf{font-size:12px;color:#6b6688;margin-top:10px}
 </style>
 <script>
 /* =====================================================================
@@ -18749,6 +18762,43 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 try{RFR.push({id:"boss_sch",ic:"👑",n:"Endgegner: Der Stammtisch-König",reg:"A",d:3,go:'data-go="boss"',tab:"boss",e:"Er haut Parolen raus. Konter ihn aus, ruhig und fair, und schließ damit die Mission Kontern ab.",t:"Parolen ruhig auskontern.",w:"Am Familientisch, in Debatten, überall wo jemand pauschal behauptet."});
  RFG.forEach(function(g){if(g.id==="sch"&&g.m.indexOf("boss_sch")<0){g.m.push("boss_sch");g.kn=g.kn||{};g.kn.boss_sch="👑 Endgegner";}});}catch(e){}
 try{SU_KW.boss_sch="endgegner boss stammtisch könig parolen kontern";}catch(e){}
+
+/* 🗺️ WELT MIT TRAINER, 6 LEVEL, RÜCKMELDUNG, TEILDIPLOM (19.12.2026, Doreen). Erste Welt: die Trickkiste.
+   Level 1 schaltet die Trainer frei („erspielen“). Jedes Level öffnet sich erst, wenn das vorige geschafft ist. Level 6 ist der Endgegner. */
+var WEG={entk:{tr:["sch","doh"],lv:[
+  {n:"Gelassen antworten",r:["mc"],s:["sch","Erste Regel: Wer laut wird, hat schon verloren. Zeig mir, dass du ruhig bleibst."]},
+  {n:"Stammtischparolen",r:["stamm2"],s:["doh","Parolen klingen stark, weil sie einfach sind. Ich habe mein Leben lang dagegen angeschrieben. Jetzt du."]},
+  {n:"Kontern",r:["konter","sch"],s:["sch","Ich habe 38 Kniffe aufgeschrieben, mit denen man Recht behält. Lerne sie, damit sie dir keiner andreht."]},
+  {n:"Fehlschlüsse entlarven",r:["fehl"],s:["doh","Ein falscher Schluss sieht oft logisch aus. Schau genau hin, wo er hinkt."]},
+  {n:"Zahlentricks",r:["mathe","stat"],s:["sch","Zahlen lügen nicht. Aber wer sie auswählt, der kann es."]},
+  {n:"Endgegner: Der Stammtisch-König",r:["boss_sch"],boss:1,s:["doh","Jetzt zeig alles, was du kannst. Er wartet schon."]}],
+ rm:{kann:["unfaire Tricks erkennen und ruhig dagegenhalten","Parolen mit Nachfragen und Gegenbeispielen entzaubern","Fehlschlüsse und Zahlentricks benennen"],
+  sch:"Du hast nicht laut, sondern klug gekontert. Das ist mehr, als die meisten am Stammtisch schaffen.",doh:"Du hast dich nicht einschüchtern lassen. Genau so fängt jede Veränderung an."}}};
+function wgDone(L){return L.r.every(function(id){try{return ukDone(id);}catch(e){return false;}});}
+function wgTD(){var t=ld("teildip",null);return t&&typeof t==="object"?t:{};}
+function viewWeg(k){var W=WEG[k],R=RFW[k],lv=W.lv,n=0;lv.forEach(function(L){if(wgDone(L))n++;});var open=true,frei=wgDone(lv[0]),fertig=n===lv.length;
+ var h='<div class="wgwrap"><button class="lnk" data-go="fwelten">‹ Alle Welten</button><div class="wghead" style="background:'+R.bg+'"><span class="wgic">'+R.ic+'</span><div><h1>'+esc(R.n)+'</h1><p>'+esc(R.ziel)+'</p></div></div>';
+ h+='<div class="wgtr">'+W.tr.map(function(t){return '<div class="wgtrf'+(frei?'':' zu')+'">'+(typeof trSVG==="function"?trSVG(t,frei?"interv":"neutral"):'')+'<small>'+(frei?esc(TRN[t].n):'???')+'</small></div>';}).join("")
+  +'<p class="wgtrt">'+(frei?'Deine Trainer: '+W.tr.map(function(t){return esc(TRN[t].n);}).join(" und ")+'.':'Spiel Level 1, dann stellen sich deine Trainer vor.')+'</p></div>';
+ h+='<p class="wgst"><b>Level '+n+' von '+lv.length+'</b></p><div class="wgbar"><i style="width:'+Math.round(100*n/lv.length)+'%"></i></div><ol class="wgpath">';
+ lv.forEach(function(L,i){var d=wgDone(L),o=open&&!d;var r=rfRoom(L.r.filter(function(x){try{return !ukDone(x);}catch(e){return true;}})[0]||L.r[0]);
+  h+='<li class="wglv'+(d?' ok':o?' auf':' zu')+(L.boss?' boss':'')+'"><span class="wgnr">'+(d?'✓':L.boss?'👑':(i+1))+'</span><div class="wglt"><b>Level '+(i+1)+': '+esc(L.n)+'</b>';
+  if(o&&(frei||i===0))h+=(i>0&&typeof msTr==="function"?msTr(L.s[0],L.s[1]):'')+(r?'<button class="btn" '+r.go+'>'+(L.boss?'Zum Endgegner ›':'Los ›')+'</button>':'');
+  else if(!d)h+='<small>🔒 erst nach Level '+i+'</small>';
+  h+='</div></li>';if(!d)open=false;});
+ h+='</ol>';
+ if(fertig){var td=wgTD();if(!td[k]){td[k]=new Date().toISOString().slice(0,10);sv("teildip",td);}
+  h+='<div class="glend"><b>💬 Rückmeldung deiner Trainer</b>'+W.tr.map(function(t){return typeof msTr==="function"?msTr(t,W.rm[t]):'';}).join("")+'<p class="glkann"><b>Das kannst du jetzt:</b></p><ul>'+W.rm.kann.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>'
+   +'<button class="btn" data-wgtd="'+k+'">🎓 Mein Teildiplom ansehen</button></div>';}
+ else h+='<p class="muted wgnote">Am Ende: Rückmeldung deiner Trainer und das <b>Teildiplom '+esc(R.n)+'</b>. Es zählt als Pflicht-Etappe für dein Rhetorik-Diplom.</p>';
+ return h+'</div>';}
+function wgTDHTML(k){var R=RFW[k],W=WEG[k],d=wgTD()[k]||"",nm="";try{nm=ld("ukname","")||"";}catch(e){}
+ return '<div class="wgtdp"><div class="wgtdi"><p class="wgtdk">Teildiplom</p><h2>'+esc(R.n)+'</h2><p>Hiermit wird bestätigt, dass</p><input id="wgname" class="wgname" placeholder="Dein Name" value="'+esc(nm)+'"><p>alle sechs Level der Welt „'+esc(R.n)+'“ bestanden hat, einschließlich des Endgegners.</p><ul>'+W.rm.kann.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul><p class="wgtdu">'+W.tr.map(function(t){return esc(TRN[t].n);}).join(" · ")+'<br><small>Trainer der Welt · '+esc(d)+'</small></p><p class="wgtdf">Rhetorikfuchs · Etappe auf dem Weg zum Rhetorik-Diplom</p></div></div><p><button class="btn" data-wgprint="1">🖨️ Drucken</button> <button class="lnk" data-wgback="'+k+'">Zurück zur Welt</button></p>';}
+viewInfo=(function(old){return function(){if(ST.tab==="fwelt"&&WEG[ST.welt]){if(ST.wgtd)return wgTDHTML(ST.welt);return viewWeg(ST.welt);}return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var t=e.target;var a=t.closest&&t.closest("[data-wgtd]");if(a){e.preventDefault();ST.wgtd=1;render();window.scrollTo(0,0);return;}
+ var b=t.closest&&t.closest("[data-wgback]");if(b){e.preventDefault();ST.wgtd=0;render();return;}
+ var p=t.closest&&t.closest("[data-wgprint]");if(p){e.preventDefault();try{var v=document.getElementById("wgname");if(v)sv("ukname",v.value);}catch(x){}window.print();}},true);
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-go],[data-fwelt]");if(t)ST.wgtd=0;},true);
 
 
 </script></body></html>
