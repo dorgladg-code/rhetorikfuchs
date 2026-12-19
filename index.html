@@ -18919,6 +18919,175 @@ GLX.gyges={who:'<b>Platon</b>, Politeia, Buch II. Glaukon erzählt Sokrates dies
   {q:"Jetzt der Haken. Glaukon will zwei Dinge zeigen. Erstens: Menschen WÜRDEN mit dem Ring Unrecht tun. Das ist eine Beschreibung. Zweitens: Unrecht tun IST erstrebenswert. Das ist eine Bewertung. Folgt das Zweite aus dem Ersten?",kw:[["nein|folgt nicht|nicht automatisch|nicht unbedingt|sein|sollen|normativ|deskriptiv","{w}: Genau. Aus „Menschen tun es“ folgt nicht „Es ist gut“. Viele tun Dinge, die ihnen schaden. Fällt dir ein Beispiel ein?"],["\\bja\\b|doch|klar","{w}? Dann wäre alles gut, was viele tun. Rauchen, lügen, schummeln … Hältst du das durch?"],["sokrates|seele|glücklich|innerlich|unglücklich|zerrissen","{w}: Das ist die Antwort von Sokrates: Wer Unrecht tut, schadet vor allem sich selbst, seiner Seele. Überzeugt dich das?"]],mis:"{w}, verstehe ich nicht ganz. Einfacher: Wenn alle schummeln würden, wäre Schummeln dann richtig?"}],
  arg:'<div class="glarg"><b>🧩 Das Experiment als Argument</b><ol><li><b>Szenario:</b> Ein Ring macht unsichtbar. Niemand kann dich erwischen. Das ist denkbar, ohne Widerspruch.</li><li><b>Feststellung</b> (Glaukons Intuition): Auch der Gerechte würde sich nehmen, was er will.</li><li><b>Wenn … dann:</b> Wenn jeder ohne Strafe Unrecht täte, ist niemand freiwillig gerecht.</li><li><b>Schluss:</b> Gerechtigkeit gibt es nur aus Zwang.</li></ol><p><b>Streitfrage:</b> Stimmt die Feststellung überhaupt? Und selbst wenn: Folgt aus „Menschen würden es tun“, dass es auch gut ist?</p></div>',
  heute:'<div class="glheute"><b>🛰️ Die Brücke ins Heute: Wer prüft das heute?</b><p><b>Psychologinnen und Psychologen.</b> An der Universität Newcastle hing über einer Kasse des Vertrauens in einer Teeküche ein Preisschild, mal mit Blumen, mal mit einem Paar Augen. In den Augen-Wochen zahlten die Leute fast dreimal so viel (Bateson, Nettle und Roberts, 2006). Schon das Gefühl, beobachtet zu werden, macht ehrlicher. Glaukon hätte gesagt: Siehst du!</p><p><b>Und im Netz?</b> Wer anonym schreibt, trägt eine Art Ring des Gyges. Ändert das, wie Menschen miteinander reden? Und wie redest du selbst, wenn keiner weiß, wer du bist?</p><p class="gllinks">Zum Nachlesen: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1686213" target="_blank" rel="noopener">Die Augen-Studie (Englisch, 2006)</a></p></div>'};
+/* 💍 Gedankenlabor, Station „Der Ring des Gyges“: Fuchsfutter, Fassung 1 vom 19.12.2026 (Fuchs-Chat). Vorbild: Archytas, Fassung 2.
+   EINBAU: direkt NACH der Definition von GLX.gyges einfügen (vor der Zeile „Station in die Liste“).
+   Ersetzt GLX.gyges.vk und GLX.gyges.at, ergänzt GLX.gyges.nachAll und GLX.gyges.nachMis.
+   Dazu zwei kleine Änderungen an der Maschine (unten): glAnswer nimmt die allgemeinen Nach-Antworten der Station
+   statt der Archytas-Liste GL_NACH (sonst redet der Fuchs bei Gyges vom Universum), und GL_FB kennt die Ethik-Fachbegriffe.
+   Platon nur sinngemäß (Politeia II, 359c–360d). {w} = erkanntes Schülerwort, {k} = wichtigstes Wort des Satzes. */
+
+/* Wörter, die in mehreren Stufen vorkommen */
+var GYR={
+ gott:"\\bgott\\w*|göttlich\\w*|religi\\w*|\\bglaube\\w* an|himmel|hölle|jüngste\\w* gericht|bibel|koran|allah",
+ karma:"karma|kommt (alles |immer )?zurück|rächt sich|schicksal",
+ erw:"(wird|werden|wirst) (man |du )?(eh|sowieso|immer|doch|am ende) (irgendwann )?erwischt|kommt (eh |immer |doch )?(alles )?raus|fliegt (eh |immer )?auf",
+ kam:"kamera\\w*|überwach\\w*|videoüberwach\\w*|aufnahme\\w*|gefilmt",
+ netz:"internet|\\bonline\\b|anonym\\w*|social media|\\binsta\\b|instagram|tiktok|kommentar\\w*|\\bhass\\w*|troll\\w*|fake.?account\\w*|\\bnetz\\b",
+ ego:"egois\\w*|eigennutz\\w*|eigennützig\\w*|jeder (denkt |ist )?(nur )?an sich|nur an sich|jeder für sich",
+ alt:"altruis\\w*|selbstlos\\w*",
+ ehrl:"ich bin (halt |eben |einfach |ein )?ehrlich|ehrlich (bleiben|sein)|ehrlichkeit|bleib\\w* ehrlich|ich (würde|wäre) ehrlich",
+ kant:"\\bkant\\w*|kategorisch\\w*|imperativ\\w*|wenn (das )?(alle|jeder)|alle so",
+ hobbes:"hobbes|leviathan|naturzustand|krieg aller|\\bwolf\\b",
+ kda:"kommt (drauf|darauf) an|je nachdem|hängt (davon|vom|von der) ab",
+ kp:"kein plan|keine ahnung|\\bkp\\b|weiß (ich )?(es )?nicht|versteh\\w* (ich )?(das )?(gar )?nicht|keine idee",
+ chill:"chill\\w*|nichts besonderes|nix besonderes|\\begal\\b|mir doch|wayne|zocken|schlafen|pennen",
+ sein:"deskriptiv\\w*|normativ\\w*|\\bsein (und|vs\\.?|zu|oder) sollen|sein.?sollen|naturalistisch\\w*|beschreib\\w*|bewert\\w*"};
+
+GLX.gyges.vk=[
+ ["nichts (klauen|stehlen|schlimmes|böses|verbotenes)|nicht (klauen|stehlen|lügen)|"+GYR.ehrl,"{w}: Du würdest anständig bleiben. Dann wird Glaukon dich gleich herausfordern."],
+ ["spick\\w*|schummel\\w*|klausur\\w*|prüfung\\w*|test\\w*|abschreib\\w*","{w}: Ein Klassiker. Ich habe bei der Fuchsprüfung auch mal zum Nachbarn geschielt. Glaukon nickt schon."],
+ ["\\bstehl\\w*|klau\\w*|\\bnehm\\w*|\\bmitnehm\\w*|\\bgeld\\b|\\bbank\\b|\\bladen\\b|supermarkt","{w}: Ehrlich. Genau damit rechnet Glaukon gleich."],
+ ["\\brach\\w*|heimzahl\\w*|\\bräch\\w*","{w}: Rache, unsichtbar. Genau da wird der Ring gefährlich. Hör dir an, wie weit Gyges geht."],
+ ["reis\\w*|flug\\w*|flieg\\w*|kino|konzert|gratis|umsonst|\\bfrei\\w* eintritt|stadion","{w}: Klingt harmlos. Glaukon würde sagen: Genau so fängt es an."],
+ ["helf\\w*|gutes|rett\\w*|spend\\w*|beschütz\\w*","Du würdest helfen? Dann bist du ein Gegenbeispiel zu Glaukon. Mal sehen, ob du dabei bleibst."],
+ ["streich\\w*|spaß|erschreck\\w*|ärger\\w*","{w}: Harmlos, aber schon ein bisschen frech. Mal sehen, was passiert, wenn es nicht mehr harmlos ist."],
+ ["spionier\\w*|lausch\\w*|belausch\\w*|zuhör\\w*|geheim\\w*","{w}: Du würdest dir Wissen holen, das dir nicht gehört. Halt den Gedanken fest."],
+ [GYR.gott+"|"+GYR.karma,"{w}: Für dich sieht also doch jemand hin. Spannend, denn genau das will der Ring wegnehmen."],
+ [GYR.chill,"{w}: Unsichtbar und dann das. Entweder sehr weise oder sehr faul. Ich tippe auf weise, weil ich es genauso machen würde."],
+ [GYR.kp,"{w}: Ehrlich. Ich als Fuchs wüsste es sofort: Hühnerstall. Hör dir an, was Gyges macht."],
+ ["nichts|normal|wie immer|gleiche","{w}? Glaukon würde dir das nicht glauben. Ich bin gespannt."]];
+
+GLX.gyges.nachAll=[
+ ["\\?\\s*$",["Gute Gegenfrage. Die gebe ich an Glaukon weiter, der wartet seit fast 2400 Jahren auf so etwas.","Jetzt fragst du mich. Ehrlich: Ich weiß es nicht sicher. Bei Moralfragen rate ich nicht einfach drauflos."]],
+ [GYR.gott+"|"+GYR.karma,["{w}: Das ist für dich ein echter Grund. Den lasse ich so stehen, er gehört zu dir.","{w}. Für viele Menschen ist das die tragende Antwort. Glaukon hat sie nur nicht eingeplant."]],
+ [GYR.kp,["Ehrlich. Bei Moralfragen ist ‚weiß ich nicht‘ oft der Anfang vom Nachdenken.","Macht nichts. Glaukon und Sokrates brauchen dafür ein ganzes Buch."]],
+ ["\\b(weil|denn|deshalb|darum|daher)\\b",["Du lieferst den Grund gleich mit: {k}. Das schreibe ich mir hinter die Fuchsohren.","Mit Begründung, so mag ich das. Bei {k} bleibe ich hängen."]],
+ [GYR.kda,["{w}: Dann steckt die eigentliche Antwort im ‚worauf‘. Das merke ich mir.","{w}. Fair. Moral ist selten so ordentlich wie meine Vorratskammer."]],
+ ["^\\s*(ja|jo|jap|klar|stimmt|genau|schon)\\b",["{w}, kurz und klar. Fuchs notiert.","{w}. Das nehme ich als Unterschrift."]],
+ ["^\\s*(nein|nee|ne|nö)\\b",["{w}, sagst du. Ein Fuchs akzeptiert ein Nein. Meistens.","{w}. Gut, dass du nicht einfach nickst."]]];
+GLX.gyges.nachMis=["{k}: Darauf kaue ich noch ein bisschen herum.","{k}. Das schreibe ich mir hinter die Fuchsohren.","Bei {k} muss ich nachdenken. Ohne Ring, damit du siehst, dass ich es wirklich tue."];
+
+GLX.gyges.at=[
+ /* ───── Stufe 1: Was soll das Experiment zeigen? ───── */
+ {q:"Was soll das Experiment laut Glaukon zeigen?",kw:[
+  [GYR.sein,["{w}: Fachwort gesichtet! Darauf kommen wir am Ende noch richtig zurück. Erst mal: Was behauptet Glaukon über die Menschen?"]],
+  [GYR.erw,["{w}: Im echten Leben vielleicht. Aber der Ring nimmt genau das weg: Mit ihm wirst du nie erwischt. Was bleibt dann übrig?","{w}, sagst du. Glaukon grinst: Genau deshalb sind wir brav, sagt er. Und wenn man sicher nicht erwischt wird?"]],
+  [GYR.kam,["{w}: Kameras sind der Anti-Ring. Sie machen uns sichtbar, auch wenn keiner danebensteht. Benimmst du dich vor einer Kamera anders?"]],
+  [GYR.netz,["{w}: Das Netz ist fast ein Gyges-Ring. Anonym schreibt sich manches leichter. Hast du das schon mal bei anderen bemerkt?","{w}: Hasskommentare sind der Ring im Alltag, unsichtbar zuschlagen. Glaukon hätte gesagt: Seht ihr? Oder schreiben auch anonym viele freundlich?"]],
+  [GYR.ego,["{w}: Ja, Glaukon meint, jeder sucht seinen Vorteil, und Gerechtigkeit ist nur ein Kompromiss. Stimmt das für dich?","{w}: Das ist Glaukons Menschenbild in einem Satz. Bist du da mitgemeint?"]],
+  [GYR.alt,["{w}: Das Gegenteil von Glaukons Bild. Wer selbstlos ist, braucht keinen Zuschauer. Kennst du so jemanden wirklich?"]],
+  ["strafe\\w*|sanktion\\w*|angst|furcht|erwisch\\w*|polizei|gefängnis",["{w}: Genau Glaukons Punkt. Nur die Furcht vor Strafe hält uns gerecht. Ist das bei dir auch so?","{w}: Ohne Sanktion kein Anstand, sagt Glaukon. Mein Benehmen am Hühnerstall hängt auch stark davon ab, ob der Bauer zu Hause ist. Wie ist das bei dir?"]],
+  ["zwang|nicht freiwillig|niemand freiwillig",["{w}: Das ist der Kern. Gerecht sein nur aus Zwang. Fällt dir ein Mensch ein, der es freiwillig ist?"]],
+  [GYR.gott,["{w}: Das nehme ich ernst. Für viele Menschen sieht immer jemand hin, auch wenn sonst niemand sieht. Dann hilft auch kein Ring. Ist das für dich eher Angst oder eher Vertrauen?"]],
+  [GYR.karma,["{w}: Du glaubst, dass alles zurückkommt. Dann gibt es eine Strafe, die kein Ring verhindert. Hast du das selbst schon erlebt?"]],
+  [GYR.ehrl,["{w}: Glaukon würde sagen: Weil man dich sieht. Wärst du es mit dem Ring auch noch?"]],
+  [GYR.kda,["{w}: Worauf denn? Auf die Beute, auf die Leute, auf deine Laune?"]],
+  [GYR.kp,["{w}? Dann ganz einfach gefragt: Ehrliche Antwort reicht: Warum klaust du eigentlich nicht im Supermarkt?","{w}: Kein Problem. Glaukons Frage in kurz: Sind wir nur brav, weil uns jemand zuschaut. Was meinst du?"]],
+  ["nicht jeder|nicht alle|ich nicht|manche|stimmt nicht",["{w}: Du widersprichst Glaukon. Dann brauchst du einen Grund, der nicht Angst ist. Welchen?","{w}! Ein Einspruch. Glaukon wird fragen: Woher weißt du das? Was antwortest du?"]]],
+  nach:[
+  ["angst|strafe|erwisch\\w*|ärger",["{w}: Dann hätte Glaukon dich auf seiner Seite. Ehrlich ist das allemal."]],
+  ["mutter|mama|vater|papa|\\boma\\b|\\bopa\\b|eltern|freund\\w*|schwester|bruder|lehrer\\w*",["{w}: Dann gibt es mindestens ein Gegenbeispiel. Glaukon müsste jetzt erklären, warum diese Person nicht zählt."]],
+  ["gewissen|schlecht\\w* gefühl|schäm\\w*|schuld\\w*",["{w}: Damit greifst du der nächsten Frage vor. Da bleiben wir gleich."]],
+  ["anders|vorsichtig\\w*|benehm\\w*",["{w}: Siehst du, schon eine Kamera wirkt wie ein Zuschauer. Glaukon hätte seine Freude an dir."]],
+  ["freundlich|nett|nicht alle|viele nicht",["{w}: Dann ist das Netz kein reiner Gyges-Ring. Manche bleiben auch unsichtbar anständig."]],
+  ["vertrau\\w*|überzeug\\w*|richtig",["{w}: Das ist ein anderer Grund als Angst. Genau den sucht Sokrates."]]],
+  mis:["Was meinst du mit {w}? Sag es einfacher: Warum sind Menschen laut Glaukon gerecht?","{w}? Da komme ich nicht mit. Glaukon in einem Satz: Wir sind nur brav, weil …?"]},
+
+ /* ───── Stufe 2: Was hält ohne Strafe noch ab? ───── */
+ {q:"Angenommen, die Strafe fällt wirklich weg. Was hält Menschen dann noch davon ab, Unrecht zu tun?",kw:[
+  ["gewissen\\w*|schuld\\w*|\\bscham|schäm\\w*|\\breue",["{w}: Das Gewissen sieht auch, wenn sonst keiner sieht. Woher kommt es, glaubst du?","{w}: Der innere Zuschauer, den kein Ring verschwinden lässt. Meins meldet sich übrigens nur bei Hühnern. Meldet sich deins laut?"]],
+  [GYR.kant,["{w}: Du fragst: Was wäre, wenn das alle täten? Kant baut darauf eine ganze Ethik. Hält dich der Gedanke wirklich ab?","{w}: Kant fragt: Könntest du wollen, dass alle so handeln? Wer unsichtbar klaut, will das sicher nicht für sein eigenes Fahrrad. Überzeugt dich das?"]],
+  ["motiv\\w*|antrieb\\w*|beweggr\\w*",["{w}: Genau darum geht es: Welche Motivation bleibt, wenn die Strafe wegfällt? Welche ist bei dir die stärkste?"]],
+  [GYR.alt+"|mitgefühl|empathie|mitleid|opfer|verletz\\w*|weh tun|andere menschen",["{w}: Du denkst an die anderen, nicht an dich. Das ist ein ganz anderer Grund als Angst. Reicht er?","{w}: Wer sich in das Opfer hineinversetzt, braucht keinen Polizisten. Glaukon hält das für zu schwach. Du auch?"]],
+  ["\\bselbst\\b|spiegel|wer ich bin|charakter|selbstachtung|stolz|menschenwürde|meine würde",["{w}: Du willst jemand bleiben, den du achten kannst. So argumentiert später auch Sokrates. Könntest du dich mit Ring noch im Spiegel ansehen?"]],
+  ["freund\\w*|familie|eltern|vertrauen",["{w}: Nähe macht einen Unterschied. Würdest du einen Freund bestehlen, wenn er es nie erfährt?"]],
+  ["gott sieht|"+GYR.gott,["{w}: Dann gibt es für dich gar keinen echten Ring, denn Gott sieht auch den Unsichtbaren. Eine eigene, sehr alte Antwort auf Glaukon. Handelst du dann eher aus Furcht oder aus Überzeugung?","{w}: Für viele Menschen ist das der wichtigste Grund. Bei Glaukon spielt er keine Rolle. Ist es für dich ein Grund aus Angst oder aus Überzeugung?"]],
+  [GYR.karma,["{w}: Karma ist wie eine Strafe, die kein Ring abschütteln kann. Dann wäre aber doch wieder die Angst der Grund, oder?"]],
+  [GYR.erw+"|"+GYR.kam,["{w}: Moment, der Ring sorgt ja dafür, dass dich niemand erwischt, auch keine Kamera. Was bleibt dann noch?"]],
+  [GYR.netz,["{w}: Gutes Beispiel: Im Netz fällt die Strafe fast weg, und trotzdem schreiben viele freundlich. Warum tun die das?"]],
+  [GYR.ego,["{w}: Wenn jeder egoistisch ist, hält nur noch Eigennutz ab. Gibt es einen eigennützigen Grund, ehrlich zu sein?"]],
+  [GYR.ehrl,["{w}: Gut. Aber warum? Was genau hält dich ehrlich, wenn keiner zuschaut?"]],
+  ["regel\\w*|vernunft|fair\\w*|gerechtigkeit",["{w}: Du denkst an Regeln, die für alle gelten. Gelten die für dich auch, wenn dich keiner sieht?"]],
+  [GYR.chill,["{w}? Dann hält dich die Faulheit vom Unrecht ab. Auch eine Methode, ich nenne sie Mittagsschlaf-Ethik. Gäbe es noch einen besseren Grund?"]],
+  [GYR.kda,["{w}: Worauf? Auf das, was man nehmen könnte, oder auf den, dem es gehört?"]],
+  [GYR.kp,["{w}: Dann von dir aus: Gibt es etwas, das du auch dann nicht tun würdest, wenn es keiner merkt?"]],
+  ["\\bnichts\\b|gar nichts|keiner|niemand",["{w}, sagst du. Das ist Glaukons Antwort in Reinform. Stimmst du ihm dann auch zu, dass der Ehrliche ein Dummkopf ist?"]]],
+  nach:[
+  ["erzieh\\w*|eltern|gelernt|kindheit|beigebracht",["{w}: Dann kommt das Gewissen von außen und wandert nach innen. Viele Philosophen sehen das so, andere halten einen Teil für angeboren."]],
+  ["\\bruf\\b|vertrau\\w*|beliebt|ansehen|freunde behalten",["{w}: Ein kluger eigennütziger Grund: Wer ehrlich ist, dem vertraut man. Glaukon würde sagen: Aber nur, solange man dich sieht."]],
+  ["überzeug\\w*|aus liebe|weil es richtig|richtig",["{w}: Dann tust du das Richtige, weil es richtig ist. Genau das will Sokrates zeigen."]],
+  ["angst|furcht|strafe",["{w}: Dann landen wir doch wieder bei der Angst. Glaukon reibt sich die Hände."]],
+  ["spiegel|\\bmich\\b|\\bselbst\\b",["{w}: Du willst dich selbst noch leiden können. Das ist ein Zuschauer, den kein Ring wegzaubert."]],
+  ["\\bnein\\b|nie|niemals",["{w}. Dann hält dich etwas, das stärker ist als die Angst. Das schreibe ich mir auf."]]],
+  mis:["{w}, hm. Denk an dich: Gibt es etwas, das du auch dann nicht tun würdest, wenn es keiner merkt?","{w}? Hilf mir: Was hält dich davon ab, heimlich die letzte Pizza zu essen? Mich hält nichts ab, aber ich bin ein Fuchs."]},
+
+ /* ───── Stufe 3: Von einem Fall auf alle? ───── */
+ {q:"Glaukon sagt: Jeder würde den Ring missbrauchen. Er schließt von einem einzigen Fall auf alle Menschen. Ist das ein guter Schluss?",kw:[
+  ["verallgemein\\w*|pauschal|einzel\\w*|ein fall|ein beispiel|induktion",["{w}: Genau, das ist der wunde Punkt. Ein Gyges macht noch keine Menschheit. Was bräuchte man, um es zu beweisen?","{w}: Fachwort gesichtet. Ein Fall, und schon heißt es: alle. Ich habe mal einen bissigen Dackel getroffen. Sind jetzt alle Hunde bissig?"]],
+  [GYR.hobbes,["{w}! Hobbes ist so etwas wie Glaukons später Bruder im Geiste: Ohne Staat herrscht Krieg aller gegen alle. Glaubst du, er hat recht?"]],
+  ["menschenbild|natur des menschen|von natur|böse|schlecht",["{w}: Dahinter steckt ein Menschenbild: Der Mensch ist im Kern eigennützig. Hobbes sieht das später ähnlich. Siehst du den Menschen auch so?"]],
+  [GYR.ego,["{w}: Woher weißt du das von jedem? Ich habe es nicht mal bei allen Füchsen geprüft. Wie würdest du es beweisen?"]],
+  [GYR.alt+"|\\bgut\\b|hilfsbereit|sozial|kooperier\\w*",["{w}: Du hast ein freundlicheres Menschenbild als Glaukon. Woran machst du das fest?"]],
+  ["studie\\w*|experiment\\w*|beweis\\w*|test\\w*|beobacht\\w*|umfrage\\w*|statistik\\w*",["{w}: Ja, das kann man prüfen. Forschende haben getestet, wie ehrlich Menschen sind, wenn sie sich unbeobachtet fühlen. Was glaubst du, kam heraus?"]],
+  [GYR.kam+"|augen",["{w}: Treffer, dazu gibt es sogar ein Experiment mit aufgemalten Augen über einer Kasse. Was glaubst du, passierte?"]],
+  [GYR.netz,["{w}: Das Netz ist ein guter Prüfstand. Wenn alle anonym fies würden, hätte Glaukon recht. Schreiben wirklich alle Hasskommentare?"]],
+  [GYR.gott+"|"+GYR.karma,["{w}: Viele Gläubige würden sagen: Der Mensch kann Gutes und Böses tun und hat die Wahl. Ist das für dich ein Gegenargument zu Glaukon?"]],
+  [GYR.ehrl+"|ich nicht|ich würde nicht",["{w}: Dann bist du selbst das Gegenbeispiel. Ein einziger ehrlicher Ringträger kippt Glaukons Alle-Satz. Würdest du wirklich dabei bleiben?"]],
+  [GYR.kda,["{w}: Auf wen? Wenn es auf den Menschen ankommt, stimmt ‚jeder‘ schon nicht mehr. Siehst du das auch so?"]],
+  [GYR.kp,["{w}: Dann so: Würdest wirklich JEDER so handeln wie Gyges, auch deine beste Freundin?"]],
+  ["\\bnein\\b|nicht gut|zu schnell|schlecht\\w* schluss|stimmt nicht",["{w}: Gut gesehen. Was müsste Glaukon zeigen, damit sein Schluss hält?"]],
+  ["\\bja\\b|guter schluss|stimmt|richtig",["{w}? Ein einziger Fall für alle? Dann ist nach meinem einen Dackel jeder Hund bissig. Darf ich das so schließen?"]]],
+  nach:[
+  ["mehr|ehrlicher|bezahlt|zahlen|geld",["{w}: Fast. In den Wochen mit den Augen zahlten die Leute fast dreimal so viel. Gemalte Augen, und schon sind alle ehrlicher."]],
+  ["experiment\\w*|studie\\w*|test\\w*|befrag\\w*|viele (leute|menschen|fälle)|statistik\\w*|mess\\w*",["{w}: Genau, man bräuchte viele Fälle, nicht einen. Forschende machen das tatsächlich, mit erstaunlichen Ergebnissen."]],
+  ["wahl|entscheid\\w*|frei\\w*",["{w}: Wenn wir wählen können, ist der Mensch weder nur gut noch nur böse. Dann ist Glaukons Alle-Satz zu glatt."]],
+  ["\\bnein\\b|\\bnicht\\b",["{w}. Dann wackelt Glaukons Schluss. Ein Gegenbeispiel reicht."]],
+  ["\\bja\\b|recht|staat\\w*|polizei",["{w}: Dann bräuchten wir einen starken Wächter. Hobbes hätte dir zugestimmt, Sokrates eher nicht."]]],
+  mis:["{w}? Frag dich: Würdest wirklich JEDER so handeln wie Gyges?","{w}, verstehe ich noch nicht. Ein Fall, also alle: Geht das?"]},
+
+ /* ───── Stufe 4: Sein und Sollen ───── */
+ {q:"Jetzt der Haken. Glaukon will zwei Dinge zeigen. Erstens: Menschen WÜRDEN mit dem Ring Unrecht tun. Das ist eine Beschreibung. Zweitens: Unrecht tun IST erstrebenswert. Das ist eine Bewertung. Folgt das Zweite aus dem Ersten?",kw:[
+  [GYR.sein,["{w}: Fachwort gesichtet! Glaukons erste These beschreibt, die zweite bewertet. Von Sein auf Sollen zu springen, ist der Fehler. Kennst du so einen Sprung aus dem Alltag?","{w}: Du hast den Haken gefunden. ‚Alle machen das‘ ist deskriptiv, ‚also ist es okay‘ ist normativ. Wo hast du diesen Satz zuletzt gehört?"]],
+  ["macht (doch |eh )?(jeder|jede|jeder so)|machen (doch |eh )?alle|alle machen",["{w}: Der berühmteste Sein-Sollen-Sprung überhaupt. Ich habe ihn auch mal am Hühnerstall versucht. Hat er dich je überzeugt?"]],
+  [GYR.kant,["{w}: Kant trennt das scharf: Was Menschen tun, sagt nichts darüber, was sie tun sollen. Findest du die Trennung einleuchtend?"]],
+  [GYR.netz,["{w}: Gutes Beispiel. Viele schreiben Hass, weil sie unsichtbar sind. Folgt daraus, dass es in Ordnung ist?"]],
+  [GYR.ego,["{w}: Selbst wenn alle egoistisch wären: Wäre Egoismus damit gut? Oder nur häufig?"]],
+  [GYR.gott,["{w}: Für viele Gläubige kommt das Sollen nicht aus dem, was Menschen tun, sondern von Gott. Damit sind Sein und Sollen sogar sehr klar getrennt. Siehst du das auch so?"]],
+  [GYR.karma,["{w}: Karma würde sagen: Unrecht schadet am Ende dir selbst. Das ist überraschend nah an Sokrates. Überzeugt dich das?"]],
+  ["sokrates|seele|glücklich|innerlich|unglücklich|zerrissen",["{w}: Das ist die Antwort von Sokrates: Wer Unrecht tut, schadet vor allem sich selbst, seiner Seele. Überzeugt dich das?","{w}: Sokrates sagt, der Ungerechte ist innerlich im Streit mit sich selbst. Kennst du das Gefühl, nachdem man jemanden reingelegt hat?"]],
+  [GYR.chill,["{w}? Dir ist es egal, solange es dich nicht trifft? Was, wenn jemand mit Ring dein Handy nimmt?"]],
+  [GYR.kda,["{w}: Worauf? Darauf, wie viele es tun? Ab wie vielen Leuten wird Unrecht denn richtig?"]],
+  [GYR.kp,["{w}? Dann einfacher: Viele Leute lügen. Heißt das, Lügen ist gut?"]],
+  ["\\bnein\\b|folgt nicht|nicht automatisch|nicht unbedingt|\\bsein\\b|\\bsollen\\b",["{w}: Genau. Aus ‚Menschen tun es‘ folgt nicht ‚Es ist gut‘. Viele tun Dinge, die ihnen schaden. Fällt dir ein Beispiel ein?","{w}: Richtig, und damit hast du Glaukon eine Falle nachgewiesen. Mit welchem Beispiel würdest du es ihm zeigen?"]],
+  ["\\bja\\b|\\bdoch\\b|\\bklar\\b",["{w}? Dann wäre alles gut, was viele tun. Rauchen, lügen, schummeln … Hältst du das durch?","{w}? Dann würde Hass im Netz richtig, sobald genug Leute mitmachen. Willst du das unterschreiben?"]]],
+  nach:[
+  ["handy\\w*|mein\\w* sachen|mir weg|bei mir",["{w}: Siehst du, sobald es dich trifft, ist es nicht mehr egal. Genau da fängt Ethik an."]],
+  ["rauch\\w*|lüg\\w*|schummel\\w*|spick\\w*|zu schnell|raser|alkohol|tiktok|scroll\\w*|zucker|fast ?food",["{w}: Perfektes Beispiel. Viele tun es, und trotzdem macht es das nicht gut. Glaukons Sprung hätte hier keinen Boden."]],
+  ["schulhof|freund\\w*|mama|papa|eltern|gehört|klasse|bruder|schwester",["{w}: Dann kennst du den Sprung live. Beim nächsten Mal hast du die Antwort: Nur weil es alle tun, ist es nicht richtig."]],
+  ["seele|\\bselbst\\b|schadet|schlecht\\w* gewissen|schlecht\\w* gefühl",["{w}: Dann tut der Gyges in uns am Ende sich selbst weh. Sokrates braucht für diesen Gedanken den Rest der ganzen Politeia."]],
+  ["einleuchtend|überzeugt|logisch",["{w}. Dann hast du heute den schärfsten Unterschied der Ethik gelernt: was ist und was sein soll."]],
+  ["\\bnein\\b|nicht",["{w}. Dann bleibt das Sollen eine eigene Frage. Gut, dass du das trennst."]]],
+  mis:["{w}, verstehe ich nicht ganz. Einfacher: Wenn alle schummeln würden, wäre Schummeln dann richtig?","{w}? Hilf mir: Viele tun etwas. Ist es deshalb schon gut?"]}];
+
+/* ───── Maschine: zwei kleine Änderungen ───── */
+/* 1. glAnswer: allgemeine Nach-Antworten der Station statt GL_NACH (Archytas behält GL_NACH). Ersetzt die bisherige glAnswer. */
+function glAnswerG(t){t=(t||"").trim();var st=GL_AT[GL.cs];if(!st)return;
+ var X=(typeof GLX!=="undefined"&&GLX[GL.s])||null,NA=(X&&X.nachAll)||GL_NACH,NM=(X&&X.nachMis)||GL_NACHMIS;
+ if(t)glTalk(esc(t),1);
+ if(GL.wait){GL.wait=0;
+  var a=t?glSay2(t,(st.nach||[]).concat(NA)):"";
+  if(!a){glLog(t,"Rückfrage zu: "+st.q);a=t?glFill(glRnd(NM),t,""):"Kein Problem, wir gehen weiter.";}
+  return glNext(a);}
+ var r=t?glSay2(t,st.kw):"";
+ if(r){GL.miss=0;GL.wait=1;glTalk(r);return;}
+ if(t&&GL.miss<1){GL.miss++;glLog(t,st.q);glTalk(glFill(glRnd(st.mis),t,glPick(t)));return;}
+ glLog(t,st.q);glNext(t?"Ich nehme das mit und denke drüber nach.":"Kein Problem, ich helfe dir weiter.");}
+/* 2. Der stille Mitdenk-Zähler kennt auch die Ethik-Fachbegriffe. */
+try{GL_FB=new RegExp(GL_FB.source+"|deskriptiv|normativ|sein.{0,6}sollen|sanktion|gewissen|menschenbild|verallgemein|egois|altruis|kategorisch|imperativ|kant|hobbes|motivation","i");}catch(e){}
+
+/* Einbau-Hinweis Stammchat: als Zuweisung, damit der Vorher-Nachher-Zähler (GL.ans) erhalten bleibt */
+glAnswer=function(t){try{var c=GL.cs,tt=(t||"").trim();GL.ans=GL.ans||{};if(tt&&!GL.ans[c])GL.ans[c]=tt;}catch(e){}return glAnswerG(t);};
+
 /* Station in die Liste */
 try{GL_ST.push({id:"gyges",k:"eth",n:"Der Ring des Gyges",q:"Was würdest du tun, wenn dich niemand sehen kann?",joker:"Nur weil Menschen es tun würden, ist es noch lange nicht richtig.",jw:"Benutz ihn, wenn jemand sagt: Das macht doch jeder.",kann:["zwischen einer beschreibenden und einer bewertenden These unterscheiden","Gründe für moralisches Handeln nennen, die über die Angst vor Strafe hinausgehen","einen Schluss von einem Fall auf alle Menschen kritisch prüfen"]});}catch(e){}
 var GL_AT_ARCH=GL_AT;
