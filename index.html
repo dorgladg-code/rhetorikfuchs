@@ -18936,6 +18936,9 @@ glGo=(function(old){return function(id){if(id!==GL.s){GL.st=0;GL.a="";GL.w=-1;GL
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-gl^="w:"]');if(!b||!GLX[GL.s])return;e.preventDefault();e.stopImmediatePropagation();
  var X=GLX[GL.s],i=+b.getAttribute("data-gl").split(":")[1];GL.w=i;GL.st=2;GL.c=[];GL.cs=0;GL.miss=0;GL.wait=0;GL.ans={};GL_AT=X.at;glTalk(X.ch[i][1]);glTalk(X.at[0].q);var y=window.scrollY;render();window.scrollTo(0,y);},true);
 try{SU_KW.gedanken=(SU_KW.gedanken||"")+" ring gyges platon unsichtbar gerechtigkeit ethik moral";}catch(e){}
+/* Gedankenlabor als eigene Welt im Fuchsbau (Doreen fand es dort nicht) */
+try{if(typeof RFW!=="undefined"&&!RFW.labor){RFW.labor={n:"Das Gedankenlabor",ic:"🔭",c:"#2E5E8C",bg:"#E6F0FA",kurz:"Gedankenexperimente durchdenken und prüfen",hi:"Willkommen im Gedankenlabor! Hier denkst du Experimente durch, die es nur im Kopf gibt.",ziel:"Du prüfst Gedankenexperimente: Frage, Szenario, Intuition, Schluss und den Haken.",r:["labor"]};var oi=RFWO.indexOf("akt");RFWO.splice(oi>=0?oi:RFWO.length,0,"labor");}}catch(e){}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-fwelt="labor"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="gedanken";GL.s="";render();window.scrollTo(0,0);},true);
 
 
 </script></body></html>
