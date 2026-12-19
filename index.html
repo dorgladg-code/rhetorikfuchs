@@ -7959,6 +7959,7 @@ body.rfkenn .smwrap{display:none!important}
 .glpf small{font-size:10px;line-height:1}.glpf.halb{opacity:.85;border-style:solid}.glpf.on{opacity:1;border:2px solid #c8642a;background:#fff;box-shadow:0 0 0 3px rgba(200,100,42,.15)}
 .glpk summary{cursor:pointer;font-weight:600}.glst.ok{border-color:#c8642a}
 .glnoch{font-size:14px;margin:8px 0 0}.glnoch .lnk{display:inline;padding:0}
+.gljoker{background:#2B2A4C;color:#fff;border-radius:14px;padding:10px 14px;margin:10px 0}.gljoker small{display:block;color:#ffb27d;font-weight:700;letter-spacing:.04em}.gljoker b{display:block;font:600 18px/1.3 Fredoka,Nunito,sans-serif;margin:4px 0}.gljoker span{font-size:13px;opacity:.85}
 .rdtcard{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff8ef;border:2px solid #c8642a;border-radius:18px;padding:8px 12px;margin:10px 0;cursor:pointer;font:inherit;color:#2B2A4C!important;box-shadow:0 3px 0 #e8c9ad}.rdttx b,.rdttx span{color:#2B2A4C!important}
 .rdtpic{flex:none;width:84px}.rdtpic svg{width:84px;height:auto;display:block}
 .rdttx small{display:block;font:800 12px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#c8642a}.rdttx b{display:block;font:600 19px/1.2 Fredoka,Nunito,sans-serif;margin:2px 0 3px}.rdttx span{display:block;font-size:14px;line-height:1.35}
@@ -7978,6 +7979,7 @@ body.onstart .rfweek:empty{display:none}
 .zndbar{height:10px;background:#f1e7db;border-radius:6px;overflow:hidden;margin:8px 0 4px}.zndbar i{display:block;height:100%;background:linear-gradient(90deg,#ff8a3d,#c8642a);border-radius:6px}
 .zndt{margin:2px 0;font-size:13.5px}.zndbs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0;font-size:13px}.zndb{background:#f6f1ea;border-radius:8px;padding:2px 7px}.zndb.ok{background:#ffe5d0;font-weight:700}
 .zndnote,.zndok{font-size:12.5px;color:#6b6688;margin:4px 0 0}.zndok{color:#c8642a;font-weight:700}
+.zndst,.zndgs,.zndh{margin:4px 0;font-size:14px}.zndh{margin-top:8px}
 .aztoast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:9999;display:flex;gap:10px;align-items:center;background:#2B2A4C;color:#fff;border:0;border-radius:16px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.25);font:inherit;cursor:pointer;text-align:left;transition:opacity .5s}
 .aztoast>span:first-child{font-size:30px}.aztoast small{display:block;font-size:12px;opacity:.85}.aztoast b{display:block;font:600 17px Fredoka,Nunito,sans-serif;color:#ffb27d}.aztoast.out{opacity:0}
 </style>
@@ -18315,7 +18317,7 @@ try{if(ST.tab==="start")fbPlace();fbFoot();}catch(e){}
 var GL={s:"",st:0,a:"",w:-1};
 var GL_KAT=[["uni","🌌","Universum"],["eth","⚖️","Ethik"],["pol","🏛️","Politische Philosophie"],["bew","🧠","Bewusstsein"],["pid","🪞","Personale Identität"],["frw","🎲","Freier Wille"],["erk","🔍","Erkenntnistheorie"]];
 /* Stationen: neue einfach hier anhängen. ext = öffnet einen bestehenden Raum. */
-var GL_ST=[{id:"archytas",k:"uni",n:"Der Speer des Archytas",q:"Ist das Universum endlich?",kann:["ein Gedankenexperiment in seine vier Teile zerlegen: Frage, Szenario, Feststellung, Schluss","unterscheiden, was logisch und was naturgesetzlich möglich ist","eine versteckte Annahme finden, an der ein Argument kippt"]},
+var GL_ST=[{id:"archytas",k:"uni",n:"Der Speer des Archytas",q:"Ist das Universum endlich?",joker:"Wer behauptet, irgendwo sei eine Grenze, muss mir sagen, was dahinter ist.",kann:["ein Gedankenexperiment in seine vier Teile zerlegen: Frage, Szenario, Feststellung, Schluss","unterscheiden, was logisch und was naturgesetzlich möglich ist","eine versteckte Annahme finden, an der ein Argument kippt"]},
  {id:"mary",k:"bew",n:"Marys Zimmer",q:"Lernt Mary etwas Neues, wenn sie zum ersten Mal Rot sieht?",ext:"box"}];
 var GL_L='fill="none" stroke="#3a2a1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"',GL_O="#c8642a",GL_F="#f6eadb";
 function glSv(vb,lab,body){return '<svg class="glpic" viewBox="'+vb+'" role="img" aria-label="'+lab+'">'+body+'</svg>';}
@@ -18520,7 +18522,7 @@ function glEval(){var a=GL.ans||{},n=0,all="";for(var k in a){if(a[k]&&a[k].repl
  var fb=[],m,re=new RegExp(GL_FB.source,"gi");while((m=re.exec(all))){var w=all.slice(m.index).match(/^[A-Za-zÄÖÜäöüß-]+/)[0];if(fb.indexOf(w)<0)fb.push(w);}
  return {n:n,beg:GL_BEG.test(all),fb:fb,ok:n>=3&&(GL_BEG.test(all)||fb.length>0)};}
 function glEnd(id){var st=GL_ST.filter(function(x){return x.id===id;})[0],e=glEval(),p=glPassLd(),neu=false;
- if(e.ok&&!p[id]){p[id]=new Date().toISOString().slice(0,10);sv("glpass",p);neu=true;try{addPts("gedanken_"+id,5);}catch(x){}}
+ if(e.ok&&!p[id]){p[id]=new Date().toISOString().slice(0,10);sv("glpass",p);neu=true;try{var J=ld("joker",[])||[];if(st&&st.joker&&J.indexOf(st.joker)<0){J.push(st.joker);sv("joker",J);}}catch(x){}try{addPts("gedanken_"+id,5);}catch(x){}}
  var last=(GL.ans&&(GL.ans[3]||GL.ans[2]))||"",vor=GL.a||"";
  var h='<div class="glend"><b>🪞 Vorher und nachher</b>';
  if(vor)h+='<p>Am Anfang hast du gesagt: <i>„'+esc(vor.slice(0,140))+'“</i></p>';
@@ -18528,6 +18530,7 @@ function glEnd(id){var st=GL_ST.filter(function(x){return x.id===id;})[0],e=glEv
  if(e.fb.length)h+='<p>Du hast mit '+e.fb.slice(0,3).map(function(w){return '‚'+esc(w)+'‘';}).join(" und ")+' gedacht, wie in der Philosophie.</p>';
  else if(e.beg)h+='<p>Du hast deine Gedanken begründet. Genau so prüft man ein Gedankenexperiment.</p>';
  if(e.ok){h+='<p class="glkann"><b>Das kannst du jetzt:</b></p><ul>'+(st&&st.kann||[]).map(function(k){return '<li>'+esc(k)+'</li>';}).join("")+'</ul>'
+   +(st&&st.joker?'<div class="gljoker"><small>🃏 Dein Joker für morgen</small><b>„'+esc(st.joker)+'“</b><span>Benutz ihn, wenn jemand von einer Grenze spricht: im Unterricht, in einer Debatte, in einer Klausur.</span></div>':'')
    +'<p class="glstamp">'+(neu?'🦊 Neuer Stempel in deinem Laborpass!':'🦊 Diese Station hast du schon im Laborpass.')+'</p>';}
  else h+='<p class="muted">Den Haken knacken wir ein andermal zusammen. Komm wieder, wenn du Lust hast.</p>';
  h+=glFehlt();
@@ -18619,10 +18622,17 @@ function znPlace(){if(ST.tab!=="start")return;var fb=document.querySelector(".fa
  /* Dein Weg */
  var w=document.createElement("div");w.className="znweg";var k="";try{if(typeof smKurs==="function")k=smKurs();}catch(e){}
  var f=document.querySelector(".msfort"),fl="";if(f){var a=f.querySelector(".msfr"),b=f.querySelector("small");fl='<button class="znfort" data-go="profil">'+(a?esc(a.textContent)+' · ':'')+(b?esc(b.textContent.replace(/🏅\s*\d+\s*Abzeichen/,function(){var n=0;try{n=AZ.filter(function(x){return azHas(x[1]);}).length;}catch(e){}return "🏅 "+n+" Abzeichen";})):'')+'</button>';}
- var az="";try{if(typeof azNext==="function"){var a=azNext();if(a){var bb=AZB.filter(function(x){return x.k===a[0];})[0];var tot=0,bs="";AZB.forEach(function(x){var c=Math.min(AZ_SICHER,azCnt(x.k));tot+=c;bs+='<span class="zndb'+(c>=AZ_SICHER?' ok':'')+'">'+x.ic+' '+c+'/'+AZ_SICHER+'</span>';});var need=AZB.length*AZ_SICHER;
- az='<div class="zndip"><b>🎓 Dein Weg zum Rhetorik-Diplom</b><div class="zndbar"><i style="width:'+Math.round(100*tot/need)+'%"></i></div><p class="zndt"><b>'+tot+' von '+need+'</b> Abzeichen · in jedem Bereich '+AZ_SICHER+'</p><p class="zndbs">'+bs+'</p>'+(tot>=need?'<p class="zndok">Du kannst zur Diplomprüfung: ein Vortrag und Fragen, live vor einer Prüferin oder einem Prüfer.</p>':'<p class="zndnote">Danach: Diplomprüfung mit Vortrag und Fragen, live.</p>')+'</div>';
+ var az="";try{if(typeof azNext==="function"){var a=azNext();if(a){var bb=AZB.filter(function(x){return x.k===a[0];})[0];var tot=0,bs="",fehlt=[];AZB.forEach(function(x){var c=Math.min(AZ_SICHER,azCnt(x.k));tot+=c;bs+='<span class="zndb'+(c>=AZ_SICHER?' ok':'')+'">'+x.ic+' '+esc(x.n)+' '+c+'/'+AZ_SICHER+'</span>';if(c<AZ_SICHER)fehlt.push(x.ic+' '+(AZ_SICHER-c)+'× '+esc(x.n));});var need=AZB.length*AZ_SICHER;
+ var st="",pk="";try{var fa=document.querySelector(".msfort");if(fa){var a1=fa.querySelector(".msfr"),b1=fa.querySelector("small");st=a1?a1.textContent:"";pk=b1?b1.textContent.replace(/·?\s*🏅[^·]*$/,"").replace(/⭐\s*(\d+)/,"⭐ $1 Punkte").trim():"";}}catch(e){}
+ var rd=0,kc={a:0,d:0},lb=0;try{rd=RFR.filter(function(r){return ukDone(r.id);}).length;}catch(e){}try{if(typeof kuCount==="function")kc=kuCount();}catch(e){}try{if(typeof GL_ST!=="undefined")lb=GL_ST.filter(glDone).length;}catch(e){}
+ var jk=0;try{jk=(ld("joker",[])||[]).length;}catch(e){}
+ az='<div class="zndip"><b>🎓 Dein Stand</b>'
+  +(st?'<p class="zndst"><b>Stufe: '+esc(st)+'</b>'+(pk?' · '+esc(pk):'')+'</p>':'')
+  +'<p class="zndgs">Geschafft: <b>'+rd+'</b> Räume · <b>'+kc.d+'/'+kc.a+'</b> Kurs-Lektionen · <b>'+lb+'</b> '+(lb===1?'Laborstation':'Laborstationen')+(jk?' · <b>'+jk+'</b> Joker':'')+'</p>'
+  +'<p class="zndh">Rhetorik-Diplom: <b>'+tot+' von '+need+'</b> Abzeichen</p><div class="zndbar"><i style="width:'+Math.round(100*tot/need)+'%"></i></div><p class="zndbs">'+bs+'</p>'
+  +(tot>=need?'<p class="zndok">Geschafft! Du kannst zur Diplomprüfung: ein Vortrag und Fragen, live vor einer Prüferin oder einem Prüfer.</p>':'<p class="zndnote"><b>Noch für das Diplom:</b> '+fehlt.join(" · ")+'. Danach kommt die Diplomprüfung mit Vortrag und Fragen.</p>')+'</div>';
  az+='<div class="znaz"><button class="znazn" '+azGo(a[1])+'><span>🏅</span><span><small>Dein nächstes Abzeichen'+(bb?' · '+bb.ic+' '+esc(bb.n):'')+'</small><b>'+esc(a[2].split(":")[0])+'</b></span><span class="znazgo">›</span></button><button class="lnk znazall" data-go="kannst">Alle Abzeichen ansehen ›</button></div>';}}}catch(e){}
- w.innerHTML=k+az+fl;
+ w.innerHTML=k+az;
  if(inp){inp.parentNode.insertBefore(znLab("Dein Weg"),inp);inp.parentNode.insertBefore(w,inp);inp.parentNode.insertBefore(znLab("Stöbern"),inp);}
  /* Fuchsbau */
  var bau=document.createElement("button");bau.className="znbau";bau.setAttribute("data-znbau","1");bau.innerHTML='🦊 In den Fuchsbau: alle Räume <span>›</span>';
