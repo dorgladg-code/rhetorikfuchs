@@ -7983,6 +7983,10 @@ body.onstart .rfweek:empty{display:none}
 .zndwie{margin:8px 0 0;font-size:13.5px}.zndwie summary{cursor:pointer;font-weight:700;color:#c8642a;padding:4px 0}.zndwie ol{margin:4px 0;padding-left:20px}.zndwie li{margin:3px 0}
 .aztoast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:9999;display:flex;gap:10px;align-items:center;background:#2B2A4C;color:#fff;border:0;border-radius:16px;padding:10px 16px;box-shadow:0 6px 20px rgba(0,0,0,.25);font:inherit;cursor:pointer;text-align:left;transition:opacity .5s}
 .aztoast>span:first-child{font-size:30px}.aztoast small{display:block;font-size:12px;opacity:.85}.aztoast b{display:block;font:600 17px Fredoka,Nunito,sans-serif;color:#ffb27d}.aztoast.out{opacity:0}
+.dpk{margin:8px 0 2px;font-size:14px}.dpl{list-style:none;margin:2px 0;padding:0;font-size:14px}.dpl li{margin:3px 0}.dpl li small{color:#6b6688}.dpl li.ok{color:#2B2A4C}.dpl .lnk{padding:0;display:inline;font-size:14px}
+.bswrap h1{margin:6px 0}.bshead{display:flex;align-items:center;gap:14px}.bsking{width:150px;height:auto}.bshp small{display:block;font-size:12px;color:#6b6688}.bshp span{font-size:26px;color:#ddd}.bshp span.on{color:#c0392b}
+.bslog{margin:10px 0}.bsk{background:#fdf1e4;border-radius:14px 14px 14px 4px;padding:8px 12px;margin:6px 18% 6px 0}.bsme{background:#fff;border:1px solid var(--line,#ddd);border-radius:14px 14px 4px 14px;padding:8px 12px;margin:6px 0 6px 18%;font-style:italic}.bsfox{margin:6px 0;font-size:14px}
+.bsin textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line,#ddd);margin-bottom:6px}
 </style>
 <script>
 /* =====================================================================
@@ -18532,7 +18536,7 @@ function glEnd(id){var st=GL_ST.filter(function(x){return x.id===id;})[0],e=glEv
  else if(e.beg)h+='<p>Du hast deine Gedanken begründet. Genau so prüft man ein Gedankenexperiment.</p>';
  if(e.ok){h+='<p class="glkann"><b>Das kannst du jetzt:</b></p><ul>'+(st&&st.kann||[]).map(function(k){return '<li>'+esc(k)+'</li>';}).join("")+'</ul>'
    +(st&&st.joker?'<div class="gljoker"><small>🃏 Dein Joker für morgen</small><b>„'+esc(st.joker)+'“</b><span>Benutz ihn, wenn jemand von einer Grenze spricht: im Unterricht, in einer Debatte, in einer Klausur.</span></div>':'')
-   +'<p class="glstamp">'+(neu?'🦊 Neuer Stempel in deinem Laborpass!':'🦊 Diese Station hast du schon im Laborpass.')+'</p>';}
+   +'<p class="glstamp">'+(neu?'🎫 Neuer Stempel in deinem Laborpass!':'🎫 Diese Station hast du schon im Laborpass.')+'</p>';}
  else h+='<p class="muted">Den Haken knacken wir ein andermal zusammen. Komm wieder, wenn du Lust hast.</p>';
  h+=glFehlt();
  return h+'</div>';}
@@ -18630,19 +18634,18 @@ function znPlace(){if(ST.tab!=="start")return;var fb=document.querySelector(".fa
  az='<div class="zndip"><b>🎓 Dein Stand</b>'
   +(st?'<p class="zndst"><b>Stufe: '+esc(st)+'</b>'+(pk?' · '+esc(pk):'')+'</p>':'')
   +'<p class="zndgs">Geschafft: <b>'+rd+'</b> Räume · <b>'+kc.d+'/'+kc.a+'</b> Kurs-Lektionen · <b>'+lb+'</b> '+(lb===1?'Laborstation':'Laborstationen')+(jk?' · <b>'+jk+'</b> Joker':'')+'</p>'
-  +'<p class="zndh">Rhetorik-Diplom: <b>'+tot+' von '+need+'</b> Abzeichen</p><div class="zndbar"><i style="width:'+Math.round(100*tot/need)+'%"></i></div><p class="zndbs">'+bs+'</p>'
-  +(tot>=need?'<p class="zndok">Geschafft! Du kannst zur Diplomprüfung: ein Vortrag und Fragen, live vor einer Prüferin oder einem Prüfer.</p>':'<p class="zndnote"><b>Noch für das Diplom:</b> '+fehlt.join(" · ")+'. Danach kommt die Diplomprüfung mit Vortrag und Fragen.</p>')+'<details class="zndwie"><summary>So erwirbst du das Rhetorik-Diplom</summary><ol><li><b>Abzeichen sammeln:</b> in jedem der vier Bereiche vier, also 16. Du bekommst sie in den Räumen, im Rhetorikkurs, im Gedankenlabor und fürs Dranbleiben.</li><li><b>Portfolio:</b> Such dir zwei, drei deiner besten Texte aus dem Heft aus, etwa eine Rede, einen Kommentar oder ein Gedankenexperiment.</li><li><b>Prüfung:</b> Du hältst einen kurzen Vortrag und beantwortest Fragen, live vor einer Prüferin oder einem Prüfer. Bewertet wird nach den vier Bereichen.</li><li><b>Das Diplom:</b> mit Unterschrift. An der Schule kann es, wenn die Schulleitung zustimmt, auch im Zeugnis stehen.</li></ol></details></div>';
+  +(typeof dpHTML==="function"?dpHTML():'')+'<details class="zndwie"><summary>So erwirbst du das Rhetorik-Diplom</summary><ol><li><b>Pflicht:</b> der Rhetorikkurs und je eine Mission pro Bereich: Zahlen &amp; Statistik, Redeschule, Debattenraum, Kontern. Jede Mission endet mit einem Endgegner.</li><li><b>Wahl:</b> zwei weitere Missionen deiner Wahl, dein Schwerpunkt.</li><li><b>Portfolio:</b> Such dir zwei, drei deiner besten Texte aus dem Heft aus, etwa eine Rede, einen Kommentar oder ein Gedankenexperiment.</li><li><b>Prüfung:</b> Du hältst einen kurzen Vortrag und beantwortest Fragen, live vor einer Prüferin oder einem Prüfer. Bewertet wird nach den vier Bereichen.</li><li><b>Das Diplom:</b> mit Unterschrift und deinem Schwerpunkt. An der Schule kann es, wenn die Schulleitung zustimmt, auch im Zeugnis stehen.</li></ol></details></div>';
  az+='<div class="znaz"><button class="znazn" '+azGo(a[1])+'><span>🏅</span><span><small>Dein nächstes Abzeichen'+(bb?' · '+bb.ic+' '+esc(bb.n):'')+'</small><b>'+esc(a[2].split(":")[0])+'</b></span><span class="znazgo">›</span></button><button class="lnk znazall" data-go="kannst">Alle Abzeichen ansehen ›</button></div>';}}}catch(e){}
  w.innerHTML=k+az;
  if(inp){inp.parentNode.insertBefore(znLab("Dein Weg"),inp);inp.parentNode.insertBefore(w,inp);inp.parentNode.insertBefore(znLab("Stöbern"),inp);}
  /* Fuchsbau */
- var bau=document.createElement("button");bau.className="znbau";bau.setAttribute("data-znbau","1");bau.innerHTML='🦊 In den Fuchsbau: alle Räume <span>›</span>';
+ var bau=document.createElement("button");bau.className="znbau";bau.setAttribute("data-znbau","1");bau.innerHTML='🚪 In den Fuchsbau: alle Räume <span>›</span>';
  if(res&&res.parentNode)res.parentNode.insertBefore(bau,res.nextSibling);}
 /* Leiste unten: Start · Fuchsbau · Fuchsspur · Heft · Profil („Mitreden“ steckt jetzt in „Heute“ und im Fuchsbau) */
-function znNav(){var n=document.querySelector("nav.bar");if(n&&!n.querySelector("[data-znbau]")){var s=n.querySelector('[data-go="start"]'),b=document.createElement("button");b.setAttribute("data-znbau","1");b.innerHTML='<span>🦊</span>Fuchsbau';if(s)s.parentNode.insertBefore(b,s.nextSibling);else n.insertBefore(b,n.firstChild);}
+function znNav(){var n=document.querySelector("nav.bar");if(n&&!n.querySelector("[data-znbau]")){var s=n.querySelector('[data-go="start"]'),b=document.createElement("button");b.setAttribute("data-znbau","1");b.innerHTML='<span>🚪</span>Fuchsbau';if(s)s.parentNode.insertBefore(b,s.nextSibling);else n.insertBefore(b,n.firstChild);}
  var mr=document.querySelectorAll('nav.bar [data-mr]');for(var i=0;i<mr.length;i++)mr[i].style.display="none";}
 /* Am Computer (linke Spalte) genauso: Fuchsbau statt Mitreden */
-if(typeof pcsNav==="function")pcsNav=(function(old){return function(){return old.apply(this,arguments).replace(/<button class="pcsb[^"]*" data-go="akt" data-mr="1"><span>💬<\/span>Mitreden<\/button>/,'<button class="pcsb" data-znbau="1"><span>🦊</span>Fuchsbau</button>');};})(pcsNav);
+if(typeof pcsNav==="function")pcsNav=(function(old){return function(){return old.apply(this,arguments).replace(/<button class="pcsb[^"]*" data-go="akt" data-mr="1"><span>💬<\/span>Mitreden<\/button>/,'<button class="pcsb" data-znbau="1"><span>🚪</span>Fuchsbau</button>');};})(pcsNav);
 render=(function(old){return function(){var r=old.apply(this,arguments);try{znPlace();}catch(e){}try{znNav();}catch(e){}return r;};})(render);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-znbau]");if(!b)return;e.preventDefault();e.stopPropagation();
  if(typeof suOpen==="function")suOpen();else{ST.tab="fwelten";render();}},true);
@@ -18676,6 +18679,76 @@ function azToast(){if(typeof AZ==="undefined"||typeof azHas!=="function")return;
  el.innerHTML='<span>🏅</span><span><small>Neues Abzeichen!</small><b>'+esc(a[2].split(":")[0])+'</b><small>'+(b?b.ic+' '+esc(b.n):'')+(neu.length>1?' · und '+(neu.length-1)+' weitere':'')+'</small></span>';
  document.body.appendChild(el);setTimeout(function(){el.classList.add("out");setTimeout(function(){el.remove();},600);},5000);}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{azToast();}catch(e){}return r;};})(render);
+
+/* 🎓 DIPLOM: PFLICHT UND WAHL (19.12.2026, Doreen). Pflicht: Rhetorikkurs + je eine Mission pro Bereich. Wahl: zwei weitere Missionen. Dann die Prüfung live. */
+var DP_PFLICHT=[["stat","📚"],["rede","🎤"],["deb","👂"],["sch","💪"]],DP_WAHL=2,DP_RAUS=["akt"];
+function dpMis(gid){if(gid==="labor"){try{return GL_ST.every(glDone);}catch(e){return false;}}try{return ukHas(gid);}catch(e){return false;}}
+function dpKurs(){try{var k=kuCount();return k.a>0&&k.d>=k.a;}catch(e){return false;}}
+function dpHTML(){var pf=[],ok=0,tot=DP_PFLICHT.length+1,kc={a:0,d:0};try{kc=kuCount();}catch(e){}
+ var kd=dpKurs();if(kd)ok++;pf.push('<li class="'+(kd?'ok':'')+'">'+(kd?'✅':'⬜')+' Rhetorikkurs <small>'+kc.d+'/'+kc.a+' Lektionen</small></li>');
+ DP_PFLICHT.forEach(function(p){var g=null;RFG.forEach(function(x){if(x.id===p[0])g=x;});if(!g)return;var d=dpMis(g.id),c=0;try{c=ukCnt(g.id);}catch(e){}if(d)ok++;
+  pf.push('<li class="'+(d?'ok':'')+'">'+(d?'✅':'⬜')+' '+p[1]+' <button class="lnk" data-go="'+g.m[0]+'">'+esc(g.n)+'</button> <small>'+c+'/'+g.m.length+'</small></li>');});
+ var pid=DP_PFLICHT.map(function(p){return p[0];}),wd=[];RFG.forEach(function(g){if(pid.indexOf(g.id)<0&&DP_RAUS.indexOf(g.id)<0&&dpMis(g.id))wd.push(g);});
+ var wok=Math.min(DP_WAHL,wd.length),all=ok===tot&&wok>=DP_WAHL;
+ var h='<p class="zndh"><b>Rhetorik-Diplom</b></p><div class="zndbar"><i style="width:'+Math.round(100*(ok+wok)/(tot+DP_WAHL))+'%"></i></div>'
+  +'<p class="dpk"><b>Pflicht '+ok+' von '+tot+'</b></p><ul class="dpl">'+pf.join("")+'</ul>'
+  +'<p class="dpk"><b>Wahl '+wok+' von '+DP_WAHL+'</b> · zwei weitere Missionen deiner Wahl'+(wd.length?': '+wd.map(function(g){return '✅ '+esc(g.n);}).join(", "):'')+'</p>'
+  +'<p class="zndnote">Jede Mission endet mit einem Endgegner. 👑</p>'
+  +(all?'<p class="zndok">Geschafft! Du kannst zur Diplomprüfung: ein Vortrag und Fragen, live.</p>':'');
+ return h;}
+
+/* 👑 ENDGEGNER (19.12.2026): Am Ende einer Mission wartet ein Boss. Man merkt nicht, dass geprüft wird:
+   Der Fuchs zählt still, ob man nachfragt, differenziert, belegt und fair bleibt. Jeder gute Konter kostet den Boss ein Leben.
+   Erster Boss: Der Stammtisch-König (Mission Kontern). Parolen politisch ausgewogen, keine Gruppen als Ziel. */
+var BOSS={sch:{id:"boss_sch",n:"Der Stammtisch-König",ic:"👑",hp:3,
+ intro:"Ich sitze hier seit dreißig Jahren am Stammtisch, und noch nie hat mich einer ausgekontert. Du etwa?",
+ par:["Früher war alles besser. Ist doch so!","Die Jugend von heute liest doch gar nichts mehr.","Die da oben machen doch eh, was sie wollen.","Handys machen alle Kinder dumm. Fertig.","Die Reichen zahlen doch sowieso keine Steuern.","Wer arbeiten will, findet auch Arbeit."],
+ tk:[[/woher|beleg|quelle|beweis|studie|zahl(en)?\b|wer sagt|wie kommst du|kannst du das belegen/i,"Nachfrage","Äh … woher ich das weiß? Das weiß man halt!"],
+  [/nicht alle|manche|einige|viele,? aber|pauschal|verallgemein|alle\?|jede[rn]?\?|immer\?|gar nicht\?|ausnahm/i,"Differenzieren","Na gut, nicht ALLE. Aber viele! Glaub ich."],
+  [/\d|prozent|statistik|laut|nach angaben|bundesamt|umfrage/i,"Fakt","Zahlen, Zahlen … Wer braucht schon Zahlen am Stammtisch?"],
+  [/was genau|was meinst du|was heißt|wer (genau )?ist|welche|definier/i,"Begriff klären","Was ich mit ‚die da oben‘ meine? Na … die halt. Ganz oben."],
+  [/früher|damals|vergleich|heute (gibt|lesen|haben)|beispiel|zum beispiel|etwa/i,"Gegenbeispiel","Ein Gegenbeispiel? Das ist unfair, das hab ich nicht kommen sehen!"],
+  [/verstehe|nachvollzieh|da ist was dran|stimmt,? aber|kann sein,? aber|teilweise|ein punkt/i,"Fair bleiben","Hm. Du gibst mir sogar ein bisschen recht? Das macht mich ganz weich."]],
+ foul:/idiot|dumm|blöd|halt die|schwachsinn|lächerlich|opa|alter mann|depp|klappe/i,
+ kann:["Parolen mit einer Nachfrage entzaubern: Woher weißt du das?","Pauschales auseinandernehmen: Alle? Immer?","ruhig und fair bleiben, auch wenn das Gegenüber provoziert"],
+ joker:"Alle? Immer? Nenn mir mal einen konkreten Fall."}};
+var BS={g:"",i:0,hp:0,log:[],tk:{},fouls:0,ans:0,done:false};
+function bsStart(g){var B=BOSS[g];BS={g:g,i:0,hp:B.hp,log:[{b:1,t:B.intro},{b:1,t:"„"+B.par[0]+"“"}],tk:{},fouls:0,ans:0,done:false};}
+function bsSay(t){var B=BOSS[BS.g];t=(t||"").trim();if(!t||BS.done)return;BS.log.push({b:0,t:esc(t)});BS.ans++;
+ if(B.foul.test(t)){BS.fouls++;BS.log.push({b:1,t:"Ha! Beleidigen kann ich auch. Der Punkt geht an mich!"});BS.log.push({f:1,t:"Psst, vom Fuchs: Wer beleidigt, gibt dem König recht. Frag lieber nach oder bring ein Gegenbeispiel."});}
+ else{var hit=null;for(var i=0;i<B.tk.length;i++)if(B.tk[i][0].test(t)&&!BS.tk[B.tk[i][1]]){hit=B.tk[i];break;}
+  if(!hit)for(var j=0;j<B.tk.length;j++)if(B.tk[j][0].test(t)){hit=B.tk[j];break;}
+  if(hit&&t.length>8){BS.tk[hit[1]]=1;BS.hp--;BS.log.push({b:1,t:hit[2]});BS.log.push({f:1,t:"Treffer: "+hit[1]+"! Der König wackelt."});}
+  else BS.log.push({b:1,t:["Pah! Das beeindruckt mich nicht.","Sag ich doch, ich hab recht.","Blabla. Prost!"][BS.ans%3]}),BS.log.push({f:1,t:"Tipp vom Fuchs: Frag, woher er das weiß. Oder: Alle? Immer?"});}
+ if(BS.hp<=0){BS.done=true;BS.log.push({b:1,t:"… Na gut. Du hast mich erwischt. Setz dich, ich geb einen Kakao aus."});bsWin();return;}
+ BS.i++;if(BS.i>=B.par.length){BS.done=true;BS.log.push({b:1,t:"Siehste, ich bleib König! Komm wieder, wenn du besser kontern kannst."});return;}
+ BS.log.push({b:1,t:"Und noch was: „"+B.par[BS.i]+"“"});}
+function bsWin(){var B=BOSS[BS.g];try{if(typeof UK!=="undefined"&&!UK.f[B.id]){UK.f[B.id]={d:Date.now()};ukSave();}}catch(e){}
+ try{var J=ld("joker",[])||[];if(J.indexOf(B.joker)<0){J.push(B.joker);sv("joker",J);}}catch(e){}try{addPts(B.id,10);}catch(e){}}
+function bsDrawKing(hp){var c=["#c8642a","#e0a14a","#9a9a9a"];return '<svg class="bsking" viewBox="0 0 160 150" role="img" aria-label="Der Stammtisch-König"><g fill="none" stroke="#3a2a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
+ +'<path d="M50 40 L58 18 L72 34 L80 12 L88 34 L102 18 L110 40 Z" fill="#f2c14e"/>'
+ +'<circle cx="80" cy="66" r="26" fill="#fde2c8"/><path d="M66 60 q4 -3 8 0 M86 60 q4 -3 8 0"/>'
+ +(hp>=2?'<path d="M68 78 q12 8 24 0"/>':hp===1?'<path d="M68 80 q12 0 24 0"/>':'<path d="M68 84 q12 -8 24 0"/>')
+ +'<path d="M58 72 q-10 4 -6 14 M102 72 q10 4 6 14"/>'
+ +'<path d="M40 150 C42 110 118 110 120 150" fill="#8b2c2c"/><path d="M62 106 L80 126 L98 106" fill="#fff"/>'
+ +'<rect x="118" y="104" width="20" height="26" rx="3" fill="#fff"/><path d="M138 110 q8 0 8 8 q0 8 -8 8"/>'
+ +'</g>'+(hp<=0?'<text x="80" y="22" text-anchor="middle" font-size="16">💫</text>':'')+'</svg>';}
+function viewBoss(){var B=BOSS[BS.g];if(!B){BS.g="sch";B=BOSS.sch;}if(!BS.log.length)bsStart(BS.g);
+ var h='<div class="bswrap"><button class="lnk" data-go="sch">‹ Mission Kontern</button><h1>'+B.ic+' Endgegner: '+esc(B.n)+'</h1>'
+  +'<div class="bshead">'+bsDrawKing(BS.hp)+'<div class="bshp"><small>Leben</small>'+Array(B.hp+1).join('x').split('').map(function(_,i){return '<span class="'+(i<BS.hp?'on':'')+'">♥</span>';}).join('')+'</div></div>'
+  +'<div class="bslog">'+BS.log.map(function(m){return '<div class="'+(m.f?'dksay bsfox':m.b?'bsk':'bsme')+'">'+m.t+'</div>';}).join("")+'</div>';
+ if(!BS.done)h+='<div class="bsin"><textarea id="bsta" rows="2" placeholder="Dein Konter …"></textarea><button class="btn" data-bs="say">Kontern</button></div>';
+ else if(BS.hp<=0){h+='<div class="glend"><b>🏆 Besiegt!</b><p>Du hast den Stammtisch-König ausgekontert'+(BS.fouls?'':', ohne ein einziges Foul')+'. Deine Waffen: '+Object.keys(BS.tk).join(", ")+'.</p><p class="glkann"><b>Das kannst du jetzt:</b></p><ul>'+B.kann.map(function(k){return '<li>'+esc(k)+'</li>';}).join("")+'</ul><div class="gljoker"><small>🃏 Dein Joker für morgen</small><b>„'+esc(B.joker)+'“</b><span>Für jede Parole, im Unterricht, beim Familienessen, in der Debatte.</span></div><p class="glstamp">Mission Kontern: Endgegner geschafft.</p></div>';}
+ else h+='<p>Der König bleibt diesmal sitzen. Versuch es noch einmal: Frag nach, nimm Pauschales auseinander, bring ein Gegenbeispiel.</p>';
+ if(BS.done)h+='<button class="btn ghost" data-bs="again">Noch eine Runde</button>';
+ return h+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="boss")return viewBoss();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bs]");if(!b)return;e.preventDefault();var k=b.getAttribute("data-bs");
+ if(k==="say"){var t=document.getElementById("bsta");bsSay(t?t.value:"");}else if(k==="again")bsStart(BS.g);
+ var y=window.scrollY;render();window.scrollTo(0,y+120);},true);
+try{RFR.push({id:"boss_sch",ic:"👑",n:"Endgegner: Der Stammtisch-König",reg:"A",d:3,go:'data-go="boss"',tab:"boss",e:"Er haut Parolen raus. Konter ihn aus, ruhig und fair, und schließ damit die Mission Kontern ab.",t:"Parolen ruhig auskontern.",w:"Am Familientisch, in Debatten, überall wo jemand pauschal behauptet."});
+ RFG.forEach(function(g){if(g.id==="sch"&&g.m.indexOf("boss_sch")<0){g.m.push("boss_sch");g.kn=g.kn||{};g.kn.boss_sch="👑 Endgegner";}});}catch(e){}
+try{SU_KW.boss_sch="endgegner boss stammtisch könig parolen kontern";}catch(e){}
 
 
 </script></body></html>
