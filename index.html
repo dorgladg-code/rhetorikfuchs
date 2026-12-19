@@ -7958,6 +7958,13 @@ body.rfkenn .smwrap{display:none!important}
 .rdttx small{display:block;font:800 12px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#c8642a}.rdttx b{display:block;font:600 19px/1.2 Fredoka,Nunito,sans-serif;margin:2px 0 3px}.rdttx span{display:block;font-size:14px;line-height:1.35}
 .tqstart{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid #2B2A4C;border-radius:16px;padding:8px 12px;margin:0 0 10px;cursor:pointer;font:inherit;color:#2B2A4C!important}
 .tqstart>span:first-child{font-size:26px}.tqstart b{display:block;font:600 17px/1.2 Fredoka,Nunito,sans-serif;color:#2B2A4C}.tqstart small{display:block;font-size:13.5px;line-height:1.3;color:#2B2A4C}.tqstart .tqgo{margin-left:auto;font-size:24px;color:#c8642a}
+.znlab{font:800 12px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c8642a;margin:16px 0 6px;text-align:left}
+.znweg{margin:0 0 4px}.znweg .smk{margin:0}
+.znfort{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 4px;font:inherit;font-size:13.5px;color:#6b6688;cursor:pointer}
+.znbau{display:flex;justify-content:space-between;align-items:center;width:100%;background:#2B2A4C;color:#fff!important;border:0;border-radius:14px;padding:12px 16px;margin:8px 0 4px;font:600 17px Fredoka,Nunito,sans-serif;cursor:pointer}
+.znbau span{font-size:22px;color:#ffb27d}
+body.onstart .rfweek:empty{display:none}
+.favbox .tqstart ~ .pultcard .pultquiz{display:none}
 </style>
 <script>
 /* =====================================================================
@@ -18545,6 +18552,26 @@ try{if(ST.tab==="start")render();}catch(e){}
 
 /* Kopie von quiz.json beim Hochladen (Ersatz, falls quiz.json nicht geladen werden kann). Wird bei jedem Bau neu erzeugt. */
 var TQ_INLINE={"stand": "2026-12-19", "fragen": [{"q": "Ungarn hat beim EU-Gipfel sein Veto aufgegeben. Welche beiden Länder kommen damit ihrem EU-Beitritt einen Schritt näher?", "a": ["Ukraine und Moldau", "Serbien und Kosovo", "Türkei und Georgien"], "e": "Nach Ungarns Zustimmung kann die EU bis Jahresende die letzten Verhandlungsbereiche mit der Ukraine und Moldau öffnen, darunter die Landwirtschaft.", "src": "Euronews, 17.12.2026"}, {"q": "In wie viele thematische Blöcke (Cluster) sind EU-Beitrittsverhandlungen gegliedert?", "a": ["6", "33", "12"], "e": "Die Verhandlungen bestehen aus 33 Kapiteln, die in sechs Cluster gegliedert sind. Der erste Block umfasst die Grundlagen wie Rechtsstaat und Justiz.", "src": "Berliner Zeitung, Juni 2026"}, {"q": "Was hat der Bundesrat am 18. Dezember zur AfD beschlossen?", "a": ["Eine Bund-Länder-Arbeitsgruppe soll ein mögliches Verbotsverfahren prüfen", "Die AfD ist ab sofort verboten", "Neuwahlen in Sachsen-Anhalt"], "e": "Die Länderkammer will prüfen lassen, ob ein Verbotsantrag Aussicht auf Erfolg hätte. Befürworter sagen „Prüfen heißt nicht verbieten“, Kritiker wie Hessens Ministerpräsident Rhein wollen die AfD lieber politisch stellen.", "src": "tagesschau.de, 19.12.2026; epd, 08.12.2026"}, {"q": "Wer darf beim Bundesverfassungsgericht beantragen, eine Partei zu verbieten?", "a": ["Bundestag, Bundesrat oder Bundesregierung", "Jede andere Partei", "Der Bundespräsident allein"], "e": "Antragsberechtigt sind nur diese drei Verfassungsorgane. Entscheiden würde dann das Bundesverfassungsgericht.", "src": "Volksstimme (dpa), 12.2026"}, {"q": "Die Handball-EM der Frauen geht am Wochenende zu Ende. In wie vielen Ländern wurde sie ausgetragen?", "a": ["In fünf Ländern", "In einem Land", "In zwei Ländern"], "e": "Erstmals gab es fünf Gastgeber: Polen, Rumänien, Tschechien, die Slowakei und die Türkei. Die Finalrunde findet in Kattowitz statt.", "src": "ran.de, 12.2026"}]};
+
+/* 🧭 STARTSEITE IN DREI ZONEN (19.12.2026, Doreens Abschnitt 12): Heute · Dein Weg · Stöbern.
+   Heute: Raum des Tages und Tagesquiz. Dein Weg: die Fuchsspur-Karte (Kurs) mit Fortschritt in einer Zeile.
+   Stöbern: Suche, Knopf in den Fuchsbau, Lieblingsräume. Darunter alles zum Weiterlesen. Gestrichen wird nichts. */
+function znLab(t){var p=document.createElement("p");p.className="znlab";p.textContent=t;return p;}
+function znPlace(){if(ST.tab!=="start")return;var fb=document.querySelector(".favbox");if(!fb||fb.querySelector(".znweg"))return;
+ var inp=fb.querySelector(".favin"),res=fb.querySelector(".favres"),first=fb.querySelector(".rdtcard,.tqstart");
+ if(first)first.parentNode.insertBefore(znLab("Heute"),first);
+ /* Dein Weg */
+ var w=document.createElement("div");w.className="znweg";var k="";try{if(typeof smKurs==="function")k=smKurs();}catch(e){}
+ var f=document.querySelector(".msfort"),fl="";if(f){var a=f.querySelector(".msfr"),b=f.querySelector("small");fl='<button class="znfort" data-go="profil">'+(a?esc(a.textContent)+' · ':'')+(b?esc(b.textContent):'')+'</button>';}
+ w.innerHTML=k+fl;
+ if(inp){inp.parentNode.insertBefore(znLab("Dein Weg"),inp);inp.parentNode.insertBefore(w,inp);inp.parentNode.insertBefore(znLab("Stöbern"),inp);}
+ /* Fuchsbau */
+ var bau=document.createElement("button");bau.className="znbau";bau.setAttribute("data-znbau","1");bau.innerHTML='🦊 In den Fuchsbau: alle Räume <span>›</span>';
+ if(res&&res.parentNode)res.parentNode.insertBefore(bau,res.nextSibling);}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{znPlace();}catch(e){}return r;};})(render);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-znbau]");if(!b)return;e.preventDefault();e.stopPropagation();
+ if(typeof suOpen==="function")suOpen();else{ST.tab="fwelten";render();}},true);
+try{if(ST.tab==="start")znPlace();}catch(e){}
 
 
 </script></body></html>
