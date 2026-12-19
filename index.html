@@ -19488,6 +19488,128 @@ GLX.teich={who:'<b>Peter Singer</b> (* 1946), australischer Philosoph. Das berü
   {q:"Zum Schluss: Welche der drei Prämissen von Singer würdest du angreifen? 1. Wenn wir Schlimmes verhindern können, ohne Vergleichbares zu opfern, sollten wir es tun. 2. Äußerste Armut ist schlimm. 3. Wir können einen Teil davon verhindern, ohne Vergleichbares zu opfern.",kw:[["\\b(1|eins|erste\\w*)\\b|prinzip","{w}: Du greifst das Prinzip an. Das ist das Schwerste, denn es klingt so harmlos. Was müsste darin anders stehen?"],["\\b(2|zwei|zweite\\w*)\\b","{w}: Die zweite? Dass Armut schlimm ist, bestreitet kaum jemand. Wenn du sie angreifst, brauchst du einen sehr guten Grund. Welchen?"],["\\b(3|drei|dritte\\w*)\\b|vergleichbar|opfer\\w*|ankomm\\w*","{w}: Die dritte, da setzen viele an: Kann ich wirklich helfen, ohne Wichtiges zu opfern? Und kommt die Hilfe an? Damit greifst du nicht die Moral an, sondern die Tatsachen. Kluger Zug."],["keine|alle stimmen|überzeugt|einverstanden","{w}: Dann musst du auch den Schluss annehmen: Wir sollten helfen. Und zwar mehr, als die meisten tun. Fühlt sich das gut an oder unbequem?"]],mis:"{w}. Schau dir die drei noch mal an: Bei welcher zögerst du am meisten?"}],
  arg:'<div class="glarg"><b>🧩 Das Experiment als Argument</b> (sinngemäß nach Reclam S. 26)<ol><li><b>Prämisse 1:</b> Können wir etwas Schlimmes verhindern, ohne etwas von vergleichbarer moralischer Bedeutung zu opfern, dann sollten wir es tun.</li><li><b>Prämisse 2:</b> Äußerste Armut ist schlimm.</li><li><b>Prämisse 3:</b> Einen Teil davon können wir verhindern, ohne Vergleichbares zu opfern.</li><li><b>Schluss:</b> Wir sollten einen Teil der äußersten Armut verhindern.</li></ol><p><b>Ein Analogie-Argument:</b> Der Teich soll zeigen, dass Prämisse 1 stimmt. Die Streitfrage ist: Sind Teich und Armut wirklich gleich? Oder gibt es einen Unterschied, der zählt: Nähe, Gewissheit, Anzahl, Verantwortung?</p><p><b>Weitere Fragen aus dem Buch zum Weiterdenken:</b> Muss auch retten, wer gestern schon ein Kind gerettet hat? Und wenn du das Kind nur mit 50 Prozent oder 10 Prozent Wahrscheinlichkeit retten könntest?</p></div>',
  heute:'<div class="glheute"><b>🛰️ Die Brücke ins Heute: Wer beschäftigt sich heute damit?</b><p><b>Psychologinnen und Psychologen.</b> Der Zuschauer-Effekt: Sind viele Menschen da, hilft der Einzelne seltener. Eine große Auswertung von über 100 Studien (Fischer und andere, 2011) zeigt aber: In wirklich gefährlichen Notlagen wird der Effekt deutlich schwächer. Wer merkt, dass es ernst ist, hilft eher.</p><p><b>Die Bewegung „Effektiver Altruismus“.</b> Singer hat sie mitgeprägt. Ihre Idee: Wenn man hilft, dann dort, wo das Geld am meisten bewirkt, und das wird nachgeprüft. Singer hat dazu 2009 das Buch „The Life You Can Save“ geschrieben. Kritikerinnen und Kritiker fragen: Wer entscheidet, was „am effektivsten“ ist? Und ändern Spenden etwas an den Ursachen von Armut, oder bräuchte es politische Lösungen?</p><p><b>Und du?</b> Wenn du hilfst: Woran merkst du, dass es ankommt?</p><p class="gllinks">Zum Nachlesen: <a href="https://doi.org/10.1037/a0023304" target="_blank" rel="noopener">Studie zum Zuschauer-Effekt (Englisch, 2011)</a> · <a href="https://press.princeton.edu/ideas/the-drowning-child" target="_blank" rel="noopener">David Edmonds über das Kind im Teich (Englisch)</a></p></div>'};
+/* 🧒 Gedankenlabor, Station „Das Kind im Teich“: Fuchsfutter, Fassung 1 vom 20.12.2026 (Fuchs-Chat, Übergabe Abschnitt 22).
+   EINBAU: direkt NACH der Definition von GLX.teich einfügen (vor „GL_ST.push … teich“). Maschine wie bei Gyges (glAnswerG mit nachAll/nachMis).
+   Ersetzt GLX.teich.vk und GLX.teich.at (die Stufenfragen bleiben wörtlich gleich) und ergänzt nachAll und nachMis.
+   Grundlage: Pfister/Zürcher (Hg.), Gedankenexperimente in der Philosophie, Reclam, Kap. I.2, S. 23–27.
+   Singer sinngemäß nach: Famine, Affluence, and Morality, Philosophy & Public Affairs 1 (1972), S. 229–243 („Singer 1972“).
+   Doreens drei Einwände werden in jeder Stufe erkannt, mit einer Antwort passend zur Stufe:
+   „Aus der Ferne kann man ja nicht reinspringen.“ / „Es ist ja nicht nur eins, das würde die Kapazitäten übersteigen.“ /
+   „Im Teich hat man in dem Moment die Verantwortung, im anderen Fall ist man nicht alleine verantwortlich.“ */
+
+var TER={
+ ferne:"(aus der )?ferne|entfern\\w*|weit weg|nicht (rein|hin)(springen|spring\\w*)|kann (man |ich )?(ja |doch )?(da )?nicht (rein|hin)\\w*|reinspring\\w*|hinspring\\w*|vor (meinen|den|deinen) (eigenen )?augen|nicht sehen|sieht (man )?(es |das )?nicht|nicht sieht",
+ viele:"nicht nur (eins|eines|ein kind)|millionen|so viele|zu viele kinder|kapazität\\w*|übersteig\\w*|überforder\\w*|zu viel\\b|nie genug|unendlich viele|nicht alle retten",
+ allein:"nicht (alleine?|allein) verantwortlich|nicht nur ich|allein(e)? verantwortlich|in dem moment|nur ich da|niemand sonst|andere (könnten|können|sollen|müssten)|nicht meine aufgabe|geteilt\\w* verantwort\\w*",
+ staat:"\\bstaat\\w*|regierung\\w*|politik\\w*|steuer\\w*|entwicklungshilfe|\\bun\\b|vereinte\\w* nationen|\\beu\\b|system\\w*",
+ unsich:"ankomm\\w*|ankommt|korrupt\\w*|versickert|verschwind\\w*|unsicher\\w*|ob (das|es) (geld )?(überhaupt )?(hilft|ankommt)|\\d+ ?(%|prozent)|wahrscheinlich\\w*",
+ pflicht:"lobenswert|freiwillig\\w*|gute tat|nett von|keine pflicht|nicht verpflichtet|muss (man |ich )?(aber )?nicht|kann man machen",
+ eigen:"eigentum|mein (eigenes )?geld|mein\\w* geld|selbst verdient|verdient|gehört mir|meins",
+ bevoel:"überbevölker\\w*|bevölkerung\\w*|zu viele menschen|geburtenrate\\w*|vermehr\\w*|kinder kriegen|kinderreich",
+ kp:"kein plan|keine ahnung|\\bkp\\b|weiß (ich )?(es )?nicht|versteh\\w* (ich )?(das )?(gar )?nicht"};
+
+GLX.teich.vk=[
+ ["kann (nicht|kaum) schwimmen|nicht schwimmen|gefährlich|selbst ertrink\\w*","{w}: Wichtiger Punkt. Singer meint den Fall, in dem du ohne Gefahr helfen kannst. Sonst holst du Hilfe, und das zählt auch."],
+ ["\\bja\\b|natürlich|klar|sofort|spring\\w*|rett\\w*","{w}: Fast alle sagen das. Singer auch. Genau darauf baut er seine Falle."],
+ ["schuh\\w*|kleidung|nass|teuer|dreckig|schmutzig","{w}: Die Schuhe. Gut, dass du ehrlich bist. Halt den Gedanken fest, Singer kommt gleich darauf zurück."],
+ ["handy\\w*|filmen|video","{w}: Ich gestehe, ich hätte erst mal geguckt, ob mein Fell nass wird. Singer fragt gleich, was wirklich zählt."],
+ ["\\bnein\\b|nicht|weiß nicht|hilfe holen|112|notruf|rufe","{w}: Ehrlich gesagt hätte ich gedacht, du springst. Hör dir an, was Singer daraus macht."],
+ ["muss|pflicht|verantwort\\w*|moralisch","{w}: Du sprichst schon von Pflicht. Merk dir das Wort. Singer wird es gleich ziemlich weit treiben."]];
+
+GLX.teich.nachAll=[
+ ["\\?\\s*$",["Gute Gegenfrage. Die nehme ich mit in meinen Bau. Bei so einer Frage rate ich nicht einfach drauflos.","Jetzt fragst du mich. Ehrlich: Darüber streiten Philosophinnen seit über 50 Jahren, seit Singers Aufsatz von 1972."]],
+ [TER.kp,["Ehrlich. Bei dieser Frage ist ‚weiß ich nicht‘ oft ehrlicher als ein schnelles Ja.","Macht nichts. Singer selbst sagt, dass die Frage unbequem ist. Das spricht nicht gegen dich."]],
+ ["\\b(weil|denn|deshalb|darum|daher)\\b",["Du lieferst den Grund gleich mit: {k}. Genau so prüft man ein Argument.","Mit Begründung, so mag ich das. Bei {k} bleibe ich hängen."]],
+ ["beides|teils|kommt (drauf|darauf) an|je nachdem",["{w}: Dann steckt die eigentliche Antwort im ‚worauf‘. Das merke ich mir.","{w}. Fair. Bei diesem Thema ist selten etwas schwarz oder weiß."]],
+ ["^\\s*(ja|jo|jap|klar|stimmt|genau|schon)\\b",["{w}, kurz und klar. Fuchs notiert.","{w}. Das nehme ich als Unterschrift."]],
+ ["^\\s*(nein|nee|ne|nö)\\b",["{w}, sagst du. Gut, dass du nicht einfach nickst.","{w}. Dann hält dich etwas zurück. Das darf es auch, wenn du es begründen kannst."]]];
+GLX.teich.nachMis=["{k}: Darauf kaue ich noch ein bisschen herum.","{k}. Das schreibe ich mir hinter die Fuchsohren.","Bei {k} muss ich nachdenken. Und zwar gründlicher als am Teich."];
+
+GLX.teich.at=[
+ /* ───── Stufe 1: Ferne, und Geld statt Springen ───── */
+ {q:"Erster Unterschied: Im Teich springst du selbst. In der Ferne schickst du nur Geld. Macht das einen moralischen Unterschied?",kw:[
+  [TER.ferne,["{w}: Genau, das ist der erste Einwand, den fast alle machen. Aber Singer sagt ja gar nicht, dass du hinspringen sollst. Das Geld für die Schuhe springt für dich. Macht es für dich einen Unterschied, ob du selbst rettest oder dein Geld?","{w}: Stimmt, springen geht nicht. Singer antwortet sinngemäß: Ob das Kind zehn Meter entfernt ist oder zehntausend Meilen, macht moralisch keinen Unterschied (Singer 1972). Siehst du das auch so?"]],
+  [TER.unsich,["{w}: Ein starker Punkt. Im Teich sehe ich, dass ich rette, beim Spenden nicht. Das Buch fragt: Und wenn du nur mit 80, 50 oder 10 Prozent Wahrscheinlichkeit rettest? Ab wann bist du nicht mehr verpflichtet?","{w}: Genau da setzen viele an. Wenn das Geld nicht sicher ankommt, ist es dann keine Pflicht mehr oder nur eine schwerere Entscheidung?"]],
+  [TER.viele,["{w}: Das ist schon dein dritter Einwand, und er ist berühmt. Wir nehmen ihn gleich richtig ernst. Erst mal: Wäre es bei nur einem fernen Kind dasselbe wie am Teich?"]],
+  [TER.allein,["{w}: Den Einwand heben wir uns für die nächste Frage auf, da passt er perfekt. Jetzt nur: Ist ein Kind weniger wert, wenn du es nicht siehst?"]],
+  [TER.staat,["{w}: Das kommt gleich noch dran. Kurz vorweg: Singer meint, private Spenden und staatliche Hilfe schließen sich nicht aus (Singer 1972). Aber zuerst: Macht die Entfernung für dich einen Unterschied?"]],
+  ["geld|spend\\w*|überweis\\w*|organisation\\w*",["{w}: Genau, die Hilfe sieht anders aus. Aber ist sie deshalb weniger Pflicht?","{w}: Spenden fühlt sich weniger heldenhaft an als springen. Ich würde für eine Überweisung auch keinen Orden bekommen. Ändert das etwas an der Pflicht?"]],
+  ["kein unterschied|gleich|egal|dasselbe|genauso",["{w}? Dann hat Singer dich auf seiner Seite. Halt kurz fest: Wie viel würdest du dann geben müssen?"]],
+  [TER.kp,["{w}: Dann ganz einfach: Wäre das Kind im Teich weniger wert, wenn es 100 Meter weiter weg wäre?"]]],
+  nach:[
+  [TER.unsich,["{w}: Dann ist es nicht die Entfernung, sondern die Ungewissheit. Ein echter Unterschied. Würdest du auch bei 50 Prozent helfen?"]],
+  ["nicht weniger|kein unterschied|egal wo|gleich viel wert|genauso viel|nicht weniger wert",["{w}. Dann bleibt die Entfernung ein Gefühl, aber kein Grund. Genau das will Singer zeigen."]],
+  ["schon|mehr|nähe|nah|sehen|gefühl",["{w}: Dann zählt für dich die Nähe. Ehrlich, mir geht es auch so. Die Frage ist nur, ob ein Gefühl schon ein moralischer Grund ist."]],
+  ["\\d+ ?(%|prozent)|hälfte|halb",["{w}: Dann hängt deine Pflicht an der Gewissheit. Das ist ein Einwand, den das Buch selbst stellt. Er ist ernst zu nehmen."]],
+  ["selbst|eigen\\w* hände|persönlich",["{w}: Selbst retten fühlt sich anders an als überweisen. Singer würde sagen: Für das Kind ist es egal, wer rettet."]]],
+  mis:["{w}, hm. Frag dich: Wäre das Kind im Teich weniger wert, wenn es 100 Meter weiter weg wäre? Und bei 6000 Kilometern?","{w}? Ich bin noch nicht mitgekommen. Kurz: Macht die Entfernung einen Unterschied, ja oder nein?"]},
+
+ /* ───── Stufe 2: geteilte Verantwortung, andere, Staat ───── */
+ {q:"Zweiter Unterschied: Am Teich bist nur du da. Bei der Armut könnten Millionen helfen, und der Staat auch. Bist du dann noch verantwortlich?",kw:[
+  [TER.allein,["{w}: Genau das ist dein Punkt, und er ist stark. Am Teich gibt es nur dich. Singer fragt zurück: Und wenn am Teich zehn Leute stehen und keiner springt? Darfst du dann weitergehen?","{w}: Singer antwortet darauf sinngemäß: Dass andere auch helfen könnten und es nicht tun, macht meine Pflicht nicht kleiner (Singer 1972). Überzeugt dich das, oder fehlt da etwas?"]],
+  ["andere|viele|alle|jeder|gemeinsam|zuschau\\w*|leute",["{w}: Die Verantwortung verteilt sich. Psychologen nennen das den Zuschauer-Effekt: Je mehr Menschen zusehen, desto seltener hilft der Einzelne. Ist das eine Entschuldigung oder nur eine Erklärung?","{w}: Das Buch fragt genau das: Was, wenn andere auch retten könnten? Am Teich mit zehn Leuten würdest du trotzdem springen, oder?"]],
+  [TER.staat,["{w}: Ein ernster Einwand, und er ist politisch nicht einseitig. Die einen sagen: Das ist Aufgabe des Staates, über Steuern und Entwicklungshilfe. Andere sagen: Der Einzelne bleibt trotzdem gefragt. Singer meint, Regierungen sollten viel mehr geben, und private Hilfe ersetzt das nicht (Singer 1972). Was ist für dich der bessere Weg?","{w}: Vielleicht ist die beste Antwort gar nicht nur spenden, sondern auch politisch etwas ändern. Wäre das für dich auch eine Art, ins Wasser zu springen?"]],
+  ["schuld|verursacht|nicht meine schuld|ich bin nicht|nichts dafür",["{w}: Du unterscheidest: Das Kind ist nicht wegen dir in Not. Aber im Teich auch nicht, und trotzdem springst du. Was ist dann der Unterschied?"]],
+  [TER.ferne,["{w}: Die Ferne hatten wir eben. Jetzt geht es um die anderen: Wenn noch Millionen helfen könnten, wie viel bleibt dann an dir hängen?"]],
+  [TER.viele,["{w}: Die schiere Menge kommt gleich als eigene Frage. Jetzt erst mal: Wenn viele helfen könnten und keiner tut es, bist du dann aus der Sache raus?"]],
+  [TER.pflicht,["{w}: Dann wäre Helfen eine gute Tat, aber keine Pflicht. Singer sagt sinngemäß, dass sich die übliche Grenze zwischen Pflicht und Wohltätigkeit so nicht ziehen lässt (Singer 1972). Wo würdest du die Grenze ziehen?"]],
+  [TER.kp,["{w}: Dann stell dir vor: Zehn Leute stehen am Teich, keiner springt. Bist du dann weniger verpflichtet?"]]],
+  nach:[
+  ["spring\\w*|trotzdem|würde helfen|ja",["{w}. Dann zählt für dich am Teich nicht, wie viele zusehen. Spannend, ob das auch für die Ferne gilt."]],
+  ["entschuldig\\w*",["{w}: Eine Erklärung ist noch keine Entschuldigung. Psychologen sagen sogar: Wer den Zuschauer-Effekt kennt, hilft eher."]],
+  ["erklär\\w*|psycholog\\w*|menschlich|normal",["{w}: Menschlich ist es, ja. Singer würde sagen: Was menschlich ist, ist noch nicht richtig."]],
+  [TER.staat+"|wählen|demonstr\\w*|petition\\w*|druck",["{w}: Politisch handeln und spenden schließen sich nicht aus. Manche machen beides, manche setzen bewusst auf eins. Beides kann man gut begründen."]],
+  [TER.allein,["{w}: Und trotzdem stehst du jetzt am Teich. Singer sinngemäß: Dass andere nichts tun, macht meine Pflicht nicht kleiner. Überzeugt dich das?"]],
+  ["spend\\w*|\\bich selbst\\b|ich würde|ich werde",["{w}. Dann nimmst du dir selbst etwas vor. Das ist mehr, als viele tun."]]],
+  mis:["{w}. Stell dir vor: Zehn Leute stehen am Teich, keiner springt. Bist du dann weniger verpflichtet?","{w}? Hilf mir: Wer ist für dich zuerst gefragt, du, alle oder der Staat?"]},
+
+ /* ───── Stufe 3: Überforderung, Grenze, Buchfragen ───── */
+ {q:"Dritter Unterschied: Es ist nicht ein Kind. Es sind Millionen. Wie viel müsstest du dann geben? Wo ist die Grenze?",kw:[
+  [TER.viele,["{w}: Das ist der berühmteste Einwand gegen Singer: Er verlangt zu viel. Singer selbst kennt zwei Fassungen seines Prinzips. Die strenge sagt: Gib, bis du etwas von vergleichbarer moralischer Bedeutung opferst. Die gemäßigte sagt: Gib, bis du etwas moralisch Bedeutsames opferst (Singer 1972). Welche könntest du leben?","{w}: Ehrlich, das ist auch mein erster Gedanke. Ich kann nicht alle Kinder retten. Aber folgt daraus, dass ich keins retten muss?"]],
+  [TER.bevoel,["{w}: Diesen Einwand gibt es in der Debatte wirklich, das Buch nennt ihn auch (Reclam S. 46). Er ist heikel, denn es geht um Menschen, nicht um Zahlen. Singer antwortet sinngemäß: Er spricht nicht gegen Hilfe, sondern höchstens dafür, welche Art von Hilfe man gibt (Singer 1972). Welche Art Hilfe wäre für dich sinnvoll?"]],
+  ["geschenk\\w*|geburtstag\\w*|augen\\w*|\\bop\\b|operation",["{w}: Genau die Frage aus dem Buch: Darfst du deinen Freunden ein Geburtstagsgeschenk kaufen, wenn das Geld eine Augen-OP für ein fremdes Kind bezahlen könnte? Was sagst du?"]],
+  ["familie|freund\\w*|eltern|geschwister|essen gehen|urlaub",["{w}: Nähe zu Familie und Freunden ist für viele Menschen moralisch wichtig, nicht nur ein Luxus. Ist das für dich etwas von vergleichbarer moralischer Bedeutung?"]],
+  [TER.eigen,["{w}: Das Geld gehört dir, das stimmt. Das Buch fragt: Heißt Eigentum, dass du damit machen darfst, was du willst? Oder gibt es Pflichten, die stärker sind als Eigentum?"]],
+  ["gestern|schon geholfen|schon gespendet|genug getan|einmal|letztes jahr",["{w}: Die Frage steht auch im Buch: Muss auch retten, wer gestern schon gerettet hat? Und wenn morgen wieder ein Kind im Teich liegt?"]],
+  ["prozent|anteil|\\bteil\\b|bisschen|regelmäßig|zehntel|\\bzehn\\b",["{w}: Ein fester Anteil. Das ist der gemäßigte Weg, den viele gehen. Aber warum genau dieser Anteil und nicht mehr?"]],
+  [TER.pflicht,["{w}: Dann wäre alles über einen Anteil hinaus freiwillig. Singer bezweifelt diese Grenze (Singer 1972). Wo ziehst du sie, und warum dort?"]],
+  [TER.staat,["{w}: Wenn der Staat mehr täte, müsste der Einzelne weniger geben. Das ist ein fairer Gedanke. Aber was, solange er es nicht tut?"]],
+  ["alles|nichts mehr|arm werden|selbst arm",["{w}: Singers strenge Fassung geht wirklich so weit, bis man selbst kaum mehr hat. Viele halten das für zu viel, auch Singer bietet deshalb die gemäßigte an. Wo würdest du landen?"]],
+  [TER.kp,["{w}: Dann anders: Gibt es einen Betrag, ab dem du sagst, jetzt ist es keine Pflicht mehr, sondern freiwillig?"]]],
+  nach:[
+  ["streng\\w*",["{w}. Respekt, das ist die anspruchsvollste Antwort. Ich bin ehrlich: Ich würde scheitern, ich hänge zu sehr an meinem Futternapf."]],
+  ["gemäßigt\\w*|mittel\\w*|maß",["{w}. Damit bist du in guter Gesellschaft. Viele Kritiker halten nur die gemäßigte Fassung für lebbar."]],
+  ["geschenk\\w*|op\\b|operation|augen",["{w}: Hier wird es wirklich schwer. Es gibt keine bequeme Antwort, und das ist der Sinn der Frage."]],
+  ["\\d+|prozent|teil|anteil",["{w}. Ein klarer Maßstab. Er macht Helfen machbar, statt dass man vor der Größe der Aufgabe erstarrt."]],
+  ["menschen|würde|keine zahlen",["{w}: Genau. Bei Zahlen über Menschen bleibt immer der einzelne Mensch dahinter."]]],
+  mis:["{w}, verstehe. Anders gefragt: Gibt es einen Betrag, ab dem du sagst, jetzt ist es keine Pflicht mehr, sondern freiwillig?","{w}? Kurz: Strenge oder gemäßigte Fassung, oder gar keine?"]},
+
+ /* ───── Stufe 4: Welche Prämisse greifst du an? ───── */
+ {q:"Zum Schluss: Welche der drei Prämissen von Singer würdest du angreifen? 1. Wenn wir Schlimmes verhindern können, ohne Vergleichbares zu opfern, sollten wir es tun. 2. Äußerste Armut ist schlimm. 3. Wir können einen Teil davon verhindern, ohne Vergleichbares zu opfern.",kw:[
+  [TER.ferne,["{w}: Dann greifst du die Analogie an: Teich und Ferne sind für dich nicht dasselbe. Das ist eine eigene, starke Strategie. Welcher Unterschied ist für dich der wichtigste?"]],
+  [TER.viele,["{w}: Dann trifft dein Einwand vor allem Prämisse 3: Bei Millionen Kindern kann ich nicht helfen, ohne Wichtiges zu opfern. Gilt das auch für einen kleinen Teil?"]],
+  [TER.allein+"|"+TER.staat,["{w}: Damit sagst du: Die Prämissen stimmen, aber die Pflicht trifft nicht nur mich. Das ist eher ein Einwand gegen den Schluss als gegen eine Prämisse. Wer sollte dann handeln?"]],
+  ["\\b(1|eins|erste\\w*)\\b|prinzip",["{w}: Du greifst das Prinzip an. Das ist das Schwerste, denn es klingt so harmlos. Was müsste darin anders stehen?","{w}: Mutig. Wer das Prinzip angreift, muss erklären, warum man das Kind im Teich trotzdem retten muss. Wie würdest du das tun?"]],
+  ["\\b(2|zwei|zweite\\w*)\\b",["{w}: Die zweite? Dass äußerste Armut schlimm ist, bestreitet kaum jemand. Wenn du sie angreifst, brauchst du einen sehr guten Grund. Welchen?"]],
+  ["\\b(3|drei|dritte\\w*)\\b|vergleichbar|opfer\\w*|"+TER.unsich,["{w}: Die dritte, da setzen viele an: Kann ich wirklich helfen, ohne Wichtiges zu opfern? Und kommt die Hilfe an? Damit greifst du nicht die Moral an, sondern die Tatsachen. Kluger Zug. Was bräuchtest du, um sicher zu sein?"]],
+  ["keine|alle stimmen|überzeugt|einverstanden|nichts",["{w}: Dann musst du auch den Schluss annehmen: Wir sollten helfen. Fühlt sich das gut an oder unbequem?"]],
+  [TER.kp,["{w}: Dann lies die drei noch einmal langsam. Bei welcher zögerst du am meisten?"]]],
+  nach:[
+  ["unbequem|schwer|schlecht\\w* gewissen|schuld",["{w}. Unbequem ist hier ehrlich. Singer wollte genau dieses Gefühl auslösen. Was du daraus machst, entscheidest du."]],
+  ["gut|richtig|stimmt",["{w}. Dann hast du ein Argument nicht nur verstanden, sondern geprüft und angenommen. Genau so geht es."]],
+  ["staat\\w*|politik\\w*|alle|gemeinsam",["{w}: Dann wäre die Antwort auf Singer eine gemeinsame, nicht nur eine private. Auch dafür gibt es gute Gründe."]],
+  ["beleg\\w*|beweis\\w*|studie\\w*|prüf\\w*|wissen",["{w}: Genau das fragen auch die Kritiker des effektiven Altruismus: wer prüft, was wirkt, und wer das entscheidet. Eine gute Frage für die Brücke ins Heute."]],
+  ["unterschied\\w*|nähe|ferne|gewiss\\w*",["{w}. Damit hast du den Kern jedes Analogie-Arguments getroffen: Man muss prüfen, ob die beiden Fälle wirklich gleich sind."]]],
+  mis:["{w}. Schau dir die drei noch mal an: Bei welcher zögerst du am meisten?","{w}? Nenn mir einfach eine Zahl: 1, 2 oder 3."]}];
+
+/* Schlusssatz je Station (bisher stand bei jeder Station außer Archytas der Ring-Satz von Gyges). Ersetzt glNext. */
+GLX.teich.ende=" Ich geh jetzt in meinen Bau und schau nach, ob ich für ein fremdes Kind nasse Pfoten riskieren würde. Ehrlich: ja.";
+try{if(GLX.gyges&&!GLX.gyges.ende)GLX.gyges.ende=" Ich geh jetzt in meinen Bau und überlege, was ich mit so einem Ring täte. Ehrlich.";}catch(e){}
+glNext=function(r){GL.miss=0;GL.wait=0;GL.cs++;var nx=GL_AT[GL.cs],X=(typeof GLX!=="undefined"&&GLX[GL.s])||null;
+ var E=X?(X.ende||" Ich geh jetzt in meinen Bau und denke weiter darüber nach."):" Ich gehe jetzt in meinen Bau und überlege, ob der einen Rand hat.";
+ glTalk(r+(nx?"<br><br><b>"+nx.q+"</b>":"<br><br>So prüft man ein Gedankenexperiment: Szenario, Intuition, Schluss, und dann den Haken suchen. Alle vier Schritte geschafft."+E));
+ if(!nx)try{addPts("gedanken",3);}catch(e){}};
+
 try{GL_ST.push({id:"teich",k:"eth",n:"Das Kind im Teich",q:"Musst du helfen, wenn du helfen kannst?",joker:"Ist das wirklich dasselbe? Was genau ist der Unterschied, der zählt?",jw:"Benutz ihn bei jedem Vergleich: Wer mit einem Beispiel argumentiert, muss zeigen, dass es passt.",kann:["ein Analogie-Argument erkennen und prüfen, ob die Fälle wirklich gleich sind","Einwände formulieren: Entfernung, geteilte Verantwortung, Überforderung","zwischen Pflicht und freiwilliger guter Tat unterscheiden"]});}catch(e){}
 try{GL_FB=new RegExp(GL_FB.source+"|analogie|prämisse|pflicht|verantwort|überforder|zuschauer|effektiv","i");}catch(e){}
 try{SU_KW.gedanken=(SU_KW.gedanken||"")+" singer kind im teich spenden armut helfen pflicht";}catch(e){}
