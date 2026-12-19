@@ -18724,18 +18724,23 @@ var BOSS={sch:{id:"boss_sch",n:"Der Stammtisch-König",ic:"👑",hp:3,
   [/verstehe|nachvollzieh|da ist was dran|stimmt,? aber|kann sein,? aber|teilweise|ein punkt/i,"Fair bleiben","Hm. Du gibst mir sogar ein bisschen recht? Das macht mich ganz weich."]],
  foul:/idiot|dumm|blöd|halt die|schwachsinn|lächerlich|opa|alter mann|depp|klappe/i,
  kann:["Parolen mit einer Nachfrage entzaubern: Woher weißt du das?","Pauschales auseinandernehmen: Alle? Immer?","ruhig und fair bleiben, auch wenn das Gegenüber provoziert"],
- joker:"Alle? Immer? Nenn mir mal einen konkreten Fall."}};
+ joker:"Alle? Immer? Nenn mir mal einen konkreten Fall.",jw:"Für jede Parole, im Unterricht, beim Familienessen, in der Debatte.",how:"<b>So geht’s:</b> Der König haut Parolen raus. Kontere jede mit einem Satz: Frag nach, nimm Pauschales auseinander, bring ein Gegenbeispiel oder eine Zahl. Jeder gute Konter kostet ihn ein ♥. Jede Waffe zählt nur einmal. Beleidigen gilt nicht.",
+ back:["entk","‹ Die Trickkiste"],hit:"Treffer: {t}! Der König wackelt.",next:"Und noch was: „{p}“",first:"„{p}“",ph:"Dein Konter …",btn:"Kontern",
+ tipp:"Tipp vom Fuchs: Frag, woher er das weiß. Oder: Alle? Immer?",foultx:"Ha! Beleidigen kann ich auch. Der Punkt geht an mich!",foultip:"Psst, vom Fuchs: Wer beleidigt, gibt dem König recht. Frag lieber nach oder bring ein Gegenbeispiel.",
+ meh:["Pah! Das beeindruckt mich nicht.","Sag ich doch, ich hab recht.","Blabla. Prost!"],win:"… Na gut. Du hast mich erwischt. Setz dich, ich geb einen Kakao aus.",lose:"Siehste, ich bleib König! Komm wieder, wenn du besser kontern kannst.",
+ sieg:"Du hast den Stammtisch-König ausgekontert",nochmal:"Der König bleibt diesmal sitzen. Versuch es noch einmal: Frag nach, nimm Pauschales auseinander, bring ein Gegenbeispiel.",
+ hpl:"Leben",heart:"♥",fertig:"Welt Trickkiste: Endgegner geschafft.",draw:function(hp){return bsDrawKing(hp);}}};
 var BS={g:"",i:0,hp:0,log:[],tk:{},fouls:0,ans:0,done:false};
-function bsStart(g){var B=BOSS[g];BS={g:g,i:0,hp:B.hp,log:[{b:1,t:B.intro},{b:1,t:"„"+B.par[0]+"“"}],tk:{},fouls:0,ans:0,done:false};}
+function bsStart(g){var B=BOSS[g];BS={g:g,i:0,hp:B.hp,log:[{b:1,t:B.intro},{b:1,t:B.first.replace("{p}",B.par[0])}],tk:{},fouls:0,ans:0,done:false};}
 function bsSay(t){var B=BOSS[BS.g];t=(t||"").trim();if(!t||BS.done)return;BS.log.push({b:0,t:esc(t)});BS.ans++;
- if(B.foul.test(t)){BS.fouls++;BS.log.push({b:1,t:"Ha! Beleidigen kann ich auch. Der Punkt geht an mich!"});BS.log.push({f:1,t:"Psst, vom Fuchs: Wer beleidigt, gibt dem König recht. Frag lieber nach oder bring ein Gegenbeispiel."});}
+ if(B.foul.test(t)){BS.fouls++;BS.log.push({b:1,t:B.foultx});BS.log.push({f:1,t:B.foultip});}
  else{var hit=null;for(var i=0;i<B.tk.length;i++)if(B.tk[i][0].test(t)&&!BS.tk[B.tk[i][1]]){hit=B.tk[i];break;}
   if(!hit)for(var j=0;j<B.tk.length;j++)if(B.tk[j][0].test(t)){hit=B.tk[j];break;}
-  if(hit&&t.length>8){BS.tk[hit[1]]=1;BS.hp--;BS.log.push({b:1,t:hit[2]});BS.log.push({f:1,t:"Treffer: "+hit[1]+"! Der König wackelt."});}
-  else BS.log.push({b:1,t:["Pah! Das beeindruckt mich nicht.","Sag ich doch, ich hab recht.","Blabla. Prost!"][BS.ans%3]}),BS.log.push({f:1,t:"Tipp vom Fuchs: Frag, woher er das weiß. Oder: Alle? Immer?"});}
- if(BS.hp<=0){BS.done=true;BS.log.push({b:1,t:"… Na gut. Du hast mich erwischt. Setz dich, ich geb einen Kakao aus."});bsWin();return;}
- BS.i++;if(BS.i>=B.par.length){BS.done=true;BS.log.push({b:1,t:"Siehste, ich bleib König! Komm wieder, wenn du besser kontern kannst."});return;}
- BS.log.push({b:1,t:"Und noch was: „"+B.par[BS.i]+"“"});}
+  if(hit&&t.length>8){BS.tk[hit[1]]=1;BS.hp--;BS.log.push({b:1,t:hit[2]});BS.log.push({f:1,t:B.hit.replace("{t}",hit[1])});}
+  else BS.log.push({b:1,t:B.meh[BS.ans%B.meh.length]}),BS.log.push({f:1,t:B.tipp});}
+ if(BS.hp<=0){BS.done=true;BS.log.push({b:1,t:B.win});bsWin();return;}
+ BS.i++;if(BS.i>=B.par.length){BS.done=true;BS.log.push({b:1,t:B.lose});return;}
+ BS.log.push({b:1,t:B.next.replace("{p}",B.par[BS.i])});}
 function bsWin(){var B=BOSS[BS.g];try{if(typeof UK!=="undefined"&&!UK.f[B.id]){UK.f[B.id]={d:Date.now()};ukSave();}}catch(e){}
  try{var J=ld("joker",[])||[];if(J.indexOf(B.joker)<0){J.push(B.joker);sv("joker",J);}}catch(e){}try{addPts(B.id,10);}catch(e){}}
 function bsDrawKing(hp){var c=["#c8642a","#e0a14a","#9a9a9a"];return '<svg class="bsking" viewBox="0 0 160 150" role="img" aria-label="Der Stammtisch-König"><g fill="none" stroke="#3a2a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
@@ -18746,26 +18751,65 @@ function bsDrawKing(hp){var c=["#c8642a","#e0a14a","#9a9a9a"];return '<svg class
  +'<path d="M40 150 C42 110 118 110 120 150" fill="#8b2c2c"/><path d="M62 106 L80 126 L98 106" fill="#fff"/>'
  +'<rect x="118" y="104" width="20" height="26" rx="3" fill="#fff"/><path d="M138 110 q8 0 8 8 q0 8 -8 8"/>'
  +'</g>'+(hp<=0?'<text x="80" y="22" text-anchor="middle" font-size="16">💫</text>':'')+'</svg>';}
-function viewBoss(){var B=BOSS[BS.g];if(!B){BS.g="sch";B=BOSS.sch;}if(!BS.log.length)bsStart(BS.g);
- var h='<div class="bswrap"><button class="lnk" data-go="sch">‹ Mission Kontern</button><h1>'+B.ic+' Endgegner: '+esc(B.n)+'</h1>'
-  +'<div class="bshead">'+bsDrawKing(BS.hp)+'<div class="bshp"><small>Leben</small>'+Array(B.hp+1).join('x').split('').map(function(_,i){return '<span class="'+(i<BS.hp?'on':'')+'">♥</span>';}).join('')+'</div></div>'
+function viewBoss(){var want=ST.boss||BS.g||"sch";if(BS.g!==want||!BS.log.length)bsStart(want);var B=BOSS[BS.g];
+ var h='<div class="bswrap"><button class="lnk" data-bsback="'+B.back[0]+'">'+B.back[1]+'</button><h1>'+B.ic+' Endgegner: '+esc(B.n)+'</h1>'
+  +'<div class="bshead">'+B.draw(BS.hp)+'<div class="bshp"><small>'+B.hpl+'</small>'+Array(B.hp+1).join('x').split('').map(function(_,i){return '<span class="'+(i<BS.hp?'on':'')+'">'+B.heart+'</span>';}).join('')+'</div></div>'
+  +(B.how?'<div class="bshow">'+B.how+'</div>':'')
   +'<div class="bslog">'+BS.log.map(function(m){return '<div class="'+(m.f?'dksay bsfox':m.b?'bsk':'bsme')+'">'+m.t+'</div>';}).join("")+'</div>';
- if(!BS.done)h+='<div class="bsin"><textarea id="bsta" rows="2" placeholder="Dein Konter …"></textarea><button class="btn" data-bs="say">Kontern</button></div>';
- else if(BS.hp<=0){h+='<div class="glend"><b>🏆 Besiegt!</b><p>Du hast den Stammtisch-König ausgekontert'+(BS.fouls?'':', ohne ein einziges Foul')+'. Deine Waffen: '+Object.keys(BS.tk).join(", ")+'.</p><p class="glkann"><b>Das kannst du jetzt:</b></p><ul>'+B.kann.map(function(k){return '<li>'+esc(k)+'</li>';}).join("")+'</ul><div class="gljoker"><small>🃏 Dein Joker für morgen</small><b>„'+esc(B.joker)+'“</b><span>Für jede Parole, im Unterricht, beim Familienessen, in der Debatte.</span></div><p class="glstamp">Mission Kontern: Endgegner geschafft.</p></div>';}
- else h+='<p>Der König bleibt diesmal sitzen. Versuch es noch einmal: Frag nach, nimm Pauschales auseinander, bring ein Gegenbeispiel.</p>';
+ if(!BS.done)h+='<div class="bsin"><textarea id="bsta" rows="2" placeholder="'+B.ph+'"></textarea><button class="btn" data-bs="say">'+B.btn+'</button></div>';
+ else if(BS.hp<=0){h+='<div class="glend"><b>🏆 Besiegt!</b><p>'+B.sieg+(BS.fouls?'':', ohne ein einziges Foul')+'. Deine Waffen: '+Object.keys(BS.tk).join(", ")+'.</p><p class="glkann"><b>Das kannst du jetzt:</b></p><ul>'+B.kann.map(function(k){return '<li>'+esc(k)+'</li>';}).join("")+'</ul><div class="gljoker"><small>🃏 Dein Joker für morgen</small><b>„'+esc(B.joker)+'“</b><span>'+(B.jw||'')+'</span></div><p class="glstamp">'+B.fertig+'</p></div>';}
+ else h+='<p>'+B.nochmal+'</p>';
  if(BS.done)h+='<button class="btn ghost" data-bs="again">Noch eine Runde</button>';
  return h+'</div>';}
 viewInfo=(function(old){return function(){if(ST.tab==="boss")return viewBoss();return old.apply(this,arguments);};})(viewInfo);
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-bs]");if(!b)return;e.preventDefault();var k=b.getAttribute("data-bs");
+document.addEventListener("click",function(e){var bb=e.target.closest&&e.target.closest("[data-bsback]");if(bb){e.preventDefault();ST.tab="fwelt";ST.welt=bb.getAttribute("data-bsback");ST.wgtd=0;render();window.scrollTo(0,0);return;}
+ var bo=e.target.closest&&e.target.closest("[data-bsgo]");if(bo){e.preventDefault();ST.boss=bo.getAttribute("data-bsgo");ST.tab="boss";render();window.scrollTo(0,0);return;}
+ var b=e.target.closest&&e.target.closest("[data-bs]");if(!b)return;e.preventDefault();var k=b.getAttribute("data-bs");
  if(k==="say"){var t=document.getElementById("bsta");bsSay(t?t.value:"");}else if(k==="again")bsStart(BS.g);
  var y=window.scrollY;render();window.scrollTo(0,y+120);},true);
-try{RFR.push({id:"boss_sch",ic:"👑",n:"Endgegner: Der Stammtisch-König",reg:"A",d:3,go:'data-go="boss"',tab:"boss",e:"Er haut Parolen raus. Konter ihn aus, ruhig und fair, und schließ damit die Mission Kontern ab.",t:"Parolen ruhig auskontern.",w:"Am Familientisch, in Debatten, überall wo jemand pauschal behauptet."});
+try{RFR.push({id:"boss_sch",ic:"👑",n:"Endgegner: Der Stammtisch-König",reg:"A",d:3,go:'data-bsgo="sch"',tab:"boss",e:"Er haut Parolen raus. Konter ihn aus, ruhig und fair, und schließ damit die Mission Kontern ab.",t:"Parolen ruhig auskontern.",w:"Am Familientisch, in Debatten, überall wo jemand pauschal behauptet."});
  RFG.forEach(function(g){if(g.id==="sch"&&g.m.indexOf("boss_sch")<0){g.m.push("boss_sch");g.kn=g.kn||{};g.kn.boss_sch="👑 Endgegner";}});}catch(e){}
 try{SU_KW.boss_sch="endgegner boss stammtisch könig parolen kontern";}catch(e){}
+/* 🥱 Zweiter Boss: Das gähnende Publikum (Welt Bühne). Drei Zuschauer schlafen. Jeder starke Einstieg weckt einen. */
+function bsDrawPub(hp){var z=[0,1,2].map(function(i){var wach=i>=hp,x=28+i*52;return '<g transform="translate('+x+',0)"><circle cx="0" cy="56" r="20" fill="#fde2c8" stroke="#3a2a1e" stroke-width="2.2"/>'
+ +(wach?'<circle cx="-7" cy="52" r="3" fill="#3a2a1e"/><circle cx="7" cy="52" r="3" fill="#3a2a1e"/><path d="M-7 64 q7 6 14 0" fill="none" stroke="#3a2a1e" stroke-width="2.2" stroke-linecap="round"/>':'<path d="M-10 52 q3 3 6 0 M4 52 q3 3 6 0" fill="none" stroke="#3a2a1e" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="0" cy="66" rx="4" ry="5" fill="#3a2a1e"/><text x="14" y="34" font-size="14" fill="#6b6688" font-family="Nunito,sans-serif">z</text>')
+ +'<path d="M-22 110 C-20 82 20 82 22 110" fill="'+["#6B3FA0","#1F5A9A","#1E7A45"][i]+'" stroke="#3a2a1e" stroke-width="2.2"/></g>';}).join("");
+ return '<svg class="bsking" viewBox="0 0 160 112" role="img" aria-label="Das gähnende Publikum">'+z+'</svg>';}
+BOSS.rede={id:"boss_rede",n:"Das gähnende Publikum",ic:"🥱",hp:3,
+ intro:"Wir sitzen hier, es ist Montag, erste Stunde. Wir haben schon hundert Referate gehört. Weck uns. Wenn du kannst.",
+ par:["Handys in der Schule","Mehr Sport im Stundenplan","Die Vier-Tage-Woche","Warum Lesen sich lohnt","Schuluniformen"],
+ first:"Thema: <b>{p}</b>. Dein erster Satz?",next:"Nächstes Thema: <b>{p}</b>. Dein erster Satz?",ph:"Dein erster Satz …",btn:"Vortragen",
+ tk:[[/\?/,"Rhetorische Frage","Hm? Eine Frage an uns? … Ich denk ja schon drüber nach."],
+  [/stell(t)? (dir|euch|ihnen) vor|stellen sie sich vor|wie ein|wie eine|als ob|als wäre/i,"Bild im Kopf","Oh. Das seh ich jetzt richtig vor mir."],
+  [/\d/,"Überraschende Zahl","Moment, wie viel? Sag das nochmal!"],
+  [/gestern|neulich|letzte woche|als ich|meine (oma|mutter|schwester|freundin)|mein (opa|vater|bruder|freund)|heute morgen/i,"Kleine Geschichte","Eine Geschichte! Und dann? Was ist passiert?"],
+  [/\b(ihr|euch|euer|du|dich|dein|sie alle|jeder von)\b/i,"Direkte Ansprache","He, der meint ja uns. Ich setz mich mal gerade hin."],
+  [/„|"|sagte|hat gesagt|schrieb/i,"Zitat","Wer hat das gesagt? Spannend."]],
+ foul:/ich (halte|möchte) (heute )?(ein |mein |euch |ihnen )?(referat|vortrag)|thema meines|mein referat (geht|handelt)|ich erzähle (euch|ihnen) (heute )?(etwas|was) über|heute geht es um/i,
+ foultx:"Schnaaarch … „Heute geht es um …“ Den Satz kennen wir.",foultip:"Tipp vom Fuchs: Fang nicht mit dem Thema an, sondern mit etwas, das stutzig macht: eine Frage, eine Zahl, ein Bild.",
+ meh:["Gääähn …","Mhm. Weiter.","Ist schon Pause?"],tipp:"Tipp von Cicero: Stell eine Frage, nenn eine überraschende Zahl oder mal ein Bild in die Köpfe.",
+ hit:"Treffer: {t}! Einer ist aufgewacht.",win:"*Alle drei sitzen kerzengerade.* Okay, okay, wir hören zu! Erzähl weiter!",lose:"Zzz … Die Stunde ist um, alle schlafen noch. Komm wieder mit neuen Einstiegen!",
+ sieg:"Du hast das ganze Publikum aufgeweckt",nochmal:"Das Publikum döst noch. Probier andere Einstiege: eine Frage, ein Bild, eine Zahl, eine kleine Geschichte.",
+ hpl:"Schlafen noch",heart:"😴",fertig:"Welt Bühne: Endgegner geschafft.",draw:function(hp){return bsDrawPub(hp);},
+ kann:["eine Rede mit einem Satz beginnen, der aufhorchen lässt","rhetorische Frage, Bild, Zahl und Geschichte gezielt als Einstieg nutzen","den langweiligen Standard-Anfang vermeiden"],
+ joker:"Fang nie mit dem Thema an. Fang mit einer Frage an, die alle stutzig macht.",jw:"Für jedes Referat, jede Präsentation, jede mündliche Prüfung.",back:["ueber","‹ Die Bühne"],
+ how:"<b>So geht’s:</b> Du bekommst ein Thema und schreibst nur deinen <b>ersten Satz</b>. Ist er stark, wacht ein Zuschauer auf. Gute Waffen: eine Frage, ein Bild, eine überraschende Zahl, eine kleine Geschichte, ein Zitat, die direkte Ansprache. Jede Waffe zählt nur einmal. „Heute geht es um …“ lässt sie weiterschlafen."};
+try{RFR.push({id:"boss_rede",ic:"🥱",n:"Endgegner: Das gähnende Publikum",reg:"A",d:3,go:'data-bsgo="rede"',tab:"boss",e:"Montag, erste Stunde, alle gähnen. Weck sie mit deinem ersten Satz.",t:"Einstiege, die aufhorchen lassen.",w:"Für jedes Referat und jede Präsentation."});
+ RFG.forEach(function(g){if(g.id==="rede"&&g.m.indexOf("boss_rede")<0){g.m.push("boss_rede");g.kn=g.kn||{};g.kn.boss_rede="🥱 Endgegner";}});}catch(e){}
+try{SU_KW.boss_rede="endgegner boss publikum gähnen einstieg rede referat";}catch(e){}
 
 /* 🗺️ WELT MIT TRAINER, 6 LEVEL, RÜCKMELDUNG, TEILDIPLOM (19.12.2026, Doreen). Erste Welt: die Trickkiste.
    Level 1 schaltet die Trainer frei („erspielen“). Jedes Level öffnet sich erst, wenn das vorige geschafft ist. Level 6 ist der Endgegner. */
-var WEG={entk:{tr:["sch","doh"],lv:[
+var WEG={ueber:{tr:["cic","juc"],lv:[
+  {n:"Welche Rede ist das?",r:["redeart"],s:["cic","Bevor du redest, frag dich: Willst du informieren, überzeugen oder einen Anlass feiern? Daran hängt alles."]},
+  {n:"Der starke Einstieg",r:["einstieg"],s:["juc","Der erste Satz entscheidet, ob man dir zuhört. Ich hatte 1919 nur einen Versuch."]},
+  {n:"Treffend formulieren",r:["treff","stil"],s:["cic","Ein Wort an der richtigen Stelle wiegt mehr als zehn an der falschen."]},
+  {n:"Zitate richtig einsetzen",r:["zitate"],s:["juc","Ein gutes Zitat leiht dir eine starke Stimme. Aber nenn immer, wessen Stimme es ist."]},
+  {n:"Stimme und Vortrag",r:["stimme","rede"],s:["cic","Eine Rede lebt nicht auf dem Papier. Sprich sie laut, mit Pausen."]},
+  {n:"Endgegner: Das gähnende Publikum",r:["boss_rede"],boss:1,s:["juc","Montag, erste Stunde. Alle gähnen. Zeig ihnen, was du gelernt hast."]}],
+ rm:{kann:["die Art einer Rede bestimmen und passend aufbauen","mit einem Satz beginnen, der aufhorchen lässt","treffend formulieren, Zitate sauber einsetzen und frei vortragen"],
+  cic:"Du hast verstanden, was ich allen Rednern sage: Erst gewinnen wir die Aufmerksamkeit, dann die Köpfe.",juc:"Du hast dir eine Stimme gegeben. Benutz sie, auch wenn der Saal voll ist."}},
+ entk:{tr:["sch","doh"],lv:[
   {n:"Gelassen antworten",r:["mc"],s:["sch","Erste Regel: Wer laut wird, hat schon verloren. Zeig mir, dass du ruhig bleibst."]},
   {n:"Stammtischparolen",r:["stamm2"],s:["doh","Parolen klingen stark, weil sie einfach sind. Ich habe mein Leben lang dagegen angeschrieben. Jetzt du."]},
   {n:"Kontern",r:["konter","sch"],s:["sch","Ich habe 38 Kniffe aufgeschrieben, mit denen man Recht behält. Lerne sie, damit sie dir keiner andreht."]},
