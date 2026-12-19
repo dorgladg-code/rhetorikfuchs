@@ -7953,6 +7953,9 @@ body.rfkenn .smwrap{display:none!important}
 .glchat{margin:10px 0}.glme{margin:8px 0 8px 18%;padding:8px 12px;border-radius:14px;background:#fff;border:1px solid var(--line,#ddd);font-style:italic}
 .glin textarea{width:100%;box-sizing:border-box}
 .glheute{background:#eef4fa;border-radius:12px;padding:10px 14px;margin:12px 0}.glheute p{margin:6px 0}.gltor{max-width:220px}.gllinks{font-size:.88em}.gllinks a{color:#c8642a}
+.rdtcard{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff8ef;border:2px solid #c8642a;border-radius:18px;padding:8px 12px;margin:10px 0;cursor:pointer;font:inherit;color:#2B2A4C!important;box-shadow:0 3px 0 #e8c9ad}.rdttx b,.rdttx span{color:#2B2A4C!important}
+.rdtpic{flex:none;width:84px}.rdtpic svg{width:84px;height:auto;display:block}
+.rdttx small{display:block;font:800 12px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#c8642a}.rdttx b{display:block;font:600 19px/1.2 Fredoka,Nunito,sans-serif;margin:2px 0 3px}.rdttx span{display:block;font-size:14px;line-height:1.35}
 </style>
 <script>
 /* =====================================================================
@@ -18461,6 +18464,19 @@ try{SU_KW.gedanken="gedankenexperiment gedankenlabor philosophie archytas univer
  try{render();window.scrollTo(0,0);history.replaceState(null,"",location.pathname+location.search);}catch(e){}}
  setTimeout(op,450);window.addEventListener("hashchange",op);})();
 try{RFG.push({id:"labor",n:"Gedankenlabor",ic:"🔭",m:["gedanken"],kn:{gedanken:"Alle Stationen"}});}catch(e){}
+
+/* 🧭 RAUM DES TAGES (19.12.2026): Doreen legt fest, welcher Raum heute oben auf der Startseite steht.
+   Neuen Tag einfach in RDT eintragen. Ohne Eintrag erscheint keine Karte. */
+var RDT={"2026-12-19":{id:"gedanken",st:"archytas",t:"Hat das Weltall einen Rand? Denk mit Archytas nach und streite mit dem Fuchs darüber."}};
+function rdtToday(){var d=new Date(),k=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);var x=RDT[k];return x&&rfRoom(x.id)?x:null;}
+function rdtHTML(){var x=rdtToday();if(!x)return "";var r=rfRoom(x.id),pic=(x.id==="gedanken"&&typeof glArch==="function")?glArch():"";
+ return '<button class="rdtcard" data-rdt="1">'+(pic?'<span class="rdtpic">'+pic+'</span>':'')+'<span class="rdttx"><small>🧭 Raum des Tages</small><b>'+(r.ic?r.ic+' ':'')+esc(r.n)+'</b><span>'+esc(x.t)+'</span></span></button>';}
+favHTML=(function(old){return function(){var h=old.apply(this,arguments),c=rdtHTML();if(!c)return h;
+ var i=h.indexOf('<input');return i>=0?h.slice(0,i)+c+h.slice(i):c+h;};})(favHTML);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rdt]");if(!b)return;e.preventDefault();var x=rdtToday();if(!x)return;
+ if(x.st&&typeof glGo==="function"&&x.id==="gedanken")glGo(x.st);else{var r=rfRoom(x.id),m=/^([\w-]+)="([^"]*)"$/.exec(r.go||"");if(m){var a=document.createElement("button");a.setAttribute(m[1],m[2]);a.style.display="none";document.body.appendChild(a);a.click();a.remove();return;}}
+ render();window.scrollTo(0,0);},true);
+try{if(ST.tab==="start")render();}catch(e){}
 
 
 </script></body></html>
