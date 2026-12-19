@@ -18319,23 +18319,105 @@ function viewGedanken(){var h='<div class="glwrap">';
  return h+'<p class="glbau"><b>Jedes Gedankenexperiment hat vier Teile:</b> 1. eine Frage · 2. ein Szenario, das es so nicht gibt, das aber widerspruchsfrei denkbar ist · 3. eine Feststellung, was in dem Szenario passiert · 4. eine Schlussfolgerung, die die Frage beantwortet.</p><p class="muted glbau">Nach: J. Pfister / T. Zürcher (Hg.), Gedankenexperimente in der Philosophie, Reclam 2022.</p></div>';}
 
 /* 🦊 Gespräch mit dem Fuchs: Stufen mit Fachfutter. Erkennt er nichts, fragt er ehrlich nach und merkt sich die Antwort fürs Fuchstraining. */
-GL.c=[];GL.cs=0;GL.miss=0;
-function glVerm(t){return glSay(t,[["unendlich\\w*|kein(e|en)? (ende|rand)|ewig|immer weiter","Du tippst auf {w}. Mal sehen, ob Archytas dir recht gibt."],["endlich|rand\\w*|grenze\\w*|aufh(ö|o)r\\w*|ende","{w}, sagst du. Dann pass auf: Gleich stellt sich Archytas genau dorthin."],["weiß (ich )?nicht|keine ahnung|unsicher|vielleicht","Ehrlich ist gut. Archytas hat sich das auch gefragt."]],"","Bei {w} bin ich gespannt. Schauen wir, was Archytas dazu sagt.");}
+GL.c=[];GL.cs=0;GL.miss=0;GL.wait=0;
+/* 🦊 Gedankenlabor, Station „Der Speer des Archytas“: Fuchsfutter, neue Fassung vom 19.12.2026 (Fuchs-Chat).
+   Ersetzt glVerm, GL_AT und glAnswer. glSay, ffWord, ffLog, glTalk, esc, addPts bleiben, wie sie sind.
+   Reihenfolge in jeder Stufe: Fachbegriffe zuerst, dann Weltbild (Urknall, Gott), dann Hilfe (kein Plan),
+   dann Einwände, zuletzt die allgemeinen Wörter (ja, nein). glSay nimmt den ersten Treffer.
+   Neu: Jede Fuchs-Antwort endet mit einer Rückfrage. Mit GL_STAY=true wartet der Fuchs auf die Antwort darauf,
+   quittiert sie kurz und stellt erst dann die nächste Frage. So stehen nie zwei Fragen hintereinander. */
+var GL_STAY=true;
+var GL_ACK=["{w}, das nehme ich mit.","Mit {w} kann ich weiterdenken.","{w}. Gut, das merke ich mir.","{w}: Darüber denke ich heute Abend noch nach."];
+
+function glVerm(t){return glSay(t,[
+ ["\\bgott\\w*|göttlich\\w*|schöpf\\w*","{w}: Eine eigene Antwort, und eine sehr alte. Sie sagt etwas über den Ursprung. Ob der Raum einen Rand hat, ist noch eine andere Frage. Schauen wir, was Archytas denkt."],
+ ["urknall\\w*","{w}: Der Urknall erzählt, wie sich das All ausdehnt, nicht, ob es irgendwo aufhört. Schauen wir, was Archytas sagt."],
+ ["kein plan|\\bkp\\b","{w} ist ein guter Startpunkt. Archytas hatte am Anfang auch keinen."],
+ ["unendlich\\w*|kein(e|en)? (ende|rand)|ewig|immer weiter","Du tippst auf {w}. Mal sehen, ob Archytas dir recht gibt."],
+ ["\\bendlich|\\brand(es)?\\b|ränder\\w*|grenze\\w*|aufh(ö|o)r\\w*|\\bende\\b","{w}, sagst du. Dann pass auf: Gleich stellt sich Archytas genau dorthin."],
+ ["weiß (ich )?nicht|keine ahnung|unsicher|vielleicht","Ehrlich ist gut. Archytas hat sich das auch gefragt."]],"","Bei {w} bin ich gespannt. Schauen wir, was Archytas dazu sagt.");}
+
 var GL_AT=[
- {q:"Was sagt uns das jetzt? Was hat Archytas bewiesen?",kw:[["unendlich\\w*|kein(e|en)? (ende|rand)|immer weiter|ewig","{w}: Genau das will er zeigen. Und er zeigt es, ohne ein einziges Mal ins All zu fliegen."],["widerspruch\\w*|unmöglich|geht nicht auf","{w}: Ja, das ist der Trick. Er nimmt einen Rand an und zeigt, dass die Annahme nicht aufgeht."],["nichts|gar nicht|beweist nicht","{w}, sagst du. Ein harter Einwand. Halt ihn fest, wir brauchen ihn gleich."],["rand\\w*|grenze\\w*","{w}: Darum dreht sich alles. Er zeigt, dass jeder Rand nur ein scheinbarer ist."]],mis:"Was genau meinst du mit {w}? Sag es mit einem Satz: Das Universum ist …"},
- {q:"Aber: Archytas war nie am Rand des Universums. Darf man aus einer bloßen Vorstellung etwas über die echte Welt schließen?",kw:[["\\bnein\\b|beweis\\w*|messen|erfahrung\\w*|forsch\\w*|wissenschaft\\w*|empiri\\w*","{w}: Das ist der Einwand der Empiriker. Wissen über die Welt brauche Beobachtung. Darauf antworten Philosophen: Das Experiment prüft nicht die Welt, sondern unsere Begriffe. Was heißt eigentlich ‚Rand‘?"],["\\bja\\b|logisch\\w*|denkbar|widerspruchsfrei|vorstell\\w*","{w}: Ja, wenn die Situation widerspruchsfrei denkbar ist, also logisch möglich. Sie muss nicht wirklich passieren. Niemand fliegt zum Rand des Alls, aber man kann es sich ohne Widerspruch denken."],["naturgesetz\\w*|physik\\w*|raumschiff\\w*","{w}: Gute Unterscheidung. Logisch möglich heißt: ohne Widerspruch. Naturgesetzlich möglich heißt: nach den Gesetzen der Physik. Archytas bleibt sogar innerhalb der Naturgesetze."]],mis:"Hm, {w}. Sag mir einfacher: Reicht Nachdenken, oder muss man hinfliegen?"},
- {q:"Woher kommt eigentlich die Intuition, dass hinter jedem Rand noch etwas sein muss?",kw:[["wand|zimmer|haus|zaun|tür|alltag|erfahrung\\w*|kenn\\w*","{w}: Genau. Ränder kennen wir nur von Dingen im Raum: Wand, Zaun, Tischkante. Dahinter ist immer noch Raum. Archytas überträgt das aufs Ganze."],["gefühl\\w*|bauch\\w*|intuition\\w*|logik|logisch","{w}: Intuitionen sind die Messinstrumente des Gedankenexperiments. Aber Messinstrumente können falsch geeicht sein."],["gehirn|kopf|vorstell\\w*|denken","{w}: Ja, vielleicht kann unser Kopf sich ein ‚Nichts dahinter‘ gar nicht vorstellen. Ist das ein Beweis über die Welt oder über unseren Kopf?"]],mis:"{w}? Denk an einen Rand, den du kennst. Was ist dahinter?"},
- {q:"Jetzt der Haken. Heute rechnen Physiker auch mit einem Raum, der endlich ist und trotzdem keinen Rand hat. Wie die Oberfläche einer Kugel oder eines Donuts: Du läufst ewig und stößt nirgends an. Hat Archytas sich also verrechnet?",kw:[["\\bja\\b|verrechnet|falsch|irrt\\w*","{w}: Dann hat ihn seine Intuition getäuscht. Er hat sich den Rand wie eine Wand vorgestellt. Ändert man das Szenario, kippt der Schluss."],["\\bnein\\b|recht\\b|trotzdem|stimmt","{w}: Man kann ihn verteidigen. Gegen eine Wand als Rand hat er recht. Er hat nur eine Möglichkeit übersehen, die sich damals niemand vorstellen konnte."],["kugel\\w*|krumm|gekrümmt|ball|erde|donut\\w*|torus","{w}: Genau. Auf der Erde gibt es auch keinen Rand, und trotzdem ist sie endlich. Archytas stand gedanklich auf einer flachen Scheibe."],["beides|teils|kommt darauf an","{w}: Sehr fair. Sein Argument trifft den Rand als Wand, aber nicht jedes endliche Universum."]],mis:"{w}, verstehe ich noch nicht ganz. Stell dir eine Ameise auf einem Ball vor. Findet sie je einen Rand?"}];
-function glTalk(t,me){GL.c.push({m:me?1:0,t:t});}
+ /* Stufe 1: Was hat Archytas bewiesen? */
+ {q:"Was sagt uns das jetzt? Was hat Archytas bewiesen?",kw:[
+  ["kontrafakt\\w*|gedankenexperiment\\w*|was wäre,? wenn","{w}: Genau, das Szenario ist kontrafaktisch. Es beschreibt etwas, das nie passiert ist, und lernt trotzdem daraus. Was genau ist an Archytas’ Szenario erfunden?"],
+  ["absurd\\w*|reductio|annahme\\w*|angenommen|gegenteil","{w}: Das ist der Kern. Er nimmt das Gegenteil an, einen Rand, und zeigt, dass daraus eine absurde Folge entsteht. Was passiert mit dem Speer, und warum ist beides ein Problem für den Rand?"],
+  ["konklusion\\w*|schlussfolger\\w*|\\bschluss\\b|folgerung","{w}: Die Konklusion lautet: Das Universum hat keinen Rand. Sie stützt sich auf das Szenario und auf die Feststellung, was dort passiert. Welcher der beiden Teile ist für dich wackliger?"],
+  ["urknall\\w*","{w}: Der Urknall beschreibt, wie sich das All ausdehnt, nicht, ob es einen Rand hat. Das wird oft verwechselt. Meinst du einen Anfang in der Zeit oder einen Rand im Raum?"],
+  ["\\bgott\\w*|göttlich\\w*|schöpf\\w*","{w}: Das nehme ich ernst. Für viele Menschen ist das die Antwort auf die Frage, woher alles kommt. Archytas fragt etwas anderes: ob der Raum irgendwo aufhört. Hängen die beiden Fragen für dich zusammen?"],
+  ["kein plan|keine ahnung|\\bkp\\b|weiß (ich )?(es )?nicht|versteh\\w* (ich )?(das )?(gar )?nicht","{w}: Ehrlich, danke. Dann ganz einfach: Archytas will nur eins wissen. Kommt der Speer am Rand weiter oder nicht?"],
+  ["(kann|komm\\w*) (man )?(da )?(doch )?(nicht|nie|keiner|niemand) hin|nie dort|war (doch )?nie da|nicht hinfliegen","{w}: Stimmt, und genau das ist das Besondere: Er muss gar nicht hin. Der Beweis findet im Kopf statt. Reicht dir das, oder brauchst du einen Blick von draußen?"],
+  ["geht (doch )?gar nicht|kann (doch )?nicht sein|geht nicht|unvorstellbar","{w}: Genau das ist sein Punkt. Ein Rand, an dem der Speer weder weiterfliegt noch aufgehalten wird, geht nicht. Was genau geht für dich nicht?"],
+  ["widerspruch\\w*|widersprüch\\w*|unmöglich|geht nicht auf","{w}: Ja, das ist der Trick. Er nimmt einen Rand an und zeigt, dass die Annahme nicht aufgeht. Wo genau hakt es für dich?"],
+  ["unendlich\\w*|kein(e|en)? (ende|rand)|immer weiter|ewig","{w}: Genau das will er zeigen, ohne ein einziges Mal ins All zu fliegen. Überzeugt dich das?"],
+  ["nichts|gar nicht|beweist nicht","{w}, sagst du. Ein harter Einwand, halt ihn fest. Was fehlt dir zu einem Beweis?"],
+  ["\\brand(es)?\\b|ränder\\w*|grenze\\w*","{w}: Darum dreht sich alles. Jeder Rand entpuppt sich als scheinbarer. Was wäre für dich ein echter Rand?"]],
+  mis:"Was genau meinst du mit {w}? Sag es mit einem Satz: Das Universum ist …"},
+ /* Stufe 2: Darf man aus einer Vorstellung etwas über die Welt schließen? */
+ {q:"Aber: Archytas war nie am Rand des Universums. Darf man aus einer bloßen Vorstellung etwas über die echte Welt schließen?",kw:[
+  ["logisch möglich|widerspruchsfrei|ohne widerspruch|denkmöglich","{w}: Genau das ist der Maßstab. Ein Gedankenexperiment muss nur widerspruchsfrei denkbar sein, nicht wirklich passieren. Ist Archytas’ Szenario für dich widerspruchsfrei?"],
+  ["naturgesetz\\w*|physikalisch\\w*|physik\\w*|raumschiff\\w*","{w}: Gute Unterscheidung. Logisch möglich heißt: ohne Widerspruch. Naturgesetzlich möglich heißt: nach den Gesetzen der Physik. Welches von beiden braucht Archytas?"],
+  ["kontrafakt\\w*","{w}: Genau das macht Empiriker skeptisch: Wie soll uns etwas, das nicht der Fall ist, etwas über das lehren, was der Fall ist? Was antwortest du ihnen?"],
+  ["intuition\\w*|bauchgefühl","{w}: Darauf läuft es hinaus. Das Experiment prüft vor allem, ob unsere Intuition hält. Wann würdest du einer Intuition trauen?"],
+  ["(kann|komm\\w*) (man )?(da )?(doch )?(nicht|nie|keiner|niemand) hin|nie dort|war (doch )?nie da|nicht hinfliegen","{w}: Das ist der Einwand der Empiriker: Wissen über die Welt braucht Beobachtung. Die Gegenseite sagt: Manche Fragen kann man klären, indem man die Begriffe prüft. Wer überzeugt dich mehr?"],
+  ["geht (doch )?gar nicht|unmöglich","{w}: Welches ‚unmöglich‘ meinst du? Für uns unerreichbar ist etwas anderes als in sich widersprüchlich. Was trifft hier zu?"],
+  ["urknall\\w*","{w}: Gutes Beispiel. Der Urknall wurde zuerst aus Gleichungen erschlossen und erst später durch Messungen gestützt. Spricht das eher fürs Nachdenken oder fürs Messen?"],
+  ["\\bgott\\w*|göttlich\\w*|schöpf\\w*","{w}: Auch darüber denken Menschen nach, ohne es messen zu können. Gibt es für dich Fragen, bei denen Nachdenken reicht?"],
+  ["kein plan|keine ahnung|\\bkp\\b|weiß (ich )?(es )?nicht|versteh\\w* (ich )?(das )?(gar )?nicht","{w}: Kein Problem. Dann so: Kannst du wissen, dass es keinen viereckigen Kreis gibt, ohne überall nachzusehen?"],
+  ["\\bnein\\b|beweis\\w*|messen|erfahrung\\w*|forsch\\w*|wissenschaft\\w*|empiri\\w*","{w}: Das ist der Einwand der Empiriker. Wissen über die Welt brauche Beobachtung. Philosophen antworten: Das Experiment prüft nicht die Welt, sondern unsere Begriffe. Was heißt eigentlich ‚Rand‘?"],
+  ["\\bja\\b|logisch\\w*|denkbar|vorstell\\w*","{w}: Ja, wenn die Situation widerspruchsfrei denkbar ist. Sie muss nicht wirklich passieren. Fällt dir noch etwas ein, das man nur im Kopf prüfen kann?"]],
+  mis:"Hm, {w}. Sag mir einfacher: Reicht Nachdenken, oder muss man hinfliegen?"},
+ /* Stufe 3: Woher kommt die Intuition? */
+ {q:"Woher kommt eigentlich die Intuition, dass hinter jedem Rand noch etwas sein muss?",kw:[
+  ["intuition\\w*","{w}: Eine Intuition ist ein Urteil, das sich sofort richtig anfühlt, bevor man es begründet. Gedankenexperimente leben davon. Wann hat dich deine Intuition schon einmal getäuscht?"],
+  ["(kann|komm\\w*) (man )?(da )?(doch )?(nicht|nie|keiner|niemand) hin|nie dort|war (doch )?nie da","{w}: Genau. Wir waren nie dort. Also stammt die Intuition von hier unten, aus unserem Alltag. Ist das ein Problem?"],
+  ["urknall\\w*","{w}: Auch beim Urknall fragen viele sofort: Und was war davor? Das ist dieselbe Intuition, hinter jeder Grenze muss noch etwas sein. Woher kommt sie bei dir?"],
+  ["\\bgott\\w*|göttlich\\w*|schöpf\\w*","{w}: Manche Menschen denken bei ‚dahinter‘ an Gott, andere an nichts, andere an noch mehr Raum. Das zeigt, wie stark die Frage nach dem Dahinter ist. Was ist für dich dahinter?"],
+  ["kein plan|keine ahnung|\\bkp\\b|weiß (ich )?(es )?nicht|versteh\\w* (ich )?(das )?(gar )?nicht","{w}: Dann probier es aus. Denk an das Ende deiner Straße. Was ist dahinter?"],
+  ["geht (doch )?gar nicht|kann (doch )?nicht sein|unmöglich|unvorstellbar","{w}: Genau dieses Gefühl meine ich. Ein Ende ohne Dahinter wirkt unmöglich. Ist es unmöglich, oder können wir es uns nur nicht vorstellen?"],
+  ["\\bw(a|ä)nd(e|en)?\\b|\\bzimmer|\\bh(a|ä)us(er)?\\b|\\bz(a|ä)un|\\btür(en)?\\b|alltag\\w*|erfahrung\\w*|\\bkenn\\w*","{w}: Genau. Ränder kennen wir nur von Dingen im Raum: Wand, Zaun, Tischkante. Dahinter ist immer noch Raum. Archytas überträgt das aufs Ganze. Darf er das?"],
+  ["gefühl\\w*|bauch\\w*|logik|logisch","{w}: Intuitionen sind die Messinstrumente des Gedankenexperiments. Aber Messinstrumente können falsch geeicht sein. Woran würdest du das merken?"],
+  ["gehirn|kopf|vorstell\\w*|denken","{w}: Ja, vielleicht kann unser Kopf sich ein ‚Nichts dahinter‘ gar nicht vorstellen. Ist das ein Beweis über die Welt oder über unseren Kopf?"]],
+  mis:"{w}? Denk an einen Rand, den du kennst. Was ist dahinter?"},
+ /* Stufe 4: Hat Archytas sich verrechnet? */
+ {q:"Jetzt der Haken. Heute rechnen Physiker auch mit einem Raum, der endlich ist und trotzdem keinen Rand hat. Wie die Oberfläche einer Kugel oder eines Donuts: Du läufst ewig und stößt nirgends an. Hat Archytas sich also verrechnet?",kw:[
+  ["topolog\\w*","{w}: Genau das Fach dafür. Die Topologie fragt, wie ein Raum im Ganzen zusammenhängt, egal wie groß er ist. Für sie sind Donut und Kaffeetasse gleich, beide haben ein Loch. Welche Form würdest du dem All geben?"],
+  ["krümm\\w*|gekrümmt|\\bkrumm","{w}: Die Krümmung sagt, wie der Raum gebogen ist. Messungen zeigen: Im Großen ist er fast flach. Kann ein flacher Raum trotzdem endlich sein?"],
+  ["kugel\\w*|\\bb(a|ä)ll(e|en|s)?\\b|\\berde\\b|erdkugel|donut\\w*|\\btorus|\\btori\\b","{w}: Genau. Auf der Erde gibt es auch keinen Rand, und trotzdem ist sie endlich. Archytas hat sich den Rand wie eine Wand gedacht. Warum fällt es so schwer, sich den ganzen Raum so vorzustellen?"],
+  ["konklusion\\w*|schluss\\w*|folgerung","{w}: Genau dort kippt es. Die Konklusion stimmt nur, wenn ein Rand wie eine Wand sein muss. Das hat Archytas nicht ausgesprochen. Fallen dir noch andere stille Annahmen auf?"],
+  ["annahme\\w*|vorausgesetzt|voraussetzung\\w*","{w}: Ja, eine versteckte Annahme: dass ein Rand eine Wand ist. Ändert man sie, kippt der Schluss. Ist das ein Fehler von Archytas oder eine Stärke von Gedankenexperimenten?"],
+  ["urknall\\w*","{w}: Gute Verbindung. Auch ein Universum, das mit dem Urknall begann, kann endlich ohne Rand oder unendlich sein. Das ist bis heute offen. Was würdest du die Forschenden fragen?"],
+  ["\\bgott\\w*|göttlich\\w*|schöpf\\w*","{w}: Das ist eine eigene Antwort auf die großen Fragen, und viele Menschen teilen sie. Die Physik misst die Form des Raums, die Frage nach Gott stellt sie meist gar nicht. Wie passt das für dich zusammen?"],
+  ["kein plan|keine ahnung|\\bkp\\b|weiß (ich )?(es )?nicht|versteh\\w* (ich )?(das )?(gar )?nicht","{w}: Kein Problem. Stell dir eine Ameise auf einem Ball vor. Findet sie je einen Rand?"],
+  ["geht (doch )?gar nicht|kann (doch )?nicht sein|unmöglich|unvorstellbar","{w}: Für unseren Kopf fühlt es sich so an. Aber die Ameise auf dem Ball läuft auch ewig und kommt nie an eine Kante. Was ist beim Weltall anders?"],
+  ["beides|teils|kommt (drauf|darauf) an","{w}: Sehr fair. Sein Argument trifft den Rand als Wand, aber nicht jedes endliche Universum. Welches trifft es nicht?"],
+  ["\\bja\\b|verrechnet|falsch|irrt\\w*","{w}: Dann hat ihn seine Intuition getäuscht. Er hat sich den Rand wie eine Wand vorgestellt. Lag es an seiner Logik oder an seiner Vorstellung?"],
+  ["\\bnein\\b|\\brecht\\b|trotzdem|stimmt","{w}: Man kann ihn verteidigen. Gegen eine Wand als Rand hat er recht. Er hat nur eine Möglichkeit übersehen, die sich damals niemand vorstellen konnte. Kann man ihm das vorwerfen?"]],
+  mis:"{w}, verstehe ich noch nicht ganz. Stell dir eine Ameise auf einem Ball vor. Findet sie je einen Rand?"}];
+
 function glAnswer(t){t=(t||"").trim();var st=GL_AT[GL.cs];if(!st)return;
  if(t)glTalk(esc(t),1);
+ /* Antwort auf die Rückfrage: kurz quittieren, merken, weiter */
+ if(GL.wait){GL.wait=0;
+  if(t)try{if(typeof ffLog==="function")ffLog("gedanken",t,{station:"archytas",frage:"Rückfrage zu: "+st.q});}catch(e){}
+  var aw=glPick(t);
+  var a=!t?"Kein Problem, wir gehen weiter.":aw?GL_ACK[GL.cs%GL_ACK.length].replace("{w}","‚"+esc(aw)+"‘"):"Danke, das nehme ich mit.";
+  return glNext(a);}
  var r=t?glSay(t,st.kw,"",""):"";
+ if(r&&GL_STAY){GL.miss=0;GL.wait=1;glTalk(r);return;}
  if(!r&&t&&GL.miss<1){GL.miss++;try{if(typeof ffLog==="function")ffLog("gedanken",t,{station:"archytas",frage:st.q});}catch(e){}
-  var lw=(t.match(/[A-Za-zÄÖÜäöüß]{4,}/g)||[]).sort(function(x,y){return y.length-x.length;})[0];glTalk(st.mis.replace("{w}",lw?"‚"+esc(lw)+"‘":"das"));return;}
+  var lw=glPick(t);glTalk(st.mis.replace("{w}",lw?"‚"+esc(lw)+"‘":"das"));return;}
  if(!r){if(t)try{if(typeof ffLog==="function")ffLog("gedanken",t,{station:"archytas",frage:st.q});}catch(e){}r=t?"Ich nehme das mit und denke drüber nach.":"Kein Problem, ich helfe dir weiter.";}
- GL.miss=0;GL.cs++;var nx=GL_AT[GL.cs];glTalk(r+(nx?"<br><br><b>"+nx.q+"</b>":"<br><br>Gut gedacht! So prüft man ein Gedankenexperiment: Szenario, Intuition, Schluss, und dann den Haken suchen."));
+ glNext(r);}
+/* Schülerwort fürs Aufgreifen: Füllwörter raus, Nomen (groß, nicht am Satzanfang) bevorzugt, sonst das längste Wort */
+var GL_STOP=/^(irgendwas|irgendwie|manchmal|vielleicht|eigentlich|einfach|wirklich|nicht|nichts|weil|dass|also|aber|oder|denn|dann|doch|schon|immer|sowas|etwas|keine|keinen|einen|einer|diese|dieser|meine|glaube|finde|denke|würde|könnte|sollte|haben|sein|wird|werden|kann|muss|weiß|ganz|halt|eben|genau|okay|stimmt)$/i;
+function glPick(t){var ws=(t.match(/[A-Za-zÄÖÜäöüß]{4,}/g)||[]).filter(function(x){return !GL_STOP.test(x);});if(!ws.length)return "";
+ var first=(t.match(/[A-Za-zÄÖÜäöüß]+/)||[""])[0];var nn=ws.filter(function(x){return /^[A-ZÄÖÜ]/.test(x)&&x!==first;});
+ var pool=nn.length?nn:ws;return pool.sort(function(x,y){return y.length-x.length;})[0];}
+function glNext(r){GL.miss=0;GL.cs++;var nx=GL_AT[GL.cs];glTalk(r+(nx?"<br><br><b>"+nx.q+"</b>":"<br><br>So prüft man ein Gedankenexperiment: Szenario, Intuition, Schluss, und dann den Haken suchen. Du hast alle vier Schritte gemacht."));
  if(!nx)try{addPts("gedanken",3);}catch(e){}}
 
+function glTalk(t,me){GL.c.push({m:me?1:0,t:t});}
 function glHeute(){return '<div class="glheute"><b>🛰️ Die Brücke ins Heute: Wer fragt das heute?</b>'
  +'<svg class="glpic gltor" viewBox="0 0 240 90" role="img" aria-label="Ein Donut als mögliche Form des Universums"><ellipse cx="120" cy="46" rx="92" ry="34" fill="#f6eadb" stroke="#3a2a1e" stroke-width="2.2"/><path d="M78 44 C96 60 144 60 162 44" fill="none" stroke="#3a2a1e" stroke-width="2.2"/><path d="M86 50 C104 38 136 38 154 50" fill="#fff8ef" stroke="#3a2a1e" stroke-width="2.2"/><path d="M40 40 C80 4 160 4 200 40" fill="none" stroke="#c8642a" stroke-width="2" stroke-dasharray="5 5"/><circle cx="40" cy="40" r="4" fill="#c8642a"/><circle cx="200" cy="40" r="4" fill="#c8642a"/></svg>'
  +'<p><b>Die Frage ist bis heute offen.</b> Messungen des Satelliten Planck zeigen: Im Großen ist der Raum fast völlig flach. Aber auch ein flacher Raum kann unendlich sein, oder endlich und ohne Rand, wie die Oberfläche eines Donuts.</p>'
@@ -18366,9 +18448,9 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  if(p[0]==="go"){if(glGo(p[1])){render();window.scrollTo(0,0);}return;}
  if(p[0]==="st"){var n=+p[1];if(n===1&&!GL.a.trim()){ta&&ta.focus();return;}
   GL.st=n;}
- else if(p[0]==="w"){GL.w=+p[1];GL.st=2;GL.c=[];GL.cs=0;GL.miss=0;glTalk(GL.w===0?"Hinaus? Dann ist da draußen Raum, und der Rand war gar kein Rand. Archytas’ Pointe: An jeden neuen Rand kannst du dich wieder stellen. Also geht es immer weiter.":"Er stößt an? Dann ist da etwas, das ihn aufhält. Und dieses Etwas liegt außerhalb des Randes. Archytas’ Pointe: An jeden neuen Rand kannst du dich wieder stellen. Also geht es immer weiter.");glTalk(GL_AT[0].q);}
+ else if(p[0]==="w"){GL.w=+p[1];GL.st=2;GL.c=[];GL.cs=0;GL.miss=0;GL.wait=0;glTalk(GL.w===0?"Hinaus? Dann ist da draußen Raum, und der Rand war gar kein Rand. Archytas’ Pointe: An jeden neuen Rand kannst du dich wieder stellen. Also geht es immer weiter.":"Er stößt an? Dann ist da etwas, das ihn aufhält. Und dieses Etwas liegt außerhalb des Randes. Archytas’ Pointe: An jeden neuen Rand kannst du dich wieder stellen. Also geht es immer weiter.");glTalk(GL_AT[0].q);}
  else if(k==="say"||k==="skip"){var tb=document.getElementById("glb");glAnswer(k==="skip"?"":(tb?tb.value:""));}
- else if(k==="reset"){GL.st=0;GL.a="";GL.w=-1;GL.c=[];GL.cs=0;}
+ else if(k==="reset"){GL.st=0;GL.a="";GL.w=-1;GL.c=[];GL.cs=0;GL.wait=0;GL.miss=0;}
 
  var y=window.scrollY;render();window.scrollTo(0,y);},true);
 try{RFR.push({id:"gedanken",ic:"🔭",n:"Das Gedankenlabor",reg:"S",d:2,go:'data-go="gedanken"',tab:"gedanken",e:"Stell dir vor … Gedankenexperimente nach Themen: Universum, Ethik, Bewusstsein, freier Wille und mehr. Zuerst: Hat das Weltall einen Rand?",t:"Gedankenexperimente bauen und prüfen.",w:"In Philosophie und immer, wenn dir ein Argument fehlt."});}catch(e){}
