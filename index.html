@@ -8021,6 +8021,18 @@ body.onstart .rfweek:empty{display:none}
 .zldipbox{background:#fff8ef;border:1.5px solid #ecd2b8;border-radius:14px;padding:10px 12px;margin:10px 0}.zldipbox>b{font:600 17px Fredoka,Nunito,sans-serif;display:block}.zldipbox>small{display:block;color:#6b6688;font-size:13px}
 .zlabzrow{display:flex;gap:6px;overflow-x:auto;margin:8px 0 4px}.zlabz{flex:0 0 auto;width:86px;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1.5px dashed #d9c7b2;border-radius:12px;padding:6px 4px;font:inherit;color:#2B2A4C;cursor:pointer;filter:grayscale(1);opacity:.75}
 .zlabz.on{filter:none;opacity:1;border:2px solid #c8642a}.zlabz span{font-size:24px}.zlabz b{font-size:11.5px;line-height:1.15;text-align:center}.zlabz small{font-size:10.5px;color:#6b6688}.zldipst{font-size:13.5px;margin:4px 0 0}
+/* schiri.css: Du bist Richterin (Fuchs-Chat, 20.12.2026) */
+.riwrap .ritabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.riwrap .ritab{border:1.5px solid #EADFCF;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:40px}
+.riwrap .ritab.on{border-color:#C4561D;background:#FBEFE6;font-weight:700}
+.riwrap .ristep{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#a84a10;font-weight:800;margin:0 0 6px}
+.riwrap .ricase h2{margin:2px 0 8px}
+.riwrap .rimine{font-size:15px;color:#6b6688;margin:10px 2px}
+.riwrap .riaz{font-size:13px;color:#6b6688;border-top:1px dashed #EADFCF;padding-top:8px;margin-top:10px;overflow-wrap:anywhere}
+.riwrap .rifox{margin-top:10px}
+.riwrap textarea.ffi{width:100%;margin:4px 0 10px}
+.riwrap .btn[disabled]{opacity:.5;cursor:not-allowed}
+@media (prefers-color-scheme:dark){.riwrap .ritab{background:transparent;border-color:#454270;color:inherit}.riwrap .ritab.on{background:#3a2a4c;border-color:#ffb27d}.riwrap .ristep{color:#ffb27d}.riwrap .rimine,.riwrap .riaz{color:#b9b4d6}}
 </style>
 <script>
 /* =====================================================================
@@ -19243,6 +19255,208 @@ render=(function(old){return function(){var r=old.apply(this,arguments);try{var 
 try{ZIELE.forEach(function(Z){AZ.push(["uk","zl:"+Z.id,Z.ic+" "+ZL_ABZ[Z.id]+": Ziel „"+Z.n+"“ geschafft"]);});}catch(e){}
 if(typeof azHas==="function")azHas=(function(old){return function(id){if(id.indexOf("zl:")===0)return !!zlAbz()[id.slice(3)];return old.apply(this,arguments);};})(azHas);
 if(typeof azGo==="function")azGo=(function(old){return function(id){if(id.indexOf("zl:")===0)return 'data-zl="'+id.slice(3)+'"';return old.apply(this,arguments);};})(azGo);
+
+/* 🦊⚖️ SCHIRI.JS: Der Fuchs als Schiedsrichter (Fuchs-Chat, 20.12.2026, Übergabe Abschnitt 20). ES5.
+   EINBAU: NACH dem Block BOSS.deb (bossdeb.js) und nach neuraeume.js laden. Dazu schiri.css.
+   Teil A: Die Dauerrednerin: mehr Erkennung, Antwortvarianten, 13 Monologe (6 pro Runde gezogen + Schlusssatz),
+           Schiedsrichter-Wertung, die das Schülerwort zitiert, Ausdrucksvermögen wertet und einen konkreten Tipp gibt.
+           Ersetzt bsSay (rückwärtsverträglich: Stammtisch-König und Publikum laufen unverändert).
+           Die alte Wertung aus dem bsWin-Wrapper in bossdeb.js wird automatisch ersetzt; die alte Zeile darf aber auch gelöscht werden.
+   Teil B: Endgegner „Du bist Richterin“ (Raum urteil): vier echte Fälle mit Aktenzeichen und Quelle.
+           Ablauf: Fall, Bauchurteil, wie Juristen denken, echtes Urteil, Recht oder gerecht?
+           Der Fuchs prüft still: beide Seiten gehört, abgewogen, begründet. Gelingt das in einem Fall ganz, ist der Endgegner geschafft (UK.f.urteil).
+   Haltung: Der Fuchs freut sich mit, wenn man gewinnt. Kurz, zitiert das Schülerwort, keine Floskeln, Witze nur auf eigene Kosten. */
+
+/* ═════════════ Teil A: Die Dauerrednerin ═════════════ */
+(function(){if(typeof BOSS==="undefined"||!BOSS.deb)return;var D=BOSS.deb;
+ D.tk=[
+  [/zwischenfrage|darf ich (kurz |mal |bitte )?(fragen|unterbrechen|etwas (fragen|sagen|einwerfen)|einhaken|dazwischen)|dürfte ich|gestatten sie|erlauben sie|eine (kurze )?frage|kann ich (kurz |mal )?(was |etwas )?(fragen|einhaken)|entschuldigung,? (darf|kann|dürfte)|moment,? (bitte|eine frage)/i,"Zwischenfrage",
+   ["Oh. Eine Zwischenfrage? … Na gut. Bitte.","Sie fragen so höflich, da kann ich schlecht Nein sagen. Bitte.","Eine Frage? An mich? Ich … ja. Ich höre."]],
+  [/sie sagen also|du sagst also|sie meinen also|du meinst also|sie behaupten also|du behauptest also|also meinen sie|wenn ich (sie|dich) richtig verst|habe ich (sie|dich) richtig verstanden|ihr punkt ist|dein punkt ist|ihr argument ist|dein argument ist|ihre these|deine these|kurz gesagt|zusammengefasst|zusammenfass\w*|in einem satz/i,"Zusammenfassen",
+   ["Äh … ja. Genau das meinte ich. Jetzt, wo du es sagst, klingt es gar nicht mehr so lang.","So kurz? Hm. Das hätte ich auch sagen können. Hab ich aber nicht.","Ja, das ist mein Punkt. Wieso habe ich dafür zehn Minuten gebraucht?"]],
+  [/\bkern\b|auf den punkt|zur sache|zurück zum thema|zurück zur frage|beim thema|was hat das mit|unser thema|thema (ist|war)|zur frage|die frage (ist|war)|eigentlich geht es (um|darum)|es geht (doch |hier )?(um|darum)|abschweif\w*|abgeschweift|schweif\w* ab\b/i,"Zurück zum Thema",
+   ["Zum Thema? Ach ja, das Thema. Das hatte ich ganz vergessen.","Stimmt, ich war gerade beim Tempolimit. Oder beim Kantinenessen? Also gut, zurück.","Erwischt. Ich schweife ab, wenn ich nervös bin. Zurück zur Sache."]],
+  [/(aber|dagegen|allerdings|jedoch|andererseits|trotzdem|dennoch|anders|widersprech\w*|stimmt nicht|nicht richtig)[^.?!]*(weil|denn|\bda\b|deshalb|daher|nämlich)/i,"Begründeter Einwand",
+   ["Hm. Mit Begründung? Da muss ich kurz nachdenken. Und dabei hör ich auf zu reden.","Ein Einwand mit Grund. Das ist gemein, darauf habe ich keine fertige Antwort.","Moment, das ist ja ein Argument. Ich dachte, wir reden nur."]],
+  [/zum beispiel|beispielsweise|z\.\s?b\.|studie|statistik|umfrage|untersuchung|quelle|bundesamt|forschung|laut (einer|der|dem|des|statistik|studie|umfrage|bundes\w*)|\d/i,"Beleg",
+   ["Eine echte Zahl, ein Beispiel … Meine Nachbarin hatte keins.","Ein Beleg? Ich hatte nur ein Gefühl. Ein sehr starkes, aber trotzdem.","Oh. Das kann man nachprüfen. Das ist mir ein bisschen unheimlich."]],
+  [/verstehe|guter punkt|da ist was dran|nachvollziehbar|kann ich verstehen|da haben sie recht|da hast du recht|sie haben (teilweise |in einem punkt )?recht|du hast (teilweise |in einem punkt )?recht|stimmt,? aber|ein berechtigt|einverstanden|teilweise recht|respekt/i,"Fair bleiben",
+   ["Du gibst mir recht? Dann muss ich ja gar nicht so laut werden.","Oh, so freundlich. Da verliere ich glatt den Faden. Und den Schwung.","Fair? Bei mir? Ich bin gerührt und werde leiser."]]];
+ D.foul=/halt die|klappe|schnauze|laber\w*|nervig|nervst|dumm|idiot|schwachsinn|blöd|sei still|ruhe jetzt|bla ?bla|hör auf zu reden|interessiert (keinen|niemanden)|niemand interessiert/i;
+ D.meh=["… und außerdem …","Ich bin noch nicht fertig!","Wo war ich? Ach ja …","Moment, Moment, das gehört alles zusammen …"];
+ D.pool=["Handys gehören komplett aus der Schule, das sagt auch meine Nachbarin, und die muss es wissen, und außerdem hört ja sowieso keiner mehr zu, und überhaupt …",
+  "Ich weiß, das ist nicht unser Thema, aber man muss auch mal über das Tempolimit reden, eigentlich hängt ja alles zusammen, oder nicht?",
+  "Ich fasse mich kurz. In zehn Punkten. Erstens: Früher gab es gar keine Handys. Zweitens: Auch keine Tablets. Drittens …",
+  "Wer mir widerspricht, hat das Thema einfach nicht verstanden. So ist das.",
+  "Mehr Sport in der Schule, natürlich, wobei, eigentlich auch weniger, es kommt drauf an, worauf, das sag ich später …",
+  "Hausaufgaben gehören abgeschafft. Ich hab nie welche gemacht, und aus mir ist auch was geworden, also, so halbwegs, jedenfalls hab ich jetzt einen Hund, und der …",
+  "Hausaufgaben sind das Wichtigste überhaupt. Ohne Hausaufgaben lernt keiner was, das weiß jeder, das muss man gar nicht belegen, das ist einfach so …",
+  "Wählen ab 16? Natürlich! Jugendliche sind sowieso klüger als Erwachsene, alle, ausnahmslos, ich kenne da einen, der …",
+  "Wählen ab 16? Auf keinen Fall! Mit 16 interessiert man sich doch nur für Handys, das weiß doch jeder, meine Cousine zum Beispiel, also nicht als Beleg, aber …",
+  "Die Vier-Tage-Woche rettet die Wirtschaft. Oder sie ruiniert sie, je nachdem. Aber eigentlich wollte ich was über das Kantinenessen sagen …",
+  "Schuluniformen machen alle gleich, und wenn alle gleich sind, gibt es nie wieder Streit, nirgends, auf der ganzen Welt, also, zumindest in der Schule …",
+  "Ich will gar nicht lange reden. Aber bevor ich anfange, sage ich noch kurz, was ich gleich alles sagen werde, und das dauert ein bisschen …",
+  "Böller an Silvester verbieten? Oder erlauben? Ich finde, beides hat was, und deshalb rede ich jetzt über beides, und zwar ausführlich …"];
+ D.schluss="Und deshalb habe ich recht. Noch Fragen? Nein? Gut, dann mache ich weiter.";
+ D.how="<b>So geht’s:</b> Die Dauerrednerin hört nicht auf. Stopp sie fair: mit einer <b>höflichen Zwischenfrage</b>, indem du ihren Punkt <b>zusammenfasst</b>, sie <b>zum Thema zurückholst</b>, einen <b>begründeten Einwand</b> bringst, einen <b>Beleg</b> forderst oder ihr <b>fair</b> in einem Punkt recht gibst. Der Fuchs ist Schiedsrichter. Jeder gute Einwurf nimmt ihr Puste. Unhöflich unterbrechen zählt nicht.";
+})();
+function bsMix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}
+bsStart=(function(old){return function(g){var B=BOSS[g];if(B&&B.pool){var p=bsMix(B.pool).slice(0,6);if(B.schluss)p.push(B.schluss);B.par=p;}
+ old.apply(this,arguments);BS.hits={};BS.mine=[];BS.ref=0;};})(bsStart);
+/* bsSay wie bisher, plus: Antwortvarianten (tk[i][2] darf ein Array sein) und Mitschrift fürs Schiedsrichter-Urteil */
+function bsSay(t){var B=BOSS[BS.g];t=(t||"").trim();if(!t||BS.done)return;BS.log.push({b:0,t:esc(t)});BS.ans++;
+ if(!BS.hits)BS.hits={};if(!BS.mine)BS.mine=[];BS.mine.push(t);
+ if(B.foul.test(t)){BS.fouls++;BS.log.push({b:1,t:B.foultx});BS.log.push({f:1,t:B.foultip});}
+ else{var hit=null;for(var i=0;i<B.tk.length;i++)if(B.tk[i][0].test(t)&&!BS.tk[B.tk[i][1]]){hit=B.tk[i];break;}
+  if(!hit)for(var j=0;j<B.tk.length;j++)if(B.tk[j][0].test(t)){hit=B.tk[j];break;}
+  if(hit&&t.length>8){var neu=!BS.tk[hit[1]];BS.tk[hit[1]]=1;if(!BS.hits[hit[1]])BS.hits[hit[1]]=t;BS.hp--;
+   var r=hit[2];if(r&&r.push)r=r[(BS.ans+(neu?0:1))%r.length];BS.log.push({b:1,t:r});BS.log.push({f:1,t:B.hit.replace("{t}",hit[1])});}
+  else BS.log.push({b:1,t:B.meh[BS.ans%B.meh.length]}),BS.log.push({f:1,t:B.tipp});}
+ if(BS.hp<=0){BS.done=true;BS.log.push({b:1,t:B.win});bsWin();return;}
+ BS.i++;if(BS.i>=B.par.length){BS.done=true;BS.log.push({b:1,t:B.lose});if(BS.g==="deb")bsRef(false);return;}
+ BS.log.push({b:1,t:B.next.replace("{p}",B.par[BS.i])});}
+
+/* Die Schiedsrichter-Wertung des Fuchses (Jugend-debattiert-Kriterien plus Fairness) */
+var BS_TIPP={"Zwischenfrage":"Probier eine höfliche Zwischenfrage: „Darf ich kurz fragen: Woher wissen Sie das?“",
+ "Zusammenfassen":"Fass sie in einem Satz zusammen: „Sie sagen also, …? Dann antworte ich darauf.“",
+ "Zurück zum Thema":"Hol sie zurück: „Was hat das mit unserer Frage zu tun?“",
+ "Begründeter Einwand":"Widersprich mit Grund: „Ich sehe das anders, weil …“",
+ "Beleg":"Frag nach einem Beleg oder bring selbst einen: „Zum Beispiel zeigt …“",
+ "Fair bleiben":"Gib ihr in einem Punkt recht, bevor du widersprichst: „Da ist was dran, aber …“"};
+function bsQ(t){t=String(t||"");return "„"+esc(t.length>110?t.slice(0,107)+"…":t)+"“";}
+function bsAusdruck(m){if(!m.length)return {t:"noch nichts gehört",tip:""};var w=0,p=0;m.forEach(function(x){w+=x.split(/\s+/).filter(Boolean).length;if(/\bbitte\b|\bdanke\b|darf ich|dürfte ich|entschuldig|gestatten|erlauben sie|\bSie\b|\bIhr(e|en)?\b/.test(x))p++;});
+ var avg=Math.round(w/m.length),s;
+ if(avg<5)s="sehr knapp (im Schnitt "+avg+(avg===1?" Wort).":" Wörter).")+" Ein ganzer Satz wirkt souveräner.";
+ else if(avg<=22)s="klar und auf den Punkt (im Schnitt "+avg+" Wörter pro Einwurf).";
+ else s="ausführlich (im Schnitt "+avg+" Wörter). Kürzer wäre noch stärker, sonst wirst du selbst zur Dauerrednerin.";
+ return {t:s+(p?" Höflich formuliert in "+p+" von "+m.length+" Einwürfen.":" Ein „bitte“ oder „darf ich“ wirkt Wunder."),avg:avg,p:p};}
+function bsRef(gewonnen){if(BS.ref)return;BS.ref=1;var H=BS.hits||{},t=BS.tk||{},s=function(a){return a.some(function(k){return t[k];})?"stark":"üb das noch";};
+ var best=["Zwischenfrage","Zusammenfassen","Begründeter Einwand","Zurück zum Thema","Beleg","Fair bleiben"].filter(function(k){return H[k];})[0];
+ var fehlt=["Zusammenfassen","Zwischenfrage","Begründeter Einwand","Zurück zum Thema","Beleg","Fair bleiben"].filter(function(k){return !t[k];})[0];
+ var A=bsAusdruck(BS.mine||[]);
+ var h=(gewonnen?"🦊 <b>Der Fuchs pfeift ab und freut sich mit dir!</b> ":"🦊 <b>Abpfiff.</b> Diesmal hat sie das letzte Wort. ")+"Meine Wertung als Schiedsrichter:"
+  +"<br>• Sachkenntnis (Belege, Beispiele): "+s(["Beleg"])
+  +"<br>• Ausdrucksvermögen: "+A.t
+  +"<br>• Gesprächsfähigkeit (zuhören, zusammenfassen, Zwischenfrage, zum Thema): "+s(["Zusammenfassen","Zwischenfrage","Zurück zum Thema"])
+  +"<br>• Überzeugungskraft (begründet widersprechen): "+s(["Begründeter Einwand"])
+  +"<br>• Fairness: "+(BS.fouls?(BS.fouls===1?"einmal gepfiffen, nächstes Mal ohne":BS.fouls+"-mal gepfiffen. Höflich wirkt stärker als laut"):"vorbildlich");
+ if(best)h+="<br><br>Dein stärkster Einwurf: "+bsQ(H[best])+" ("+best+"). "+(best==="Zwischenfrage"?"Genau so stoppt man jemanden, ohne unhöflich zu werden.":best==="Zusammenfassen"?"Wer so zusammenfasst, zeigt: Ich habe zugehört. Das bringt in jeder Jury Punkte.":best==="Begründeter Einwand"?"Widerspruch mit Grund, das ist die Königsdisziplin.":"Das hat gesessen.");
+ if(fehlt)h+="<br>Tipp fürs nächste Mal: "+BS_TIPP[fehlt];
+ h+=gewonnen?"<br>Ehrlich: Gegen dich würde ich nicht gern debattieren. Und das ist ein Kompliment.":"<br>Kopf hoch. Ich habe beim ersten Mal nach zwei Sätzen aufgegeben und bin in meinen Bau gegangen.";
+ BS.log.push({f:1,t:h});}
+bsWin=(function(old){return function(){old.apply(this,arguments);if(BS.g!=="deb")return;
+ /* alte Wertung aus bossdeb.js entfernen, falls der alte Wrapper noch da ist */
+ BS.log=BS.log.filter(function(m){return !(m.f&&/Meine Wertung als Schiedsrichter/.test(m.t)&&!/Ausdrucksvermögen/.test(m.t));});BS.ref=0;bsRef(true);};})(bsWin);
+
+/* ═════════════ Teil B: Endgegner „Du bist Richterin“ ═════════════
+   Nur echte Fälle. Personen bleiben ohne Namen. Zusammenfassungen sinngemäß nach den genannten Quellen. */
+var RI_F=[
+ {id:"container",t:"Lebensmittel aus dem Müll",ic:"🥫",
+  fall:"Zwei Studentinnen holen nachts Lebensmittel aus dem Abfallcontainer eines Supermarkts. Der Container steht verschlossen auf dem Firmengelände, in der Anlieferzone. Die Lebensmittel sollten weggeworfen werden. Die beiden werden wegen Diebstahls angeklagt.",
+  frage:"Dein Bauchurteil: Ist das strafbarer Diebstahl?",opt:["Ja, das ist Diebstahl","Nein, das ist kein Unrecht"],
+  sa:"Was spricht für den Supermarkt?",sb:"Was spricht für die Studentinnen?",
+  jur:"<b>Gesetz:</b> Diebstahl ist, wer eine fremde bewegliche Sache wegnimmt, um sie sich zuzueignen (§ 242 StGB). Die Frage ist: Gehört weggeworfenes Essen noch jemandem?<br><b>Abwägung:</b> Eigentum (Art. 14 GG) gegen den Wunsch, Lebensmittel zu retten.<br><b>Verhältnismäßigkeit:</b> Darf der Staat für so etwas überhaupt bestrafen, oder gibt es mildere Wege?",
+  urteil:"Das Amtsgericht Fürstenfeldbruck verwarnte die beiden wegen Diebstahls und verhängte acht Stunden gemeinnützige Arbeit bei einer Tafel. Das Bundesverfassungsgericht nahm ihre Beschwerde nicht an (Beschluss vom 5. August 2020). Sinngemäß: Die Lebensmittel waren nicht herrenlos, weil der Container verschlossen auf dem Firmengelände stand. Der Gesetzgeber darf Eigentum auch an wertlosen Sachen schützen. Der Supermarkt darf auch Haftungsrisiken und Streit über verdorbene Ware vermeiden wollen.",
+  anders:"Die Strafe fiel sehr mild aus. Ob Containern straffrei werden soll, ist eine politische Frage, über die seitdem immer wieder gestritten wird. Das Gericht hat nicht gesagt, dass Containern gut oder schlecht ist, sondern nur, dass die Verurteilung mit dem Grundgesetz vereinbar ist.",
+  az:"BVerfG, Beschluss vom 05.08.2020, 2 BvR 1985/19 und 2 BvR 1986/19",
+  src:[["beck-aktuell, 18.08.2020","https://www.beck-aktuell.de/heute-im-recht/rechtsprechung/bverfg-verfassungsbeschwerden-strafbarkeit-containerns-gescheitert-2020-08-18"]],
+  rg:"Recht oder gerecht? Das Urteil folgt dem Gesetz. Fühlt es sich für dich auch gerecht an?"},
+ {id:"raser",t:"Das Autorennen auf dem Ku’damm",ic:"🏎️",
+  fall:"Berlin, Februar 2016, mitten in der Nacht. Zwei junge Männer verabreden sich an einer roten Ampel zu einem Rennen über den Kurfürstendamm. Sie fahren über rote Ampeln, zuletzt mit etwa 160 bis 170 km/h. An einer Kreuzung rammt einer von ihnen den Jeep eines Rentners, der bei Grün fährt. Der Mann stirbt. War das Mord?",
+  frage:"Dein Bauchurteil: Mord oder kein Mord?",opt:["Mord","Kein Mord, sondern ein anderes Delikt"],
+  sa:"Was spricht dafür, es Mord zu nennen?",sb:"Was spricht dagegen?",
+  jur:"<b>Gesetz:</b> Mord braucht Vorsatz, also Wissen und Wollen, und ein Mordmerkmal, zum Beispiel ein „gemeingefährliches Mittel“ (§ 211 StGB). Fahrlässige Tötung ist etwas anderes (§ 222 StGB).<br><b>Abwägung:</b> Haben die Fahrer den Tod anderer billigend in Kauf genommen? Oder haben sie darauf vertraut, dass schon nichts passiert, auch weil sie sich selbst gefährdet hätten?<br><b>Der Knackpunkt:</b> Was ging in ihren Köpfen vor, und ab wann?",
+  urteil:"Das Landgericht Berlin verurteilte beide 2017 wegen Mordes. Der Bundesgerichtshof hob das 2018 auf, weil der Tötungsvorsatz nicht ausreichend begründet war (4 StR 399/17). 2019 verurteilte das Landgericht beide erneut wegen Mordes. 2020 bestätigte der Bundesgerichtshof das Mordurteil gegen den Fahrer, der den Unfall verursacht hatte (4 StR 482/19). Für den zweiten Fahrer hob er es auf, weil ein gemeinsamer Tatplan nicht nachgewiesen war. Das Landgericht verurteilte ihn 2021 wegen versuchten Mordes zu 13 Jahren Haft (529 Ks 6/20). Der Bundesgerichtshof bestätigte das 2022 (4 StR 319/21).",
+  anders:"Dasselbe Geschehen, drei Gerichtsentscheidungen, zwei verschiedene Ergebnisse für die beiden Fahrer. Der Fall zeigt, wie genau Gerichte zwischen Vorsatz und Fahrlässigkeit und zwischen den Beteiligten unterscheiden. Seit 2017 gibt es außerdem einen eigenen Straftatbestand für verbotene Kraftfahrzeugrennen (§ 315d StGB).",
+  az:"BGH, Urteil vom 18.06.2020, 4 StR 482/19 (vorher BGH 4 StR 399/17; LG Berlin 535 Ks 8/16 und 532 Ks 9/18; danach LG Berlin 529 Ks 6/20 und BGH 4 StR 319/21)",
+  src:[["LTO, 18.06.2020","https://www.lto.de/recht/nachrichten/n/bgh-4str48219-zweites-urteil-im-berliner-raser-fall-mord-revision"],["LTO, Hintergrund","https://www.lto.de/recht/hintergruende/h/bgh-urteil-4StR48219-zweite-entscheidung-raser-fall-kudamm-mord-details"],["Landgericht Berlin, Pressemitteilung 15/2021","https://www.berlin.de/gerichte/presse/pressemitteilungen-der-ordentlichen-gerichtsbarkeit/2021/pressemitteilung.1059070.php"],["wbs.legal zu BGH 4 StR 319/21","https://www.wbs.legal/verkehrsrecht/kudamm-raser-zweiter-fahrer-endgueltig-wegen-versuchten-mordes-verurteilt-58911/"]],
+  rg:"Recht oder gerecht? Die Strafe für Mord ist lebenslang. Findest du das in so einem Fall gerecht?"},
+ {id:"luft",t:"Darf man ein Flugzeug abschießen?",ic:"✈️",
+  fall:"Nach den Anschlägen vom 11. September 2001 beschließt der Bundestag das Luftsicherheitsgesetz. Es erlaubt der Bundeswehr, ein entführtes Passagierflugzeug abzuschießen, wenn es als Waffe gegen Menschen eingesetzt werden soll. Im Flugzeug sitzen unschuldige Passagiere. Am Boden könnten viel mehr Menschen sterben. Mehrere Bürgerinnen und Bürger klagen gegen das Gesetz.",
+  frage:"Dein Bauchurteil: Darf der Staat so ein Gesetz machen?",opt:["Ja, um mehr Leben zu retten","Nein, das darf er nicht"],
+  sa:"Was spricht für den Abschuss?",sb:"Was spricht dagegen?",
+  jur:"<b>Gesetz:</b> „Die Würde des Menschen ist unantastbar“ (Art. 1 Abs. 1 GG). Jeder hat das Recht auf Leben (Art. 2 Abs. 2 GG).<br><b>Abwägung:</b> Darf man Leben gegen Leben aufrechnen, wenige gegen viele?<br><b>Verhältnismäßigkeit:</b> Selbst wenn das Ziel gut ist: Ist das Mittel erlaubt?",
+  urteil:"Das Bundesverfassungsgericht erklärte die Abschussregel 2006 für nichtig. Sinngemäß: Die unschuldigen Passagiere würden zu bloßen Objekten gemacht, wenn der Staat sie tötet, um andere zu retten. Das verletzt ihre Menschenwürde. Die Annahme, sie würden in ihren Tod einwilligen, nannte das Gericht eine lebensfremde Fiktion. Anders wäre es bei einem Flugzeug, in dem nur die Täter sitzen. Zusätzlich fehlte dem Bund die Zuständigkeit für einen solchen Militäreinsatz.",
+  anders:"Über diesen Fall wird bis heute gestritten, auch in Schulen, Theatern und Fernsehfilmen. Viele finden das Urteil konsequent, andere halten es für weltfremd. Genau hier fallen Recht und Gefühl oft auseinander.",
+  az:"BVerfG, Urteil vom 15.02.2006, 1 BvR 357/05",
+  src:[["Bundesverfassungsgericht, Pressemitteilung 11/2006","https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2006/bvg06-011.html"]],
+  rg:"Recht oder gerecht? Das Gericht schützt die Würde jedes Einzelnen, auch wenn dadurch mehr Menschen sterben könnten. Wie siehst du das?"},
+ {id:"klima",t:"Klimaschutz für die Zukunft",ic:"🌍",
+  fall:"Das Klimaschutzgesetz von 2019 legt fest, wie stark Deutschland seine Treibhausgase bis 2030 senken muss. Für die Zeit danach regelt es fast nichts. Junge Menschen, darunter einige aus Bangladesch und Nepal, erheben Verfassungsbeschwerde. Ihr Argument: Wenn bis 2030 zu wenig passiert, müssen sie später umso härtere Einschränkungen tragen.",
+  frage:"Dein Bauchurteil: Haben die jungen Leute recht?",opt:["Ja, das Gesetz muss nachgebessert werden","Nein, das ist Sache der Politik"],
+  sa:"Was spricht für die Klägerinnen und Kläger?",sb:"Was spricht für den Gesetzgeber?",
+  jur:"<b>Gesetz:</b> Der Staat schützt die natürlichen Lebensgrundlagen, auch in Verantwortung für die künftigen Generationen (Art. 20a GG).<br><b>Abwägung:</b> Freiheit heute gegen Freiheit morgen. Wie viel dürfen wir heute verbrauchen, wenn später andere dafür verzichten müssen?<br><b>Gewaltenteilung:</b> Wie weit darf ein Gericht dem Parlament Vorgaben machen?",
+  urteil:"Das Bundesverfassungsgericht gab den Beschwerden teilweise recht (Beschluss vom 24. März 2021). Sinngemäß: Das Gesetz verschiebt zu viele Minderungslasten in die Zeit nach 2030. Dadurch drohen später sehr starke Freiheitseinschränkungen. Der Gesetzgeber musste bis Ende 2022 die Minderungsziele für die Zeit nach 2030 genauer regeln. Wie genau, durfte er selbst entscheiden.",
+  anders:"Der Bundestag änderte das Gesetz noch 2021 und zog das Ziel der Klimaneutralität auf 2045 vor. Ob Gerichte so weit in die Politik hineinreden sollten, ist umstritten: Die einen sehen darin Schutz der Jüngeren, die anderen eine Verschiebung von Macht vom Parlament zu den Gerichten.",
+  az:"BVerfG, Beschluss vom 24.03.2021, 1 BvR 2656/18, 1 BvR 78/20, 1 BvR 96/20, 1 BvR 288/20",
+  src:[["Bundesverfassungsgericht, Pressemitteilung 31/2021","https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2021/bvg21-031.html"]],
+  rg:"Recht oder gerecht? Darf ein Gericht der Politik sagen, dass sie mehr für die Zukunft tun muss?"}];
+
+var RI={f:0,st:0,bauch:-1,why:"",a:"",b:"",ab:"",rg:"",chk:null,ok:{}};
+try{var _rio=ld("ri_ok",null);if(_rio)RI.ok=_rio;}catch(e){}
+/* Der Fuchs prüft still: beide Seiten gehört, abgewogen, begründet */
+function riWords(t){return String(t||"").split(/\s+/).filter(Boolean).length;}
+function riCheck(a,b,ab){return {beide:riWords(a)>=4&&riWords(b)>=4,
+ abgew:/\baber\b|jedoch|einerseits|andererseits|\bzwar\b|wichtiger|schwerer|überwieg\w*|wiegt|abwäg\w*|verhältnismäßig\w*|milder\w*|trotzdem|dennoch|auf der anderen seite/i.test(ab),
+ begr:/\bweil\b|\bdenn\b|\bda\b|deshalb|daher|darum|deswegen|\bsonst\b/i.test(ab)&&riWords(ab)>=8};}
+function riQ(t){t=String(t||"").trim();return "„"+esc(t.length>120?t.slice(0,117)+"…":t)+"“";}
+function riFox(c){var n=(c.beide?1:0)+(c.abgew?1:0)+(c.begr?1:0),h="🦊 <b>Schiedsrichter-Notiz:</b><br>"
+ +(c.beide?"✓ Du hast beide Seiten gehört.":"○ Eine Seite fehlt noch oder ist sehr knapp. Eine gute Richterin hört immer beide.")+"<br>"
+ +(c.abgew?"✓ Du hast abgewogen.":"○ Abwägen heißt: Was wiegt schwerer, und warum? Ein „aber“ oder „wichtiger ist“ hilft.")+"<br>"
+ +(c.begr?"✓ Dein Urteil ist begründet.":"○ Ein Urteil braucht ein „weil“. Sonst ist es nur eine Meinung mit Robe.");
+ if(n===3)h+="<br><b>Volle Punktzahl.</b> Ehrlich, so sauber habe ich beim ersten Lesen nicht abgewogen. Ich gratuliere dir!";
+ else if(n===2)h+="<br>Fast. Noch ein Schritt, und du sitzt fest auf der Richterbank.";
+ else h+="<br>Kein Problem, ich musste das auch erst lernen. Ich hatte am Anfang nur ein Bauchgefühl und eine Pfote.";
+ return h;}
+/* Kurze Reaktion auf „Recht oder gerecht?“ */
+var RI_RG=[[/ändern|gesetzgeber|parlament|politik\w*|bundestag|wählen/i,"{w}: Dann gehört die Frage nicht vors Gericht, sondern ins Parlament. Genau so verteilt das Grundgesetz die Aufgaben."],
+ [/gesetz\w*|regel\w*|rechtssicher\w*|alle gleich|für alle/i,"{w}: Du setzt auf Regeln, die für alle gelten. Das schützt vor Willkür. Was aber, wenn ein Gesetz selbst ungerecht ist?"],
+ [/gerecht\w*|gefühl\w*|moral\w*|fair\w*|unfair\w*/i,"{w}: Das Gerechtigkeitsgefühl ist ein wichtiger Kompass. Nur zeigt er bei jedem ein bisschen woanders hin. Genau dafür gibt es Gerichte."],
+ [/beides|beide|teils|kommt (drauf|darauf) an/i,"{w}: Recht und Gerechtigkeit sollen zusammenpassen. Spannend wird es da, wo sie auseinanderfallen, wie in diesem Fall."],
+ [/\bja\b|stimmt|richtig/i,"{w}. Dann sind Gesetz und Gefühl bei dir einig. Das ist nicht selbstverständlich."],
+ [/\bnein\b|falsch|nicht gerecht/i,"{w}. Dann fallen für dich Recht und Gerechtigkeit hier auseinander. Das kennen auch viele Juristinnen."]];
+function riRG(t){t=String(t||"").trim();if(!t)return "Du musst nicht antworten. Aber die Frage geht mit dir nach Hause.";
+ for(var i=0;i<RI_RG.length;i++){var m=RI_RG[i][0].exec(t);if(m){var w=typeof ffWord==="function"?ffWord(t,m.index,m[0].length):m[0];return RI_RG[i][1].replace("{w}","‚"+esc(w)+"‘");}}
+ try{if(typeof ffLog==="function")ffLog("urteil",t,{fall:RI_F[RI.f].id});}catch(e){}
+ return "Darüber denke ich nach: "+riQ(t)+" Das ist ein eigener Gedanke, und den nehme ich mit.";}
+function riDone(){try{return !!(typeof UK!=="undefined"&&UK.f.urteil);}catch(e){return false;}}
+function riWin(){try{if(typeof UK!=="undefined"&&!UK.f.urteil){UK.f.urteil={x:String(RI.ab).slice(0,200),d:Date.now()};ukSave();}}catch(e){}try{addPts("urteil",10);}catch(e){}
+ try{var J=ld("joker",[])||[],jk="Ich höre erst beide Seiten, dann wäge ich ab, dann begründe ich.";if(J.indexOf(jk)<0){J.push(jk);sv("joker",J);}}catch(e){}}
+function riReset(f){RI.f=f;RI.st=0;RI.bauch=-1;RI.why="";RI.a="";RI.b="";RI.ab="";RI.rg="";RI.chk=null;}
+function viewRi(){var F=RI_F[RI.f],h='<div class="riwrap"><button class="back" data-go="training">‹ Training</button><div class="nrhead"><span class="nric">⚖️</span><div><h1>Du bist Richterin</h1><small>Recht oder gerecht? Endgegner im Ziel „Gut urteilen“</small></div></div>';
+ h+='<div class="ritabs">'+RI_F.map(function(x,i){return '<button class="ritab'+(i===RI.f?' on':'')+'" data-ri="f:'+i+'">'+x.ic+' '+esc(x.t)+(RI.ok[x.id]?' ✓':'')+'</button>';}).join("")+'</div>';
+ h+='<div class="panel ricase"><p class="ristep">📁 Der Fall</p><h2>'+esc(F.t)+'</h2><p>'+esc(F.fall)+'</p></div>';
+ if(RI.st===0)return h+'<div class="panel"><p class="ristep">🤔 Dein Bauchurteil</p><p><b>'+esc(F.frage)+'</b></p><div class="sxcol">'+F.opt.map(function(o,i){return '<button class="sxb'+(RI.bauch===i?' on':'')+'" data-ri="b:'+i+'">'+esc(o)+'</button>';}).join("")+'</div>'
+  +'<textarea class="ffi" rows="2" data-rit="why" placeholder="Ganz kurz: Warum?">'+esc(RI.why)+'</textarea>'
+  +'<button class="btn"'+(RI.bauch<0?' disabled':'')+' data-ri="st:1">Jetzt denke ich wie eine Juristin ›</button></div></div>';
+ h+='<p class="rimine">Dein Bauch sagte: <b>'+esc(F.opt[RI.bauch]||"…")+'</b>'+(RI.why?' – „'+esc(RI.why)+'“':'')+'</p>';
+ h+='<div class="panel"><p class="ristep">📜 Wie Juristen denken</p><p>'+F.jur+'</p>';
+ if(RI.st===1)return h+'<p><b>'+esc(F.sa)+'</b></p><textarea class="ffi" rows="2" data-rit="a" placeholder="Für diese Seite spricht …">'+esc(RI.a)+'</textarea>'
+  +'<p><b>'+esc(F.sb)+'</b></p><textarea class="ffi" rows="2" data-rit="b" placeholder="Für die andere Seite spricht …">'+esc(RI.b)+'</textarea>'
+  +'<p><b>Und dein Urteil? Wäge ab und begründe.</b></p><textarea class="ffi" rows="3" data-rit="ab" placeholder="Ich entscheide …, denn … Zwar …, aber …">'+esc(RI.ab)+'</textarea>'
+  +'<button class="btn" data-ri="st:2">Mein Urteil steht ›</button><p class="muted small">Der Fuchs ist Schiedsrichter. Er schaut nur, ob du beide Seiten hörst, abwägst und begründest. Deine Meinung bewertet er nicht.</p></div></div>';
+ h+='<p class="rimine">Dein Urteil: '+riQ(RI.ab||"…")+'</p><div class="dksay rifox">'+riFox(RI.chk||riCheck(RI.a,RI.b,RI.ab))+'</div></div>';
+ h+='<div class="panel riurt"><p class="ristep">🏛️ Das echte Urteil</p><p>'+esc(F.urteil)+'</p><p><b>Und sonst?</b> '+esc(F.anders)+'</p><p class="riaz">'+esc(F.az)+'<br>Quelle: '+F.src.map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>';}).join(" · ")+'</p></div>';
+ h+='<div class="panel"><p class="ristep">⚔️ Recht oder gerecht?</p><p><b>'+esc(F.rg)+'</b></p>';
+ if(RI.st===2)return h+'<textarea class="ffi" rows="2" data-rit="rg" placeholder="Ich finde …">'+esc(RI.rg)+'</textarea><button class="btn" data-ri="st:3">Antworten ›</button></div></div>';
+ h+='<p class="rimine">'+(RI.rg?riQ(RI.rg):'')+'</p><div class="dksay rifox">'+riRG(RI.rg)+'</div></div>';
+ var c=RI.chk||{},voll=c.beide&&c.abgew&&c.begr;
+ if(voll)h+='<div class="glend"><b>🏆 Endgegner geschafft!</b><p>Du hast beide Seiten gehört, abgewogen und begründet geurteilt. Der Fuchs klopft mit dem Hämmerchen und freut sich mit dir.</p><p class="glkann"><b>Das kannst du jetzt:</b></p><ul><li>einen echten Fall aus beiden Richtungen betrachten</li><li>abwägen, was schwerer wiegt, und dein Urteil begründen</li><li>Recht und Gerechtigkeit auseinanderhalten</li></ul><div class="gljoker"><small>🃏 Dein Joker für morgen</small><b>„Ich höre erst beide Seiten, dann wäge ich ab, dann begründe ich.“</b><span>Für jede Entscheidung, jeden Streit, jede Ethikstunde.</span></div><p class="glstamp">Ziel Gut urteilen: Endgegner geschafft.</p></div>';
+ else h+='<p class="muted">Für den Endgegner zählt ein Fall, in dem du beide Seiten hörst, abwägst und begründest. Versuch es noch einmal oder nimm einen anderen Fall.</p>';
+ return h+'<button class="btn ghost" data-ri="again">Diesen Fall noch einmal</button> '+(RI.f<RI_F.length-1?'<button class="btn" data-ri="f:'+(RI.f+1)+'">Nächster Fall ›</button>':'')+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="urteil")return viewRi();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("input",function(e){var k=e.target&&e.target.getAttribute&&e.target.getAttribute("data-rit");if(k)RI[k]=e.target.value;},true);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ri]");if(!b)return;e.preventDefault();var p=b.getAttribute("data-ri").split(":"),y=window.scrollY,top=false;
+ if(p[0]==="f"){riReset(+p[1]);top=true;}
+ else if(p[0]==="b")RI.bauch=+p[1];
+ else if(p[0]==="again")riReset(RI.f);
+ else if(p[0]==="st"){var s=+p[1];if(s===1&&RI.bauch<0)return;
+  if(s===2){RI.chk=riCheck(RI.a,RI.b,RI.ab);if(RI.chk.beide&&RI.chk.abgew&&RI.chk.begr){RI.ok[RI_F[RI.f].id]=1;try{sv("ri_ok",RI.ok);}catch(e){}riWin();}}
+  RI.st=s;}
+ render();window.scrollTo(0,top?0:y);},true);
+try{RFR.forEach(function(r){if(r.id==="urteil"){r.e="Vier echte Fälle mit Aktenzeichen: Erst urteilst du aus dem Bauch, dann wie eine Juristin. Der Fuchs ist Schiedsrichter.";r.w="Wenn dich interessiert, wie Gerichte entscheiden, und vor jeder eigenen Entscheidung.";}});}catch(e){}
+try{ZIELE.forEach(function(Z){if(Z.id==="urteil")Z.lv.forEach(function(l){if(l[0]==="urteil")l[1]="Endgegner: Du bist Richterin. Du hörst beide Seiten, wägst ab und urteilst begründet.";});});}catch(e){}
+try{SU_KW.urteil=(SU_KW.urteil||"")+" richterin gericht urteil containern raser luftsicherheit klimabeschluss endgegner";}catch(e){}
 
 
 </script></body></html>
