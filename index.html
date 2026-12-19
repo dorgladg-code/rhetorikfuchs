@@ -19164,5 +19164,46 @@ function zlBanner(){var R=null;try{R=rfCurRoom();}catch(e){}if(!R||!R.t)return;v
  v.insertBefore(d,v.firstChild);}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab!=="start"&&ST.tab!=="spur")zlBanner();}catch(e){}return r;};})(render);
 
+/* 🗣️ Dritter Boss: Die Dauerrednerin (Ziel Debattieren, Level 6). Sie redet und redet. Der Fuchs ist Schiedsrichter:
+   Er zählt still mit, wie du sie fair stoppst, und freut sich mit dir, wenn du sie besiegst. Themen ausgewogen, keine Personen. */
+function bsDrawDauer(hp){return '<svg class="bsking" viewBox="0 0 160 140" role="img" aria-label="Die Dauerrednerin"><g fill="none" stroke="#3a2a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
+ +'<path d="M58 56 C52 26 108 26 102 56" fill="#7a4a2a"/><circle cx="80" cy="60" r="22" fill="#fde2c8"/><circle cx="72" cy="56" r="2.6" fill="#3a2a1e"/><circle cx="88" cy="56" r="2.6" fill="#3a2a1e"/>'
+ +(hp>=2?'<ellipse cx="80" cy="70" rx="7" ry="6" fill="#3a2a1e"/>':hp===1?'<ellipse cx="80" cy="70" rx="5" ry="3" fill="#3a2a1e"/>':'<path d="M72 70 q8 6 16 0"/>')
+ +'<path d="M48 140 C50 100 110 100 112 140" fill="#1F5A9A"/><rect x="56" y="104" width="48" height="36" fill="#e6d7c6"/>'
+ +(hp>0?'<path d="M108 40 q14 -6 20 2 M112 52 q18 -2 22 8 M108 30 q10 -14 22 -10"/>':'')
+ +'</g>'+(hp<=0?'<text x="122" y="40" font-size="18">🤐</text>':'<text x="126" y="24" font-size="12" fill="#6b6688" font-family="Nunito,sans-serif">bla</text>')+'</svg>';}
+BOSS.deb={id:"boss_deb",n:"Die Dauerrednerin",ic:"🗣️",hp:4,
+ intro:"Danke, dass ich sprechen darf. Ich halte mich ganz kurz. Also. Wo fange ich an …",
+ par:["Handys gehören komplett aus der Schule, das sagt auch meine Nachbarin, und die muss es wissen, und außerdem hört ja sowieso keiner mehr zu, und überhaupt …",
+  "Ich weiß, das ist nicht unser Thema, aber man muss auch mal über das Tempolimit reden, eigentlich hängt ja alles zusammen, oder nicht?",
+  "Ich fasse mich kurz. In zehn Punkten. Erstens: Früher gab es gar keine Handys. Zweitens: Auch keine Tablets. Drittens …",
+  "Wer mir widerspricht, hat das Thema einfach nicht verstanden. So ist das.",
+  "Mehr Sport in der Schule, natürlich, wobei, eigentlich auch weniger, es kommt drauf an, worauf, das sag ich später …",
+  "Und deshalb habe ich recht. Noch Fragen? Nein? Gut, dann mache ich weiter."],
+ first:"„{p}“",next:"Sie redet weiter: „{p}“",ph:"Dein Einwurf …",btn:"Einwerfen",
+ tk:[[/zwischenfrage|darf ich (kurz )?(fragen|unterbrechen|etwas fragen)|gestatten sie|eine kurze frage|kurze frage/i,"Zwischenfrage","Oh. Eine Zwischenfrage? … Na gut. Bitte."],
+  [/sie sagen also|du sagst also|wenn ich (sie|dich) richtig verst|habe ich (sie|dich) richtig verstanden|ihr punkt ist|dein punkt ist|sie meinen also|du meinst also/i,"Zusammenfassen","Äh … ja. Genau das meinte ich. Jetzt, wo du es sagst, klingt es gar nicht mehr so lang."],
+  [/kern|auf den punkt|zur sache|zurück zum thema|beim thema|was hat das mit|unser thema|zur frage/i,"Zurück zum Thema","Zum Thema? Ach ja, das Thema. Das hatte ich ganz vergessen."],
+  [/(aber|dagegen|allerdings|jedoch|andererseits)[^.?!]*(weil|denn|da |deshalb|daher)/i,"Begründeter Einwand","Hm. Mit Begründung? Da muss ich kurz nachdenken. Und dabei hör ich auf zu reden."],
+  [/zum beispiel|beispielsweise|studie|laut |umfrage|\d/i,"Beleg","Eine echte Zahl, ein Beispiel … Meine Nachbarin hatte keins."],
+  [/verstehe|guter punkt|da haben sie recht|da hast du recht|stimmt,? aber|ein berechtigt|einverstanden|teilweise recht/i,"Fair bleiben","Du gibst mir recht? Dann muss ich ja gar nicht so laut werden."]],
+ foul:/halt die|klappe|laber|nervig|nervst|dumm|idiot|schwachsinn|blöd|sei still|ruhe jetzt/i,
+ foultx:"Wie bitte? So lass ich nicht mit mir reden! Jetzt rede ich erst recht weiter …",foultip:"Der Fuchs pfeift ab: Unhöflich unterbrechen gibt keinen Punkt. Probier eine höfliche Zwischenfrage oder fass sie kurz zusammen.",
+ meh:["… und außerdem …","Ich bin noch nicht fertig!","Wo war ich? Ach ja …"],tipp:"Tipp vom Fuchs, deinem Schiedsrichter: Frag höflich dazwischen, fass ihren Punkt in einem Satz zusammen oder hol sie zurück zum Thema.",
+ hit:"Pfiff vom Fuchs: Treffer, {t}! Sie wird leiser.",win:"*Sie atmet durch.* … Du hast recht. Ich höre jetzt zu. Du darfst.",lose:"… und zwölftens … Die Redezeit ist um, und sie hat immer noch das Wort. Komm wieder!",
+ sieg:"Du hast die Dauerrednerin fair gestoppt",nochmal:"Sie redet noch. Probier andere Mittel: Zwischenfrage, Zusammenfassen, zurück zum Thema, ein begründeter Einwand.",
+ hpl:"Puste noch",heart:"💨",fertig:"Ziel Debattieren: Endgegner geschafft.",draw:function(hp){return bsDrawDauer(hp);},
+ kann:["eine Vielrednerin höflich unterbrechen, mit einer Zwischenfrage","ihr Argument in einem Satz zusammenfassen und dann darauf antworten","eine Debatte zum Thema zurückholen, ohne unfair zu werden"],
+ joker:"Darf ich kurz zusammenfassen? Sie sagen also …",jw:"Für jede Debatte, jede Gruppenarbeit, jede Sitzung, in der jemand nicht aufhört.",back:["streit","‹ Die Arena"],
+ how:"<b>So geht’s:</b> Die Dauerrednerin hört nicht auf. Stopp sie fair: mit einer <b>höflichen Zwischenfrage</b>, indem du ihren Punkt <b>zusammenfasst</b>, sie <b>zum Thema zurückholst</b>, einen <b>begründeten Einwand</b> bringst oder einen <b>Beleg</b>. Der Fuchs ist Schiedsrichter. Jeder gute Einwurf nimmt ihr Puste. Unhöflich unterbrechen zählt nicht."};
+/* Der Fuchs als Schiedsrichter: am Ende eine freundliche Wertung nach den Kriterien von Jugend debattiert */
+bsWin=(function(old){return function(){old.apply(this,arguments);if(BS.g!=="deb")return;var t=BS.tk,s=function(a){return a.some(function(k){return t[k];})?"stark":"üb das noch";};
+ BS.log.push({f:1,t:"🦊 <b>Der Fuchs pfeift ab und freut sich mit dir!</b> Meine Wertung als Schiedsrichter:<br>• Sachkenntnis (Belege, Beispiele): "+s(["Beleg"])+"<br>• Gesprächsfähigkeit (zuhören, zusammenfassen, Zwischenfrage): "+s(["Zusammenfassen","Zwischenfrage"])+"<br>• Überzeugungskraft (begründet widersprechen): "+s(["Begründeter Einwand"])+"<br>• Fairness: "+(BS.fouls?"einmal gepfiffen, nächstes Mal ohne":"vorbildlich")+"<br>Ehrlich: Gegen dich würde ich nicht gern debattieren. Und das ist ein Kompliment."});};})(bsWin);
+try{RFR.push({id:"boss_deb",ic:"🗣️",n:"Endgegner: Die Dauerrednerin",reg:"A",d:3,go:'data-bsgo="deb"',tab:"boss",e:"Sie redet und redet. Stopp sie fair, der Fuchs ist Schiedsrichter.",t:"Höflich unterbrechen, zusammenfassen, zum Thema zurückholen.",w:"In jeder Debatte, Gruppenarbeit und Sitzung."});}catch(e){}
+try{SU_KW.boss_deb="endgegner boss dauerrednerin debatte zwischenfrage";}catch(e){}
+/* Ziele angepasst (Doreen, Sprachnachricht 19.12.): Debattieren Schritt für Schritt, Urteilen endet bei der Richterin */
+try{ZIELE.forEach(function(Z){if(Z.id==="deb")Z.lv=[["lw_m8","Du baust ein sauberes Argument: Behauptung, Begründung, Beispiel."],["konter","Du hörst zu, fasst zusammen und widerlegst."],["thesen","Du gehst auf Gegenargumente ein und stellst gezielte Zwischenfragen."],["deb","Du führst eine Debatte nach den Regeln von Jugend debattiert."],["daen","Du debattierst im Team, frei und schlagfertig: die Dänische Debatte."],["boss_deb","Du stoppst die Dauerrednerin fair. Endgegner geschafft."]];
+ if(Z.id==="urteil")Z.lv=[["fakt","Du prüfst, bevor du glaubst und weitererzählst."],["gedanken","Du spielst eine Behauptung im Kopf durch, bevor du ihr glaubst."],["box","Du fragst, woher deine eigenen Ideen kommen."],["insel","Du vergleichst Gesellschaftsmodelle und beurteilst sie begründet."],["lw_mst","Du gewichtest Argumente und kommst zu einem eigenen Urteil."],["urteil","Endgegner: Du bist Richterin. Du hörst beide Seiten und urteilst begründet. Im Aufbau."]];});}catch(e){}
+
 
 </script></body></html>
