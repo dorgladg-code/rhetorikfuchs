@@ -7891,6 +7891,8 @@ body.onstart #subtn{display:none!important}
 .pszreal{background:#fff;border:2px solid #EADFCF;border-radius:14px;padding:10px 14px;margin:10px 0}
 .pulthit{cursor:pointer;border-radius:12px}.pulthit:hover .pultf{background:#FFE7CF}.pulthit:focus-visible{outline:3px solid #FF8A3D;outline-offset:3px}
 .pultlab span{float:right;font-size:22px;line-height:1}
+
+.pultszl{margin:8px 0 0;font-weight:700;color:#c8642a;cursor:pointer}
 .smwrap h1{font:600 30px/1.1 Fredoka,Nunito,sans-serif;margin:0 0 6px}
 .smtexts,.smtools{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .smtexts button,.smtools button{font:700 14px Nunito,sans-serif;color:#2B2A4C;background:#fff;border:2px solid #EADFCF;border-radius:999px;padding:7px 12px;min-height:40px;cursor:pointer}
@@ -18118,7 +18120,7 @@ function pultFox(){var f=typeof foxSVG==="function"?foxSVG("melden").replace("<s
 function pultHTML(){var c=PULT[((pultWoche()-107428)%PULT.length+PULT.length)%PULT.length];
  var h='<div class="pultcard"><div class="pulthit"'+(c.sz?' data-go="pultsz" role="button" tabindex="0" aria-label="Heute beim Bücherfuchs: in die Szene"':'')+'><p class="pultlab">Heute beim Bücherfuchs'+(c.sz?' <span>›</span>':'')+'</p><div class="pultrow"><div class="pultbild">'+pultFox()+'</div><div class="pulttxt"><p class="pultan">„Achtung, ich hab was gelesen.“</p>'
   +(c.z?'<p class="pultz"><i>'+esc(c.z)+'</i></p>':'')+'<p class="pultde">'+(c.z?'„'+esc(c.de)+'“':esc(c.de))+'</p><p class="pultq">'+esc(c.q)+'</p></div></div>'
-  +'<p class="pultf">'+esc(c.f)+'</p></div>'
+  +'<p class="pultf">'+esc(c.f)+'</p>'+(!c.sz&&pszCur()?'<p class="pulthit pultszl" data-go="pultsz" role="button" tabindex="0">🎬 '+esc(pszCur().sz.titel)+' ›</p>':'')+'</div>'
   +'<button class="tqcard pultquiz" data-go="voraus"><span class="tqic">🏃</span><span><b>Schneller als der Fuchs? Das Tagesquiz</b><small>'+(typeof FV_TAG!=="undefined"&&FV_TAG?'🗞️ Tagesaktuell: '+(FV_TAG.n===1?'eine Frage':FV_TAG.n+' Fragen')+' aus den Nachrichten von heute. Der Fuchs hat die Zeitung auch gelesen. Angeblich. ':'')+'7 Schritte, der Fuchs ist dir auf den Fersen.</small></span></button></div>';
  return h;}
 favHTML=(function(old){return function(){var h=old.apply(this,arguments);
