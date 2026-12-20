@@ -8067,6 +8067,8 @@ body.onstart .rfweek:empty{display:none}
 .dkbleg{font-size:12px;color:#6b6688;margin:6px 0}.dkbleg span{border-radius:999px;padding:0 6px;font-weight:700}
 .dkbfb{border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px}.dkbfb.ok{background:#DFF3E4;color:#1E5A32}.dkbfb.no{background:#FFF3D6;color:#7a5200}
 .dkbnav{display:flex;justify-content:space-between;align-items:center;gap:6px}.dkbnav span{font-size:13px;color:#6b6688}
+.dkbneu{animation:dkbIn .45s ease-out}@keyframes dkbIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dkbneu{animation:none}}
 </style>
 <script>
 /* =====================================================================
@@ -19881,15 +19883,19 @@ try{(function(){var D=BOSS.deb,q=[/woher (haben|hast|wissen|weißt) (sie|du)|woh
 var DKB_P={P1:["pro","Montags sind alle müde","Ein Tag weniger, mehr Erholung."],P2:["pro","Mehr Zeit für Sport und Freunde","Drei freie Tage statt zwei."],C1:["con","Unterrichtszeit fehlt","Der Stoff passt nicht in vier Tage."]};
 var DKB_S=[
  {w:"Aufstellung",t:"Antrag: <b>Dieses Haus würde den Montag abschaffen.</b> Zwei gegen zwei. Jedes Argument ist eine Figur auf dem Brett. Noch ist es leer.",s:{}},
- {w:"Zug 1 · Pro 1",t:"Pro 1 eröffnet, mit einer Minute weniger Redezeit, und stellt zwei Figuren aufs Brett.",s:{P1:"steht",P2:"steht"},a:[]},
- {w:"Zug 2 · Contra 1",t:"Contra 1 greift P1 an: „Dann ist eben der Dienstag der neue Montag. Die Müdigkeit wandert nur.“ Und stellt eine eigene Figur auf.",s:{P1:"bedroht",P2:"steht",C1:"steht"},a:["C1","P1"]},
- {w:"Zug 3 · Pro 2",t:"Pro 2 verteidigt P1: „Nach drei freien Tagen ist der Dienstag kein Montag.“ Und greift C1 an: „Die Stunden lassen sich auf vier Tage verteilen.“",s:{P1:"verteidigt",P2:"steht",C1:"bedroht"},a:["P1","C1"]},
- {w:"Zug 4 · Contra 2",t:"Contra 2 verteidigt C1: „Vier lange Tage überfordern gerade die Jüngeren.“ Und greift P2 an: „Sport geht auch am Wochenende.“ Danach hat Contra kein Wort mehr.",s:{P1:"verteidigt",P2:"bedroht",C1:"verteidigt"},a:["C1","P2"]},
+ {w:"Zug 1 · Pro 1 · erste Figur",t:"Pro 1 eröffnet, mit einer Minute weniger Redezeit, und stellt die erste Figur aufs Brett: <b>P1, Montags sind alle müde.</b>",s:{P1:"steht"}},
+ {w:"Zug 1 · Pro 1 · zweite Figur",t:"In derselben Rede kommt die zweite Figur dazu: <b>P2, mehr Zeit für Sport und Freunde.</b> Pro 1 ist fertig.",s:{P1:"steht",P2:"steht"}},
+ {w:"Zug 2 · Contra 1 · Angriff",t:"Contra 1 greift zuerst an. Ziel ist P1: „Dann ist eben der Dienstag der neue Montag. Die Müdigkeit wandert nur.“ <b>P1 ist bedroht.</b>",s:{P1:"bedroht",P2:"steht"}},
+ {w:"Zug 2 · Contra 1 · eigene Figur",t:"Dann stellt Contra 1 eine eigene Figur auf: <b>C1, Unterrichtszeit fehlt.</b>",s:{P1:"bedroht",P2:"steht",C1:"steht"}},
+ {w:"Zug 3 · Pro 2 · Verteidigung",t:"Pro 2 schaut zuerst, was bedroht ist, und verteidigt P1: „Nach drei freien Tagen ist der Dienstag kein Montag.“ <b>P1 ist gerettet.</b>",s:{P1:"verteidigt",P2:"steht",C1:"steht"}},
+ {w:"Zug 3 · Pro 2 · Angriff",t:"Dann greift Pro 2 C1 an: „Die Stunden lassen sich auf vier Tage verteilen.“ <b>C1 ist bedroht.</b>",s:{P1:"verteidigt",P2:"steht",C1:"bedroht"}},
+ {w:"Zug 4 · Contra 2 · Verteidigung",t:"Contra 2 verteidigt C1: „Vier lange Tage überfordern gerade die Jüngeren.“ <b>C1 ist gerettet.</b>",s:{P1:"verteidigt",P2:"steht",C1:"verteidigt"}},
+ {w:"Zug 4 · Contra 2 · Angriff",t:"Und Contra 2 greift P2 an: „Sport geht auch am Wochenende.“ <b>P2 ist bedroht.</b> Danach hat Contra kein Wort mehr.",s:{P1:"verteidigt",P2:"bedroht",C1:"verteidigt"}},
  {w:"Zug 5 · Pro 1, letzte Minute",t:"Nur Erwiderung, keine neue Figur, denn niemand könnte sie mehr angreifen. <b>Du bist Pro 1: Welche Figur musst du jetzt retten? Tippe sie an.</b>",s:{P1:"verteidigt",P2:"bedroht",C1:"verteidigt"},quiz:1},
  {w:"Auswertung",t:"Gewertet wird Argument für Argument. Was am Ende steht oder verteidigt ist, zählt für seine Seite. <b>Pro hält 2 Figuren, Contra 1. Pro gewinnt 2 zu 1.</b> Hätte Pro 1 P2 vergessen, wäre sie geschlagen worden, und es stünde 1 zu 1.",s:{P1:"verteidigt",P2:"verteidigt",C1:"verteidigt"}}];
 var DKB={i:0,q:""};
-function dkbFig(k,st,quiz){var p=DKB_P[k];return '<button class="dkbf dkb-'+p[0]+' dkbs-'+st+'"'+(quiz?' data-dkb="q:'+k+'"':' tabindex="-1"')+'><span class="dkbk">'+(p[0]==="pro"?"♙":"♟")+' '+k+'</span><b>'+esc(p[1])+'</b><small>'+esc(p[2])+'</small><em>'+st+'</em></button>';}
-function dkBrett(){var S=DKB_S[DKB.i],pro="",con="";Object.keys(S.s).forEach(function(k){var f=dkbFig(k,DKB.q==="P2"&&k==="P2"?"verteidigt":S.s[k],S.quiz&&DKB.q!=="P2");if(DKB_P[k][0]==="pro")pro+=f;else con+=f;});
+function dkbFig(k,st,quiz,neu){var p=DKB_P[k];return '<button class="dkbf dkb-'+p[0]+' dkbs-'+st+(neu?' dkbneu':'')+'"'+(quiz?' data-dkb="q:'+k+'"':' tabindex="-1"')+'><span class="dkbk">'+(p[0]==="pro"?"♙":"♟")+' '+k+'</span><b>'+esc(p[1])+'</b><small>'+esc(p[2])+'</small><em>'+st+'</em></button>';}
+function dkBrett(){var S=DKB_S[DKB.i],V=DKB.i?DKB_S[DKB.i-1].s:{},pro="",con="";Object.keys(S.s).forEach(function(k){var f=dkbFig(k,DKB.q==="P2"&&k==="P2"?"verteidigt":S.s[k],S.quiz&&DKB.q!=="P2",V[k]!==S.s[k]&&!DKB.q);if(DKB_P[k][0]==="pro")pro+=f;else con+=f;});
  var h='<div class="dkbrett"><div class="dkbhead"><b>♟️ Das Schachbrett der Dänischen Debatte</b><span>'+S.w+'</span></div><p class="dkbt">'+S.t+'</p>';
  if(S.quiz&&DKB.q)h+='<p class="dkbfb '+(DKB.q==="P2"?'ok':'no')+'">'+(DKB.q==="P2"?'✅ Genau! P2 ist bedroht, Contra 2 hat sie angegriffen. Pro 1 verteidigt: „Ein Tag mehr ist ein Tag mehr.“ Gerettet.':'🦊 Die ist schon in Sicherheit. Schau, welche Figur noch „bedroht“ ist.')+'</p>';
  h+='<div class="dkbgrid"><div><h4 class="dkbpro">Pro</h4>'+(pro||'<p class="muted small">leer</p>')+'</div><div><h4 class="dkbcon">Contra</h4>'+(con||'<p class="muted small">leer</p>')+'</div></div>';
