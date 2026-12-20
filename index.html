@@ -8049,6 +8049,8 @@ body.onstart .rfweek:empty{display:none}
 .crlast{background:#e6f6ea;border:1.5px solid #7cc58f;border-radius:10px;padding:6px 10px;font-weight:700;font-size:14.5px;animation:crIn .35s ease-out}
 @keyframes crIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .crwrap .crknopf{padding-bottom:70px}
+.zlherz{align-self:flex-start;background:#C8202F;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;margin-bottom:2px}
+.zlcard[data-zl="deb"]{border-color:#C8202F}
 </style>
 <script>
 /* =====================================================================
@@ -19347,11 +19349,11 @@ function bsAusdruck(m){if(!m.length)return {t:"noch nichts gehört",tip:""};var 
  else s="ausführlich (im Schnitt "+avg+" Wörter). Kürzer wäre noch stärker, sonst wirst du selbst zur Dauerrednerin.";
  return {t:s+(p?" Höflich formuliert in "+p+" von "+m.length+" Einwürfen.":" Ein „bitte“ oder „darf ich“ wirkt Wunder."),avg:avg,p:p};}
 function bsRef(gewonnen){if(BS.ref)return;BS.ref=1;var H=BS.hits||{},t=BS.tk||{},s=function(a){return a.some(function(k){return t[k];})?"stark":"üb das noch";};
- var best=["Zwischenfrage","Zusammenfassen","Begründeter Einwand","Zurück zum Thema","Beleg","Fair bleiben"].filter(function(k){return H[k];})[0];
+ var best=["Zwischenfrage","Quellenfrage","Zusammenfassen","Begründeter Einwand","Zurück zum Thema","Beleg","Fair bleiben"].filter(function(k){return H[k];})[0];
  var fehlt=["Zusammenfassen","Zwischenfrage","Begründeter Einwand","Zurück zum Thema","Beleg","Fair bleiben"].filter(function(k){return !t[k];})[0];
  var A=bsAusdruck(BS.mine||[]);
  var h=(gewonnen?"🦊 <b>Der Fuchs pfeift ab und freut sich mit dir!</b> ":"🦊 <b>Abpfiff.</b> Diesmal hat sie das letzte Wort. ")+"Meine Wertung als Schiedsrichter:"
-  +"<br>• Sachkenntnis (Belege, Beispiele): "+s(["Beleg"])
+  +"<br>• Sachkenntnis (Belege, Beispiele, Quellen erfragen): "+s(["Beleg","Quellenfrage"])
   +"<br>• Ausdrucksvermögen: "+A.t
   +"<br>• Gesprächsfähigkeit (zuhören, zusammenfassen, Zwischenfrage, zum Thema): "+s(["Zusammenfassen","Zwischenfrage","Zurück zum Thema"])
   +"<br>• Überzeugungskraft (begründet widersprechen): "+s(["Begründeter Einwand"])
@@ -19845,6 +19847,18 @@ try{RFW.entd.r.push("crash");}catch(e){}
 try{SU_KW.crash="börse börsencrash crash blase tulpen tulpenmanie wirtschaft aktien geschichte spekulation finanzkrise";}catch(e){}
 try{RFG.forEach(function(g){if(g.id==="insel"&&g.m.indexOf("crash")<0){g.m.push("crash");g.kn=g.kn||{};g.kn.crash="Crash! Die Tulpenmanie";}});}catch(e){}
 try{ZIELE.forEach(function(Z){if(Z.id==="urteil")Z.lv[4]=["crash","Du beurteilst eine historische Wirtschaftskrise: Was ist passiert, und was hätte man tun müssen?"];});}catch(e){}
+
+/* ⚔️ DEBATTIEREN ALS HERZSTÜCK (Doreen, 20.12.2026: „Das muss das Herzstück sein. Auf allen Ebenen.“)
+   1. Ziel „Debattieren“ steht zuerst und ist als Herzstück markiert. 2. Zahlenfuchs ist Level 3: nachfragen, wenn jemand mit Zahlen argumentiert.
+   3. Die Dauerrednerin kennt die Quellenfrage („Woher haben Sie die Zahl?“). */
+try{(function(){var i=-1;ZIELE.forEach(function(Z,k){if(Z.id==="deb")i=k;});if(i>0){var D=ZIELE.splice(i,1)[0];ZIELE.unshift(D);}
+ var D=ZIELE[0];D.n="Debattieren lernen";D.kurz="das Herzstück: für Wettbewerbe, Uni und Dänemark";D.herz=1;D.leben="Jugend debattiert, Debattierclubs, Begegnungen und Wettbewerbe im Ausland, Seminare an der Uni, jede Diskussion, in der du überzeugen willst.";
+ D.lv=[["lw_m8","Du baust ein sauberes Argument: Behauptung, Begründung, Beispiel."],["konter","Du hörst zu, fasst zusammen und widerlegst."],["mathe","Du fragst nach, wenn jemand mit Zahlen argumentiert: Was wird gezählt, wer wurde gefragt, was fehlt?"],["deb","Du führst eine Debatte nach den Regeln von Jugend debattiert."],["daen","Du debattierst im Team, frei und schlagfertig: die Dänische Debatte."],["boss_deb","Du stoppst die Dauerrednerin fair. Endgegner geschafft."]];})();}catch(e){}
+viewZiele=(function(old){return function(){var h=old.apply(this,arguments);return h.replace('data-zl="deb"><span class="zlic">','data-zl="deb"><span class="zlherz">❤️ Herzstück</span><span class="zlic">');};})(viewZiele);
+try{(function(){var D=BOSS.deb,q=[/woher (haben|hast|wissen|weißt) (sie|du)|woher (stammt|kommt) (die|diese|das)|wer hat (das|die) (gezählt|gemessen|erhoben|gesagt|herausgefunden)|wie wurde (das |die )?(gemessen|gezählt|erhoben)|wer wurde (da )?gefragt|wie viele (wurden|haben) (gefragt|mitgemacht)|welche (quelle|studie|umfrage)|was genau (wird|wurde) gezählt|was steckt (da )?(drin|dahinter)/i,"Quellenfrage",["Woher ich das habe? Äh … das hab ich irgendwo gelesen. Glaube ich.","Wer da gefragt wurde? Meine Nachbarin. Und ihre Freundin. Das sind schon zwei!","Gezählt hat das … also, das weiß doch jeder. Oder?"]];
+ var i=-1;D.tk.forEach(function(x,k){if(x[1]==="Beleg")i=k;});D.tk.splice(i<0?D.tk.length:i,0,q);
+ D.par=D.par.concat(["Neun von zehn Menschen sind meiner Meinung! Das hab ich ausgerechnet. Im Kopf. Gestern.","Die Hälfte aller Jugendlichen hängt doch den ganzen Tag am Handy, das ist bewiesen, das steht überall, und deshalb …"]);
+ try{BS_TIPP["Quellenfrage"]="Frag nach, woher eine Zahl kommt: „Woher haben Sie die Zahl? Wer wurde gefragt?“";}catch(e){}})();}catch(e){}
 
 
 </script></body></html>
