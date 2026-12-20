@@ -1,55 +1,55 @@
 {
- "stand": "2026-12-19",
+ "stand": "2026-12-20",
  "fragen": [
   {
-   "q": "Ungarn hat beim EU-Gipfel sein Veto aufgegeben. Welche beiden Länder kommen damit ihrem EU-Beitritt einen Schritt näher?",
+   "q": "Der Handelsverband HDE hat 300 Unternehmen zum Weihnachtsgeschäft befragt. Wie viele Händler sind unzufrieden?",
    "a": [
-    "Ukraine und Moldau",
-    "Serbien und Kosovo",
-    "Türkei und Georgien"
+    "71 Prozent",
+    "13 Prozent",
+    "31 Prozent"
    ],
-   "e": "Nach Ungarns Zustimmung kann die EU bis Jahresende die letzten Verhandlungsbereiche mit der Ukraine und Moldau öffnen, darunter die Landwirtschaft.",
-   "src": "Euronews, 17.12.2026"
+   "e": "71 Prozent sind unzufrieden, nur 13 Prozent zufrieden. Zahlenfuchs-Frage: Was sagt so eine Umfrage, und was nicht?",
+   "src": "ZDFheute, 20.12.2026"
   },
   {
-   "q": "In wie viele thematische Blöcke (Cluster) sind EU-Beitrittsverhandlungen gegliedert?",
+   "q": "Welches Bahnhofsgebäude kauft die Deutsche Bahn zurück?",
    "a": [
-    "6",
-    "33",
-    "12"
+    "Das Eingangsgebäude des Leipziger Hauptbahnhofs",
+    "Den Berliner Hauptbahnhof",
+    "Den Kölner Hauptbahnhof"
    ],
-   "e": "Die Verhandlungen bestehen aus 33 Kapiteln, die in sechs Cluster gegliedert sind. Der erste Block umfasst die Grundlagen wie Rechtsstaat und Justiz.",
-   "src": "Berliner Zeitung, Juni 2026"
+   "e": "Der Aufsichtsrat hat zugestimmt. Das Gebäude soll zum 1. Januar 2030 an die Bahn-Tochter DB InfraGO gehen.",
+   "src": "ZDFheute, 20.12.2026"
   },
   {
-   "q": "Was hat der Bundesrat am 18. Dezember zur AfD beschlossen?",
+   "q": "Streit um die AfD-Verbotsprüfung (Stand 20.12.2026): Was schlägt Bundesinnenminister Dobrindt (CSU) statt einer Bund-Länder-Arbeitsgruppe vor?",
    "a": [
-    "Eine Bund-Länder-Arbeitsgruppe soll ein mögliches Verbotsverfahren prüfen",
-    "Die AfD ist ab sofort verboten",
-    "Neuwahlen in Sachsen-Anhalt"
+    "Ein Expertengremium",
+    "Einen sofortigen Verbotsantrag",
+    "Eine Volksabstimmung"
    ],
-   "e": "Die Länderkammer will prüfen lassen, ob ein Verbotsantrag Aussicht auf Erfolg hätte. Befürworter sagen „Prüfen heißt nicht verbieten“, Kritiker wie Hessens Ministerpräsident Rhein wollen die AfD lieber politisch stellen.",
-   "src": "tagesschau.de, 19.12.2026; epd, 08.12.2026"
+   "e": "Der Bundesrat hatte eine Bund-Länder-Arbeitsgruppe gefordert. Dobrindt lehnt sie ab und will Fachleute prüfen lassen. NRW-Ministerpräsident Wüst (CDU) wirbt für einen Kompromiss.",
+   "src": "ZDFheute, 20.12.2026"
   },
   {
-   "q": "Wer darf beim Bundesverfassungsgericht beantragen, eine Partei zu verbieten?",
+   "q": "In Baden-Baden werden die „Sportler des Jahres“ gekürt. Zum wievielten Mal?",
    "a": [
-    "Bundestag, Bundesrat oder Bundesregierung",
-    "Jede andere Partei",
-    "Der Bundespräsident allein"
+    "Zum 80. Mal",
+    "Zum 50. Mal",
+    "Zum 25. Mal"
    ],
-   "e": "Antragsberechtigt sind nur diese drei Verfassungsorgane. Entscheiden würde dann das Bundesverfassungsgericht.",
-   "src": "Volksstimme (dpa), 12.2026"
+   "e": "Die Wahl gibt es seit 1947. Bei den Männern gilt Tennisspieler Alexander Zverev als Favorit.",
+   "src": "ZDFheute, 20.12.2026"
   },
   {
-   "q": "Die Handball-EM der Frauen geht am Wochenende zu Ende. In wie vielen Ländern wurde sie ausgetragen?",
+   "q": "Medien berichten über Schäden an einem Wandgemälde in einer berühmten Kapelle im Vatikan. Welche ist es?",
    "a": [
-    "In fünf Ländern",
-    "In einem Land",
-    "In zwei Ländern"
+    "Die Sixtinische Kapelle",
+    "Die Sainte-Chapelle",
+    "Die Cappella Palatina"
    ],
-   "e": "Erstmals gab es fünf Gastgeber: Polen, Rumänien, Tschechien, die Slowakei und die Türkei. Die Finalrunde findet in Kattowitz statt.",
-   "src": "ran.de, 12.2026"
+   "e": "Laut der römischen Zeitung „Il Messaggero“ zeigt eine Wand gegenüber dem Jüngsten Gericht von Michelangelo eine weiße Schicht. Ursache und Ausmaß sind noch unbekannt.",
+   "src": "ZDFheute, 20.12.2026"
   }
  ]
 }

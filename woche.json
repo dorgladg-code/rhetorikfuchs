@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19",
+ "stand": "2026-12-20",
  "h": [
   {
    "ic": "🇪🇺",
@@ -43,11 +43,11 @@
   {
    "ic": "🏛️",
    "t": "Bundesrat lässt ein mögliches AfD-Verbotsverfahren prüfen",
-   "x": "Die Länderkammer hat am 18. Dezember beschlossen, dass eine Bund-Länder-Arbeitsgruppe Belege sammelt und die Erfolgsaussichten prüft. Einen Verbotsantrag stellen könnten nur Bundestag, Bundesrat oder Bundesregierung.",
+   "x": "Der Bundesrat will eine Bund-Länder-Arbeitsgruppe Belege sammeln lassen. Bundesinnenminister Dobrindt (CSU) lehnt das ab und schlägt stattdessen ein Expertengremium vor. Einen Verbotsantrag stellen könnten nur Bundestag, Bundesrat oder Bundesregierung.",
    "f": "„Prüfen heißt nicht verbieten“, sagen die einen. „Politisch stellen statt verbieten“, sagen die anderen. Was überzeugt dich mehr, und warum?",
    "go": "deb",
    "gl": "Zum Debattenraum",
-   "src": "tagesschau.de, 19.12.2026; epd, 08.12.2026",
+   "src": "tagesschau.de, 19.12.2026; ZDFheute, 20.12.2026",
    "ty": [
     {
      "kw": [
