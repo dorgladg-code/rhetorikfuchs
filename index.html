@@ -8046,6 +8046,9 @@ body.onstart .rfweek:empty{display:none}
 .crzwiebel{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0}.crtag{display:flex;flex-direction:column;align-items:center;background:#fff8ef;border:2px dashed #c8642a;border-radius:12px;padding:6px 12px;min-width:110px;text-align:center}.crtag span{font-size:34px;line-height:1.1}.crtag b{font-size:15px}.crtag small{font-size:11px;color:#6b6688}.crgleich{font:700 26px Fredoka,Nunito,sans-serif;color:#c8642a}
 .crstand{font-size:14px;background:#eef4fa;border-radius:10px;padding:6px 10px}.crknopf{display:flex;gap:6px;flex-wrap:wrap}.crknopf .btn{flex:1 1 30%;min-width:96px}
 .crheute{display:grid;gap:8px;margin:8px 0}.crhc{background:#fff;border:1.5px solid #e6d7c6;border-radius:12px;padding:8px 10px}.crhc span{font-size:26px;float:left;margin-right:8px}.crhc b{display:block}.crhc p{margin:2px 0 0;font-size:14px}
+.crlast{background:#e6f6ea;border:1.5px solid #7cc58f;border-radius:10px;padding:6px 10px;font-weight:700;font-size:14.5px;animation:crIn .35s ease-out}
+@keyframes crIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.crwrap .crknopf{padding-bottom:70px}
 </style>
 <script>
 /* =====================================================================
@@ -19661,7 +19664,7 @@ function crSzene(r,leer){var w=r<0?0:r;var h='<svg class="crszene" viewBox="0 0 
  if(leer)h+='<g transform="translate(160,128)"><ellipse cx="0" cy="14" rx="11" ry="9" fill="#d9b48a" stroke="#3a2a1e" stroke-width="2"/><path d="M0 5 v-8" stroke="#3a2a1e" stroke-width="2"/></g><g transform="translate(196,176) rotate(40)"><rect x="-14" y="-8" width="28" height="16" rx="3" fill="#fff" stroke="#3a2a1e" stroke-width="1.6"/><text x="0" y="4" text-anchor="middle" font-size="9" fill="#C8202F" font-family="Nunito,sans-serif">???</text></g><text x="160" y="70" text-anchor="middle" font-size="13" fill="#6b6688" font-family="Nunito,sans-serif">… niemand mehr da.</text>';
  return h+'</svg>';}
 function crSpiel(){var R=CR_R[CR.r],n=CR.pos.length,wert=n*CR_P[CR.r],schuld=CR.pos.reduce(function(a,b){return a+b;},0);
- var h='<p class="crmon"><b>'+CR_M[CR.r]+'</b> · Runde '+(CR.r+1)+' von 5</p>'+crSzene(CR.r)+'<div class="crsprech"><b>'+R.who+':</b> „'+esc(R.say)+'“</div>';
+ var h=(CR.last?'<p class="crlast">'+CR.last+'</p>':'')+'<p class="crmon"><b>'+CR_M[CR.r]+'</b> · Runde '+(CR.r+1)+' von 5</p>'+crSzene(CR.r)+'<div class="crsprech"><b>'+R.who+':</b> „'+esc(R.say)+'“</div>';
  h+='<div class="crzwiebel"><div class="crtag"><span>🌷</span><b>'+CR_P[CR.r]+' Gulden</b><small>eine Zwiebel</small></div><div class="crgleich">=</div><div class="crtag"><span>'+R.cmp[0]+'</span><b>'+R.cmp[1]+'</b><small>Spielvergleich</small></div></div>';
  if(n||CR.kasse)h+='<p class="crstand">📜 '+n+' Vertr'+(n===1?'ag':'äge')+(n?' · heute wert '+wert+' · du schuldest im Juni '+schuld+' Gulden':'')+(CR.kasse?' · 💰 '+CR.kasse+' Gulden Gewinn auf Papier':'')+'</p>';
  return h+'<div class="crknopf"><button class="btn" data-cr="k">🌷 Kaufen</button><button class="btn ghost" data-cr="v"'+(n?'':' disabled')+'>💰 Verkaufen</button><button class="btn ghost" data-cr="w">⏳ Abwarten</button></div>';}
@@ -19705,13 +19708,14 @@ function viewCrash(){var h='<div class="glwrap crwrap"><button class="back" data
 viewInfo=(function(old){return function(){if(ST.tab==="crash")return viewCrash();return old.apply(this,arguments);};})(viewInfo);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cr]");if(!b)return;e.preventDefault();var k=b.getAttribute("data-cr"),y=window.scrollY;
  if(k.indexOf("st:")===0)CR.st=+k.split(":")[1];
- else if(k==="k"||k==="v"||k==="w"){if(k==="k")CR.pos.push(CR_P[CR.r]);if(k==="v"&&CR.pos.length){CR.kasse+=CR.pos.reduce(function(a,p){return a+CR_P[CR.r]-p;},0);CR.pos=[];}CR.r++;if(CR.r>=CR_P.length){CR.st=2;}}
+ else if(k==="k"||k==="v"||k==="w"){if(k==="k"){CR.pos.push(CR_P[CR.r]);CR.last="✅ Gekauft! Ein Vertrag für "+CR_P[CR.r]+" Gulden. Ein paar Wochen später …";}else if(k==="v"&&CR.pos.length){var g=CR.pos.reduce(function(a,p){return a+CR_P[CR.r]-p;},0);CR.kasse+=g;CR.pos=[];CR.last="💰 Verkauft! "+g+" Gulden Gewinn, auf dem Papier. Ein paar Wochen später …";}else CR.last="⏳ Du wartest ab. Ein paar Wochen später …";CR.r++;if(CR.r>=CR_P.length){CR.st=2;}}
  else if(k==="a"){CR.a=(document.getElementById("cra")||{}).value||"";CR.st=4;}
  else if(k==="b"){CR.b=(document.getElementById("crb")||{}).value||"";CR.st=5;}
  else if(k==="c"){CR.c=(document.getElementById("crc")||{}).value||"";CR.st=6;}
  else if(k==="d"){CR.d=(document.getElementById("crd")||{}).value||"";CR.st=7;try{if(!UK.f.crash){UK.f.crash={x:String(CR.a).slice(0,200),d:Date.now()};ukSave();}}catch(x){}try{addPts("crash",5);}catch(x){}}
- else if(k==="neu"){CR={st:0,r:0,v:[],pos:[],kasse:0,a:"",b:"",c:"",d:""};}
- render();window.scrollTo(0,k==="neu"||k.indexOf("st:")===0?0:y+80);},true);
+ else if(k==="neu"){CR={st:0,r:0,v:[],pos:[],kasse:0,a:"",b:"",c:"",d:"",last:""};}
+ if(k==="neu"||k.indexOf("st:")===0)CR.last="";render();
+ if(k==="neu"||k.indexOf("st:")===0||k==="k"||k==="v"||k==="w"){var t=document.querySelector(".crwrap .glpanel");if(t){window.scrollTo(0,Math.max(0,t.getBoundingClientRect().top+window.scrollY-70));}else window.scrollTo(0,0);}else window.scrollTo(0,y+80);},true);
 try{RFR.push({id:"crash",ic:"🌷",n:"Crash! Die Tulpenmanie",reg:"D",d:2,go:'data-go="crash"',tab:"crash",e:"Reise nach Holland 1637: Spiel mit im Tulpenrausch, erlebe den Crash und urteile, was man hätte tun müssen.",t:"Wirtschaftlich urteilen: eine historische Krise verstehen und begründet beurteilen.",w:"In Wirtschaft und Geschichte, und bei jedem Hype, bei dem alle mitmachen."});}catch(e){}
 try{RFW.entd.r.push("crash");}catch(e){}
 try{SU_KW.crash="börse börsencrash crash blase tulpen tulpenmanie wirtschaft aktien geschichte spekulation finanzkrise";}catch(e){}
