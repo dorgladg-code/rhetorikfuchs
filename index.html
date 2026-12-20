@@ -19156,7 +19156,7 @@ var ZIELE=[
   ["lw_m8","Du baust ein Argument aus Behauptung, Begründung und Beispiel."],["thesen","Du gehst auf Gegenargumente ein, statt nur zu wiederholen."],["konter","Du erfasst erst das Argument des anderen, dann konterst du."],["deb","Du führst eine ganze Debatte selbstständig."],["daen","Du debattierst frei, witzig und schlagfertig."],["","Endgegner: Die Dauerrednerin. Kommt bald."]]},
  {id:"struktur",ic:"🔍",n:"Argumente durchschauen",kurz:"die Struktur bei anderen erkennen",leben:"Textanalyse und Klausuren, Zeitungskommentare, Werbung und Social Media kritisch lesen.",lv:[
   ["sprech","Du beschreibst sicher, was ein Autor tut: behaupten, begründen, einräumen."],["news","Du erkennst die These in einem Text."],["fehl","Du findest den versteckten Fehler im Bauplan eines Arguments."],["stat","Du prüfst Zahlen und Belege, bevor du ihnen glaubst."],["duel","Du analysierst fremde Argumente und widerlegst sie."],["","Endgegner: Der Spin-Doktor. Kommt bald."]]},
- {id:"schlag",ic:"⚡",n:"Schlagfertig werden",kurz:"ruhig und treffend reagieren",leben:"Provokationen, Stammtisch, Familienfeier, Klassenrat, Streit in der Gruppe.",lv:[
+ {id:"schlag",ic:"⚡",n:"Schlagfertig werden",kurz:"ruhig und treffend reagieren",leben:"Provokationen, Stammtisch, Familienfeier, Streit im Freundeskreis oder in der Gruppe.",lv:[
   ["mc","Du bleibst ruhig, wenn dich jemand provoziert."],["stamm2","Du antwortest sachlich, auch auf Unsinn."],["sch","Du erkennst unfaire Kniffe und konterst sie."],["zfrage","Du lässt dich von Zahlen nicht aus dem Konzept bringen."],["fehl","Du benennst Fehlschlüsse, ohne laut zu werden."],["boss_sch","Du konterst jede Parole aus. Endgegner geschafft."]]},
  {id:"urteil",ic:"⚖️",n:"Gut urteilen",kurz:"selbst denken, bevor man entscheidet",leben:"Entscheidungen treffen, Fake News erkennen, in Ethik und Philosophie selbst denken.",lv:[
   ["fakt","Du prüfst, bevor du glaubst und weitererzählst."],["gedanken","Du spielst eine Behauptung im Kopf durch, bevor du ihr glaubst."],["box","Du fragst, woher deine eigenen Ideen kommen."],["urteil","Du unterscheidest Recht und Gerechtigkeit."],["insel","Du vergleichst Gesellschaftsmodelle und beurteilst sie begründet."],["","Endgegner: Der Skeptiker. Kommt bald."]]}];
@@ -19675,12 +19675,134 @@ function crCrash(){var n=CR.pos.length,schuld=CR.pos.reduce(function(a,b){return
  else h+='<div class="dksay glfox">Du hast gar nicht mitgemacht. Langweilig? Vielleicht. Aber du bist der Einzige am Tisch, der heute ruhig schläft.</div>';
  h+='<p class="crstand">⚖️ <b>Wie es ausging:</b> Die Händler stritten monatelang. 1638 durfte man aus den Verträgen aussteigen, wenn man 3,5 Prozent des Preises zahlte'+(schuld?', bei dir '+Math.round(schuld*0.035)+' Gulden':'')+'.</p>';
  return h+'<button class="btn" data-cr="st:3">Und jetzt du: Urteile! ›</button>';}
-var CR_KW=[["(alle|jeder|viele) (kauf|kaufen|machen)\\w*|herde|mitläuf\\w*|gier\\w*|nachmach\\w*","{w}: Genau, der Preis stieg, weil alle kauften, nicht weil Tulpen schöner wurden. Ökonomen nennen das Herdenverhalten."],["papier|vertr\\w*|nicht bezahlt|kein geld|im juni|später zahl\\w*|kredit|pump|schulden","{w}: Das ist der Kern. Es wurde gehandelt, ohne dass Geld oder Zwiebeln flossen. Wenn keiner zahlen muss, kauft jeder."],["wert|zwiebel ist|nicht so viel wert|echt\\w* wert|überteuert|zu teuer|blume","{w}: Du fragst nach dem echten Wert. Der alte Gärtner hat es geahnt: Eine Zwiebel ist eine Zwiebel."],["gerücht\\w*|wirtshaus|wein|alkohol|abends","{w}: Gehandelt wurde tatsächlich in Wirtshäusern. Gute Laune und Wein machen keine guten Entscheidungen."],["verkauf\\w*|aussteig\\w*|rechtzeitig|aufhören","{w}: Rechtzeitig aussteigen klingt einfach. Aber wann ist rechtzeitig? Woran hättest du es gemerkt?"]];
-var CR_KW2=[["schwarz\\w*|verlager\\w*|untergrund|hinterzimmer|heimlich|illegal|bringt nichts|bringen nichts|nützt nichts|hilft nicht|nicht verbieten|kein verbot|verbot\\w* (bringt|hilft|nützt) nicht","{w}: Genau, da hast du einen wichtigen Punkt: Ein Verbot lässt den Handel nicht verschwinden, er wandert nur in den Schwarzhandel. Was wäre dann besser? Zum Beispiel Regeln, damit alle sofort einen Teil bezahlen müssen?"],
- ["verbot\\w*|verbiet\\w*","{w}: Ein Verbot wäre die härteste Lösung. Hätte es gewirkt? Oder wäre der Handel einfach ins Hinterzimmer gewandert?"],
- ["regel\\w*|gesetz\\w*|aufsicht|kontroll\\w*","{w}: Der Staat kann Regeln setzen. Aber welche? Was genau würdest du festlegen?"],["anzahl\\w*|sicherheit\\w*|sofort zahlen|bezahl\\w*|garantie|pfand","{w}: Wer sofort einen Teil zahlen muss, überlegt zweimal. Genau so machen es Börsen heute: Wer handelt, muss Sicherheiten hinterlegen."],["aufklär\\w*|warn\\w*|informier\\w*","{w}: Warnen hilft, wenn jemand zuhört. Im Rausch hören wenige zu. Trotzdem: Wer hätte warnen sollen?"],["nichts|selbst schuld|eigene verantwortung|freiheit|markt","{w}: Das ist eine echte Position: Wer spekuliert, trägt das Risiko selbst. Und tatsächlich hat der Staat sich weitgehend herausgehalten. Die Händler regelten es untereinander."],["gericht\\w*|richter|streit\\w*|kompromiss|einig\\w*","{w}: So kam es tatsächlich: Am Ende ging es um Ausgleich und Verhandlung, mit der Ablöse von 3,5 Prozent."]];
-var CR_KW4=[["labubu|plüsch|figur\\w*|beanie","{w}: Genau wie bei den Tulpen: knapp gemacht, alle wollen es, und viele kaufen nur zum Weiterverkaufen. Wie lange hält das?"],["karte\\w*|pokémon|pokemon|panini|sticker","{w}: Bei Karten gibt es echte Sammler. Die Frage ist: Wie viele kaufen nur, weil sie auf steigende Preise hoffen?"],["sneaker|schuh\\w*|trikot|jacke|marke","{w}: Limitierte Auflagen wirken wie seltene Tulpen. Knappheit allein macht aber noch keinen Wert."],["krypto\\w*|bitcoin|coin\\w*|aktie\\w*|nft","{w}: Da streiten selbst Fachleute. Ein Urteil darüber, was du kaufen solltest, gibt der Fuchs nicht. Aber die Tulpen-Frage kannst du immer stellen."],["becher|stanley|getränk\\w*|dubai|schokolade","{w}: Ein Hype ohne Weiterverkauf ist eher ein Trend. Gefährlich wird es, wenn Leute kaufen, nur um teurer zu verkaufen."],["nichts|keine|weiß nicht","{w}? Dann achte mal drauf, wenn Leute sagen: Das musst du jetzt kaufen, das wird noch teurer!"]];
-var CR_KW3=[["spannend\\w*|geschichte|drama|unterhalt\\w*|lustig","{w}: Genau. Eine Geschichte von Gier und Untergang ist spannender als ‚ein paar Händler stritten über Verträge‘."],["moral|lehre|warn\\w*|predig\\w*|sünde","{w}: Ja, schon 1637 schrieben Moralisten Spottlieder gegen die Tulpenhändler. Aus diesen Spottschriften schöpften spätere Bücher."],["abgeschrieben|übernommen|keiner prüft|nicht geprüft|quelle\\w*","{w}: Das ist der wunde Punkt. Viele schrieben voneinander ab, statt in die Archive zu gehen."],["passt|beispiel|beweis\\w*|zeigt","{w}: Die Legende passt einfach zu gut als Beispiel für jede Blase. Wer gerne recht hat, prüft nicht so genau."]];
+/* 🌷 Crash! Die Tulpenmanie: Fuchsfutter mit Haltungserkennung (Fuchs-Chat, 20.12.2026, Übergabe Abschnitt 24). ES5.
+   EINBAU: ersetzt CR_KW, CR_KW2, CR_KW3 und CR_KW4 vollständig (crash.js). crSay/glSay bleiben unverändert.
+   Prinzip: Der Fuchs prüft zuerst die Haltung (Verneinung, Skepsis, Ablehnung), dann die Zustimmung, dann das Thema.
+   Bei unklarer Haltung fragt er nach, statt etwas zu unterstellen. Erster Treffer gewinnt, also stehen genaue Muster vor allgemeinen.
+   Ausgewogen: Markt frei lassen, regeln und verbieten sind echte Positionen. Keine Anlagetipps, keine Zahlen ohne Quelle
+   (die einzigen Zahlen: 3,5 Prozent Ablöse und Februar 1637 stehen schon im Raum, Quelle Goldgar 2007). */
+
+/* ── Frage 1: Woran hätte man die Blase erkennen können? ── */
+var CR_KW=[
+ /* Skepsis: man konnte es gar nicht erkennen */
+ ["(nicht|kaum|nie|schwer) (zu )?(erkenn|merk|seh|wiss)\\w*|unmöglich|keine chance|hinterher ist man (immer )?schlauer|im nachhinein|konnte (man )?(es )?(ja )?keiner wissen|niemand (konnte|wusste)",
+  "{w}: Das ist eine starke Gegenposition. Mittendrin sieht man eine Blase schwer, darüber streiten Ökonominnen und Ökonomen bis heute. Gab es trotzdem ein Warnzeichen im Wirtshaus, zum Beispiel beim alten Gärtner?"],
+ ["papier|vertr(ag|äg)\\w*|zettel|nicht (be)?zahl\\w*|kein (echtes )?geld|im juni|später (be)?zahl\\w*|kredit\\w*|pump\\w*|schulden|windhandel",
+  "{w}: Das ist der Kern. Es wurde gehandelt, ohne dass Geld oder Zwiebeln flossen. Wenn keiner sofort zahlen muss, kauft jeder."],
+ ["(alle|jeder|viele|immer mehr) (leute )?(kauf|kaufen|kauften|machen|machten|wollten)\\w*|herde\\w*|mitläuf\\w*|nachmach\\w*|weil alle",
+  "{w}: Genau, der Preis stieg, weil alle kauften, nicht weil Tulpen schöner wurden. Ökonomen nennen das Herdenverhalten."],
+ ["(zu|so|sehr|extrem|immer) schnell|verdoppel\\w*|immer teurer|preis\\w* (stieg|steigt|stiegen|explod|schoss)\\w*|explodier\\w*|über nacht",
+  "{w}: Gutes Warnzeichen: Wenn ein Preis viel schneller steigt als der Nutzen der Sache, wird es wacklig. Was hat sich an der Zwiebel selbst verändert? Nichts."],
+ ["kein\\w* (echt\\w* )?wert|nicht so viel wert|echt\\w* wert|nur (eine |ne |n )?(blume|zwiebel|pflanze)|zwiebel ist|überteuert|zu teuer|unrealistisch|übertrieben",
+  "{w}: Du fragst nach dem echten Wert. Der alte Gärtner hat es geahnt: Eine Zwiebel ist eine Zwiebel."],
+ ["gärtner|alte\\w* mann|gewarnt|mulmig|experte\\w*|fachleute",
+  "{w}: Genau, wer sich auskannte, wurde misstrauisch. Warnzeichen: Die Fachleute steigen aus, die Neulinge steigen ein."],
+ ["gierig\\w*|gier\\w*|habgier|reich werden|schnell\\w* geld",
+  "{w}: Die Hoffnung auf schnelles Geld treibt jede Blase. Woran hätte man im Spiel merken können, dass die Gier größer ist als der Wert?"],
+ ["nachgedacht|nachdenken|blind\\w*|naiv|dumm|unvernünftig|verstand",
+  "{w}: Im Rausch denken wenige nach, das stimmt. Mir ging es im Wirtshaus genauso. Welches Zeichen hätte dich zum Nachdenken gebracht?"],
+ ["gerücht\\w*|wirtshaus|wein|bier|alkohol|abends|betrunk\\w*",
+  "{w}: Gehandelt wurde tatsächlich in Wirtshäusern. Gute Laune und Wein machen keine guten Entscheidungen."],
+ ["pferd\\w*|\\bkuh\\b|\\bhaus\\b|vergleich\\w*|so viel wie",
+  "{w}: Genau, der Vergleich verrät es. Wenn eine Blume plötzlich so viel kostet wie etwas, das man wirklich braucht, stimmt etwas nicht."],
+ ["verkauf\\w*|aussteig\\w*|rechtzeitig|aufhör\\w*",
+  "{w}: Rechtzeitig aussteigen klingt einfach. Aber wann ist rechtzeitig? Woran hättest du es gemerkt?"],
+ ["keine ahnung|weiß (ich )?(es )?nicht|\\bkp\\b|kein plan",
+  "Ehrlich, das ist mittendrin auch schwer. Ein Tipp: Schau auf den Unterschied zwischen dem Preis und dem, was eine Zwiebel wirklich kann."]];
+
+/* ── Frage 2: Was hätten Stadt oder Staat tun sollen, oder gar nichts? ── */
+var CR_KW2=[
+ /* 1. Gegen ein Verbot, Verlagerung in den Schwarzhandel (Doreens Satz) */
+ ["schwarz\\w*handel|schwarzmarkt|verlager\\w*|untergrund|hinterzimmer|illegal\\w*|verbie?t\\w*[^.?!]{0,20}(bringt|bringen|hilft|helfen|nützt|nützen|würde)\\w* (nichts|nicht|nix)|verbot\\w*[^.?!]{0,20}(bringt|bringen|hilft|helfen|nützt|nützen|würde)\\w* (nichts|nicht|nix)|nicht verbieten|kein\\w* verbot\\w*|(nicht|nie|keinesfalls|auf keinen fall|bloß nicht|lieber nicht|eher nicht) (ver)?bieten|verbieten (wäre|ist) (falsch|quatsch|unsinn|übertrieben|zu viel)",
+  "{w}: Genau, da hast du einen wichtigen Punkt: Ein Verbot lässt den Handel nicht verschwinden, er wandert nur in den Schwarzhandel. Was wäre dann besser? Zum Beispiel Regeln, damit alle sofort einen Teil bezahlen müssen?"],
+ /* 2. Gar nichts tun, freier Markt, Eigenverantwortung */
+ ["(gar )?nichts (tun|machen|unternehmen|sollen)|nicht eingreifen|nicht einmisch\\w*|raus ?halten|selbst schuld|selber schuld|eigene\\w* (schuld|verantwortung|risiko)|ihr (eigenes )?problem|freie\\w* markt|markt regelt|markt (sich )?selbst|jeder ist (selbst|selber) (schuld|verantwortlich)|jeder muss selbst",
+  "{w}: Das ist eine echte Position: Wer spekuliert, trägt das Risiko selbst. Und tatsächlich hielt sich der Staat weitgehend heraus, die Händler regelten es untereinander. Aber was ist mit denen, die gar nicht durchblickten?"],
+ /* 3. Gegen andere Eingriffe (Verneinung) */
+ ["kein\\w* (steuer|regel|gesetz|grenze|obergrenze|aufsicht|kontrolle|vorschrift)\\w*|nicht (besteuern|regeln|regulieren|begrenzen|kontrollieren|deckeln)|(regel|gesetz|staat|steuer|aufsicht)\\w*[^.?!]{0,25}(bringt|bringen|hilft|helfen|nützt|nützen|hätte)\\w* (nichts|nicht|nix)",
+  "{w}: Du bist skeptisch gegenüber Eingriffen. Das ist eine ernsthafte Haltung: Jede Regel hat Nebenwirkungen. Wer hätte dann die Leute geschützt, die nicht durchblickten?"],
+ ["beides|teils|kommt (drauf|darauf) an|einerseits|hin und her",
+  "{w}: Du wägst ab. Wenn du dich entscheiden müsstest: eher verbieten, eher regeln oder eher frei lassen?"],
+ /* 4. Ausdrücklich für ein Verbot */
+ ["hätte\\w*[^.?!]{0,25}verbie?t\\w*|verbieten (sollen|müssen)|(sollte|soll|muss|müsste|müssen|sollten)[^.?!]{0,15}verbie?t\\w*|ein verbot (wäre|hätte)|verbot\\w* (wäre|ist) (gut|richtig|nötig|sinnvoll)|für ein verbot|einfach verbieten|sofort verbieten",
+  "Du bist also für ein Verbot. Das ist die härteste Lösung, und manchmal die klarste. Hätte es gewirkt? Oder wäre der Handel einfach ins Hinterzimmer gewandert?"],
+ /* 5. Verbot ohne klare Haltung: nachfragen */
+ ["verbot\\w*|verbie?t\\w*",
+  "Du schreibst {w}. Meinst du, man hätte verbieten sollen, oder gerade nicht? Sag es mir, dann kann ich dir richtig antworten."],
+ /* 6. „Bringt nichts“ ohne Gegenstand: nachfragen */
+ ["bringt (eh |doch )?(nichts|nix)|bringen (eh |doch )?(nichts|nix)|hätte nichts gebracht|nützt (eh )?nichts|hilft (eh )?nichts|sinnlos",
+  "{w}, sagst du. Was genau bringt nichts: ein Verbot, Regeln oder Warnungen? Dann kann ich dir richtig antworten."],
+ /* 7. Konkrete Regeln */
+ ["bargeld|bar (be)?zahl\\w*|sofort[^.?!]{0,20}(be)?zahl\\w*|anzahlung|sicherheit\\w*|pfand|garantie|vorkasse|nur (mit|gegen) (echtem )?geld|direkt (be)?zahl\\w*",
+  "{w}: Wer sofort zahlen muss, überlegt zweimal. Genau so machen es Börsen heute: Wer handelt, muss Sicherheiten hinterlegen. Würde das auch Ehrliche zu sehr bremsen?"],
+ ["höchst\\w*|obergrenze|grenze|deckel\\w*|maximal\\w*|preisbremse|limit\\w*|begrenz\\w*",
+  "{w}: Ein Preisdeckel bremst die Spirale. Aber wer legt fest, was eine Tulpe wert sein darf? Und wird dann nicht unter der Hand mehr bezahlt?"],
+ ["steuer\\w*|abgabe\\w*|gebühr\\w*",
+  "{w}: Eine Steuer macht schnelles Hin- und Herverkaufen teurer. Das bremst die Spekulanten, trifft aber auch Gärtner, die nur ihre Zwiebeln verkaufen wollen. Wie würdest du das trennen?"],
+ ["aufklär\\w*|warn\\w*|informier\\w*|bildung|erklär\\w*",
+  "{w}: Warnen lässt allen die Freiheit und hilft trotzdem. Im Rausch hören allerdings wenige zu. Wer hätte warnen sollen, die Stadt oder die Gärtner?"],
+ ["regel\\w*|gesetz\\w*|aufsicht|kontroll\\w*|überwach\\w*|vorschrift\\w*|lizenz\\w*|registrier\\w*",
+  "{w}: Der Staat kann Regeln setzen, ohne alles zu verbieten. Was genau würdest du festlegen?"],
+ ["eingreif\\w*|einschreit\\w*|staat|regierung|stadt|obrigkeit|bürgermeister",
+  "{w}: Du willst, dass jemand handelt. Aber wie: verbieten, regeln oder warnen? Jede Lösung hat ihren Preis."],
+ ["gericht\\w*|richter|streit\\w*|kompromiss|einig\\w*|verhandl\\w*",
+  "{w}: So kam es tatsächlich: Am Ende ging es um Ausgleich und Verhandlung, mit der Ablöse von 3,5 Prozent."],
+ /* Leute statt Politik */
+ ["gierig\\w*|gier\\w*|dumm|nicht nachgedacht|naiv",
+  "{w}: Schon möglich. Aber Gier kann man nicht verbieten. Was hätte die Stadt konkret tun können, oder hätte sie sich raushalten sollen?"],
+ ["keine ahnung|weiß (ich )?(es )?nicht|\\bkp\\b|kein plan|schwer zu sagen",
+  "Ehrlich, das ist auch schwer. Lass uns sortieren: verbieten, regeln oder den Markt frei lassen. Wozu neigst du?"],
+ ["\\bnichts\\b",
+  "Du schreibst {w}. Meinst du, der Staat hätte sich raushalten sollen? Das ist eine echte Position. Oder meinst du, dass nichts geholfen hätte?"]];
+
+/* ── Frage 3: Warum hält sich die übertriebene Legende so gut? ── */
+var CR_KW3=[
+ /* Skepsis an der Historikerin: ernst nehmen */
+ ["(stimmt|wahr|richtig) (doch|aber|trotzdem)|glaub\\w* (ich )?(das |ihr )?nicht|goldgar (irrt|lügt|übertreibt)|vielleicht (stimmt|war) (es|sie|die legende)|nicht alles (gefunden|in den akten)|akten[^.?!]{0,20}(fehl|unvollständig|lücke)\\w*|unvollständig",
+  "{w}: Gute Skepsis, auch Historikerinnen können irren. Goldgar stützt sich auf Notariats- und Gerichtsakten, aber nicht alles wurde aufgeschrieben. Was würdest du nachprüfen, um es zu entscheiden?"],
+ ["schulbuch\\w*|in jedem buch|steht (doch )?überall|überall steht|alle erzählen|wird (immer|oft) erzählt|lehrer\\w*|wikipedia|abgeschrieben|übernommen|kein\\w* (prüft|prüfte|nachprüft|checkt)\\w*|nicht (nach)?geprüft|niemand (prüft|nachprüft|schaut)\\w*",
+  "{w}: Das ist der wunde Punkt. Viele schrieben voneinander ab, statt in die Archive zu gehen. Was oft wiederholt wird, klingt wahr, ist es aber nicht automatisch."],
+ ["quelle\\w*|archiv\\w*|beleg\\w*|mackay|1841",
+  "{w}: Genau, die Spur führt zu einem Buch von 1841, über 200 Jahre später. Woher hatte Mackay es? Aus Spottliedern von 1637."],
+ ["warnung|warn\\w*|moral|lehre|predig\\w*|sünde|abschreck\\w*",
+  "{w}: Ja, eine gute Warnung braucht ein dramatisches Beispiel. Schon 1637 schrieben Moralisten Spottlieder gegen die Händler. Darf eine Warnung übertreiben, wenn sie gut gemeint ist?"],
+ ["menschen (mögen|lieben|wollen)|gerne glauben|einfach\\w*|merken|merkt man sich",
+  "{w}: Einfache Geschichten merkt man sich besser als komplizierte Wahrheiten. Das gilt für Tulpen und für jede Nachricht."],
+ ["spannend\\w*|geschichte|drama\\w*|unterhalt\\w*|lustig|krass|story",
+  "{w}: Genau. Eine Geschichte von Gier und Untergang ist spannender als ‚ein paar Händler stritten über Verträge‘."],
+ ["übertreib\\w*|aufbausch\\w*|klickbait|clickbait|schlagzeile\\w*|medien|zeitung\\w*|social media|internet|tiktok",
+  "{w}: Heute geht das noch schneller: Die dramatische Fassung verbreitet sich, die langweilige Korrektur liest kaum jemand. Wann hast du zuletzt eine Geschichte nachgeprüft?"],
+ ["passt|beispiel|beweis\\w*|zeigt|bestätigt|recht haben",
+  "{w}: Die Legende passt einfach zu gut als Beispiel für jede Blase. Wer gern recht hat, prüft nicht so genau."],
+ ["keine ahnung|weiß (ich )?(es )?nicht|\\bkp\\b|kein plan",
+  "Kein Problem. Stell dir vor, du müsstest die Geschichte weitererzählen: Welche Fassung würdest du erzählen, die spannende oder die richtige?"]];
+
+/* ── Frage 4: Was ist bei dir gerade so ein Hype? ── */
+var CR_KW4=[
+ /* Kein Hype, nicht mitmachen */
+ ["kein\\w* hype|gibt (es )?(gerade )?(keinen|nichts)|mach\\w* (da )?nicht mit|interessiert mich nicht|ist mir egal|nichts davon",
+  "{w}: Nicht mitmachen ist auch eine Haltung. Achte trotzdem mal drauf, wenn jemand sagt: Das musst du jetzt kaufen, das wird noch teurer!"],
+ ["ich (hab|habe)\\w*[^.?!]{0,40}(gekauft|mitgemacht|ausgegeben)|selbst gekauft|auch gekauft",
+  "Du schreibst {w}. Ehrlich, das finde ich mutig zu sagen. Hast du es gekauft, um es zu haben, oder um es teurer weiterzugeben?"],
+ ["labubu\\w*|plüsch\\w*|figur\\w*|beanie\\w*|blind ?box\\w*",
+  "{w}: Genau wie bei den Tulpen: knapp gemacht, alle wollen es, und viele kaufen nur zum Weiterverkaufen. Wie lange hält das?"],
+ ["karte\\w*|pokémon|pokemon|panini|sticker|yu.?gi.?oh|tcg",
+  "{w}: Bei Karten gibt es echte Sammler. Die Frage ist: Wie viele kaufen nur, weil sie auf steigende Preise hoffen?"],
+ ["sneaker\\w*|schuh\\w*|trikot\\w*|jacke\\w*|marke\\w*|crocs|hoodie\\w*",
+  "{w}: Limitierte Auflagen wirken wie seltene Tulpen. Knappheit allein macht aber noch keinen Wert."],
+ ["krypto\\w*|bitcoin|coin\\w*|aktie\\w*|\\bnft|meme.?coin\\w*|trading",
+  "{w}: Da streiten selbst Fachleute. Einen Anlagetipp gibt der Fuchs nicht. Aber die Tulpen-Frage kannst du immer stellen: Steigt der Preis, weil die Sache mehr wert ist, oder nur, weil alle kaufen?"],
+ ["skin\\w*|fortnite|roblox|v-?bucks|robux|gaming|cs2|counter",
+  "{w}: Digitale Dinge können knapp gemacht werden, mit einem Klick. Wer bestimmt dort, wie selten etwas ist?"],
+ ["ticket\\w*|konzert\\w*|tour\\b|festival",
+  "{w}: Bei Tickets treiben oft Wiederverkäufer die Preise. Wer verdient da eigentlich, die Band oder die Weiterverkäufer?"],
+ ["becher|stanley|getränk\\w*|prime|dubai|schokolade|süßigkeit\\w*|snack\\w*",
+  "{w}: Ein Hype ohne Weiterverkauf ist eher ein Trend. Gefährlich wird es, wenn Leute kaufen, nur um teurer zu verkaufen."],
+ ["handy\\w*|iphone|smartphone|kopfhörer|airpods",
+  "{w}: Das benutzt man wirklich, das unterscheidet es von einer Tulpe. Spannend wird es, wenn Leute Geräte nur kaufen, um sie teurer weiterzuverkaufen."],
+ ["keine ahnung|weiß (ich )?(es )?nicht|\\bkp\\b|kein plan",
+  "Dann achte mal drauf, wenn Leute sagen: Das musst du jetzt kaufen, das wird noch teurer! Genau so klang es 1636 im Wirtshaus."]];
+
 function crSay(t,kw,fb){return glSay(t,kw,"",fb);}
 function viewCrash(){var h='<div class="glwrap crwrap"><button class="back" data-go="fwelten">‹ Fuchsbau</button><h1>🌷 Crash! Die Tulpenmanie</h1><p class="lead">Station 1 der Reise zu den großen Börsenblasen. Holland, Winter 1636/37.</p><div class="panel glpanel">'+crPic();
  if(CR.st===0)return h.replace(crPic(),'')+'<p class="crmon"><b>⏳ Haarlem, Winter 1636</b></p>'+crSzene(-1)+'<div class="dksay glfox">Psst, setz dich zu mir. Hier reden alle nur von <b>Tulpenzwiebeln</b>. Die stecken noch in der Erde, also kauft man nur einen Zettel: Bezahlt wird im Juni. Die Leute nennen das <b>Windhandel</b>.</div><button class="btn" data-cr="st:1">🍺 Mitmachen ›</button></div></div>';
@@ -19700,7 +19822,7 @@ function viewCrash(){var h='<div class="glwrap crwrap"><button class="back" data
   +'<div class="crhc"><span>🧸</span><b>Labubu, 2025</b><p>Kleine Plüschmonster, im Laden um 20 Euro. Im Wiederverkauf kosteten sie meist 50 Euro und mehr, eine seltene Figur ging auf eBay für 10.500 Dollar weg. Im Herbst 2025 fielen die Preise auf Wiederverkaufsplattformen wieder.</p></div>'
   +'<div class="crhc"><span>🐻</span><b>Beanie Babies, 1990er</b><p>Stofftiere für etwa 5 Dollar. Sammler zahlten Tausende, Familien steckten Ersparnisse hinein. 1999 platzte die Blase. Heute sind die meisten fast nichts mehr wert.</p></div>'
   +'<div class="crhc"><span>🃏</span><b>Sammelkarten, Sneaker, Kryptowährungen</b><p>Auch hier steigen Preise manchmal plötzlich. Ob das eine Blase ist oder echter Wert, darüber streiten Fachleute oft heftig.</p></div></div>'
-  +'<p><b>Was ist bei dir oder in deiner Klasse gerade so ein Hype? Und steigt der Preis, weil die Sache mehr wert ist, oder weil alle kaufen?</b></p>';
+  +'<p><b>Was ist bei dir oder deinen Freunden gerade so ein Hype? Und steigt der Preis, weil die Sache mehr wert ist, oder weil alle kaufen?</b></p>';
  if(CR.st===6)return h+'<textarea id="crd" rows="2" placeholder="Bei uns ist gerade …">'+esc(CR.d||"")+'</textarea><button class="btn" data-cr="d">Urteilen ›</button></div></div>';
  h+='<p class="glmine">„'+esc(CR.d||"")+'“</p><div class="dksay glfox">'+crSay(CR.d||"",CR_KW4,"{w}: Dann mach den Tulpen-Test: Wer kauft, um es zu benutzen? Und wer nur, um es teurer weiterzuverkaufen? Je mehr Weiterverkäufer, desto wackliger.")+'</div>';
  h+='<div class="glend"><b>🌱 Das kannst du jetzt</b><ul><li>erklären, wie eine Preisblase entsteht: alle kaufen, weil alle kaufen</li><li>erkennen, warum Kauf ohne sofortige Zahlung Blasen anheizt</li><li>beurteilen, ob und wie man einen Markt regeln sollte</li><li>eine berühmte Geschichte an den Quellen prüfen</li></ul><div class="gljoker"><small>🃏 Dein Joker</small><b>„Steigt der Preis, weil die Sache mehr wert ist, oder nur, weil alle kaufen?“</b><span>Für jeden Hype, ob Sneaker, Sammelkarten oder Aktien.</span></div></div>';
