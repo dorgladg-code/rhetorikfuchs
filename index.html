@@ -19886,7 +19886,7 @@ try{(function(){var D=BOSS.deb,q=[/woher (haben|hast|wissen|weißt) (sie|du)|woh
    Argumente sind Figuren: stehen, bedroht, verteidigt, geschlagen. Fünf Züge = fünf Reden. Am Ende tippt man selbst die bedrohte Figur an. */
 var DKB_P={P1:["pro","Montags sind alle müde","Ein Tag weniger, mehr Erholung.","A","Pro 1"],P2:["pro","Mehr Zeit für Sport und Freunde","Drei freie Tage statt zwei.","B","Pro 2"],C1:["con","Unterrichtszeit fehlt","Der Stoff passt nicht in vier Tage.","X","Contra 1"]};
 var DKB_S=[
- {w:"Aufstellung",t:"Antrag: <b>Dieses Haus würde den Montag abschaffen.</b> Zwei gegen zwei. Jedes Argument ist eine Figur auf dem Brett. Noch ist es leer.",s:{}},
+ {w:"Aufstellung",t:"Antrag: <b>Dieses Haus würde den Montag abschaffen.</b> Zwei gegen zwei. Jedes Argument ist eine Figur auf dem Brett. Jede Rede geht gleich: erst die bedrohten eigenen Figuren verteidigen und die gegnerischen angreifen, dann eigene Figuren aufstellen. In echten Debatten stellt jeder 1 bis 3 Figuren auf, hier zur Übersicht nur eine. Noch ist das Brett leer.",s:{}},
  {w:"Rede 1 · Pro 1",t:"Pro 1 eröffnet und stellt Figur A aufs Brett: <b>„Montags sind alle müde.“</b>",s:{P1:"steht"}},
  {w:"Rede 2 · Contra 1",t:"Contra 1 greift Figur A an: „Dann ist eben der Dienstag der neue Montag.“ <b>A wackelt.</b> Dann stellt Contra 1 Figur X auf: <b>„Unterrichtszeit fehlt.“</b>",s:{P1:"bedroht",C1:"steht"}},
  {w:"Rede 3 · Pro 2",t:"Pro 2 verteidigt Figur A: „Nach drei freien Tagen ist der Dienstag kein Montag.“ <b>A steht wieder.</b> Dann greift Pro 2 Figur X an: „Die Stunden lassen sich verteilen.“ <b>X wackelt.</b> Und stellt Figur B auf: <b>„Mehr Zeit für Sport und Freunde.“</b>",s:{P1:"verteidigt",C1:"bedroht",P2:"steht"}},
