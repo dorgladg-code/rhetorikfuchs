@@ -8080,6 +8080,10 @@ body.onstart .rfweek:empty{display:none}
 .dkbacts li b{display:block;font-size:13px}.dkba-neu{border-left-color:#7a7a7a!important}.dkba-ang{border-left-color:#E9A23B!important;background:#FFF6E3!important}.dkba-ver{border-left-color:#1E7A45!important;background:#EEF8F0!important}.dkba-wdh{border-left-color:#C8202F!important;background:#FDF0F0!important}
 .dkbt{min-height:0}
 .dkbwahl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.dkbwahl .btn{min-height:40px;font-size:15px;padding:6px 12px}
+.dkantrag{background:#fffaf2;border:2px solid #2B2A4C;border-radius:14px;padding:8px 12px;margin:10px 0}
+.dkantrag summary{font:600 16px Fredoka,Nunito,sans-serif;cursor:pointer}
+.dkantrag ol{padding-left:20px;margin:6px 0}.dkantrag li{margin:8px 0;font-size:14px;line-height:1.4}
+.dkantrag i{color:#555}.dkafx{font-size:14px;margin:6px 0 2px}
 </style>
 <script>
 /* =====================================================================
@@ -20054,6 +20058,23 @@ function dkbActs(S,P,en){if(!S.a||!S.a.length)return "";var L=DKB_AI[en?"en":"de
  3:["Pro 2 rettet zuerst die eigene Figur, greift dann an und bringt ein neues Argument. <b>A steht wieder, X wackelt.</b>",[["ver","P1","„Contra 1 sagt, wir schlafen am Wochenende zu spät. Aber nicht alle schlafen lang. Viele sind montags müde, weil ihr Wochenende voll ist mit Training, Arbeit oder Familienbesuch. Für sie ist ein dritter Tag echte Erholung.“"],["ang","C1","„Contra 1 sagt, die Tage werden zu lang. Aber länger heißt nicht voller. Streicht Freistunden und Leerlauf, dann werden die Tage kaum länger.“"],["neu","P2","„Unser zweites Argument: Ein freier Tag schafft Zeit für Verein, Ehrenamt oder Nebenjob.“"]]],
  4:["Contra 2 versucht, X zu retten, und greift A noch einmal an. Danach hat Contra kein Wort mehr. <b>X wackelt weiter, A wackelt wieder.</b>",[["wdh","C1","„Der Stoff passt einfach nicht in vier Tage.“ Auf die Freistunden geht Contra 2 nicht ein. Wiederholen ist keine Verteidigung."],["ang","P1","„Pro sagt, ausgeruht lernt man besser. Aber nach drei freien Tagen muss man erst einmal wiederholen. Die Erholung geht fürs Auffrischen drauf.“"]]]};
  for(var k in A){if(DKB_S[k]){DKB_S[k].t=A[k][0];DKB_S[k].a=A[k][1];}}})();
+
+/* dkantrag: Karte „Vier Arten von Anträgen“ unter dem Debattenbrett, DE/EN wie das Brett */
+var DKA={de:{s:"📜 Vier Arten von Anträgen",i:"Anders als bei einer Soll-Frage kann „das Haus“ ganz verschiedene Thesen verhandeln. Jede Art trainiert etwas anderes.",
+ L:[["Dieses Haus würde …","Eine Maßnahme. Pro zeigt: umsetzbar und nützlich.","Dieses Haus würde den Montag abschaffen."],
+    ["Dieses Haus glaubt, dass …","Ein Urteil ohne Maßnahme. Gestritten wird, ob es stimmt.","Dieses Haus glaubt, dass Vergleiche zwischen ganzen Kulturen mehr verdecken als erklären."],
+    ["Dieses Haus bedauert …","Wäre die Welt ohne etwas besser? Pro malt die Welt ohne es aus.","Dieses Haus bedauert den Aufstieg der Influencer-Kultur."],
+    ["Dieses Haus würde als … …","Man debattiert aus einer Rolle heraus und nimmt deren Interessen ernst.","Dieses Haus würde als Kaiser Caracalla allen freien Einwohnern das Bürgerrecht geben."]],
+ f:"Mein Tipp: Lies den Antrag laut und frag dich zuerst, welche Art es ist. Dann weißt du, was Pro beweisen muss."},
+ en:{s:"📜 Four types of motion",i:"Unlike a \"should\" question, the House can debate very different claims. Each type trains something different.",
+ L:[["This House would …","A policy. Proposition shows it works and helps.","This House would abolish Mondays."],
+    ["This House believes that …","A judgement, no policy. The debate is whether it is true.","This House believes that comparing whole cultures hides more than it explains."],
+    ["This House regrets …","Would the world be better without it? Proposition paints that world.","This House regrets the rise of influencer culture."],
+    ["This House, as …, would …","You argue from a role and take its interests seriously.","This House, as Emperor Caracalla, would grant citizenship to all free inhabitants."]],
+ f:"My tip: read the motion aloud and first ask which type it is. Then you know what Proposition has to prove."}};
+function dkAntrag(){var D=(typeof DKB!=="undefined"&&DKB.en)?DKA.en:DKA.de;
+ return '<details class="dkantrag"><summary>'+D.s+'</summary><p>'+D.i+'</p><ol>'+D.L.map(function(l){return '<li><b>'+l[0]+'</b><br>'+l[1]+'<br><i>'+(D===DKA.en?'"'+l[2]+'"':'„'+l[2]+'“')+'</i></li>';}).join("")+'</ol><p class="dkafx">🦊 '+D.f+'</p></details>';}
+if(typeof dkBrett==="function")dkBrett=(function(old){return function(){return old.apply(this,arguments)+dkAntrag();};})(dkBrett);
 
 
 </script></body></html>
