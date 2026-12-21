@@ -1,54 +1,54 @@
 {
- "stand": "2026-12-20",
+ "stand": "2026-12-21",
  "fragen": [
   {
-   "q": "Der Handelsverband HDE hat 300 Unternehmen zum Weihnachtsgeschäft befragt. Wie viele Händler sind unzufrieden?",
+   "q": "Wer wurde in Baden-Baden zum Sportler des Jahres 2026 gewählt?",
    "a": [
-    "71 Prozent",
-    "13 Prozent",
-    "31 Prozent"
+    "Alexander Zverev",
+    "Florian Wirtz",
+    "Leon Draisaitl"
    ],
-   "e": "71 Prozent sind unzufrieden, nur 13 Prozent zufrieden. Zahlenfuchs-Frage: Was sagt so eine Umfrage, und was nicht?",
+   "e": "Der Tennisspieler gewann 2026 die French Open und die US Open und wurde als erster Deutscher seit Boris Becker die Nummer eins der Welt. Bei den Frauen siegte Emma Aicher, als Mannschaft die Hockey-Männer.",
    "src": "ZDFheute, 20.12.2026"
   },
   {
-   "q": "Welches Bahnhofsgebäude kauft die Deutsche Bahn zurück?",
+   "q": "Gegen welches Land verloren die deutschen Handballerinnen das EM-Finale?",
    "a": [
-    "Das Eingangsgebäude des Leipziger Hauptbahnhofs",
-    "Den Berliner Hauptbahnhof",
-    "Den Kölner Hauptbahnhof"
+    "Frankreich",
+    "Norwegen",
+    "Dänemark"
    ],
-   "e": "Der Aufsichtsrat hat zugestimmt. Das Gebäude soll zum 1. Januar 2030 an die Bahn-Tochter DB InfraGO gehen.",
+   "e": "Das Finale endete 18:28. Es war die erste Niederlage nach acht Siegen im Turnier, der erste große Titel seit 1993 blieb aus.",
    "src": "ZDFheute, 20.12.2026"
   },
   {
-   "q": "Streit um die AfD-Verbotsprüfung (Stand 20.12.2026): Was schlägt Bundesinnenminister Dobrindt (CSU) statt einer Bund-Länder-Arbeitsgruppe vor?",
+   "q": "Welches Weihnachtswetter erwartet der Deutsche Wetterdienst?",
    "a": [
-    "Ein Expertengremium",
-    "Einen sofortigen Verbotsantrag",
-    "Eine Volksabstimmung"
+    "Mild und wechselhaft, mit Regen und kaum Schnee",
+    "Viel Schnee im ganzen Land",
+    "Strengen Dauerfrost"
    ],
-   "e": "Der Bundesrat hatte eine Bund-Länder-Arbeitsgruppe gefordert. Dobrindt lehnt sie ab und will Fachleute prüfen lassen. NRW-Ministerpräsident Wüst (CDU) wirbt für einen Kompromiss.",
+   "e": "Ein DWD-Meteorologe sprach von einem Fest, das alles andere als winterlich wird.",
    "src": "ZDFheute, 20.12.2026"
   },
   {
-   "q": "In Baden-Baden werden die „Sportler des Jahres“ gekürt. Zum wievielten Mal?",
+   "q": "Was will der US-Senat mit drei neuen Gesetzentwürfen strenger kontrollieren?",
    "a": [
-    "Zum 80. Mal",
-    "Zum 50. Mal",
-    "Zum 25. Mal"
+    "Den Export von KI-Chips",
+    "Den Import von Elektroautos",
+    "Die Nutzung von Videoplattformen"
    ],
-   "e": "Die Wahl gibt es seit 1947. Bei den Männern gilt Tennisspieler Alexander Zverev als Favorit.",
+   "e": "Exporteure sollen Verdachtsfälle illegaler Umleitung sofort melden. Umgehungen der Beschränkungen gegenüber China sollen stärker verfolgt werden.",
    "src": "ZDFheute, 20.12.2026"
   },
   {
-   "q": "Medien berichten über Schäden an einem Wandgemälde in einer berühmten Kapelle im Vatikan. Welche ist es?",
+   "q": "Welcher Raketen-Testflug wurde kurzfristig abgesagt?",
    "a": [
-    "Die Sixtinische Kapelle",
-    "Die Sainte-Chapelle",
-    "Die Cappella Palatina"
+    "Der 16. Testflug des Starship von SpaceX",
+    "Der erste Flug der Ariane 6",
+    "Eine Mondlandung der NASA"
    ],
-   "e": "Laut der römischen Zeitung „Il Messaggero“ zeigt eine Wand gegenüber dem Jüngsten Gericht von Michelangelo eine weiße Schicht. Ursache und Ausmaß sind noch unbekannt.",
+   "e": "Grund soll ein Leck am Treibstoffsystem am Boden gewesen sein. Der Flug wurde um einen Tag verschoben.",
    "src": "ZDFheute, 20.12.2026"
   }
  ]
