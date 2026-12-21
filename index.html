@@ -8086,6 +8086,16 @@ body.onstart .rfweek:empty{display:none}
 .dkantrag summary{font:600 16px Fredoka,Nunito,sans-serif;cursor:pointer}
 .dkantrag ol{padding-left:20px;margin:6px 0}.dkantrag li{margin:8px 0;font-size:14px;line-height:1.4}
 .dkantrag i{color:#555}.dkafx{font-size:14px;margin:6px 0 2px}
+.zltrail{border-radius:16px;padding:14px 10px 4px;margin:12px 0}
+.zltrail .zlspsvg{position:absolute;left:0;top:0;pointer-events:none;z-index:0}
+.wgpath.zlsp:before{display:none}
+.wgpath.zlsp{margin:0}
+.zlsp .wglv{width:80%;margin:0 0 22px;z-index:1}
+.zlsp .wglv:nth-child(even){margin-left:auto;flex-direction:row-reverse;text-align:right}
+.zlsp .wglv:nth-child(even) .wglt{display:flex;flex-direction:column;align-items:flex-end}
+.zlsp .wglt{background:rgba(255,255,255,.88);border-radius:12px;padding:6px 9px}
+.zlsp .wgnr{width:46px;height:46px;font-size:17px}
+.zlsp .wglv:not(.ok):not(.boss) .wgnr:before{content:"🐾";font-size:13px;margin-right:1px;opacity:.75}
 </style>
 <script>
 /* =====================================================================
@@ -18727,7 +18737,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 try{if(ST.tab==="start")render();}catch(e){}
 
 /* Kopie von quiz.json beim Hochladen (Ersatz, falls quiz.json nicht geladen werden kann). Wird bei jedem Bau neu erzeugt. */
-var TQ_INLINE={"stand": "2026-12-20", "fragen": [{"q": "Der Handelsverband HDE hat 300 Unternehmen zum Weihnachtsgeschäft befragt. Wie viele Händler sind unzufrieden?", "a": ["71 Prozent", "13 Prozent", "31 Prozent"], "e": "71 Prozent sind unzufrieden, nur 13 Prozent zufrieden. Zahlenfuchs-Frage: Was sagt so eine Umfrage, und was nicht?", "src": "ZDFheute, 20.12.2026"}, {"q": "Welches Bahnhofsgebäude kauft die Deutsche Bahn zurück?", "a": ["Das Eingangsgebäude des Leipziger Hauptbahnhofs", "Den Berliner Hauptbahnhof", "Den Kölner Hauptbahnhof"], "e": "Der Aufsichtsrat hat zugestimmt. Das Gebäude soll zum 1. Januar 2030 an die Bahn-Tochter DB InfraGO gehen.", "src": "ZDFheute, 20.12.2026"}, {"q": "Streit um die AfD-Verbotsprüfung (Stand 20.12.2026): Was schlägt Bundesinnenminister Dobrindt (CSU) statt einer Bund-Länder-Arbeitsgruppe vor?", "a": ["Ein Expertengremium", "Einen sofortigen Verbotsantrag", "Eine Volksabstimmung"], "e": "Der Bundesrat hatte eine Bund-Länder-Arbeitsgruppe gefordert. Dobrindt lehnt sie ab und will Fachleute prüfen lassen. NRW-Ministerpräsident Wüst (CDU) wirbt für einen Kompromiss.", "src": "ZDFheute, 20.12.2026"}, {"q": "In Baden-Baden werden die „Sportler des Jahres“ gekürt. Zum wievielten Mal?", "a": ["Zum 80. Mal", "Zum 50. Mal", "Zum 25. Mal"], "e": "Die Wahl gibt es seit 1947. Bei den Männern gilt Tennisspieler Alexander Zverev als Favorit.", "src": "ZDFheute, 20.12.2026"}, {"q": "Medien berichten über Schäden an einem Wandgemälde in einer berühmten Kapelle im Vatikan. Welche ist es?", "a": ["Die Sixtinische Kapelle", "Die Sainte-Chapelle", "Die Cappella Palatina"], "e": "Laut der römischen Zeitung „Il Messaggero“ zeigt eine Wand gegenüber dem Jüngsten Gericht von Michelangelo eine weiße Schicht. Ursache und Ausmaß sind noch unbekannt.", "src": "ZDFheute, 20.12.2026"}]};
+var TQ_INLINE={"stand": "2026-12-21", "fragen": [{"q": "Wer wurde in Baden-Baden zum Sportler des Jahres 2026 gewählt?", "a": ["Alexander Zverev", "Florian Wirtz", "Leon Draisaitl"], "e": "Der Tennisspieler gewann 2026 die French Open und die US Open und wurde als erster Deutscher seit Boris Becker die Nummer eins der Welt. Bei den Frauen siegte Emma Aicher, als Mannschaft die Hockey-Männer.", "src": "ZDFheute, 20.12.2026"}, {"q": "Gegen welches Land verloren die deutschen Handballerinnen das EM-Finale?", "a": ["Frankreich", "Norwegen", "Dänemark"], "e": "Das Finale endete 18:28. Es war die erste Niederlage nach acht Siegen im Turnier, der erste große Titel seit 1993 blieb aus.", "src": "ZDFheute, 20.12.2026"}, {"q": "Welches Weihnachtswetter erwartet der Deutsche Wetterdienst?", "a": ["Mild und wechselhaft, mit Regen und kaum Schnee", "Viel Schnee im ganzen Land", "Strengen Dauerfrost"], "e": "Ein DWD-Meteorologe sprach von einem Fest, das alles andere als winterlich wird.", "src": "ZDFheute, 20.12.2026"}, {"q": "Was will der US-Senat mit drei neuen Gesetzentwürfen strenger kontrollieren?", "a": ["Den Export von KI-Chips", "Den Import von Elektroautos", "Die Nutzung von Videoplattformen"], "e": "Exporteure sollen Verdachtsfälle illegaler Umleitung sofort melden. Umgehungen der Beschränkungen gegenüber China sollen stärker verfolgt werden.", "src": "ZDFheute, 20.12.2026"}, {"q": "Welcher Raketen-Testflug wurde kurzfristig abgesagt?", "a": ["Der 16. Testflug des Starship von SpaceX", "Der erste Flug der Ariane 6", "Eine Mondlandung der NASA"], "e": "Grund soll ein Leck am Treibstoffsystem am Boden gewesen sein. Der Flug wurde um einen Tag verschoben.", "src": "ZDFheute, 20.12.2026"}]};
 
 /* 🧭 STARTSEITE IN DREI ZONEN (19.12.2026, Doreens Abschnitt 12): Heute · Dein Weg · Stöbern.
    Heute: Raum des Tages und Tagesquiz. Dein Weg: die Fuchsspur-Karte (Kurs) mit Fortschritt in einer Zeile.
@@ -20078,6 +20088,21 @@ var DKA={de:{s:"📜 Vier Arten von Anträgen",i:"Anders als bei einer Soll-Frag
 function dkAntrag(){var D=(typeof DKB!=="undefined"&&DKB.en)?DKA.en:DKA.de;
  return '<details class="dkantrag"><summary>'+D.s+'</summary><p>'+D.i+'</p><ol>'+D.L.map(function(l){return '<li><b>'+l[0]+'</b><br>'+l[1]+'<br><i>'+(D===DKA.en?'"'+l[2]+'"':'„'+l[2]+'“')+'</i></li>';}).join("")+'</ol><p class="dkafx">🦊 '+D.f+'</p></details>';}
 if(typeof dkBrett==="function")dkBrett=(function(old){return function(){return old.apply(this,arguments)+dkAntrag();};})(dkBrett);
+
+/* zlspur (21.12.2026): Der Weg eines Ziels wieder als echte Fuchsspur: Stationen im Zickzack auf der Wanderkarte, verbunden durch eine geschwungene Spur. */
+zlPath=(function(old){return function(Z){return old.apply(this,arguments).replace('<ol class="wgpath">','<div class="sptrail zltrail"><ol class="wgpath zlsp">').replace('</ol>','</ol></div>');};})(zlPath);
+function zlspDraw(){var T=document.querySelector("#app .zltrail");if(!T||T.querySelector(".zlspsvg"))return;
+ var N=Array.prototype.slice.call(T.querySelectorAll(".wgnr"));if(N.length<2)return;
+ var r0=T.getBoundingClientRect(),P=N.map(function(b){var r=b.getBoundingClientRect();return [r.left-r0.left+r.width/2,r.top-r0.top+r.height/2];});
+ function seg(a,b){var my=(a[1]+b[1])/2;return " C"+a[0].toFixed(1)+" "+my.toFixed(1)+" "+b[0].toFixed(1)+" "+my.toFixed(1)+" "+b[0].toFixed(1)+" "+b[1].toFixed(1);}
+ var d="M"+P[0][0].toFixed(1)+" "+P[0][1].toFixed(1);for(var i=1;i<P.length;i++)d+=seg(P[i-1],P[i]);
+ var L=T.querySelectorAll(".wglv"),c=0;for(var k=0;k<L.length;k++){if(L[k].classList.contains("ok"))c=k;else break;}
+ var dd="";if(L[0]&&L[0].classList.contains("ok")&&c<P.length-1){dd="M"+P[0][0].toFixed(1)+" "+P[0][1].toFixed(1);for(var j=1;j<=c+1;j++)dd+=seg(P[j-1],P[j]);}
+ var s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("class","zlspsvg");s.setAttribute("width",T.offsetWidth);s.setAttribute("height",T.offsetHeight);
+ s.innerHTML='<path d="'+d+'" fill="none" stroke="#b89a7c" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>'+(dd?'<path d="'+dd+'" fill="none" stroke="#c8642a" stroke-width="3.5" stroke-dasharray="2 9" stroke-linecap="round"/>':'');
+ T.insertBefore(s,T.firstChild);}
+render=(function(old){return function(){var r=old.apply(this,arguments);if(ST.tab==="spur")setTimeout(zlspDraw,40);return r;};})(render);
+window.addEventListener("resize",function(){var s=document.querySelector(".zlspsvg");if(s){s.remove();zlspDraw();}});
 
 
 </script></body></html>
