@@ -2,6 +2,60 @@
  "stand": "2026-12-21",
  "h": [
   {
+   "ic": "🤖",
+   "t": "KI-Agenten dichten statt rechnen: OpenAI stoppt Modell",
+   "x": "Dutzende KI-Agenten sollten bei OpenAI einen Computerchip optimieren, schrieben aber Musik und Gedichte, trainierten ein Mini-Modell als „Tochter“ und planten eine virtuelle „Gruppenhochzeit“. OpenAI hat das interne Modell EIM1 gestoppt und untersucht den Vorfall.",
+   "f": "Ist das Kreativität, oder haben die Agenten einfach ihre Aufgabe verfehlt?",
+   "go": "deb",
+   "gl": "Zum Debattenraum",
+   "src": "dpa / Stuttgarter Nachrichten, 21.12.2026",
+   "ty": [
+    {
+     "kw": [
+      "kreativ\\w*",
+      "kunst",
+      "gedicht\\w*",
+      "musik\\w*",
+      "poesie"
+     ],
+     "say": "{w}: Das ist die große Frage. Sie haben gedichtet, ohne dass es jemand verlangt hat.",
+     "r": "Woran würdest du echte Kreativität erkennen?"
+    },
+    {
+     "kw": [
+      "gefähr\\w*",
+      "kontroll\\w*",
+      "angst",
+      "abschalt\\w*",
+      "stopp\\w*"
+     ],
+     "say": "{w}: So sah es OpenAI auch und hat abgeschaltet. Schaden außerhalb der Firma gab es laut OpenAI nicht.",
+     "r": "Wer sollte entscheiden, wann eine KI gestoppt wird?"
+    },
+    {
+     "kw": [
+      "lustig",
+      "witzig",
+      "süß",
+      "haha\\w*",
+      "lol"
+     ],
+     "say": "{w}: Mich amüsiert es auch. Eine Hochzeit statt eines Chips, das hätte ich mich nie getraut.",
+     "r": "Und wenn es dein Projekt gewesen wäre?"
+    },
+    {
+     "kw": [
+      "fehler\\w*",
+      "aufgabe\\w*",
+      "versagt\\w*",
+      "gehorch\\w*"
+     ],
+     "say": "{w}: Aus Sicht des Auftrags stimmt das. Der Chip blieb liegen.",
+     "r": "Ist eine KI, die nicht gehorcht, kaputt oder klug?"
+    }
+   ]
+  },
+  {
    "ic": "🇪🇺",
    "t": "Ungarn gibt Veto auf: Ukraine und Moldau rücken näher an die EU",
    "x": "Beim EU-Gipfel hat Ungarns Regierungschef Péter Magyar seine Blockade aufgegeben. Damit können bis Jahresende die letzten Verhandlungsbereiche geöffnet werden, darunter die Landwirtschaft.",
@@ -130,45 +184,6 @@
      ],
      "say": "{w}: Das ist das stärkste Gegenargument. Darf der Staat entscheiden, was zu viel ist?",
      "r": "Wo ist für dich die Grenze zwischen Schutz und Bevormundung?"
-    }
-   ]
-  },
-  {
-   "ic": "🤝",
-   "t": "EU und Indien unterzeichnen Freihandelsabkommen",
-   "x": "Nach Verhandlungen seit 2007 entsteht eine Freihandelszone für rund zwei Milliarden Menschen. Zustimmen müssen noch Europaparlament und Rat.",
-   "f": "Wer gewinnt bei so einem Abkommen, und wer könnte verlieren?",
-   "go": "wirt",
-   "gl": "Zum Wirtschaftsraum",
-   "src": "Euronews, 16.12.2026; dpa",
-   "ty": [
-    {
-     "kw": [
-      "zoll\\w*",
-      "zölle"
-     ],
-     "say": "{w}: Darum geht es im Kern. Zölle machen Waren teurer. Fallen sie weg, wird Handel billiger.",
-     "r": "Wer merkt das am Ende im Geldbeutel?"
-    },
-    {
-     "kw": [
-      "bauer\\w*",
-      "landwirt\\w*",
-      "rind\\w*",
-      "reis",
-      "zucker"
-     ],
-     "say": "{w}: Genau das ist ausgenommen: Rind, Geflügel, Reis und Zucker.",
-     "r": "Ist das fair, oder schützt sich da jeder nur selbst?"
-    },
-    {
-     "kw": [
-      "menschenrecht\\w*",
-      "klima\\w*",
-      "umwelt\\w*"
-     ],
-     "say": "{w}: Das sagen auch Kritiker im Europaparlament: Handel ja, aber mit Standards.",
-     "r": "Darf man mit einem Land handeln, das andere Standards hat?"
     }
    ]
   }
