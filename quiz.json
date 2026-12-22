@@ -1,55 +1,35 @@
 {
- "stand": "2026-12-21",
+ "stand": "2026-12-22",
  "fragen": [
   {
-   "q": "Wer wurde in Baden-Baden zum Sportler des Jahres 2026 gewählt?",
-   "a": [
-    "Alexander Zverev",
-    "Florian Wirtz",
-    "Leon Draisaitl"
-   ],
-   "e": "Der Tennisspieler gewann 2026 die French Open und die US Open und wurde als erster Deutscher seit Boris Becker die Nummer eins der Welt. Bei den Frauen siegte Emma Aicher, als Mannschaft die Hockey-Männer.",
-   "src": "ZDFheute, 20.12.2026"
+   "q": "Wen trifft Israels neuer Ministerpräsident Gadi Eisenkot am 22. Dezember 2026 zum ersten Mal in Florida?",
+   "a": ["US-Präsident Donald Trump", "UN-Generalsekretär António Guterres", "Bundeskanzler Friedrich Merz"],
+   "e": "Eisenkot, Nachfolger von Benjamin Netanjahu, besucht Trump auf dessen Anwesen Mar-a-Lago. Hauptthema soll laut Eisenkot der Iran sein.",
+   "src": "ZDFheute, 22.12.2026"
   },
   {
-   "q": "Gegen welches Land verloren die deutschen Handballerinnen das EM-Finale?",
-   "a": [
-    "Frankreich",
-    "Norwegen",
-    "Dänemark"
-   ],
-   "e": "Das Finale endete 18:28. Es war die erste Niederlage nach acht Siegen im Turnier, der erste große Titel seit 1993 blieb aus.",
-   "src": "ZDFheute, 20.12.2026"
+   "q": "Was lehnt Bundeskanzler Friedrich Merz (CDU, Stand 22.12.2026) beim Thema AfD-Verbot ab?",
+   "a": ["Eine gemeinsame Arbeitsgruppe von Bund und Ländern", "Jede Äußerung zum Thema", "Eine Abstimmung im Bundesrat"],
+   "e": "Der Bundesrat hatte die Bundesregierung gebeten, eine Bund-Länder-Arbeitsgruppe einzurichten. Merz sagt, die Länder könnten auch allein tätig werden.",
+   "src": "ZDFheute, 22.12.2026"
   },
   {
-   "q": "Welches Weihnachtswetter erwartet der Deutsche Wetterdienst?",
-   "a": [
-    "Mild und wechselhaft, mit Regen und kaum Schnee",
-    "Viel Schnee im ganzen Land",
-    "Strengen Dauerfrost"
-   ],
-   "e": "Ein DWD-Meteorologe sprach von einem Fest, das alles andere als winterlich wird.",
-   "src": "ZDFheute, 20.12.2026"
+   "q": "Was soll ein Gesetzespaket, das der US-Kongress beschlossen hat, von China fernhalten?",
+   "a": ["Leistungsstarke KI-Chips", "Amerikanische Autos", "Getreide aus den USA"],
+   "e": "Senat und Repräsentantenhaus haben zugestimmt, nun fehlt noch die Unterschrift von Präsident Trump. Betroffen sein könnte auch der niederländische Maschinenbauer ASML.",
+   "src": "ZDFheute, 22.12.2026"
   },
   {
-   "q": "Was will der US-Senat mit drei neuen Gesetzentwürfen strenger kontrollieren?",
-   "a": [
-    "Den Export von KI-Chips",
-    "Den Import von Elektroautos",
-    "Die Nutzung von Videoplattformen"
-   ],
-   "e": "Exporteure sollen Verdachtsfälle illegaler Umleitung sofort melden. Umgehungen der Beschränkungen gegenüber China sollen stärker verfolgt werden.",
-   "src": "ZDFheute, 20.12.2026"
+   "q": "Was haben die EU und Großbritannien bei Elektroautos vereinbart?",
+   "a": ["Geplante Zölle von 10 Prozent werden erneut verschoben", "E-Autos werden ab Januar verboten", "Für E-Autos gilt ab sofort ein Zoll von 50 Prozent"],
+   "e": "Der Aufschlag sollte im Januar kommen und wird nun um bis zu drei Jahre verschoben. Er träfe Autos, deren Batterien nicht als in der EU oder Großbritannien hergestellt gelten.",
+   "src": "ZDFheute, 21.12.2026"
   },
   {
-   "q": "Welcher Raketen-Testflug wurde kurzfristig abgesagt?",
-   "a": [
-    "Der 16. Testflug des Starship von SpaceX",
-    "Der erste Flug der Ariane 6",
-    "Eine Mondlandung der NASA"
-   ],
-   "e": "Grund soll ein Leck am Treibstoffsystem am Boden gewesen sein. Der Flug wurde um einen Tag verschoben.",
-   "src": "ZDFheute, 20.12.2026"
+   "q": "Was gelang SpaceX beim jüngsten Starship-Testflug in Texas?",
+   "a": ["Die untere Raketenstufe wurde mit Greifarmen am Startturm aufgefangen", "Eine Landung auf dem Mars", "Der erste Flug mit Passagieren zum Mond"],
+   "e": "Die Unterstufe trennte sich planmäßig und wurde am Turm gefangen. Wegen eines Problems beim Betanken startete der Flug einen Tag später als geplant.",
+   "src": "ZDFheute, 21.12.2026"
   }
  ]
 }
