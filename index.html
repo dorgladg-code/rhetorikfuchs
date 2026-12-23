@@ -8309,6 +8309,18 @@ header.top .bub{display:none!important}header.top .in{cursor:pointer}
 .view .hint{border-left-width:3px!important;background:none!important}
 .view .uklink{font-size:13.5px}
 .schpg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.schpg span{font:600 14px Nunito,sans-serif;color:#8a8598}.schpg .rhgo{width:auto;margin:0;padding:11px 24px}
+.mrheute{background:#fff;border:1px solid #e6d7c6;border-radius:18px;padding:16px;margin:6px 0 8px}
+.mrk{font:700 12.5px Nunito,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#c8642a;margin:0 0 8px}
+.mrhk{display:flex;gap:12px;align-items:center}.mric{font-size:34px;flex:none}.mrhk b{font:700 20px/1.25 Fredoka,Nunito,sans-serif;color:#2B2A4C}
+.mrx{font-size:15.5px;line-height:1.5;color:#4a4660;margin:10px 0}.mrf{font:600 17px/1.4 Fredoka,Nunito,sans-serif;margin:4px 0 10px}
+.mrheute textarea{width:100%;box-sizing:border-box;border:1.5px solid #d9c3ad;border-radius:12px;padding:10px;font:inherit;margin:4px 0 8px}
+.mrok{color:#3d6b22;font-weight:700}.mrsrc{font-size:12.5px;color:#8a8598;margin:8px 0 2px}
+.mrweg{background:#fff;border:1px solid #e6d7c6;border-radius:14px;overflow:hidden}
+.mrst{display:flex;gap:12px;padding:13px 14px}.mrst+.mrst{border-top:1px solid #efe4d7}
+.mrn{flex:none;width:28px;height:28px;border-radius:50%;background:#2B2A4C;color:#fff;display:flex;align-items:center;justify-content:center;font:700 14px Nunito,sans-serif}
+.mrst b{display:block;font:700 16.5px Nunito,sans-serif}.mrst small{display:block;color:#6b6688;font-size:13.5px;margin:1px 0 6px}
+.mrch{display:flex;flex-wrap:wrap;gap:6px}.mrch button{background:#f6efe5;border:0;border-radius:999px;padding:6px 12px;font:600 13.5px Nunito,sans-serif;color:#2B2A4C;cursor:pointer}
+.mrzahl{text-align:center;color:#6b6688;font-size:14px;margin:14px 0}
 </style>
 <script>
 /* =====================================================================
@@ -20643,6 +20655,30 @@ window.addEventListener("click",function(e){var b=e.target.closest&&e.target.clo
 (function(){var t=null;function run(){t=null;try{schPager();}catch(e){}}
  function hook(){var A=document.getElementById("app");if(!A||!window.MutationObserver)return;new MutationObserver(function(){if(!t)t=setTimeout(run,40);}).observe(A,{childList:true,subtree:true});run();}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook);else setTimeout(hook,0);})();
+
+/* Mitreden (23.12.2026): eigener Bereich. Oben „Heute im Gespräch“ mit Meinung per Knopf, dann der Weg des Mitredens in vier Schritten, Gruppenansicht, Wochenzähler. */
+var MR_WEG=[["Verstehen","Erst wissen, worum es geht.",["zeitung","news"]],["Meinung bilden","Was denkst du, und stimmt das überhaupt?",["aufreger","fakt"]],["Streiten","Mit Gründen, fair und auch mit der Gegenseite.",["akt","duel"]],["Debattieren","Nach Regeln, im Team, auch auf Englisch.",["deb","daen"]]];
+function mrWoche(){var d=new Date(),j=new Date(d.getFullYear(),0,1);return d.getFullYear()+"-"+Math.ceil(((d-j)/864e5+j.getDay()+1)/7);}
+function mrStat(){var s=ld("mrstat",null);if(!s||s.w!==mrWoche())s={w:mrWoche(),m:0,g:0,v:{}};return s;}
+function viewMitreden(){var T=(typeof WO!=="undefined"&&WO.h&&WO.h[0])?WO.h[0]:null,S=mrStat(),v=T?S.v[T.t]:null;
+ var h='<div class="sthub mrwrap"><h1>Mitreden</h1><p class="lead">Verstehen, was passiert. Eine Meinung bilden. Fair streiten.</p>';
+ if(T){h+='<div class="mrheute"><p class="mrk">Heute im Gespräch</p><div class="mrhk"><span class="mric">'+T.ic+'</span><b>'+esc(T.t)+'</b></div><p class="mrx">'+esc(T.x)+'</p><p class="mrf">🦊 '+esc(T.f)+'</p>';
+  if(!v)h+='<div class="bkmein"><button data-mrm="ja">Stimme zu</button><button data-mrm="teils">Teils</button><button data-mrm="nein">Sehe ich anders</button></div>';
+  else{h+='<p class="bkfx">'+({ja:"Du stimmst zu. Und was würde jemand sagen, der es anders sieht?",teils:"Teils. Welcher Teil überzeugt dich, welcher nicht?",nein:"Du siehst es anders. Was ist dein stärkster Grund?"})[v]+'</p>';
+   h+=(S.g&&S.gt===T.t)?'<p class="mrok">✓ Begründet. Danke, so geht Mitreden.</p>':'<textarea id="mrgr" rows="2" placeholder="In einem Satz: Warum?"></textarea><button class="rhgo" data-mrm="grund">Fertig</button>';}
+  h+='<p class="mrsrc">'+esc(T.src||"")+'</p><button class="rhlnk" data-mrbig="1">Groß zeigen für die Gruppe ›</button>'+(T.go?' <button class="rhlnk" data-go="'+T.go+'">'+esc(T.gl||"Weiter")+' ›</button>':'')+'</div>';}
+ h+='<h2 class="stsec">Der Weg des Mitredens</h2><div class="mrweg">';
+ MR_WEG.forEach(function(W,i){h+='<div class="mrst"><span class="mrn">'+(i+1)+'</span><div><b>'+W[0]+'</b><small>'+W[1]+'</small><div class="mrch">'+W[2].map(function(id){var r=rfRoom(id);return r?'<button '+r.go+'>'+esc(r.n.replace(/:.*$/,""))+'</button>':'';}).join("")+'</div></div></div>';});
+ h+='</div><p class="mrzahl">Diese Woche: <b>'+S.m+'</b>× Meinung gesagt · <b>'+S.g+'</b>× begründet</p>';
+ return h+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="sthub"&&ST.sthub===2)return viewMitreden();return old.apply(this,arguments);};})(viewInfo);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-mrm],[data-mrbig]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ var T=WO.h[0],S=mrStat();
+ if(b.hasAttribute("data-mrbig")){var o=document.createElement("div");o.className="rzbig";o.innerHTML='<button class="rzbigx" aria-label="Schließen">✕</button><p class="rzbigk">Heute im Gespräch</p><h1>'+esc(T.t)+'</h1><p class="rzbigf" style="margin:0 0 24px">'+esc(T.f)+'</p><div class="rzbigs"><span>Stimme zu</span><span>Teils</span><span>Sehe ich anders</span></div><p class="rzbigf">🦊 Handzeichen! Dann: Wer erklärt die Gegenseite so gut, dass sie zustimmen würde?</p>';o.addEventListener("click",function(ev){if(ev.target.closest(".rzbigx"))o.remove();});document.body.appendChild(o);return;}
+ var k=b.getAttribute("data-mrm");
+ if(k==="grund"){var t=document.getElementById("mrgr");if(!t||t.value.trim().length<5){if(t)t.focus();return;}S.g++;S.gt=T.t;try{addPts&&addPts("mitreden",3);}catch(x){}}
+ else{if(!S.v[T.t])S.m++;S.v[T.t]=k;try{addPts&&addPts("mitreden",1);}catch(x){}}
+ sv("mrstat",S);render();var c=document.querySelector(".mrheute");if(c)c.scrollIntoView({block:"start"});},true);
 
 
 </script></body></html>
