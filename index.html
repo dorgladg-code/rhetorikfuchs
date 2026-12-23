@@ -8113,6 +8113,9 @@ body.onstart .rfweek:empty{display:none}
 .stmehr{border-top:1px solid #e6d7c6;margin-top:6px;padding-top:4px}.stmehr>summary{cursor:pointer;font:600 17px Fredoka,Nunito,sans-serif;color:#2B2A4C;padding:10px 2px}
 .sthint{font-size:13.5px;color:#6b6688;margin:8px 2px 0}
 .stzwei{margin:12px 0 10px}.stzwei .sttur{background:#f3f8fc;border-color:#2f5d8a;box-shadow:0 3px 0 #2f5d8a}.stzwei .sttur i{color:#2f5d8a}
+.sttur b small{display:block;font:500 13px/1.35 Nunito,sans-serif;color:#6b6688;margin-top:3px}
+.stb1,.stb2,.stb3{border-color:#2f5d8a;box-shadow:0 3px 0 #2f5d8a;background:#f3f8fc}.stb1 i,.stb2 i,.stb3 i{color:#2f5d8a}
+.sthub h1{margin-top:8px}
 </style>
 <script>
 /* =====================================================================
@@ -20125,6 +20128,8 @@ window.addEventListener("resize",function(){var s=document.querySelector(".zlsps
 
 /* starttuer (23.12.2026): Bedürfnisorientierte Startseite. „Was brauchst du heute?“ Fünf Lerntüren groß, Mitreden und Spaß klein,
    Suche, Diplom-Stand, darunter alles Bisherige zugeklappt unter „Mehr entdecken“. Wer ein Ziel hat, sieht oben „Weiter“. */
+var ST_BER=[["🎯","Trainieren","Reden, Debattieren, Argumente, Schlagfertigkeit, Urteilskraft: Level für Level, vom Einstieg bis zum Profi"],["📰","Informieren","Die Fuchspost: was diese Woche wichtig war, ohne Übungszwang"],["💬","Mitreden","Aktuelle Runde, Aufreger, Debattenraum und Duell"],["🎲","Entdecken","Quiz, Fuchs auf Reisen, Esprit, Kunst- und Begriffslabor"]];
+var ST_HUB={2:["💬 Mitreden","Sag deine Meinung zu dem, was gerade passiert, und streite fair.",["akt","aufreger","deb","duel"]],3:["🎲 Entdecken","Einfach so, weil es Freude macht.",["voraus","reise","esprit","kunst","begriff"]]};
 var ST_TUER=[["rede","🎤","Ich will vor Leuten sicherer sprechen"],["deb","⚔️","Ich will überzeugen und debattieren"],["struktur","🔍","Ich will Argumente durchschauen"],["schlag","⚡","Mir fehlen im entscheidenden Moment die Worte"],["urteil","⚖️","Ich will mir ein eigenes Urteil bilden"]];
 function stWeiter(){try{var Z=zlCur();if(!Z)return "";var nx=-1;Z.lv.forEach(function(l,i){if(nx<0&&l[0]&&!zlDone(l[0]))nx=i;});if(nx<0)return "";
  var r=rfRoom(Z.lv[nx][0]);if(!r)return "";
@@ -20133,11 +20138,19 @@ function stDip(){var n=0;try{var A=zlAbz();n=Object.keys(A).filter(function(k){r
  return '<button class="stdip" data-dipauf>🎓 Dein Diplom: '+n+' von 3 Abzeichen ›</button>';}
 function stTop(){var w=stWeiter(),C=null;try{C=zlCur();}catch(e){}
  var h='<div class="sttop">'+w+'<h1 class="sth">🦊 Was brauchst du heute?</h1><div class="sttuer">';
- ST_TUER.forEach(function(t){h+='<button class="sttur'+(C&&C.id===t[0]?' on':'')+'" data-zl="'+t[0]+'"><span>'+t[1]+'</span><b>'+t[2]+'</b><i>›</i></button>';});
- h+='</div><p class="sthint">🌱 Jeder Weg beginnt leicht und wird Level für Level anspruchsvoller.</p><div class="sttuer stzwei"><button class="sttur" data-stz="0"><span>🗞️</span><b>Ich will mitreden, was gerade passiert</b><i>›</i></button><button class="sttur" data-stz="1"><span>🎲</span><b>Ich will einfach etwas entdecken und Spaß haben</b><i>›</i></button></div>';
+ ST_BER.forEach(function(B,i){h+='<button class="sttur stb'+i+'" data-stb="'+i+'"><span>'+B[0]+'</span><b>'+B[1]+'<small>'+B[2]+'</small></b><i>›</i></button>';});
+ h+='</div>';
  var q=window.ST_Q||"";h+='<input class="stsuche" type="search" placeholder="Raum oder Thema suchen …" autocomplete="off" aria-label="Suchen" value="'+esc(q)+'"><div class="stres">'+(q&&typeof favRes==="function"?favRes(q):"")+'</div>';
  return h+stDip()+'</div>';}
 viewStart=(function(old){return function(){var h=old.apply(this,arguments);return stTop()+'<details class="stmehr"><summary>📋 Alles auf einen Blick</summary>'+h+'</details>';};})(viewStart);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-stb]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var k=+b.getAttribute("data-stb");
+ if(k===0){ST.tab="spur";ST.dwalt=0;render();window.scrollTo(0,0);return;}
+ if(k===1){var z=document.createElement("button");z.setAttribute("data-go","zeitung");z.style.display="none";document.body.appendChild(z);z.click();z.remove();return;}
+ ST.tab="sthub";ST.sthub=k;render();window.scrollTo(0,0);},true);
+viewInfo=(function(old){return function(){if(ST.tab!=="sthub")return old.apply(this,arguments);var H=ST_HUB[ST.sthub]||ST_HUB[2],h='<div class="sthub"><button class="btn ghost" data-stback>‹ Start</button><h1>'+H[0]+'</h1><p class="lead">'+H[1]+'</p><div class="sttuer">';
+ H[2].forEach(function(id){var r=rfRoom(id);if(!r)return;h+='<button class="sttur" '+r.go+'><span>'+r.ic+'</span><b>'+esc(r.n)+(r.e?'<small>'+esc(r.e)+'</small>':'')+'</b><i>›</i></button>';});
+ return h+'</div></div>';};})(viewInfo);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-stback]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="start";render();window.scrollTo(0,0);},true);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-stz]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
  var k=+b.getAttribute("data-stz");ST.tab="spur";ST.dwalt=0;render();setTimeout(function(){var a=document.querySelectorAll("#app .zlart")[k];if(a)a.scrollIntoView({block:"start",behavior:"smooth"});},60);},true);
 document.addEventListener("input",function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains("stsuche"))return;e.stopImmediatePropagation();window.ST_Q=t.value;var r=t.nextElementSibling;if(r&&typeof favRes==="function")r.innerHTML=favRes(t.value);},true);
