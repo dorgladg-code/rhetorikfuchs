@@ -8421,6 +8421,31 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .fvjcard span{display:block;margin-top:6px;color:#E0A21E;font-size:16px;letter-spacing:2px}.fvjcard span i{color:#D9D2C3;font-style:normal}
 .fvjcard.gold{background:linear-gradient(160deg,#FFF4D0,#F5D77A);border-color:#D9A92A}
 .fvje{font-size:13.5px!important;border-top:1px dashed #D9CDBB;padding-top:6px}
+.gt h1{margin:8px 0 4px}
+.gtpic{background:#F4EFE4;border-radius:16px;padding:10px;margin:12px 0}.gtpic .glpic{display:block;width:100%;max-height:220px}
+.gtsz p{font:18px/1.45 Georgia,serif;margin:0 0 4px;color:#2A2F3A}.gtsz small{display:block;font:12px Nunito,sans-serif;color:#8a8598;margin:6px 0 4px}
+.gtstep{border-top:1px solid #E3DCCD;margin-top:18px;padding-top:14px;animation:rdein .25s ease both}
+.gtstep h2{display:flex;align-items:center;gap:10px;font:700 19px/1.3 Nunito,sans-serif;margin:0 0 10px}
+.gtstep h2 span{flex:none;width:28px;height:28px;border-radius:50%;background:#2E5E8C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.gtopts{display:flex;flex-direction:column;gap:8px}
+.gtopt{text-align:left;border:1.5px solid #CFC5B3;background:#fff;border-radius:14px;padding:12px 14px;font:700 16px/1.3 Nunito,sans-serif;color:#2A2F3A;cursor:pointer}
+.gtopt.on{border-color:#2E5E8C;background:#E6F0FA}.gtopt.gtx{opacity:.45}.gtopt:disabled{cursor:default}
+.gtfx{display:flex;gap:10px;align-items:flex-start;background:#F4EFE4;border-radius:12px;padding:10px 12px;margin:10px 0 0}
+.gtfx span{flex:none;width:44px;height:44px}.gtfx span svg{width:100%;height:100%}.gtfx p{margin:0;font:15.5px/1.45 Nunito,sans-serif;color:#2A2F3A}
+.gthk{background:#fff;border-left:4px solid #C8642A;border-radius:6px;padding:10px 12px;margin-bottom:10px}
+.gthk b{font:700 14px Nunito,sans-serif}.gthk small{font:12px Nunito,sans-serif;color:#8a8598}.gthk p{margin:6px 0 0;font:italic 16px/1.45 Georgia,serif}
+.gtq{font:700 16px/1.4 Nunito,sans-serif;margin:6px 0 10px}
+.gtheute{background:#E6F0FA;border-radius:12px;padding:10px 14px;margin:16px 0 0}.gtheute b{font:700 13px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#2E5E8C}.gtheute p{margin:4px 0 0;font:15px/1.45 Nunito,sans-serif}
+.gtok{font:600 16px/1.4 Nunito,sans-serif;color:#2E7D4F}
+.gtalt{margin-top:22px}
+.gtgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 18px}
+.gtcard{display:flex;flex-direction:column;text-align:left;background:#fff;border:1px solid #E3DCCD;border-radius:16px;padding:10px;cursor:pointer;font:inherit}
+.gtcp{background:#F4EFE4;border-radius:10px;padding:4px;margin-bottom:8px}.gtcp .glpic{display:block;width:100%;height:92px}
+.gtcard b{font:700 15.5px/1.25 Nunito,sans-serif;color:#2A2F3A}.gtcard small{font:13px/1.35 Nunito,sans-serif;color:#6b6578;margin-top:4px}.gtcard em{font:700 12px Nunito,sans-serif;color:#2E7D4F;margin-top:6px;font-style:normal}
+.gtbuch{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#FBF8F1;border:1px solid #E3DCCD;border-radius:14px;padding:12px 14px;margin:0 0 14px;cursor:pointer;font:inherit}
+.gtbr{flex:none;width:26px;height:54px;border-radius:3px;background:#2E5E8C;box-shadow:inset 4px 0 0 rgba(0,0,0,.2)}
+.gtbuch b{display:block;font:700 16px Nunito,sans-serif}.gtbuch small{display:block;font:13px/1.35 Nunito,sans-serif;color:#6b6578}
+@media (prefers-reduced-motion:reduce){.gtstep{animation:none}}
 </style>
 <script>
 /* =====================================================================
@@ -20765,7 +20790,7 @@ function viewMitreden(){var T=(typeof WO!=="undefined"&&WO.h&&WO.h[0])?WO.h[0]:n
   var OL=(T.o&&T.o.length===3)?T.o:["Stimme zu","Teils","Sehe ich anders"],GG=T.g||[];
   if(!v)h+='<div class="bkmein"><button data-mrm="ja">'+esc(OL[0])+'</button><button data-mrm="teils">'+esc(OL[1])+'</button><button data-mrm="nein">'+esc(OL[2])+'</button></div>';
   else{var gx=(v==="ja"?[GG[0]]:v==="nein"?[GG[1]]:[GG[0],GG[1]]).filter(function(x){return x;});
-   h+=gx.length?'<div class="fpbg"><span class="fpbfox">'+(typeof foxSVG==="function"?foxSVG("denken",""):"")+'</span><div><b>Die Gegenseite</b>'+gx.map(function(x){return '<p>Darauf würde jemand sagen: '+esc(x)+'</p>';}).join("")+'</div></div>'
+   h+=gx.length?'<div class="fpbg"><span class="fpbfox">'+(typeof foxSVG==="function"?foxSVG("denk",""):"")+'</span><div><b>Die Gegenseite</b>'+gx.map(function(x){return '<p>Darauf würde jemand sagen: '+esc(x)+'</p>';}).join("")+'</div></div>'
    :'<p class="bkfx">'+({ja:"Du stimmst zu. Und was würde jemand sagen, der es anders sieht?",teils:"Teils. Welcher Teil überzeugt dich, welcher nicht?",nein:"Du siehst es anders. Was ist dein stärkster Grund?"})[v]+'</p>';
    h+=(S.g&&S.gt===T.t)?'<p class="mrok">✓ Begründet. Danke, so geht Mitreden.</p>':'<textarea id="mrgr" rows="2" placeholder="In einem Satz: Warum?"></textarea><button class="rhgo" data-mrm="grund">Fertig</button>';}
   h+='<p class="mrsrc">'+esc(T.src||"")+'</p><button class="rhlnk" data-mrbig="1">Groß zeigen für die Gruppe ›</button>'+(T.go?' <button class="rhlnk" data-go="'+T.go+'">'+esc(T.gl||"Weiter")+' ›</button>':'')+'</div>';}
@@ -20844,7 +20869,7 @@ function fpbArt(c,i){var S=fpbStat(),m=S.v[c.t],L=(c.o&&c.o.length===3)?c.o:FPB_
  FPB_K.forEach(function(k,j){h+='<button class="fpbk'+(m===k?' on':'')+'" data-fpb="m:'+i+':'+k+'">'+esc(L[j])+'</button>';});
  h+='</div>';
  if(m){var gg=m==="ja"?[G[0]]:m==="nein"?[G[1]]:[G[0],G[1]];gg=gg.filter(function(x){return x;});
-  h+='<div class="fpbg"><span class="fpbfox">'+(typeof foxSVG==="function"?foxSVG("denken",""):"")+'</span><div><b>Die Gegenseite</b>'
+  h+='<div class="fpbg"><span class="fpbfox">'+(typeof foxSVG==="function"?foxSVG("denk",""):"")+'</span><div><b>Die Gegenseite</b>'
    +(gg.length?gg.map(function(x){return '<p>Darauf würde jemand sagen: '+esc(x)+'</p>';}).join(""):'<p>Wer sieht das anders? Überleg kurz, was die stärkste Gegenstimme wäre.</p>')+'</div></div>';
   var gid='fpk'+i+'_'+WO.stand;
   h+='<label class="fpblab" for="'+gid+'">Und warum? In einem Satz.</label><textarea id="'+gid+'" class="dkta" rows="2" placeholder="Ich finde das, weil …">'+esc(FP.k[i]||"")+'</textarea><button class="btn sm" data-fpb="g:'+i+'">Dem Fuchs sagen</button>'
@@ -20963,7 +20988,7 @@ viewVoraus=(function(old){return function(){var h=old.apply(this,arguments);try{
  if(!FV.res&&FV.sel<0){
   if(qi2>=FVJ_BASE)top+='<div class="fvjeil"><b>Eilmeldung</b> Aus den Nachrichten von heute. Richtig heißt: zwei Schritte vor.</div>';
   if(FV.f===FV.y-1)top+=(FV.y>=8?'<div class="fvjfoto"><b>Fotofinish!</b> Der Fuchs atmet dir in den Nacken. <span id="fvjtime">10</span> Sekunden.</div>':'<div class="fvjeng">Der Fuchs ist direkt hinter dir.</div>');
-  var t=fvjTip(q);if(t.show&&FV.ph!=="why")h=h.replace('<div class="kbopts">','<div class="fvjtip">'+(typeof foxSVG==="function"?'<span>'+foxSVG("denken","")+'</span>':'')+'<p>Der Fuchs flüstert: „Ich bin ziemlich sicher, es ist '+esc(q[1][t.i])+'.“ Traust du ihm?</p></div><div class="kbopts">');}
+  var t=fvjTip(q);if(t.show&&FV.ph!=="why")h=h.replace('<div class="kbopts">','<div class="fvjtip">'+(typeof foxSVG==="function"?'<span>'+foxSVG("denk","")+'</span>':'')+'<p>Der Fuchs flüstert: „Ich bin ziemlich sicher, es ist '+esc(q[1][t.i])+'.“ Traust du ihm?</p></div><div class="kbopts">');}
  if(top)h=h.replace('<h2 class="fvq">',top+'<h2 class="fvq">');
  if(FV.res&&FV.res.x&&FV.res.x.length)h=h.replace('<button class="btn kbgo" data-fv="weiter">',FV.res.x.map(function(x){return '<p class="fvjx">'+esc(x)+'</p>';}).join("")+'<button class="btn kbgo" data-fv="weiter">');
  }catch(e){}return h;};})(viewVoraus);
@@ -20980,6 +21005,68 @@ function viewAlbum(){var A=fvjAlbum(),K=Object.keys(A),g=K.filter(function(k){re
 viewInfo=(function(old){return function(){if(ST.tab==="fvalbum")return viewAlbum();if(ST.tab==="sthub"&&ST.sthub===4){var h=old.apply(this,arguments),n=Object.keys(fvjAlbum()).length;
  return h.replace('</div></div>','<button class="sttur" data-go="fvalbum"><span>🃏</span><b>Kuriositäten-Album<small>'+(n?n+(n===1?' Sammelkarte':' Sammelkarten')+' aus dem Tagesquiz':'Sammelkarten aus dem Tagesquiz')+'</small></b><i>›</i></button></div></div>');}return old.apply(this,arguments);};})(viewInfo);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-go="fvalbum"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="fvalbum";render();window.scrollTo(0,0);},true);
+
+/* Gedankenlabor zum Antippen (Bücherkiste-Stil): Szene → Was tust du? → Warum? → Der Haken → Was zeigt das? → ein Satz als kleine Prüfung.
+   Inhalte sinngemäß nach Pfister/Zürcher (Hg.), Gedankenexperimente in der Philosophie, Reclam 2022. Die ausführliche Fassung bleibt erreichbar. */
+var GLT={
+ gyges:{src:"sinngemäß nach Platon, Politeia II, 359c–360d",sz:["Der Hirte Gyges findet einen goldenen Ring.","Dreht er ihn, wird er unsichtbar.","Er nutzt das aus und reißt die Macht an sich."],
+  tq:"Du hast den Ring einen Tag lang. Was tust du?",t:[["Ich nehme mir, was ich will","Ehrlich. Genau damit rechnet Glaukon: Ohne Angst vor Strafe ist niemand freiwillig gerecht."],["Ich bleibe, wie ich bin","Dann stehst du auf der Seite von Sokrates. Aber warum eigentlich?"],["Ich tue heimlich Gutes","Daran denkt Glaukon gar nicht. Unsichtbar heißt bei dir nicht automatisch schlecht."]],
+  wq:"Und warum?",w:[["Weil mich sonst einer erwischt","Dann hält dich nur die Strafe. Genau das ist Glaukons Punkt."],["Weil ich mich sonst selbst nicht mag","Du sprichst vom Gewissen. Das sieht niemand, und es wirkt trotzdem."],["Weil Gutes tun mir Freude macht","Dann ist Gerechtigkeit für dich mehr als Pflicht. Sokrates hätte daran Freude."]],
+  hw:"Glaukon",hs:"sinngemäß nach Platon",h:"Gäbe es zwei solche Ringe, einen für den Gerechten und einen für den Ungerechten, dann würden sich die beiden bald nicht mehr unterscheiden.",hq:"Überzeugt dich das?",
+  hj:["Ja, da ist was dran","Dann wäre Gerechtigkeit nur Angst vor Strafe. Ein bitterer Gedanke, aber ehrlich geprüft."],hn:["Nein, ich bleibe dabei","Dann brauchst du einen Grund, der auch ohne Zuschauer trägt. Genau den sucht Sokrates in der ganzen Politeia."],
+  sq:"Was prüft das Experiment eigentlich?",s:[["Ob Menschen unsichtbar werden können",0,"Nein, der Ring ist nur das Werkzeug. Um Zauberei geht es nicht."],["Ob wir gerecht sind, wenn uns niemand sieht",1,"Genau. Der Ring nimmt die Strafe weg. Übrig bleibt die Frage, ob Gerechtigkeit sich selbst lohnt."],["Ob Könige gefährlich leben",0,"Der König ist nur ein Teil der Geschichte. Gefragt wird nach jedem von uns."]],
+  heute:"Heute prüft das die Psychologie: Über einer Kasse des Vertrauens hing mal ein Bild mit Blumen, mal eines mit Augen. In den Augen-Wochen zahlten die Leute fast dreimal so viel (Bateson, Nettle und Roberts, 2006).",
+  p:"In einem Satz: Was würde dein Ring über dich verraten?"},
+ teich:{src:"sinngemäß nach Peter Singer, Reclam S. 24 f.",sz:["Ein kleines Kind droht in einem flachen Teich zu ertrinken.","Du kannst es retten, aber deine neuen Schuhe wären hin.","Sonst ist niemand da."],
+  tq:"Was tust du?",t:[["Ich springe sofort","Fast alle sagen das. Singer auch. Genau darauf baut er seine Falle."],["Ich hole Hilfe","Hilfe holen dauert. Bei einem Kind im Wasser zählen Sekunden."],["Ich zögere wegen der Schuhe","Ehrlich. Aber wären Schuhe ein Kinderleben wert?"]],
+  wq:"Und warum?",w:[["Ein Leben ist mehr wert als Schuhe","Das ist Singers Prinzip: Wenn du Schlimmes verhindern kannst, ohne etwas Vergleichbares zu opfern, sollst du es tun."],["Weil ich direkt daneben stehe","Nähe und Sehen. Merk dir das, gleich wird es wichtig."],["Weil ich sonst schuld wäre","Du sprichst von Schuld. Gilt die auch, wenn das Kind weit weg ist?"]],
+  hw:"Peter Singer",hs:"sinngemäß",h:"Weit weg stirbt gerade ein Kind an einer Krankheit, die man leicht verhindern könnte. Das Geld für deine Schuhe könnte über eine Hilfsorganisation helfen. Dann gilt dasselbe Prinzip.",hq:"Ist das wirklich dasselbe?",
+  hj:["Ja, dann müsste ich spenden","Mutig. Dann gilt das nicht nur für Schuhe, sondern für vieles, was du dir gönnst. Wo hörst du auf?"],hn:["Nein, Nähe macht einen Unterschied","Dann musst du sagen, warum. Singer fragt zurück: Ist ein Kind weniger wert, nur weil du es nicht siehst?"],
+  sq:"Was prüft das Experiment eigentlich?",s:[["Ob Schuhe unwichtig sind",0,"Die Schuhe sind nur der Preis im Beispiel. Es geht um ein Prinzip."],["Ob Helfen Pflicht ist oder nur eine gute Tat",1,"Genau. Das Experiment testet, ob unsere Pflicht am Rand des Teichs aufhört."],["Ob man schwimmen können sollte",0,"Schlau, aber daneben. Gefragt wird nach Moral, nicht nach Sport."]],
+  p:"In einem Satz: Wo hört für dich die Pflicht zu helfen auf?"},
+ archytas:{src:"sinngemäß nach Archytas von Tarent, überliefert bei Simplikios",sz:["Stell dir vor, du stehst am Rand des Universums.","Du streckst einen Speer hinaus.","Was passiert?"],
+  tq:"Was passiert mit dem Speer?",t:[["Er fliegt weiter","Dann war da noch Raum. Also war der Rand gar kein Rand."],["Er stößt gegen etwas","Dann ist da etwas. Und dahinter? Wieder die gleiche Frage."],["Er verschwindet einfach","Verschwinden wohin? Auch das bräuchte einen Ort."]],
+  wq:"Warum ist das ein Problem für den Rand?",w:[["Jeder Rand hat ein Dahinter","Genau. Wer eine Grenze denkt, denkt das Dahinter mit."],["Ein Speer ist zu kurz","Die Länge spielt keine Rolle. Es geht ums Prinzip."],["Niemand kommt je dorthin","Stimmt. Im Kopf aber schon. Darum ist es ein Gedankenexperiment."]],
+  hw:"Ein Einwand aus der heutigen Physik",hs:"sinngemäß",h:"Ein Universum kann endlich sein und trotzdem keinen Rand haben, so wie die Oberfläche einer Kugel. Dann gibt es keinen Ort, von dem aus man den Speer werfen könnte.",hq:"Was heißt das für Archytas?",
+  hj:["Dann wackelt sein Argument","Gut gesehen. Das Experiment setzt voraus, dass ein endliches All einen Rand hat. An dieser versteckten Annahme kippt es."],hn:["Er hat trotzdem recht","Für einen Raum mit Rand stimmt sein Argument. Ob unser All so ist, kann nur die Physik klären."],
+  sq:"Was zeigt das Experiment?",s:[["Dass das All sicher unendlich ist",0,"So sicher nicht. Es zeigt nur: Ein Rand, so gedacht, führt in einen Widerspruch."],["Dass eine Grenze ein Dahinter mitbringt",1,"Genau. Und wo das nicht stimmt, steckt eine versteckte Annahme."],["Dass Speere gefährlich sind",0,"Für Fußgänger vielleicht. Für das Argument nicht."]],
+  p:"In einem Satz: Wo begegnet dir eine Grenze, hinter die man fragen kann?"}};
+var GT={};
+function gtS(id){if(!GT[id])GT[id]={st:0};return GT[id];}
+function gtPic(id){try{if(id==="archytas"&&typeof glArch==="function")return glArch();if(GLX[id]&&GLX[id].pic)return GLX[id].pic("");}catch(e){}return "";}
+function gtFox(t,p){return '<div class="gtfx">'+(typeof foxSVG==="function"?'<span>'+foxSVG(p||"denk","")+'</span>':'')+'<p>'+esc(t)+'</p></div>';}
+function gtOpts(id,k,L,sel){return '<div class="gtopts">'+L.map(function(o,i){return '<button class="gtopt'+(sel===i?' on':'')+(sel!==undefined&&sel!==i?' gtx':'')+'" data-gt="'+id+':'+k+':'+i+'"'+(sel!==undefined?' disabled':'')+'>'+esc(o[0])+'</button>';}).join("")+'</div>';}
+function gtView(id){var D=GLT[id],S=gtS(id),st=GL_ST.filter(function(x){return x.id===id;})[0]||{n:id},n=0;
+ var h='<div class="glwrap gt"><button class="lnk" data-gl="hub">‹ Gedankenlabor</button><h1>'+esc(st.n)+'</h1><p class="rhsub">'+esc(st.q||"")+'</p>'
+  +'<div class="gtpic">'+gtPic(id)+'</div><div class="gtsz">'+D.sz.map(function(x){return '<p>'+esc(x)+'</p>';}).join("")+'<small>'+esc(D.src)+'</small></div>';
+ var steps=[["t",D.tq,D.t],["w",D.wq,D.w]];
+ for(var i=0;i<steps.length;i++){var k=steps[i][0];h+='<div class="gtstep"><h2><span>'+(i+1)+'</span>'+esc(steps[i][1])+'</h2>'+gtOpts(id,k,steps[i][2],S[k]);if(S[k]===undefined)return h+gtFoot(id)+'</div>';h+=gtFox(steps[i][2][S[k]][1])+'</div>';}
+ h+='<div class="gtstep"><h2><span>3</span>Der Haken</h2><div class="gthk"><b>'+esc(D.hw)+'</b> <small>('+esc(D.hs)+')</small><p>'+esc(D.h)+'</p></div><p class="gtq">'+esc(D.hq)+'</p>'+gtOpts(id,"h",[D.hj,D.hn],S.h);
+ if(S.h===undefined)return h+'</div>'+gtFoot(id)+'</div>';h+=gtFox([D.hj,D.hn][S.h][1])+'</div>';
+ h+='<div class="gtstep"><h2><span>4</span>'+esc(D.sq)+'</h2>'+gtOpts(id,"s",D.s,S.s);
+ if(S.s===undefined)return h+'</div>'+gtFoot(id)+'</div>';var so=D.s[S.s];h+=gtFox((so[1]?"":"Nicht ganz. ")+so[2],so[1]?"sieg":"denk")+(so[1]?'':'<button class="lnk" data-gtre="'+id+'">Noch einmal wählen</button>')+'</div>';
+ if(!so[1])return h+gtFoot(id)+'</div>';
+ if(D.heute)h+='<div class="gtheute"><b>Und heute?</b><p>'+esc(D.heute)+'</p></div>';
+ h+='<div class="gtstep gtpr"><p class="gtok">✓ Experiment geprüft.</p>'+gtFox("Das nehme ich mit in meinen Bau. Welches Experiment ist das nächste?","sieg")+'<button class="btn" data-gl="hub">Zum nächsten Experiment ›</button>'
+  +'<details class="rhlist"><summary>Weiterdenken, wenn du magst ›</summary><p class="gtq">'+esc(D.p)+'</p>'+(S.done?'<p class="gtok">✓ '+esc(S.txt||"")+'</p>':'<textarea id="gtta_'+id+'" rows="2" class="dkta" placeholder="Ich glaube …">'+esc(S.txt||"")+'</textarea><button class="btn alt sm" data-gtp="'+id+'">Merken</button>')+'</details></div>';S.done=S.done||0;S.ok=1;
+ return h+gtFoot(id)+'</div>';}
+function gtFoot(id){return '<p class="gtalt"><button class="lnk" data-gtalt="'+id+'">Für den Unterricht: ausführliche Fassung ›</button></p>';}
+function gtHub(){var h='<div class="glwrap gt"><h1>Das Gedankenlabor</h1><p class="rhsub">Stell dir eine Situation vor, die es nicht gibt, und prüf daran eine große Frage. Tipp ein Experiment an.</p><div class="gtgrid">';
+ GL_ST.forEach(function(x){var r=x.ext&&rfRoom(x.ext),go=x.ext?'data-gtext="'+x.ext+'"':'data-gl="go:'+x.id+'"',S=GT[x.id],done=S&&S.ok;
+  h+='<button class="gtcard" '+go+'><span class="gtcp">'+(x.ext?gtMary():gtPic(x.id))+'</span><b>'+esc(x.n)+'</b><small>'+esc(x.q)+'</small>'+(done?'<em>✓ geprüft</em>':'')+'</button>';});
+ h+='</div><button class="gtbuch" data-stbk="1"><span class="gtbr"></span><span><b>Zum Buch</b><small>Pfister / Zürcher (Hg.): Gedankenexperimente in der Philosophie, Reclam 2022. In der Bücherkiste.</small></span><span>›</span></button>';
+ return h+'<details class="rhlist"><summary>Was ist ein Gedankenexperiment? ›</summary><p>Eine Frage, ein vorgestelltes Szenario, eine Feststellung, die man darin trifft, und ein Schluss, der daraus folgen soll. Spannend wird es, wenn man die versteckte Annahme findet, an der alles hängt.</p></details></div>';}
+function gtMary(){return '<svg class="glpic" viewBox="0 0 240 150" role="img" aria-label="Ein schwarzweißes Zimmer mit einer roten Tomate"><title>Marys Zimmer</title><rect x="40" y="20" width="160" height="110" fill="#fff" stroke="#3a2a1e" stroke-width="2.2"/><path d="M40 100h160M90 20v80M150 20v80" stroke="#bbb" stroke-width="2"/><circle cx="160" cy="112" r="14" fill="#C8372D"/><path d="M156 99q4-6 8 0" stroke="#2E7D4F" stroke-width="3" fill="none"/><circle cx="90" cy="70" r="12" fill="#ddd" stroke="#3a2a1e" stroke-width="2"/><path d="M78 100q12-20 24 0" fill="#ccc" stroke="#3a2a1e" stroke-width="2"/></svg>';}
+viewGedanken=(function(old){return function(){try{if(GL.s&&GLT[GL.s]&&!GT.alt)return gtView(GL.s);if(!GL.s&&!GT.alt)return gtHub();}catch(e){}return old.apply(this,arguments);};})(viewGedanken);
+window.addEventListener("click",function(e){var x=e.target.closest&&e.target.closest("[data-gtext]");if(x){e.preventDefault();e.stopPropagation();var r=rfRoom(x.getAttribute("data-gtext"));if(r){var d=document.createElement("div");d.innerHTML='<button '+r.go+'></button>';var bb=d.firstChild;bb.style.display="none";document.body.appendChild(bb);bb.click();setTimeout(function(){bb.remove();},50);}return;}
+ var t=e.target.closest&&e.target.closest("[data-gt],[data-gtre],[data-gtp],[data-gtalt],[data-gl=hub]");if(!t)return;
+ if(t.hasAttribute("data-gl")){GT.alt=0;return;}
+ e.preventDefault();e.stopPropagation();var y=window.scrollY;
+ if(t.hasAttribute("data-gt")){var p=t.getAttribute("data-gt").split(":"),S=gtS(p[0]);S[p[1]]=+p[2];try{addPts("gl_"+p[0],1);}catch(x){}}
+ else if(t.hasAttribute("data-gtre")){delete gtS(t.getAttribute("data-gtre")).s;}
+ else if(t.hasAttribute("data-gtp")){var id=t.getAttribute("data-gtp"),ta=document.getElementById("gtta_"+id),v=ta?ta.value.trim():"";if(!v){ta&&ta.focus();return;}var S2=gtS(id);S2.txt=v;S2.done=1;try{addPts("gl_"+id+"_p",2);}catch(x){}}
+ else if(t.hasAttribute("data-gtalt")){GT.alt=1;render();window.scrollTo(0,0);return;}
+ render();window.scrollTo(0,y);setTimeout(function(){var L=document.querySelectorAll(".gtstep");if(L.length){var last=L[L.length-1];try{last.scrollIntoView({block:"nearest",behavior:"smooth"});}catch(x){}}},30);},true);
 
 
 </script></body></html>
