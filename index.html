@@ -8187,6 +8187,7 @@ header.top .bub{display:none!important}header.top .in{cursor:pointer}
 .sterf button.on{background:#2B2A4C;color:#fff;border-color:#2B2A4C}
 .sterfhier{display:inline-block;background:#c8642a;color:#fff;border-radius:8px;font:700 12px Nunito,sans-serif;padding:2px 8px;margin:0 0 4px}
 .pcsb.pcsnv span{display:flex;align-items:center;justify-content:center}.pcsb.pcsnv span svg{width:24px;height:24px}
+.bksq{margin:16px 0;padding:14px;border:1px solid #eadfce;border-radius:16px;background:#fffaf3}.bksq .bkmein button.on{border-color:#8E2F2B;background:#F7E6E3;font-weight:700}.bksq .bkmein button.ok{border-color:#3f9a5a;background:#e8f5ea}.bksq .bkmein button.no{border-color:#c9a3a3;background:#f9eded}.bksq .fksub{margin-top:14px;font-weight:800}.bkds{display:block;color:#7a6c60;margin-top:8px}
 .rh{margin:4px 0 10px;color:#2B2A4C}
 .rhgo{display:block;width:100%;background:#2B2A4C;color:#fff;border:0;border-radius:999px;padding:14px 18px;font:700 17px Nunito,sans-serif;cursor:pointer;margin:6px 0 14px}
 .rhtabs{display:flex;gap:26px;border-bottom:1px solid #e6dccf;margin:4px 0 6px}
@@ -14553,10 +14554,13 @@ function dzScreen(N,S,key){var D=DZ_STAND[N.id]||{},W=dzWer(N),WG=dzWerG(N),kick
      if(S.pr!==null&&S.pr!==undefined){h+='<div class="grsum">'+(S.pr===0?'✅ Ja, das ist der Boden, auf dem '+W+' steht.':'Nicht ganz. Das wäre viel extremer, als es im Text steht. Die Grundannahme ist: <b>'+esc(D.pr[0])+'</b>')+'</div>'
        +'<p><b>Jetzt du:</b> Beschreibe den Standort so, dass '+W+' zustimmen würde.</p><textarea class="grta dzss" placeholder="'+WG+' vertritt die Position, dass …, weil '+(D.g==="f"?"sie":D.g==="n"?"sie":"er")+' davon ausgeht, dass …">'+esc(S.ss||"")+'</textarea><button class="grchk" data-dzss="1">Prüfen</button>'
        +(S.ssfb?'<div class="grfb s'+S.ssfb[0]+'">'+dzFig("hab",S.ssfb[1])+'</div>':'');}}}
- else if(key==="ger"){var C=dzCards(N),j=0;while(j<C.length&&S.st[j])j++;
-   h=kick+'<h2>Wie ist der Text gebaut?</h2><p>Kurz das Werkzeug: <b>These</b> (was behauptet wird), <b>Begründung</b> (warum) oder <b>Beleg</b> (womit es gestützt wird)?</p>';
-   if(j<C.length){var c=C[j];h+='<p class="dzcnt">Satz '+(j+1)+' von '+C.length+'</p><div class="grq"><p class="grde">'+esc(c.t)+'</p></div>'+['these','begr','beleg'].map(function(r){return '<button class="grtile" data-dzr="'+j+':'+r+'">'+DZ_ROLE[r]+'</button>';}).join("")+(S.last?'<div class="grsum">'+S.last+'</div>':'');}
-   else h+='<div class="dzmap"><div class="dzthe"><small>These</small>'+esc(C[0].t)+'</div><div class="dzarr">▼ weil</div>'+C.filter(function(c){return c.r==="begr";}).map(function(c){return '<div class="dzbeg"><small>Begründung</small>'+esc(c.t)+'</div>';}).join("")+'<div class="dzarr">▼ gestützt durch</div>'+C.filter(function(c){return c.r==="beleg";}).map(function(c){return '<div class="dzbel"><small>Beleg</small>'+esc(c.t)+'</div>';}).join("")+'</div>'+(S.last?'<div class="grsum">'+S.last+'</div>':'')+dzFig("sch","Das ist das Gerüst. Gleich greift "+W+" dich an. Merk dir, wo es dünn ist.",1);}
+ else if(key==="ger"){var C=dzCards(N),O=dzPrOrd(N).concat([3,4]).filter(function(i){return i<C.length;}),ht=S.ht;
+   h=kick+'<h2>Wie ist der Text gebaut?</h2><p>Jeder Kommentar hat eine <b>Hauptthese</b>: den einen Satz, um den sich alles dreht. Der Rest stützt sie. Hier sind die wichtigsten Gedanken des Textes, sinngemäß. <b>Welcher ist die Hauptthese?</b></p>';
+   h+=O.map(function(i){var c=ht===undefined?'':i===0?' ok':i===ht?' no':'';return '<button class="grtile wide'+c+'" data-dzht="'+i+'">'+esc(C[i].t)+'</button>';}).join("");
+   if(ht!==undefined){h+='<div class="grsum">'+(ht===0?'✅ Genau. Das ist die Hauptthese, alles andere arbeitet ihr zu.':'Nicht ganz. Dieser Gedanke gehört dazu, aber die Hauptthese ist: <b>'+esc(C[0].t)+'</b>')+'</div>'
+    +'<div class="dzmap"><div class="dzthe"><small>Hauptthese</small>'+esc(C[0].t)+'</div><div class="dzarr">▼ gestützt durch</div>'+C.filter(function(c){return c.r==="begr";}).map(function(c){return '<div class="dzbeg"><small>Weiterer Gedanke</small>'+esc(c.t)+'</div>';}).join("")
+    +C.filter(function(c){return c.r==="beleg";}).map(function(c){return '<div class="dzbel"><small>Material: Beispiel, Zahl oder Quelle</small>'+esc(c.t)+'</div>';}).join("")+'</div>'
+    +dzFig("sch","Das ist das Gerüst. Gleich greift "+W+" dich an. Merk dir, wo es dünn ist: Wo fehlt Material?",1);}}
  else if(key==="wirk"){h=typeof rhWirk==="function"?rhWirk(S,kick,dzFig):"";}
  else if(key.charAt(0)==="r"){var i=+key.charAt(1),R=N.runden[i],X=S.r[i]||{};
    h=kick+'<h2>'+WG+' greift an</h2>'+dzAuthor(N,R.angriff.replace(/^(Der Autor|Die Autorin) (sagt|meint|lehnt)[^:]*:\s*/,""))
@@ -14602,7 +14606,7 @@ document.addEventListener("click",function(e){
  var c=e.target.closest&&e.target.closest("[data-duel]");
  if(c&&!c.hasAttribute("data-dzclassic")&&!DZ.id&&dzN(c.getAttribute("data-duel"))&&DZ_STAND[c.getAttribute("data-duel")]){e.preventDefault();e.stopPropagation();DZ.id=c.getAttribute("data-duel");DZ.cur=0;dzDraw();return;}
  if(c&&c.hasAttribute("data-dzclassic")){dzClose();return;}
- var b=e.target.closest&&e.target.closest("[data-dzx],[data-dzgo],[data-dznext],[data-dzr],[data-dzab],[data-dzpr],[data-dzss],[data-dzrchk],[data-rht]");if(!b||!DZ.id)return;
+ var b=e.target.closest&&e.target.closest("[data-dzx],[data-dzgo],[data-dznext],[data-dzr],[data-dzht],[data-dzab],[data-dzpr],[data-dzss],[data-dzrchk],[data-rht]");if(!b||!DZ.id)return;
  e.preventDefault();e.stopPropagation();var N=dzN(DZ.id),S=dzSt(DZ.id);
  if(b.hasAttribute("data-dzx")){dzClose();return;}
  if(b.hasAttribute("data-dzgo")){DZ.cur=+b.getAttribute("data-dzgo");dzDraw();return;}
@@ -14610,6 +14614,7 @@ document.addEventListener("click",function(e){
  if(b.hasAttribute("data-dzab")){S.ab=b.getAttribute("data-dzab");dzSave(DZ.id,S);dzDraw(1);return;}
  if(b.hasAttribute("data-dzpr")){S.pr=+b.getAttribute("data-dzpr");dzSave(DZ.id,S);dzDraw(1);return;}
  if(b.hasAttribute("data-dzss")){var ta=document.querySelector(".dzss");S.ss=ta?ta.value:"";S.ssfb=dzSSFb(N,S.ss);dzSave(DZ.id,S);dzSaveHeft(N,S);dzDraw(1);var f0=document.querySelector(".dzov .grfb");if(f0&&f0.scrollIntoView)f0.scrollIntoView({block:"center"});return;}
+ if(b.hasAttribute("data-dzht")){S.ht=+b.getAttribute("data-dzht");dzSave(DZ.id,S);dzDraw(1);return;}
  if(b.hasAttribute("data-dzr")){var p=b.getAttribute("data-dzr").split(":"),j=+p[0],r=p[1],C=dzCards(N),ok=C[j].r===r;
   S.last=ok?'✅ Richtig: <b>'+DZ_ROLE[r]+'</b>.':'Nicht ganz: Das ist eher <b>'+DZ_ROLE[C[j].r]+'</b>. '+(C[j].r==="these"?'Hier steht, was insgesamt behauptet wird.':C[j].r==="begr"?'Hier steht, <i>warum</i>.':'Hier wird etwas Konkretes genannt, um die Aussage zu stützen.');
   S.st[j]=ok?2:1;dzSave(DZ.id,S);dzDraw(1);return;}
@@ -22186,6 +22191,25 @@ var BK_AO={"SPQR":[["Die Sieger","Oft ja. Und wer verloren hat, kommt in den Que
 viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try{var B=BKX[BKS.b],A=B&&BK_AO[B.t];if(A&&BKS.c>=B.k.length){var m=BKS["m"+BKS.b];
  h=h.replace(/<div class="bkmein">[\s\S]*?<\/div>/,'<div class="bkmein">'+A.map(function(x,i){return '<button data-bk="m:'+i+'">'+esc(x[0])+'</button>';}).join("")+'</div>');
  if(m!==undefined&&A[+m])h=h.replace(/<p class="bkfx">[\s\S]*?<\/p>/,'<p class="bkfx">🦊 '+esc(A[+m][1])+'</p>');}}catch(e){}return h;};})(viewBuecher);
+/* 23.12. (Doreen liest SPQR): Station „Wie nennst du es?“ – Catilina, Cicero und die Macht der Wörter; dazu Türen nach draußen */
+var BK_SPQR={w:[["Revolution","So klingt es, wenn man auf seiner Seite steht: Ein Aufbruch gegen eine reiche Oberschicht, die die Armen nicht hört."],["Direkte Aktion","Das klingt nüchterner, fast neutral. Wer so spricht, will sich nicht festlegen."],["Terrorismus","So sah es Cicero: eine Verschwörung, die Rom bedroht. Und er glaubte, selbst auf der Liste zu stehen."]],
+ links:[["Was ist Parteienfinanzierung?","Einfach erklärt im Jungen Politik-Lexikon der bpb.","https://www.bpb.de/kurz-knapp/lexika/das-junge-politik-lexikon/320912/parteienfinanzierung/"],["Spenden: Regeln in Zahlen","Die Tägliche Dosis Politik der bpb: keine Obergrenze, aber Gegenleistungen sind verboten.","https://www.bpb.de/kurz-knapp/taegliche-dosis-politik/558780/parteienfinanzierung/"],["Wer spendet wem?","Der Bundestag veröffentlicht große Parteispenden. Das gab es in Rom nicht.","https://www.bundestag.de/parteispenden"],["Selbst nachfragen: abgeordnetenwatch.de","Hier kann jede und jeder Abgeordneten öffentlich Fragen stellen, im Bundestag und in den Landtagen, auch in Berlin.","https://www.abgeordnetenwatch.de/"],["Ciceros Reden gegen Catilina","Das Original von 63 v. Chr., frei bei Project Gutenberg (Latein mit englischen Anmerkungen).","https://www.gutenberg.org/ebooks/39355"]]};
+function bkSpqr(){var S=BKS.spqr||{},h='<div class="bksq"><p class="bkn">Wie nennst du es?</p>'
+ +'<p>Rom, 63 v. Chr.: Catilina hat zweimal die Wahl zum Konsul verloren und steckt tief in Schulden. Er sucht Unterstützung bei den Armen der Stadt, verspricht einen Schuldenerlass und sammelt draußen vor Rom Bewaffnete. Für die Grundbesitzer ist schon der Schuldenerlass radikal.</p><p><b>Welches Wort passt für dich?</b></p><div class="bkmein">'
+ +BK_SPQR.w.map(function(x,i){return '<button class="'+(S.w===i?"on":"")+'" data-bksq="w:'+i+'">'+esc(x[0])+'</button>';}).join("")+'</div>';
+ if(S.w===undefined)return h+'</div>';
+ h+='<p class="bkfx">🦊 '+esc(BK_SPQR.w[S.w][1])+'</p><p><b>Und jetzt die Fuchsfrage: Von wem wissen wir das alles?</b></p><div class="bkmein">'
+ +[["Von Catilina selbst",0],["Fast nur von Cicero, seinem Gegner",1],["Von neutralen Zeitungen",0]].map(function(x,i){return '<button class="'+(S.q===i?(x[1]?"ok":"no"):"")+'" data-bksq="q:'+i+'">'+esc(x[0])+'</button>';}).join("")+'</div>';
+ if(S.q===undefined)return h+'</div>';
+ h+='<p class="bkfx">🦊 '+(S.q===1?"Genau. Mary Beard zeigt: Fast alles kennen wir aus Ciceros Reden, und Cicero fühlte sich selbst bedroht. Catilinas eigene Stimme fehlt. Darum ist schon das Wort, das du liest, eine Entscheidung. Frag immer: Wer hat es ausgesucht?":"Nicht ganz. Zeitungen gab es nicht, und Catilinas eigene Worte sind kaum erhalten. Fast alles stammt von Cicero, seinem Gegner.")+'</p>';
+ if(S.q!==1)return h+'</div>';
+ h+='<div class="bkkarte"><p class="bkn">Und heute?</p><p class="bkk">Wahlkampf in Rom war teuer, und die Grenze zwischen Großzügigkeit und Bestechung war schwer zu ziehen. Heute gibt es dafür Regeln, und große Spenden müssen öffentlich gemacht werden.</p></div>'
+ +'<p class="fksub">🚪 Raus aus dem Fuchsbau: nachlesen und mitmischen</p>'
+ +BK_SPQR.links.map(function(l){return '<a class="fklink" href="'+l[2]+'" target="_blank" rel="noopener"><b>'+esc(l[0])+' ›</b><small>'+esc(l[1])+'</small></a>';}).join("")
+ +'<small class="bkds">Die Links öffnen fremde Seiten. Erst wenn du tippst, verlässt du den Rhetorikfuchs.</small>';
+ return h+'</div>';}
+viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try{var B=BKX[BKS.b];if(B&&B.t==="SPQR"&&BKS["m"+BKS.b]!==undefined&&BKS.c>=B.k.length){h=h.replace(/(<button class="rhgo")/,bkSpqr()+'$1');if(h.indexOf('class="bksq"')<0)h=h.replace(/<\/div>\s*$/,bkSpqr()+'</div>');}}catch(e){}return h;};})(viewBuecher);
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-bksq]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();var p=t.getAttribute("data-bksq").split(":");BKS.spqr=BKS.spqr||{};if(p[0]==="w"){BKS.spqr={w:+p[1]};}else BKS.spqr[p[0]]=+p[1];var y=window.scrollY;render();window.scrollTo(0,y);},true);
 
 /* Affig oder epic? Übersetzungsfallen: Wer Redensarten wörtlich übersetzt, tappt in die Falle. Man tippt an, was die anderen wirklich sagen. */
 var UF=[{"br":1,"de":"Er ist schlau wie ein Fuchs.","falle":"He is as clever as a fox.","opt":["He is as sly as a fox.","He is as red as a fox.","He is as fast as a dog."],"r":0,"welt":[["Englisch","He is as sly as a fox.","Er ist so listig wie ein Fuchs."],["Französisch","Il est rusé comme un renard.","Er ist listig wie ein Fuchs."],["Italienisch","È furbo come una volpe.","Er ist schlau wie ein Fuchs."],["Spanisch","Es astuto como un zorro.","Er ist schlau wie ein Fuchs."],["Schwedisch","Han är slug som en räv.","genau gleich"],["Russisch","On chitryj kak lisa.","Er ist listig wie eine Füchsin. Im Russischen ist der Fuchs nämlich weiblich."],["Japanisch","Kitsune ni tsumamareta yō.","Wie von einem Fuchs gezwickt, also völlig verwirrt. In Japan ist der Fuchs ein Zauberwesen."],["Chinesisch","Hú jiǎ hǔ wēi.","Der Fuchs leiht sich die Macht des Tigers. Er läuft vor dem Tiger her, alle fliehen, und er tut so, als hätten sie Angst vor ihm."]],"fx":"Die schönste Brücke von allen, findet der Fuchs natürlich! Überall in Europa bin ich der Schlaue, ein bisschen listig, ein bisschen durchtrieben. Das geht bis auf Äsops Fabeln zurück, denkt an den Fuchs und die Trauben. In Russland bin ich sogar eine Füchsin. In Asien bin ich eher ein Zauberwesen, und in China leihe ich mir frech die Macht des Tigers. Fuchsig, oder?"},
