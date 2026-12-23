@@ -8117,6 +8117,19 @@ body.onstart .rfweek:empty{display:none}
 .stb1,.stb2,.stb3{border-color:#2f5d8a;box-shadow:0 3px 0 #2f5d8a;background:#f3f8fc}.stb1 i,.stb2 i,.stb3 i{color:#2f5d8a}
 .sthub h1{margin-top:8px}
 .sttur{padding:9px 12px;border-radius:14px}.sttur span{font-size:24px}.sttur b{font-size:16px}.sttuer{gap:7px}
+/* ruhiger (23.12.): Liste statt Kacheln */
+.sth{font-size:22px;margin:10px 2px 12px}
+.sttuer{gap:0;background:#fff;border:1px solid #e6d7c6;border-radius:14px;overflow:hidden}
+.sttur,.stzwei .sttur,.stb1,.stb2,.stb3,.sttur.on{border:0;border-radius:0;box-shadow:none;background:#fff;padding:13px 14px;gap:12px}
+.sttur+.sttur{border-top:1px solid #efe4d7}
+.sttur span{font-size:20px;width:26px;text-align:center}
+.sttur b{font:600 16px/1.3 Nunito,sans-serif;color:#2B2A4C}
+.sttur i,.stzwei .sttur i{color:#b9a48e;font-size:20px}
+.sttur.on b{color:#c8642a}
+.sttur:active{transform:none;background:#fbf6ef}
+.stzwei{margin:14px 0 10px}
+.sthint{font-size:13px;color:#8a8598;margin:8px 4px 0}
+.stweiter{box-shadow:none;border-radius:14px}
 </style>
 <script>
 /* =====================================================================
@@ -20131,16 +20144,16 @@ window.addEventListener("resize",function(){var s=document.querySelector(".zlsps
    Suche, Diplom-Stand, darunter alles Bisherige zugeklappt unter „Mehr entdecken“. Wer ein Ziel hat, sieht oben „Weiter“. */
 var ST_BER=[["🎯","Trainieren","Reden, Debattieren, Argumente, Schlagfertigkeit, Urteilskraft: Level für Level, vom Einstieg bis zum Profi"],["📰","Informieren","Die Fuchspost: was diese Woche wichtig war, ohne Übungszwang"],["💬","Mitreden","Aktuelle Runde, Aufreger, Debattenraum und Duell"],["🎲","Entdecken","Quiz, Fuchs auf Reisen, Esprit, Kunst- und Begriffslabor"]];
 var ST_HUB={2:["💬 Mitreden","Sag deine Meinung zu dem, was gerade passiert, und streite fair.",["akt","aufreger","deb","duel"]],3:["🎲 Entdecken","Einfach so, weil es Freude macht.",["voraus","reise","esprit","kunst","begriff"]]};
-var ST_TUER=[["rede","🎤","Ich will vor Leuten sicherer sprechen"],["deb","⚔️","Ich will überzeugen und debattieren"],["struktur","🔍","Ich will Argumente durchschauen"],["schlag","⚡","Mir fehlen im entscheidenden Moment die Worte"],["urteil","⚖️","Ich will mir ein eigenes Urteil bilden"]];
+var ST_TUER=[["rede","🎤","Sicher vor Leuten sprechen"],["deb","⚔️","Überzeugen und debattieren"],["struktur","🔍","Argumente durchschauen"],["schlag","⚡","Schlagfertig reagieren"],["urteil","⚖️","Sich ein eigenes Urteil bilden"]];
 function stWeiter(){try{var Z=zlCur();if(!Z)return "";var nx=-1;Z.lv.forEach(function(l,i){if(nx<0&&l[0]&&!zlDone(l[0]))nx=i;});if(nx<0)return "";
  var r=rfRoom(Z.lv[nx][0]);if(!r)return "";
  return '<button class="stweiter" '+r.go+'><small>Weiter auf deinem Weg: '+Z.ic+' '+esc(Z.n)+'</small><b>Level '+(nx+1)+': '+esc(r.n)+' ›</b></button>';}catch(e){return "";}}
 function stDip(){var n=0;try{var A=zlAbz();n=Object.keys(A).filter(function(k){return A[k];}).length;}catch(e){}if(n>3)n=3;
  return '<button class="stdip" data-dipauf>🎓 Dein Diplom: '+n+' von 3 Abzeichen ›</button>';}
 function stTop(){var w=stWeiter(),C=null;try{C=zlCur();}catch(e){}
- var h='<div class="sttop">'+w+'<h1 class="sth">🦊 Was brauchst du heute?</h1><div class="sttuer">';
+ var h='<div class="sttop">'+w+'<h1 class="sth">🦊 Wohin geht’s heute?</h1><div class="sttuer">';
  ST_TUER.forEach(function(t){h+='<button class="sttur'+(C&&C.id===t[0]?' on':'')+'" data-zl="'+t[0]+'"><span>'+t[1]+'</span><b>'+t[2]+'</b><i>›</i></button>';});
- h+='</div><p class="sthint">🌱 Jeder Weg beginnt leicht und wird Level für Level anspruchsvoller.</p><div class="sttuer stzwei"><button class="sttur" data-stb="1"><span>🗞️</span><b>Ich will mitreden, was gerade passiert</b><i>›</i></button><button class="sttur" data-stb="3"><span>🎲</span><b>Ich will einfach etwas entdecken und Spaß haben</b><i>›</i></button></div>';
+ h+='</div><p class="sthint">Jeder Weg beginnt leicht und wird Level für Level anspruchsvoller.</p><div class="sttuer stzwei"><button class="sttur" data-stb="1"><span>🗞️</span><b>Mitreden, was gerade passiert</b><i>›</i></button><button class="sttur" data-stb="3"><span>🎲</span><b>Entdecken und Spaß haben</b><i>›</i></button></div>';
  var q=window.ST_Q||"";h+='<input class="stsuche" type="search" placeholder="Raum oder Thema suchen …" autocomplete="off" aria-label="Suchen" value="'+esc(q)+'"><div class="stres">'+(q&&typeof favRes==="function"?favRes(q):"")+'</div>';
  return h+stDip()+'</div>';}
 viewStart=(function(old){return function(){var h=old.apply(this,arguments);return stTop()+'<details class="stmehr"><summary>📋 Alles auf einen Blick</summary>'+h+'</details>';};})(viewStart);
