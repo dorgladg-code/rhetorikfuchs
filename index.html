@@ -8606,6 +8606,9 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .sptchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.sptchips small{color:#666}.sptchips button{border:1px solid #ccc;background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:.88rem}.sptchips .on{background:#2A2F3A;color:#fff;border-color:#2A2F3A}
 .bkfach{font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:#7A4E25;margin:14px 2px 4px}
 .lscard a.lnk+a.lnk{margin-top:8px}
+.zbj{margin:16px 0}.zbr{margin:10px 0}.zbpaar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.zbpaar button{text-align:left;border-radius:12px;padding:10px;font:inherit;font-size:.92rem;border:2px solid transparent;color:#2A2F3A}.zbpaar small{display:block;font-weight:800;font-size:.75rem;text-transform:uppercase;margin-bottom:4px}
+.zbs{background:#E6F0FA}.zbs small{color:#1F5A9A}.zbn{background:#F1E9DD}.zbn small{color:#7A4E25}.zbpaar .on{border-color:#2A2F3A}.zbpaar button[disabled]:not(.on){opacity:.55}
 </style>
 <script>
 /* =====================================================================
@@ -21911,6 +21914,32 @@ viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try
   h=h.slice(0,i)+reg+h.slice(j+6);}}
  else if(BKS.b>=0){var B=BKX[BKS.b];if(B&&B.o&&BKS.c>=B.k.length&&BKS["m"+BKS.b]){h=h.replace(/<\/div>$/,'<div class="lscard">'+(typeof lsBruecke==="function"?lsBruecke("Kiste","Original"):"")+'<p class="mdk">Jetzt im Original</p><p>Der Roman ist frei. Die großen Streitgespräche zwischen Settembrini und Naphta stehen vor allem im zweiten Band.</p><a class="lnk" href="'+B.o+'" target="_blank" rel="noopener">Band 1 lesen</a><a class="lnk" href="https://www.gutenberg.org/ebooks/65662" target="_blank" rel="noopener">Band 2 lesen</a></div></div>');}}
  }catch(e){}return h;};})(viewBuecher);
+/* Jury-Spiel im Zauberberg: Settembrini gegen Naphta. Positionen sinngemäß, du entscheidest, wer überzeugt, der Fuchs zeigt die Mittel. */
+var ZB_R=[["Wohin führt der Fortschritt?","Die Vernunft bringt die Menschheit Schritt für Schritt voran, zu mehr Freiheit und mehr Glück.","Freiheit allein macht den Menschen nicht gut. Er braucht Glauben, Ordnung und jemanden, dem er gehorcht.","Settembrini setzt auf Pathos und glänzende Rede.","Naphta arbeitet mit Paradox und Zuspitzung."],
+ ["Wie soll man streiten?","Mit Worten streitet man, nicht mit Gewalt. Genau das ist Zivilisation.","Große Wahrheiten haben sich noch nie ohne Härte durchgesetzt.","Settembrini beruft sich auf ein Ideal.","Naphta beruft sich auf die Geschichte, aber nur auf die Beispiele, die ihm passen."],
+ ["Was soll Hans Castorp tun?","Zurück ins tätige Leben! Krankheit ist keine Auszeichnung.","Gerade im Leiden zeigt sich, was der Mensch wirklich ist.","Settembrini fordert und appelliert.","Naphta deutet um: Aus Schwäche wird Größe."]];
+var ZBJ=ld("zbjury",{});
+function zbHTML(){var h='<div class="zbj"><h2>Jury: Settembrini gegen Naphta</h2><p class="rhsrc">Beide Positionen sinngemäß, nicht im Wortlaut.</p>',done=0,s=0,n=0;
+ ZB_R.forEach(function(r,i){var a=ZBJ[i];h+='<div class="zbr"><b>'+(i+1)+' · '+esc(r[0])+'</b><div class="zbpaar"><button class="zbs'+(a==="s"?" on":"")+'" data-zb="'+i+':s"'+(a?" disabled":"")+'><small>Settembrini</small>'+esc(r[1])+'</button><button class="zbn'+(a==="n"?" on":"")+'" data-zb="'+i+':n"'+(a?" disabled":"")+'><small>Naphta</small>'+esc(r[2])+'</button></div>';
+  if(a){done++;a==="s"?s++:n++;h+='<p class="opdfb">'+esc(r[3])+' '+esc(r[4])+'</p>';}h+='</div>';});
+ if(done===ZB_R.length)h+=asFx("Du gibst "+s+" Punkte an Settembrini und "+n+" an Naphta. Thomas Mann lässt keinen der beiden gewinnen. Hans Castorp hört zu und wird klüger, ohne sich ganz einer Seite anzuschließen. Und heute? Auch heute streiten die, die auf Freiheit und Vernunft setzen, mit denen, die nach Ordnung und Härte rufen. Hör in der nächsten Talkshow mal hin.",s===n?"denk":"melden")+'<button class="rhlnk" data-zb="neu">Noch einmal jurieren</button>';
+ return h+'</div>';}
+viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try{var B=BKX[BKS.b];if(B&&B.t==="Der Zauberberg"&&BKS.c>=B.k.length&&BKS["m"+BKS.b]){var i=h.indexOf('<div class="lscard">');h=i>=0?h.slice(0,i)+zbHTML()+h.slice(i):h.replace(/<\/div>$/,zbHTML()+'</div>');}}catch(e){}return h;};})(viewBuecher);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-zb]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var k=b.dataset.zb,y=window.scrollY;if(k==="neu")ZBJ={};else{var p=k.split(":");ZBJ[+p[0]]=p[1];}sv("zbjury",ZBJ);render();window.scrollTo(0,y);},true);
+/* Antworten passend zur Frage jedes Buchs, statt immer „Stimme zu / Teils / Sehe ich anders“. */
+var BK_AO={"SPQR":[["Die Sieger","Oft ja. Und wer verloren hat, kommt in den Quellen kaum zu Wort."],["Meine Schulbücher","Und wer hat die geschrieben? Beard würde fragen: Auf welche Quellen stützen sie sich?"],["Wer die besten Quellen hat","Genau das ist Beards Punkt: Über Rom wissen wir viel, weil Cicero so viel geschrieben hat."]],
+ "Die Kunst, Recht zu behalten":[["Gewinnen","Ehrlich! Dann kennst du Schopenhauers Kniffe bald alle. Aber pass auf, dass du nicht nur recht behältst."],["Herausfinden","Dann bist du Schopenhauer schon einen Schritt voraus. Er sagt: Die meisten wollen nur gewinnen."],["Kommt drauf an","Gegen wen? Im Wettbewerb willst du gewinnen, unter Freunden die Wahrheit finden."]],
+ "Gedankenexperimente":[["Ja, Nähe zählt","Viele sehen das so. Aber dann musst du erklären, warum ein paar Kilometer moralisch etwas ändern."],["Nein, Mensch ist Mensch","Das ist Singers Position. Konsequent gedacht, müsstest du viel mehr spenden."],["Ein bisschen","Ehrlich. Wo genau würdest du die Grenze ziehen?"]],
+ "Über den Redner":[["Dass sie stimmt","Cicero würde sagen: Wahrheit allein reicht nicht, man muss sie auch hörbar machen."],["Dass sie bewegt","Vorsicht: Bewegen kann auch der Demagoge. Cicero will beides."],["Beides","Genau Ciceros Ideal: Wissen und Wirkung zusammen."]],
+ "Rhetorik":[["Wer etwas sagt","Das ist Ethos, der Charakter des Redners. Aristoteles hält ihn für sehr wirksam."],["Was gesagt wird","Das ist Logos, das Argument. Aristoteles nennt es das eigentliche Kernstück."],["Wie es gesagt wird","Dann denkst du an Pathos und Stil. Aristoteles würde sagen: Alle drei gehören zusammen."]],
+ "Der Zauberberg":[["Settembrini","Dann bist du ein Kind der Aufklärung. Aber hörst du auch die Schwächen seiner schönen Reden?"],["Naphta","Mutig. Er ist der unbequemere Denker. Aber wohin führt seine Härte?"],["Beiden","Wie Hans Castorp. Zuhören heißt noch nicht zustimmen."]],
+ "Der Schwarze Schwan":[["Ja","Taleb würde widersprechen: Gerade das Wichtigste kommt oft unerwartet."],["Nein","Dann denkst du wie Taleb. Was folgt daraus für deine Pläne?"],["Nur ein Stück weit","Klug. Für das Normale klappt es, für die großen Überraschungen nicht."]],
+ "Kapitalismus":[["Mehr Wohlstand","Viele Zahlen sprechen dafür. Beckert fragt: Wohlstand für wen, und wer zahlte den Preis?"],["Mehr Zwang","Beckert zeigt viel davon, etwa die Plantagen. Kritiker sagen, er unterschätze die Wohlstandsgewinne."],["Beides","Das ist Beckerts eigentliche Pointe: Beides gehört zur selben Geschichte."]],
+ "Die Schlange im Wolfspelz":[["Dass er klar ist","Klarheit ist die halbe Miete. Maar würde ergänzen: Ein Satz muss auch einen eigenen Klang haben."],["Dass er überrascht","Dann suchst du das, was Maar an großen Stilisten liebt."],["Beides","Der Königsweg: klar und doch überraschend."]],
+ "Demokratietheorien":[["Direkt abstimmen","Dann stehst du bei der Beteiligungsdemokratie. Was ist mit Themen, die viel Wissen brauchen?"],["Vertreter entscheiden","Das ist die repräsentative Demokratie, wie im Bundestag. Wie bleiben die Vertreter an die Bürger gebunden?"],["Eine Mischung","Wie die Schweiz mit vielen Volksabstimmungen. Schmidt vergleicht genau solche Modelle."]]};
+viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try{var B=BKX[BKS.b],A=B&&BK_AO[B.t];if(A&&BKS.c>=B.k.length){var m=BKS["m"+BKS.b];
+ h=h.replace(/<div class="bkmein">[\s\S]*?<\/div>/,'<div class="bkmein">'+A.map(function(x,i){return '<button data-bk="m:'+i+'">'+esc(x[0])+'</button>';}).join("")+'</div>');
+ if(m!==undefined&&A[+m])h=h.replace(/<p class="bkfx">[\s\S]*?<\/p>/,'<p class="bkfx">🦊 '+esc(A[+m][1])+'</p>');}}catch(e){}return h;};})(viewBuecher);
 
 
 </script></body></html>
