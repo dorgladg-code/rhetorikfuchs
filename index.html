@@ -8450,6 +8450,8 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .gtbr{flex:none;width:26px;height:54px;border-radius:3px;background:#2E5E8C;box-shadow:inset 4px 0 0 rgba(0,0,0,.2)}
 .gtbuch b{display:block;font:700 16px Nunito,sans-serif}.gtbuch small{display:block;font:13px/1.35 Nunito,sans-serif;color:#6b6578}
 @media (prefers-reduced-motion:reduce){.gtstep{animation:none}}
+.glqauf{display:block;background:none;border:1px dashed #9AA3AE;color:#5a6270;border-radius:999px;padding:7px 13px;font:inherit;font-size:.9rem;margin:6px 0}
+.glqtap{display:grid;gap:8px;margin:10px 0}.glqtap button{text-align:left;border:1px solid #E07B2E;background:#FFF1E6;border-radius:12px;padding:11px 12px;font:inherit;font-weight:700;color:#8A3E0A}
 .mdcard{background:#fff;border:1px solid #E3DCCD;border-top:4px solid #C8372D;border-radius:14px;padding:14px 16px 16px;margin:10px 0 16px}
 .mdcard h2{font:700 21px/1.25 Georgia,serif;margin:2px 0 8px}
 .mdcard>p{font:16px/1.5 Nunito,sans-serif;margin:0 0 8px}
@@ -8553,6 +8555,13 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .dwbar{display:block;width:100%;text-align:left;border:1px solid #F1C9C9;background:#fff;border-radius:12px;padding:9px 12px;margin:6px 0;font:inherit}
 .dwbar span{font-weight:700;font-size:.92rem}.dwbar i{display:block;height:8px;background:#F6E1E1;border-radius:9px;margin:6px 0 4px;overflow:hidden}.dwbar em{display:block;height:100%;background:#A3172A}
 .dwbar small{display:block;color:#A3172A}.dwabz{display:inline-block;background:#F6C453;color:#5a3a00;font-weight:800;font-size:.8rem;border-radius:999px;padding:3px 10px;margin-bottom:4px}
+.opdsub{color:#5a5a6a}.opdstep{display:flex;gap:6px;margin:8px 0}.opdstep span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#F1E4E4;font-weight:800;color:#A3172A}.opdstep .on{background:#A3172A;color:#fff}.opdstep .ok{background:#E9C6C6}
+.opdsitz{background:#fff;border:1px solid #F1C9C9;border-radius:12px;padding:10px 12px;margin:6px 0}.opdsitz summary{font-weight:800;cursor:pointer}
+.opdopt{display:grid;gap:8px;margin:8px 0}.opdopt button{text-align:left;border:1px solid #DDD;background:#fff;border-radius:12px;padding:11px 12px;font:inherit}.opdopt .ok{border-color:#1E7A45;background:#E2F6E9}.opdopt .no{border-color:#C8372D;background:#FDECEC}
+.opdfb{background:#FFF6E6;border-radius:12px;padding:10px 12px}.opdgo{display:block;width:100%;background:#A3172A;color:#fff;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;margin:10px 0}
+.opdthema{background:#F7F2E8;border-radius:12px;padding:10px 12px}.opdbank{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.opdreg,.opdopp{border-radius:12px;padding:10px;font-size:.92rem}.opdreg{background:#E6F0FA}.opdopp{background:#FDECEC}
+.opdrede li{margin:8px 0}.opdende{display:flex;gap:10px;align-items:center;background:#E2F6E9;border-radius:14px;padding:10px;margin-top:10px}
+.dwziel{background:#FFF6F6;border:2px solid #A3172A;border-radius:16px;padding:12px;margin:12px 0}.dwziel b{font-size:1.08rem}.dwziel p{margin:6px 0}.dwzst{display:inline-block;background:#F6C453;color:#5a3a00;font-weight:800;font-size:.82rem;border-radius:999px;padding:3px 10px;margin:4px 8px 4px 0}
 </style>
 <script>
 /* =====================================================================
@@ -21165,7 +21174,7 @@ function gtView(id){var D=GLT[id],S=gtS(id),st=GL_ST.filter(function(x){return x
  h+='<div class="gtstep gtpr"><p class="gtok">✓ Experiment geprüft.</p>'+gtFox("Das nehme ich mit in meinen Bau. Welches Experiment ist das nächste?","sieg")+'<button class="btn" data-gl="hub">Zum nächsten Experiment ›</button>'
   +'<details class="rhlist"><summary>Weiterdenken, wenn du magst ›</summary><p class="gtq">'+esc(D.p)+'</p>'+(S.done?'<p class="gtok">✓ '+esc(S.txt||"")+'</p>':'<textarea id="gtta_'+id+'" rows="2" class="dkta" placeholder="Ich glaube …">'+esc(S.txt||"")+'</textarea><button class="btn alt sm" data-gtp="'+id+'">Merken</button>')+'</details></div>';S.done=S.done||0;S.ok=1;
  return h+gtFoot(id)+'</div>';}
-function gtFoot(id){return '<p class="gtalt"><button class="lnk" data-gtalt="'+id+'">Für den Unterricht: ausführliche Fassung ›</button></p>';}
+function gtFoot(id){return '<p class="gtalt"><button class="lnk" data-gtalt="'+id+'">Ausführliche Version ›</button></p>';}
 function gtHub(){var h='<div class="glwrap gt"><h1>Das Gedankenlabor</h1><p class="rhsub">Stell dir eine Situation vor, die es nicht gibt, und prüf daran eine große Frage. Tipp ein Experiment an.</p><div class="gtgrid">';
  GL_ST.forEach(function(x){var r=x.ext&&rfRoom(x.ext),go=x.ext?'data-gtext="'+x.ext+'"':'data-gl="go:'+x.id+'"',S=GT[x.id],done=S&&S.ok;
   h+='<button class="gtcard" '+go+'><span class="gtcp">'+(x.ext?gtMary():gtPic(x.id))+'</span><b>'+esc(x.n)+'</b><small>'+esc(x.q)+'</small>'+(done?'<em>✓ geprüft</em>':'')+'</button>';});
@@ -21182,6 +21191,16 @@ window.addEventListener("click",function(e){var x=e.target.closest&&e.target.clo
  else if(t.hasAttribute("data-gtp")){var id=t.getAttribute("data-gtp"),ta=document.getElementById("gtta_"+id),v=ta?ta.value.trim():"";if(!v){ta&&ta.focus();return;}var S2=gtS(id);S2.txt=v;S2.done=1;try{addPts("gl_"+id+"_p",2);}catch(x){}}
  else if(t.hasAttribute("data-gtalt")){GT.alt=1;render();window.scrollTo(0,0);return;}
  render();window.scrollTo(0,y);setTimeout(function(){var L=document.querySelectorAll(".gtstep");if(L.length){var last=L[L.length-1];try{last.scrollIntoView({block:"nearest",behavior:"smooth"});}catch(x){}}},30);},true);
+
+/* Ausführliche Version: Schreibfelder nur noch freiwillig. Man kommt mit Tippen weiter, wer schreiben will, klappt das Feld auf. */
+function glQuiet(){if(ST.tab!=="gedanken"||!GT.alt)return;var P=document.querySelectorAll("main .glpanel textarea, main .glpanel input[type=text], main .glchatin input, main .glchatin textarea");
+ Array.prototype.forEach.call(P,function(f){if(f.dataset.glq)return;f.dataset.glq=1;if(f.value)return;f.style.display="none";
+  var b=document.createElement("button");b.type="button";b.className="glqauf";b.textContent="Selbst etwas schreiben (freiwillig)";var say=f.parentNode.querySelector('[data-gl="say"]');if(say)say.style.display="none";var sk=f.parentNode.querySelector('[data-gl="skip"]');if(sk)sk.textContent="Erzähl weiter ›";b.addEventListener("click",function(){f.style.display="";if(say)say.style.display="";f.focus();b.remove();});f.parentNode.insertBefore(b,f);});
+ var ta=document.getElementById("gla"),go=document.querySelector('main .glpanel [data-gl="st:1"]'),G=GLT[GL.s];
+ if(ta&&go&&G&&G.t&&!document.querySelector(".glqtap")){var d=document.createElement("div");d.className="glqtap";d.innerHTML=G.t.map(function(x){return '<button type="button" data-glqt="'+esc(x[0])+'">'+esc(x[0])+'</button>';}).join("");go.parentNode.insertBefore(d,ta.previousSibling&&ta.previousSibling.className==="glqauf"?ta.previousSibling:ta);go.style.display="none";}}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-glqt]");if(!b)return;e.preventDefault();e.stopPropagation();var ta=document.getElementById("gla");if(ta)ta.value=b.dataset.glqt;var go=document.querySelector('main .glpanel [data-gl="st:1"]');if(go)go.click();},true);
+render=(function(old){return function(){var r=old.apply(this,arguments);try{glQuiet();}catch(e){}return r;};})(render);
+document.addEventListener("click",function(){if(ST.tab==="gedanken")setTimeout(function(){try{glQuiet();}catch(e){}},60);});
 
 /* Meldung des Tages: kommt jeden Morgen aus meldung.json (nach Doreens Auswahl), höchstens 2 Tage alt.
    Format: {"stand":"JJJJ-MM-TT","ic":"","t":"Schlagzeile","x":"2–3 Sätze","hg":"Hintergrund","f":"Frage","o":[3 Knöpfe],"g":[gegen 1, gegen 3],"a":"Dieses Haus …","go":"deb","src":"Quelle, Datum"} */
@@ -21598,16 +21617,53 @@ var DW_K=["rede","streit","konter"],DW_KR={rede:"Ausdrucksvermögen",streit:"Üb
 function dwStand(){return DW_K.map(function(k){var A=MT.filter(function(a){return a.k===k;})[0];var p=mtPts(A);return {A:A,p:p,l:mtLevel(p)};});}
 function dwCard(){var S=dwStand(),reif=S.every(function(x){return x.l>=3;}),offen=ld("dwoffen",0);
  if(reif&&!ld("dwabz",0))sv("dwabz",Date.now());
- if(!offen&&!reif)return '<div class="dwcard dwklein"><button class="dwauf" data-dwauf="1">Willst du einmal bei einem echten Debattenwettbewerb mitmachen? ›</button></div>';
+ if(!offen&&!reif)return '<div class="dwcard dwklein"><button class="dwauf" data-dwauf="1">Lust, mal bei einer echten Debatte mitzumachen? ›</button></div>';
  var h='<div class="dwcard">'+lsBruecke("Fuchs","echte Bühne","#A3172A");
- if(!reif){h+='<div class="dwkopf"><span class="dwfx">'+foxSVG("denk","")+'</span><b>Gute Idee! Damit du dich dort nicht blamierst, trainieren wir erst. Bei Jugend debattiert bewertet die Jury vier Dinge. Genau die trainieren wir. Bist du in den ersten drei Meisterin oder Meister, öffne ich dir die Brücke.</b></div>'
+ if(!reif){h+='<div class="dwkopf"><span class="dwfx">'+foxSVG("denk","")+'</span><b>Gute Idee! Damit du dich dort sicher fühlst, trainieren wir vorher zusammen. Bei Jugend debattiert bewertet die Jury vier Dinge, bei der Streitkultur kommt Urteilskraft dazu. Genau die trainieren wir. Bist du in den ersten drei Meisterin oder Meister, öffne ich dir die Brücke.</b></div>'
   +S.map(function(x){var z=MTSTUFE[2],w=Math.min(100,Math.round(x.p/z*100));return '<button class="dwbar" '+x.A.go+'><span>'+esc(DW_KR[x.A.k])+' · '+esc(x.l?x.A.st[x.l-1]:"noch kein Abzeichen")+'</span><i><em style="width:'+w+'%"></em></i><small>'+(x.l>=3?"geschafft":"weiter in: "+esc(x.A.raum)+" ›")+'</small></button>';}).join("")+'<button class="dwbar" data-go="akt"><span>Sachkenntnis · immer aktuell</span><small>Die Jury fragt: Weißt du, worüber du redest? Übe mit der Meldung des Tages ›</small></button>'
+  +'<button class="dwbar" data-go="opd"><span>Urteilskraft · für die Streitkultur</span><i><em style="width:'+Math.min(100,ld("opdurteil",0)*34)+'%"></em></i><small>'+(ld("opdurteil",0)>=3?"geschafft":"Generalprobe in der Offenen Parlamentarischen Debatte ›")+'</small></button>'
   +'<p class="dwtipp">Wettbewerbe gibt es zum Beispiel bei Jugend debattiert. Die Links zeige ich dir, wenn du bereit bist.</p></div>';return h;}
  h+='<div class="dwkopf"><span class="dwfx">'+foxSVG("sieg","")+'</span><div><span class="dwabz">Abzeichen: Bühnenreif</span><b>Du bist jetzt richtig gut: Reden, Streiten und Kontern auf Meisterstufe. Trau dich auf eine echte Bühne!</b></div></div>'
   +DW_L.map(function(l){return '<a class="rfdrueben dwl" href="'+l[2]+'" target="_blank" rel="noopener"><b>'+esc(l[0])+' ›</b><span>'+esc(l[1])+'</span></a>';}).join("")
   +'<p class="dwtipp">Tipp: Frag deine Lehrerin oder deinen Lehrer, ob es an deiner Schule einen Debattierclub oder Jugend debattiert gibt.</p></div>';return h;}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-dwauf]");if(!t)return;e.preventDefault();e.stopPropagation();sv("dwoffen",1);var c=t.closest(".dwcard"),d=document.createElement("div");d.innerHTML=dwCard();c.parentNode.replaceChild(d.firstChild,c);},true);
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(DW_T[ST.tab]){var v=document.querySelector("main > .view")||document.querySelector("#app .view");if(v&&!v.querySelector(".dwcard")){var d=document.createElement("div");d.innerHTML=dwCard();v.appendChild(d.firstChild);}}}catch(e){}return r;};})(render);
+
+/* Drittes Debattenformat: Offene Parlamentarische Debatte (OPD), wie bei der Streitkultur Berlin. Generalprobe als fraktionsfreier Redner. */
+var OPD={t:"Sollte in Deutschland eine Vermögensteuer erhoben werden?",
+ info:"Die Vermögensteuer wird seit 1997 nicht mehr erhoben. Das Bundesverfassungsgericht hatte 1995 entschieden, dass sie Vermögen ungleich bewertet. Seitdem wird gestritten, ob sie neu eingeführt werden soll.",
+ sitz:[["Regierung","Drei Personen. Sie wollen etwas ändern und schlagen die Maßnahme vor."],["Opposition","Drei Personen. Sie halten dagegen und verteidigen den jetzigen Zustand."],["Fraktionsfreie Rednerinnen und Redner","Mindestens drei. Sie hören zu und entscheiden erst in der Debatte, auf welche Seite sie sich stellen."],["Präsidentin oder Präsident","Leitet die Debatte und achtet auf die Regeln."]],
+ reg:[["Sehr große Vermögen sind in Deutschland ungleich verteilt. Eine Steuer mit hohem Freibetrag trifft nur die Reichsten und bringt Geld für Schulen und Straßen.",3],["Wer arbeitet, zahlt auf jeden Euro Lohn Steuern. Wer viel besitzt, zahlt auf sein Vermögen nichts. Das ist ungerecht.",3],["Mein Nachbar hat einen teuren Sportwagen und grüßt nie.",0]],
+ opp:[["Jedes Jahr müssten Firmen, Häuser und Kunstwerke neu bewertet werden. Das kostet viel und ist fehleranfällig, genau daran ist die alte Steuer gescheitert.",3],["Familienunternehmen müssten auch in schlechten Jahren zahlen, aus der Substanz. Das kann Arbeitsplätze kosten.",3],["Reiche Leute haben sowieso schon genug Ärger.",0]]};
+var OS={s:0,seite:"",w:-1};
+function opdView(){var h='<div class="view opd"><h1>Offene Parlamentarische Debatte</h1><p class="opdsub">So wird bei der Streitkultur Berlin debattiert. Du übst hier die schwierigste Rolle: die freie Rede.</p>';
+ var st=["Wer sitzt wo?","Zuhören","Seite wählen","Abwägen","Deine freie Rede"];
+ h+='<div class="opdstep">'+st.map(function(x,i){return '<span class="'+(i===OS.s?"on":i<OS.s?"ok":"")+'">'+(i+1)+'</span>';}).join("")+'</div><h2>'+esc(st[OS.s])+'</h2>';
+ if(OS.s===0){h+='<p>Tippe die Rollen an.</p>'+OPD.sitz.map(function(r,i){return '<details class="opdsitz"><summary>'+esc(r[0])+'</summary><p>'+esc(r[1])+'</p></details>';}).join("")
+  +'<p class="opdq"><b>Was ist das Besondere an den freien Rednern?</b></p><div class="opdopt"><button data-opq="0">Sie sind neutral und reden über beide Seiten gleich lang</button><button data-opq="1">Sie entscheiden sich erst während der Debatte für eine Seite</button><button data-opq="0">Sie bewerten die Debatte als Jury</button></div><div id="opqfb"></div>';}
+ if(OS.s===1){h+='<div class="opdthema"><b>Thema:</b> '+esc(OPD.t)+'<p>'+esc(OPD.info)+'</p></div><div class="opdbank"><div class="opdreg"><b>Regierung sagt</b>'+OPD.reg.slice(0,2).map(function(a){return '<p>'+esc(a[0])+'</p>';}).join("")+'</div><div class="opdopp"><b>Opposition sagt</b>'+OPD.opp.slice(0,2).map(function(a){return '<p>'+esc(a[0])+'</p>';}).join("")+'</div></div><button class="opdgo" data-ops="2">Ich habe zugehört ›</button>';}
+ if(OS.s===2){h+='<p>Du bist frei. Welche Seite hat dich bisher mehr überzeugt?</p><div class="opdopt"><button data-opseite="reg">Regierung: Vermögensteuer ja</button><button data-opseite="opp">Opposition: Vermögensteuer nein</button></div>';}
+ if(OS.s===3){var G=OS.seite==="reg"?OPD.opp:OPD.reg;h+='<p>Die Jury achtet bei OPD auf <b>Urteilskraft</b>: Greifst du das wichtigste Argument der Gegenseite auf? Welches Argument der Gegenseite musst du in deiner Rede unbedingt beantworten?</p><div class="opdopt">'+G.map(function(a,i){return '<button data-opw="'+i+'">'+esc(a[0])+'</button>';}).join("")+'</div><div id="opwfb"></div>';}
+ if(OS.s===4){var S=OS.seite==="reg"?"der Regierung":"der Opposition";h+='<p>Deine freie Rede hat drei Teile. Sprich sie laut, das Mikrofon nimmt nur auf deinem Gerät auf.</p><ol class="opdrede"><li><b>Seite nennen:</b> „Ich habe beiden Seiten zugehört und stelle mich auf die Seite '+S+'.“</li><li><b>Abwägen:</b> Nimm das stärkste Argument der anderen Seite ernst und sag, warum es dich trotzdem nicht überzeugt.</li><li><b>Schluss:</b> Ein Satz, der hängen bleibt.</li></ol><button class="opdgo" data-opfertig="1">Rede gehalten ›</button>';}
+ return h+'</div>';}
+function opdRender(){var v=document.querySelector("main > .view")||document.querySelector("#app .view");if(!v)return;var d=document.createElement("div");d.innerHTML=opdView();var n=d.firstChild;var t=v.querySelector(".egtor");v.parentNode.replaceChild(n,v);try{if(t)n.insertBefore(t,n.firstChild);else n.insertAdjacentHTML("afterbegin",egTor("opd"));}catch(e){}}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="opd")opdRender();}catch(e){}return r;};})(render);
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-opq],[data-ops],[data-opseite],[data-opw],[data-opfertig]");if(!t||ST.tab!=="opd")return;e.preventDefault();e.stopPropagation();
+ if(t.dataset.opq!==undefined){var ok=t.dataset.opq==="1";t.className=ok?"ok":"no";var f=document.getElementById("opqfb");f.innerHTML='<p class="opdfb">'+(ok?"Genau. Darum ist die freie Rede die schwierigste: Du musst zuhören und dann urteilen.":"Nicht ganz. Sie hören erst zu und stellen sich dann auf eine Seite.")+'</p>'+(ok?'<button class="opdgo" data-ops="1">Weiter ›</button>':'');return;}
+ if(t.dataset.ops){OS.s=+t.dataset.ops;opdRender();scrollTo(0,0);return;}
+ if(t.dataset.opseite){OS.seite=t.dataset.opseite;OS.s=3;opdRender();return;}
+ if(t.dataset.opw!==undefined){var G=OS.seite==="reg"?OPD.opp:OPD.reg,a=G[+t.dataset.opw],f2=document.getElementById("opwfb");t.className=a[1]?"ok":"no";
+  f2.innerHTML='<p class="opdfb">'+(a[1]?"Stark gewählt. Das ist ein echtes Argument der Gegenseite. Wer es aufgreift, zeigt Urteilskraft.":"Das ist kein Argument, sondern eine Bemerkung über Menschen. Darauf musst du nicht antworten. Such das Argument, das wirklich weh tut.")+'</p>'+(a[1]?'<button class="opdgo" data-ops="4">Weiter zur Rede ›</button>':'');return;}
+ if(t.dataset.opfertig){sv("opdurteil",ld("opdurteil",0)+1);var v=document.querySelector(".view.opd");v.insertAdjacentHTML("beforeend",'<div class="opdende"><span class="dwfx">'+foxSVG("sieg","")+'</span><b>Generalprobe geschafft! So läuft eine freie Rede bei der Streitkultur. Zum echten Abend kommst du über die Brücke zur echten Bühne.</b></div>');t.remove();}
+},true);
+try{RFR.push({id:"opd",ic:"🏛️",n:"Offene Parlamentarische Debatte",reg:"D",d:3,go:'data-go="opd"',tab:"opd",e:"Regierung gegen Opposition, dazu freie Rednerinnen und Redner, die sich erst in der Debatte entscheiden. So wird bei der Streitkultur Berlin debattiert.",t:"Zuhören, abwägen und eine freie Rede halten.",w:"Wenn du Jugend debattiert kennst und ein neues Format ausprobieren willst."});}catch(e){}
+try{RFG.forEach(function(g){if(g.id==="deb"){if(g.m.indexOf("opd")<0)g.m.splice(2,0,"opd");g.kn.opd="Offene Parlamentarische Debatte (wie bei der Streitkultur)";}});}catch(e){}
+try{rfWelt&&0;}catch(e){}
+try{EG_R.opd="pult";}catch(e){}
+/* Ziel sichtbar machen: In der Arena steht oben die Brücke zur echten Bühne, als Anreiz für Profis */
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="fwelt"&&ST.welt==="streit"&&!document.querySelector(".dwziel")){var m=document.querySelector("main");var p=m&&(m.querySelector(".wziel")||m.querySelector(".whero"));if(p){var S=dwStand(),n=S.filter(function(x){return x.l>=3;}).length,reif=n===3;
+ p.insertAdjacentHTML("afterend",'<div class="dwziel">'+lsBruecke("Arena","echte Bühne","#A3172A")+'<b>'+(reif?"Bühnenreif! Die echte Bühne wartet auf dich.":"Lust auf eine echte Bühne?")+'</b><p>'+(reif?"Jugend debattiert, die Streitkultur Berlin und mehr.":"Kein Muss, nur eine Einladung: Wer Reden, Streiten und Kontern meistert, bekommt das Abzeichen „Bühnenreif“. Dann zeigt dir der Fuchs, wo in Berlin wirklich debattiert wird.")+'</p><span class="dwzst">'+n+' von 3 Meisterstufen</span><button class="dwauf" data-dwziel="1">Zeig mir den Weg ›</button></div>');}}}catch(e){}return r;};})(render);
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-dwziel]");if(!t)return;e.preventDefault();e.stopPropagation();sv("dwoffen",1);var z=t.closest(".dwziel"),d=document.createElement("div");d.innerHTML=dwCard();z.parentNode.replaceChild(d.firstChild,z);},true);
 
 
 </script></body></html>
