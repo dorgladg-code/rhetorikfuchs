@@ -8629,6 +8629,8 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .ufsuche{margin:10px 0 14px}.ufsuche input{width:100%;box-sizing:border-box;padding:11px 14px;border:1.5px solid #e3d7bf;border-radius:14px;font:inherit;font-size:1rem;background:#fffdf8}
 .ufsuche input:focus{outline:none;border-color:#e07b39}.ufsres{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .ufshit{text-align:left;background:#fff;border:1px solid #eadfc9;border-radius:12px;padding:9px 12px;font:inherit;cursor:pointer}.ufsnone{color:#8a7a60;font-size:.9rem;margin:6px 2px}
+.ufthemen{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ufthemen button{border:1px solid #eadfc9;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+.ufthemen button.on{background:#e07b39;color:#fff;border-color:#e07b39}.ufthz{display:block;color:#8a7a60;font-size:.82rem;margin-top:2px}.ufthh{font-size:.85rem;color:#8a7a60;margin:4px 2px 0}
 </style>
 <script>
 /* =====================================================================
@@ -22034,7 +22036,29 @@ function ufTreffer(q){q=ufNorm(q).trim();if(q.length<2)return [];var w=q.split("
 function ufListe(q){var r=ufTreffer(q);if(ufNorm(q).trim().length<2)return "";if(!r.length)return '<p class="ufsnone">Dazu hat der Fuchs noch nichts. Versuch ein anderes Stichwort.</p>';return r.slice(0,8).map(function(x){var u=UF[x.i];return '<button class="ufshit" data-ufgo="'+x.i+'">'+(u.br?'<span class="ufbr">Brücke</span> ':'')+'„'+esc(u.de)+'“</button>';}).join("");}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="uefalle"&&!document.querySelector(".ufsuche")){var l=document.querySelector(".view.uf .lead");if(l){var d=document.createElement("div");d.className="ufsuche";d.innerHTML='<input type="search" placeholder="Stichwort suchen, z. B. Kopf, Katze, Afrika" aria-label="Redensart suchen" value="'+esc(UFS.q||"")+'"><div class="ufsres">'+ufListe(UFS.q||"")+'</div>';l.parentNode.insertBefore(d,l.nextSibling);}}}catch(e){}return r;};})(render);
 document.addEventListener("input",function(e){if(!e.target.closest||!e.target.closest(".ufsuche"))return;UFS.q=e.target.value;var res=document.querySelector(".ufsres");if(res)res.innerHTML=ufListe(UFS.q);},true);
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ufgo]");if(!b||ST.tab!=="uefalle")return;e.preventDefault();e.stopImmediatePropagation();UFS.i=+b.dataset.ufgo;UFS.q="";render();var k=document.querySelector(".ufkarte");if(k)window.scrollTo(0,k.getBoundingClientRect().top+window.scrollY-70);},true);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ufgo]");if(!b||ST.tab!=="uefalle")return;e.preventDefault();e.stopImmediatePropagation();UFS.i=+b.dataset.ufgo;UFS.q="";UFS.th="";render();var k=document.querySelector(".ufkarte");if(k)window.scrollTo(0,k.getBoundingClientRect().top+window.scrollY-70);},true);
+/* Themen: Tiere, Körper, Dinge, Natur */
+var UF_TH={
+"Da steppt der Bär.":{t:["tier"],z:"Bär nur bei uns"},
+"Es regnet in Strömen.":{t:["tier","natur","ding"],z:"Katzen und Hunde (EN), Seile (FR), Krüge (ES), Trollweiber (NO)"},
+"Die Katze im Sack kaufen.":{t:["tier","ding"],z:"Katze (DE, FR, NL), Schwein (EN, SV), Katze statt Hase (ES)"},
+"Kleinvieh macht auch Mist.":{t:["tier","natur"],z:"Kleinvieh (DE), Bäche (FR, SV)"},
+"Es ist noch kein Meister vom Himmel gefallen.":{t:["tier","natur"],z:"Himmel (DE), Affe vom Baum (JA)"},
+"Mich laust der Affe!":{t:["tier","koerper"],z:"Affe (DE), Arme (FR)"},
+"Das ist doch affig!":{t:["tier"],z:"Affe (DE, NL), Clown (IT)"},
+"Ich halt's im Kopf nicht aus!":{t:["koerper"],z:"Kopf (DE, britisch EN)"},
+"Den Nagel auf den Kopf treffen.":{t:["koerper","ding"],z:"Nagel und Kopf (DE, EN, ES, SV)"},
+"Das ist meine Achillesferse.":{t:["koerper"],z:"Ferse überall, Sehne (JA)"},
+"Du hast nicht mehr alle Tassen im Schrank.":{t:["ding"],z:"Tassen (DE), Schraube (EN, ES, PT, SV), Rädchen (IT)"},
+"Stell dein Licht nicht unter den Scheffel!":{t:["ding"],z:"Scheffel, Lampe, Getreidemaß"},
+"Ich muss Schule, Sport und Freunde unter einen Hut bringen.":{t:["ding"],z:"Hut (DE), Bälle (EN), Puzzle (SV)"},
+"Ich bin ständig auf Achse.":{t:["ding","natur"],z:"Achse (DE), Berg und Tal (FR)"},
+"Das ist Schnee von gestern.":{t:["natur"],z:"Schnee (DE), Wasser (EN, IT, ES)"}};
+var UF_TN=[["tier","🐾 Tiere"],["koerper","✋ Körper"],["ding","🎩 Dinge"],["natur","🌧️ Natur"]];
+function ufThemaListe(k){var r=[];UF.forEach(function(u,i){var x=UF_TH[u.de];if(x&&x.t.indexOf(k)>=0)r.push([i,x.z]);});return r.map(function(x){var u=UF[x[0]];return '<button class="ufshit" data-ufgo="'+x[0]+'">'+(u.br?'<span class="ufbr">Brücke</span> ':'')+'„'+esc(u.de)+'“<small class="ufthz">'+esc(x[1])+'</small></button>';}).join("");}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{var su=document.querySelector(".view.uf .ufsuche");if(su&&!su.querySelector(".ufthemen")){var d=document.createElement("div");d.className="ufthemen";d.innerHTML=UF_TN.map(function(t){return '<button data-ufth="'+t[0]+'" class="'+(UFS.th===t[0]?"on":"")+'">'+t[1]+'</button>';}).join("");su.insertBefore(d,su.querySelector(".ufsres"));if(UFS.th&&!UFS.q)su.querySelector(".ufsres").innerHTML=ufThemaListe(UFS.th);}}catch(e){}return r;};})(render);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ufth]");if(!b||ST.tab!=="uefalle")return;e.preventDefault();e.stopImmediatePropagation();var k=b.dataset.ufth;UFS.th=UFS.th===k?"":k;UFS.q="";var su=document.querySelector(".ufsuche");su.querySelector("input").value="";su.querySelectorAll("[data-ufth]").forEach(function(x){x.classList.toggle("on",x.dataset.ufth===UFS.th);});su.querySelector(".ufsres").innerHTML=UFS.th?'<p class="ufthh">Wer nimmt welches Bild? Tipp an, um zur Karte zu springen.</p>'+ufThemaListe(UFS.th):"";},true);
+document.addEventListener("input",function(e){if(e.target.closest&&e.target.closest(".ufsuche")){UFS.th="";document.querySelectorAll(".ufthemen .on").forEach(function(x){x.classList.remove("on")});}},false);
 
 
 </script></body></html>
