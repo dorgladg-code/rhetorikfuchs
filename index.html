@@ -8518,6 +8518,15 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .kilinie{display:block;width:100%;height:auto;margin:6px 0}
 .kivgl{background:#FBF8F1;border:1px solid #E3DCCD;border-radius:14px;padding:12px 14px;margin:16px 0}
 .zf .aslf{font-size:20px!important;margin:2px 0 6px}
+.lscard{background:#FBF8F1;border:1px solid #E3DCCD;border-left:5px solid #2E5E8C;border-radius:14px;padding:14px 16px;margin:18px 0}
+.lsq{font:700 16px/1.4 Nunito,sans-serif;margin:4px 0 6px}
+.lst{font:13px/1.4 Nunito,sans-serif;color:#6b6578;margin:0 0 8px}
+.lsx summary{cursor:pointer;font:700 14px Nunito,sans-serif;color:#2E5E8C}
+.lsx blockquote{margin:8px 0;padding:12px 14px;background:#fff;border-radius:8px;font:17px/1.6 Georgia,serif;color:#2A2F3A}
+.lsm{font:15px/1.45 Nunito,sans-serif;margin:8px 0}
+.lsstempel{display:inline-block;transform:rotate(-4deg);border:3px solid #2E5E8C;color:#2E5E8C;border-radius:10px;padding:6px 12px;font:800 15px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-top:6px}
+.lsstempel small{display:block;font:600 11px Nunito,sans-serif;text-transform:none;letter-spacing:0}
+.lsbadge{font:14px Nunito,sans-serif;color:#2E5E8C;margin:0 0 6px}
 </style>
 <script>
 /* =====================================================================
@@ -21101,6 +21110,7 @@ var GLT={
   hw:"Peter Singer",hs:"sinngemäß",h:"Weit weg stirbt gerade ein Kind an einer Krankheit, die man leicht verhindern könnte. Das Geld für deine Schuhe könnte über eine Hilfsorganisation helfen. Dann gilt dasselbe Prinzip.",hq:"Ist das wirklich dasselbe?",
   hj:["Ja, dann müsste ich spenden","Mutig. Dann gilt das nicht nur für Schuhe, sondern für vieles, was du dir gönnst. Wo hörst du auf?"],hn:["Nein, Nähe macht einen Unterschied","Dann musst du sagen, warum. Singer fragt zurück: Ist ein Kind weniger wert, nur weil du es nicht siehst?"],
   sq:"Was prüft das Experiment eigentlich?",s:[["Ob Schuhe unwichtig sind",0,"Die Schuhe sind nur der Preis im Beispiel. Es geht um ein Prinzip."],["Ob Helfen Pflicht ist oder nur eine gute Tat",1,"Genau. Das Experiment testet, ob unsere Pflicht am Rand des Teichs aufhört."],["Ob man schwimmen können sollte",0,"Schlau, aber daneben. Gefragt wird nach Moral, nicht nach Sport."]],
+  heute:"Singer schrieb das Experiment 1972 unter dem Eindruck der Hungersnot in Bangladesch. Es hat eine ganze Bewegung angestoßen, den effektiven Altruismus: Organisationen wie Giving What We Can prüfen, wo Spenden am meisten bewirken. Kritiker fragen, ob man Moral so durchrechnen darf. Verschärft hat die Debatte der Krypto-Unternehmer Sam Bankman-Fried, der sich auf diese Idee berief und 2023 wegen Betrugs verurteilt wurde.",
   p:"In einem Satz: Wo hört für dich die Pflicht zu helfen auf?"},
  archytas:{src:"sinngemäß nach Archytas von Tarent, überliefert bei Simplikios",sz:["Stell dir vor, du stehst am Rand des Universums.","Du streckst einen Speer hinaus.","Was passiert?"],
   tq:"Was passiert mit dem Speer?",t:[["Er fliegt weiter","Dann war da noch Raum. Also war der Rand gar kein Rand."],["Er stößt gegen etwas","Dann ist da etwas. Und dahinter? Wieder die gleiche Frage."],["Er verschwindet einfach","Verschwinden wohin? Auch das bräuchte einen Ort."]],
@@ -21108,6 +21118,7 @@ var GLT={
   hw:"Ein Einwand aus der heutigen Physik",hs:"sinngemäß",h:"Ein Universum kann endlich sein und trotzdem keinen Rand haben, so wie die Oberfläche einer Kugel. Dann gibt es keinen Ort, von dem aus man den Speer werfen könnte.",hq:"Was heißt das für Archytas?",
   hj:["Dann wackelt sein Argument","Gut gesehen. Das Experiment setzt voraus, dass ein endliches All einen Rand hat. An dieser versteckten Annahme kippt es."],hn:["Er hat trotzdem recht","Für einen Raum mit Rand stimmt sein Argument. Ob unser All so ist, kann nur die Physik klären."],
   sq:"Was zeigt das Experiment?",s:[["Dass das All sicher unendlich ist",0,"So sicher nicht. Es zeigt nur: Ein Rand, so gedacht, führt in einen Widerspruch."],["Dass eine Grenze ein Dahinter mitbringt",1,"Genau. Und wo das nicht stimmt, steckt eine versteckte Annahme."],["Dass Speere gefährlich sind",0,"Für Fußgänger vielleicht. Für das Argument nicht."]],
+  heute:"Die Frage ist bis heute offen. 2019 werteten drei Kosmologen Daten des Planck-Satelliten aus und meinten: Das All könnte gekrümmt und damit endlich sein, wie die Oberfläche einer Kugel. Zwei Lichtstrahlen, die parallel starten, würden sich dann irgendwann treffen. Andere Forscher halten den Befund für einen Zufall in den Messdaten. Archytas’ Frage wird also noch heute mit Satelliten gestellt.",
   p:"In einem Satz: Wo begegnet dir eine Grenze, hinter die man fragen kann?"}};
 var GT={};
 function gtS(id){if(!GT[id])GT[id]={st:0};return GT[id];}
@@ -21466,6 +21477,30 @@ if(typeof viewZeitung==="function")viewZeitung=(function(old){return function(){
 /* Mitreden: keine doppelten Zeilen, alles steht im Raster „Alle Räume zum Mitreden“ */
 if(typeof viewMitreden==="function")viewMitreden=(function(old){return function(){return old.apply(this,arguments).replace(/<button class="mrfp[^"]*"[\s\S]*?<\/button>/g,"");};})(viewMitreden);
 if(typeof rdRaum==="function")rdRaum=(function(old){return function(){var h=old.apply(this,arguments),j=h.indexOf('<details class="rhlist">');return j>0?h.slice(0,j)+KI_DOOR+h.slice(j):h;};})(rdRaum);
+
+/* „Jetzt im Original“: Die App ist das Eingangstor zum Lesen. Am Ende wartet das Original als Belohnung, wer liest, bekommt den Leser-Stempel.
+   Nur gemeinfreie Texte werden gezeigt (Kant 1784); sonst Fundstelle und Link (Projekt Gutenberg, Schleiermacher-Übersetzung) oder das Buch in der Bücherkiste. */
+var LS_T={
+ kant:{t:"Kant, „Beantwortung der Frage: Was ist Aufklärung?“, Berlinische Monatsschrift, Dezember 1784",
+  x:"Aufklärung ist der Ausgang des Menschen aus seiner selbstverschuldeten Unmündigkeit. Unmündigkeit ist das Unvermögen, sich seines Verstandes ohne Leitung eines andern zu bedienen. Selbstverschuldet ist diese Unmündigkeit, wenn die Ursache derselben nicht am Mangel des Verstandes, sondern der Entschließung und des Mutes liegt, sich seiner ohne Leitung eines andern zu bedienen. Sapere aude! Habe Mut, dich deines eigenen Verstandes zu bedienen! ist also der Wahlspruch der Aufklärung.",
+  u:"https://www.gutenberg.org/ebooks/30821.html.images",ul:"Den ganzen Text lesen (Projekt Gutenberg, frei) ›",m:"Das waren nur die ersten Zeilen. Danach erklärt Kant, warum es so bequem ist, unmündig zu bleiben, und wer davon profitiert."},
+ gyges:{t:"Platon, Politeia, Zweites Buch, 359c–360d (Übersetzung Friedrich Schleiermacher, frei)",
+  u:"https://projekt-gutenberg.org/authors/friedrich-schleiermacher/books/friedrich-schleiermacher-platons-werke/chapter/108",ul:"Die Stelle bei Platon lesen ›",m:"Im zweiten Buch erzählt Glaukon die Geschichte vom Ring. Such die Stelle, an der Gyges den Ring dreht, sie ist kürzer, als du denkst."},
+ teich:{t:"Peter Singer, in: Pfister/Zürcher (Hg.), Gedankenexperimente in der Philosophie, Reclam 2022, S. 24 f.",bk:1,u:"https://forum.effectivealtruism.org/posts/SwG8Tj9RkG8DzpM4f/the-drowning-child-and-the-expanding-circle",ul:"Singers eigener Essay „The Drowning Child and the Expanding Circle“ (englisch) ›",m:"Singers Text ist kurz und gut lesbar. Das Buch liegt in der Bücherkiste."}};
+function lsS(){var s=ld("leser",null);return s&&typeof s==="object"?s:{};}
+function lsCard(id){var L=LS_T[id];if(!L)return "";var S=lsS(),done=S[id];
+ var h='<div class="lscard"><p class="mdk">Jetzt im Original</p><p class="lsq">Du hast das Experiment geknackt. Willst du lesen, wie es selbst geschrieben steht?</p><p class="lst">'+esc(L.t)+'</p>';
+ if(L.x)h+='<details class="lsx"'+(done?' open':'')+'><summary>Originaltext aufklappen ›</summary><blockquote>'+esc(L.x)+'</blockquote></details>';
+ h+='<p class="lsm">'+esc(L.m)+'</p>';
+ if(L.u)h+='<p><a class="lnk" href="'+L.u+'" target="_blank" rel="noopener">'+esc(L.ul)+'</a></p>';
+ if(L.bk)h+='<p><button class="lnk" data-stbk="1">Zum Buch in der Bücherkiste ›</button></p>';
+ h+=done?'<div class="lsstempel">Leser-Stempel ✓ <small>'+esc(done)+'</small></div>':'<button class="btn alt" data-ls="'+id+'">Gelesen: Leser-Stempel holen</button>';
+ return h+'</div>';}
+function lsAnzahl(){return Object.keys(lsS()).length;}
+if(typeof gtView==="function")gtView=(function(old){return function(id){var h=old.apply(this,arguments);try{var S=GT[id];if(S&&S.ok&&LS_T[id])h=h.replace('<p class="gtalt">',lsCard(id)+'<p class="gtalt">');}catch(e){}return h;};})(gtView);
+if(typeof asView==="function")asView=(function(old){return function(){var h=old.apply(this,arguments);try{if(AS.me!==null&&LS_T[AS.id])h=h.replace(/<\/div><\/div>$/,lsCard(AS.id)+'</div></div>');}catch(e){}return h;};})(asView);
+if(typeof gtHub==="function")gtHub=(function(old){return function(){var h=old.apply(this,arguments),n=lsAnzahl();return n?h.replace('</p><div class="gtgrid">','</p><p class="lsbadge">Leser-Stempel: <b>'+n+'</b></p><div class="gtgrid">'):h;};})(gtHub);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ls]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var S=lsS(),d=new Date();S[b.getAttribute("data-ls")]=d.getDate()+"."+(d.getMonth()+1)+"."+d.getFullYear();sv("leser",S);try{addPts("leser",3);}catch(x){}var y=window.scrollY;render();window.scrollTo(0,y);},true);
 
 
 </script></body></html>
