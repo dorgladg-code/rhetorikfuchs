@@ -6442,30 +6442,47 @@ function ghandle(D){
 html.onnetlify nav.bar{bottom:62px!important;border-radius:16px;margin:0 6px;box-shadow:0 4px 18px rgba(0,0,0,.12)}
 html.onnetlify body{padding-bottom:150px}
 html.onnetlify .navback{bottom:136px!important}html.onnetlify .toast{bottom:160px!important}
-/* Ruhige Startbühne: Creme statt Vorhang, ein Akzent */
-.stage{background:radial-gradient(70% 60% at 50% 38%,#FFE9CF 0%,#FFF8EE 70%)!important;border:1.5px solid #F0DCC2!important;box-shadow:none!important}
-.stage .curtain,.stage .valance,.stage .wood{display:none!important}
-.stage .spot{opacity:.35!important}
-.stage .marq{background:none!important;border:0!important;box-shadow:none!important;padding:4px 0!important}
-.stage .marq,.stage .marq *{color:#3B2418!important;text-shadow:none!important}
-.stage .oppsay{display:none!important}
-.stage .mic{transform:scale(.75);transform-origin:left center;opacity:.85}
-.stage .rfleit{color:#6B4A36!important;text-shadow:none!important}
-.stage .stagebtns .btn.alt{display:none!important}
-header.top .bub{display:none!important}
-/* Ruhige Kopfzeile: hell, der Fuchs steht im Vordergrund */
-header.top{background:#FFF8EE!important;color:#3B2418!important;border-bottom:1.5px solid #F0DCC2}
-header.top small{color:#7A5A44;opacity:1}
-header.top .fox{background:#FFE9CF;box-shadow:0 0 0 2px #F3C99A}
-header.top .pts{background:#FFE9CF!important;color:#3B2418!important}
-/* Bühne in warmem Creme (Entscheidung 5.12.2026: Creme mit Vorhang) */
-/* Creme ohne Vorhang, Pult mit weichem Schatten (Entscheidung 5.12.2026, 23:30) */
-html body section.stage .lectern{position:relative;z-index:1}
-html body section.stage .lectern::after{content:"";position:absolute;left:10%;right:10%;bottom:-8px;height:14px;border-radius:50%;background:rgba(40,60,80,.22);filter:blur(3px);z-index:-1}
-/* Kopfzeile in gebranntem Orange (Entscheidung 6.12.2026): fester Rahmen oben, der Fuchs bleibt das hellste Orange */
-html body header.top.top{background:#C65F22!important;color:#fff!important;border-bottom:0!important}
-html body header.top.top small{color:#FFF1E2!important}
-html body header.top.top .pts{background:rgba(255,255,255,.18)!important;color:#fff!important}
+.rh{margin:4px 0 10px;color:#2B2A4C}
+.rhgo{display:block;width:100%;background:#2B2A4C;color:#fff;border:0;border-radius:999px;padding:14px 18px;font:700 17px Nunito,sans-serif;cursor:pointer;margin:6px 0 14px}
+.rhtabs{display:flex;gap:26px;border-bottom:1px solid #e6dccf;margin:4px 0 6px}
+.rhtabs button{background:none;border:0;padding:8px 0 10px;font:700 18px Nunito,sans-serif;color:#8a8598;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.rhtabs button.on{color:#2B2A4C;border-bottom-color:#c8642a}
+.rhp h2{font:700 21px/1.25 Fredoka,Nunito,sans-serif;margin:22px 0 8px}
+.rhp p{font-size:16.5px;line-height:1.6;margin:0 0 10px}
+.rhfx{color:#5e5a73}
+.rhsrc{font-size:13px!important;color:#8a8598;line-height:1.45!important}
+.rhlnk{background:none;border:0;padding:4px 0;font:700 15px Nunito,sans-serif;color:#c8642a;cursor:pointer;text-decoration:none}
+.rhtab{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 6px}
+.rhtab th{text-align:left;font-weight:700;color:#8a8598;font-size:13px;padding:6px 6px 6px 0;border-bottom:1px solid #e6dccf}
+.rhtab td{padding:9px 6px 9px 0;border-bottom:1px solid #efe6db;vertical-align:top}
+.rhtab td:first-child{color:#8a8598;width:28%}
+.rhlist{background:#fff;border:1px solid #e6d7c6;border-radius:14px;overflow:hidden;margin-top:12px}
+.rhlist details+details{border-top:1px solid #efe4d7}
+.rhlist summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px;font:600 16.5px Nunito,sans-serif;cursor:pointer}
+.rhlist summary::-webkit-details-marker{display:none}
+.rhlist summary:after{content:"›";margin-left:auto;color:#b9a48e;font-size:20px;transition:transform .15s}
+.rhlist details[open] summary:after{transform:rotate(90deg)}
+.rhlist summary span{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#f3ede4;font-size:13px;font-weight:700;flex:none}
+.rhlist details>*:not(summary){margin-left:14px;margin-right:14px}
+.rhlist details>:last-child{margin-bottom:14px}
+.rhlist .dkb,.rhlist #dkbwrap>*{box-shadow:none}
+.rhfoot{margin-top:18px}
+/* Kopf des Raums ruhiger */
+.dkwrap .dknav button{box-shadow:none;border:1px solid #e6dccf;background:#fff}
+.dkwrap .dknav button.on{background:#2B2A4C;color:#fff;border-color:#2B2A4C}
+.rhban{background:none!important;border:0!important;border-bottom:1px solid #e6dccf!important;border-radius:0!important;padding:0 0 2px!important;margin:0 0 10px!important;box-shadow:none!important}
+.rhban summary{cursor:pointer;font:600 14px Nunito,sans-serif;color:#8a8598;padding:6px 0;list-style:none}
+.rhban summary::-webkit-details-marker{display:none}.rhban summary:after{content:" ›";color:#b9a48e}
+.rhban[open] summary:after{content:" ⌄"}.rhban p{font-size:14.5px;line-height:1.5;margin:4px 0 8px;color:#4a4660}
+/* Kopfleisten ruhiger (global) */
+.rfstrip.kstrip{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 6px!important}
+.rfstrip.kstrip summary{font-size:13.5px!important;color:#8a8598!important}
+.rfstrip.kstrip .ktag,.rfstrip.kstrip [class*="arena"]{background:none!important;padding:0!important}
+.kapbar{gap:6px!important;margin:0 0 10px!important}
+.kapbar .kapb{box-shadow:none!important;border:1px solid #e6dccf!important;background:#fff!important;color:#5e5a73!important;font-weight:600!important;padding:6px 12px!important}
+.kapbar .kapb.on{background:#2B2A4C!important;color:#fff!important;border-color:#2B2A4C!important}
+.dkwrap .kbhead .ewsm{box-shadow:none;border:1px solid #e6dccf;background:#fff;color:#5e5a73;font-size:13px;padding:6px 10px}
+.dkwrap .dknav{gap:6px}.dkwrap .dknav button{font-weight:600;padding:6px 12px}
 .khow{background:#FFF7EA;border:2px solid #F3C98B;border-radius:16px;padding:10px 14px;margin:0 0 14px}
 .khow ol{margin:6px 0 4px;padding-left:20px}.khow li{margin:3px 0}.khow p{margin:6px 0 0}
 .kgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px}
@@ -8133,6 +8150,47 @@ body.onstart .rfweek:empty{display:none}
 .straeume{margin:12px 0 2px}.stlab{font:700 14px Nunito,sans-serif;color:#2B2A4C;margin:4px 2px 6px}
 .stchips{display:flex;flex-wrap:wrap;gap:6px}.stchip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #e6d7c6;border-radius:20px;padding:6px 12px;font:600 14px Nunito,sans-serif;color:#2B2A4C;cursor:pointer}
 .stleer{font-size:13px;color:#8a8598;margin:0 2px}.stalle{display:block;background:none;border:0;padding:8px 2px 0;font:700 14px Nunito,sans-serif;color:#c8642a;cursor:pointer}
+.rh{margin:4px 0 10px;color:#2B2A4C}
+.rhgo{display:block;width:100%;background:#2B2A4C;color:#fff;border:0;border-radius:999px;padding:14px 18px;font:700 17px Nunito,sans-serif;cursor:pointer;margin:6px 0 14px}
+.rhtabs{display:flex;gap:26px;border-bottom:1px solid #e6dccf;margin:4px 0 6px}
+.rhtabs button{background:none;border:0;padding:8px 0 10px;font:700 18px Nunito,sans-serif;color:#8a8598;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.rhtabs button.on{color:#2B2A4C;border-bottom-color:#c8642a}
+.rhp h2{font:700 21px/1.25 Fredoka,Nunito,sans-serif;margin:22px 0 8px}
+.rhp p{font-size:16.5px;line-height:1.6;margin:0 0 10px}
+.rhfx{color:#5e5a73}
+.rhsrc{font-size:13px!important;color:#8a8598;line-height:1.45!important}
+.rhlnk{background:none;border:0;padding:4px 0;font:700 15px Nunito,sans-serif;color:#c8642a;cursor:pointer;text-decoration:none}
+.rhtab{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 6px}
+.rhtab th{text-align:left;font-weight:700;color:#8a8598;font-size:13px;padding:6px 6px 6px 0;border-bottom:1px solid #e6dccf}
+.rhtab td{padding:9px 6px 9px 0;border-bottom:1px solid #efe6db;vertical-align:top}
+.rhtab td:first-child{color:#8a8598;width:28%}
+.rhlist{background:#fff;border:1px solid #e6d7c6;border-radius:14px;overflow:hidden;margin-top:12px}
+.rhlist details+details{border-top:1px solid #efe4d7}
+.rhlist summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px;font:600 16.5px Nunito,sans-serif;cursor:pointer}
+.rhlist summary::-webkit-details-marker{display:none}
+.rhlist summary:after{content:"›";margin-left:auto;color:#b9a48e;font-size:20px;transition:transform .15s}
+.rhlist details[open] summary:after{transform:rotate(90deg)}
+.rhlist summary span{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#f3ede4;font-size:13px;font-weight:700;flex:none}
+.rhlist details>*:not(summary){margin-left:14px;margin-right:14px}
+.rhlist details>:last-child{margin-bottom:14px}
+.rhlist .dkb,.rhlist #dkbwrap>*{box-shadow:none}
+.rhfoot{margin-top:18px}
+/* Kopf des Raums ruhiger */
+.dkwrap .dknav button{box-shadow:none;border:1px solid #e6dccf;background:#fff}
+.dkwrap .dknav button.on{background:#2B2A4C;color:#fff;border-color:#2B2A4C}
+.rhban{background:none!important;border:0!important;border-bottom:1px solid #e6dccf!important;border-radius:0!important;padding:0 0 2px!important;margin:0 0 10px!important;box-shadow:none!important}
+.rhban summary{cursor:pointer;font:600 14px Nunito,sans-serif;color:#8a8598;padding:6px 0;list-style:none}
+.rhban summary::-webkit-details-marker{display:none}.rhban summary:after{content:" ›";color:#b9a48e}
+.rhban[open] summary:after{content:" ⌄"}.rhban p{font-size:14.5px;line-height:1.5;margin:4px 0 8px;color:#4a4660}
+/* Kopfleisten ruhiger (global) */
+.rfstrip.kstrip{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 6px!important}
+.rfstrip.kstrip summary{font-size:13.5px!important;color:#8a8598!important}
+.rfstrip.kstrip .ktag,.rfstrip.kstrip [class*="arena"]{background:none!important;padding:0!important}
+.kapbar{gap:6px!important;margin:0 0 10px!important}
+.kapbar .kapb{box-shadow:none!important;border:1px solid #e6dccf!important;background:#fff!important;color:#5e5a73!important;font-weight:600!important;padding:6px 12px!important}
+.kapbar .kapb.on{background:#2B2A4C!important;color:#fff!important;border-color:#2B2A4C!important}
+.dkwrap .kbhead .ewsm{box-shadow:none;border:1px solid #e6dccf;background:#fff;color:#5e5a73;font-size:13px;padding:6px 10px}
+.dkwrap .dknav{gap:6px}.dkwrap .dknav button{font-weight:600;padding:6px 12px}
 </style>
 <script>
 /* =====================================================================
@@ -11632,6 +11690,38 @@ try{render();}catch(e){}
 /* Auf netlify.app: untere Leiste über das „Powered by Netlify“-Abzeichen heben, damit nichts verdeckt wird */
 (function(){if(!/netlify\.app$/.test(location.hostname))return;document.documentElement.classList.add("onnetlify");})();
 
+/* ruhig (23.12.2026): Dänische Debatte im ruhigen Layout (Vorbild: Lese-Apps). Ein Hauptknopf, zwei Reiter „Über“ und „Übersicht“,
+   große Fragen als Überschriften, viel Luft, keine Kästen. Muster für weitere Räume. */
+dkStart=function(){var a=DK_A[DK.an%DK_A.length],t=DK.rht||"ueber";
+ var brett=(typeof dkBrett==="function")?dkBrett():"",ant=(typeof dkAntrag==="function")?dkAntrag():"";if(ant)brett=brett.replace(ant,"");
+ var h='<div class="rh"><button class="rhgo" data-dk="st:warm">Los, aufwärmen</button>'
+ +'<div class="rhtabs"><button class="'+(t==="ueber"?"on":"")+'" data-rht="ueber">Über</button><button class="'+(t==="ueb"?"on":"")+'" data-rht="ueb">Übersicht</button></div>';
+ h+='<div class="rhp"'+(t==="ueber"?'':' hidden')+' data-rhp="ueber">'
+ +'<h2>Worum geht’s?</h2><p>Zwei Teams zu zweit streiten über einen Antrag, der mit „Dieses Haus …“ beginnt. Es gewinnt, wer überzeugt: mit einem packenden Einstieg, klaren Argumenten, schnellen Erwiderungen und gern mit Humor. Abgelesen wird nicht.</p>'
+ +'<p class="rhfx">🦊 <i>„Hej! Ich bin heute euer Wikinger. Ablesen? Nej tak.“</i></p>'
+ +'<h2>Was ist anders als bei Jugend debattiert?</h2><table class="rhtab"><tr><th></th><th>Jugend debattiert</th><th>Dänisch</th></tr>'
+ +'<tr><td>Frage</td><td>„Soll …?“</td><td>„Dieses Haus …“, gern schräg</td></tr><tr><td>Redner</td><td>4 Einzelne</td><td>2 Teams zu zweit</td></tr>'
+ +'<tr><td>Einstieg</td><td>sachlich</td><td>packend: Bild, Witz, Provokation</td></tr><tr><td>In der Rede</td><td>keine Unterbrechung</td><td>Zwischenfragen der Gegenseite</td></tr>'
+ +'<tr><td>Am Schluss</td><td>Schlussrunde</td><td>1 Minute reine Erwiderung</td></tr><tr><td>Wertung</td><td>vier Kriterien</td><td>Argument für Argument</td></tr></table>'
+ +'<h2>Für wen ist das?</h2><p>Für alle, die Jugend debattiert kennen und freier reden wollen. Für Begegnungen und Debatten im Ausland, auch auf Englisch. Und für jede Diskussion, in der du schlagfertig überzeugen willst.</p>'
+ +'<h2>Gut zu wissen</h2><p>'+esc(a[0])+'</p><p class="rhsrc">Beleg: '+esc(a[1])+'</p><button class="rhlnk" data-dk="anek">Noch eine Geschichte</button>'
+ +'</div>';
+ h+='<div class="rhp"'+(t==="ueb"?'':' hidden')+' data-rhp="ueb"><div class="rhlist">'
+ +'<details><summary><span>1</span>Der Ablauf</summary><ol class="dkord"><li><b>Pro 1</b> eröffnet (Redezeit minus 1 Minute)</li><li><b>Contra 1</b></li><li><b>Pro 2</b></li><li><b>Contra 2</b></li><li><b>Pro 1</b> noch einmal: 1 Minute nur Erwiderung</li></ol><p>Jede Rede: packender Einstieg, Überblick, Erwiderung, 1 bis 3 Argumente nach PEE, packender Schluss. Und immer ansagen, wo du gerade bist.</p></details>'
+ +'<details><summary><span>2</span>Das Debattenbrett zum Durchklicken</summary><div id="dkbwrap">'+brett+'</div></details>'
+ +(ant?'<details><summary><span>3</span>Vier Arten von Anträgen</summary>'+ant.replace(/^<details class="dkantrag"><summary>[^<]*<\/summary>/,'').replace(/<\/details>$/,'')+'</details>':'')
+ +'<details><summary><span>4</span>Selbst üben</summary><p>Erst drei kurze Spiele zum Warmwerden, dann Schritt für Schritt: Einstieg, Argument, Erwiderung, Zwischenfragen, Team.</p><button class="rhgo" data-dk="st:warm">Los, aufwärmen</button><button class="rhlnk" data-dk="st:ein">Direkt zum Einstieg</button></details>'
+ +'</div></div>';
+ return h+'<p class="rhsrc rhfoot">Format und Übungsfolge nach Charlotte Ib, Unterrichtsmaterial für dänische Gymnasien auf <a href="https://emu.dk/node/10889" target="_blank" rel="noopener">emu.dk</a>, eigene Fassung.</p></div>';};
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rht]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ DK.rht=b.getAttribute("data-rht");var R=b.closest(".rh");if(!R)return;R.querySelectorAll("[data-rht]").forEach(function(x){x.classList.toggle("on",x===b);});
+ R.querySelectorAll("[data-rhp]").forEach(function(p){p.hidden=p.getAttribute("data-rhp")!==DK.rht;});},true);
+/* Ruhiges Prinzip, global: „Hier trainierst du / Das bringt dir“ als eine leise, aufklappbare Zeile statt Kasten. */
+zlBanner=function(){var R=null;try{R=rfCurRoom();}catch(e){}if(!R||!R.t)return;var v=document.querySelector("#app > .view, main > .view");if(!v||v.querySelector(".zlban"))return;
+ var C=null,lv=-1;try{C=zlCur();}catch(e){}if(C)C.lv.forEach(function(l,i){if(l[0]===R.id)lv=i;});
+ var d=document.createElement("details");d.className="zlban rhban";
+ d.innerHTML='<summary>'+(lv>=0?C.ic+' '+esc(C.n)+' · Level '+(lv+1):'Was du hier lernst')+'</summary><p><b>Hier trainierst du:</b> '+esc(R.t)+'</p>'+(R.w?'<p><b>Das bringt dir:</b> '+esc(R.w)+'</p>':'')+(lv>=0?'<p><b>Danach kannst du:</b> '+esc(C.lv[lv][1])+'</p>':'');
+ v.insertBefore(d,v.firstChild);};
 
 /* =====================================================================
    🗺️ LANDKARTE NEU (7.12.2026): Kategorien, klare Inhaltsangaben,
@@ -20184,6 +20274,39 @@ window.addEventListener("click",function(e){var b=e.target.closest&&e.target.clo
 viewZiele=(function(old){return function(){var C=null;try{C=zlCur();}catch(x){}if(!ST.zlfok||!C)return old.apply(this,arguments);
  return '<div class="zlwrap stfok"><button class="btn ghost" data-stback>‹ Start</button><div class="zlpath">'+zlPath(C)+'</div><button class="btn alt" data-zlalle>Alle Lernwege ansehen</button></div>';};})(viewZiele);
 render=(function(old){return function(){if(ST.tab!=="spur")ST.zlfok=0;return old.apply(this,arguments);};})(render);
+
+/* ruhig (23.12.2026): Dänische Debatte im ruhigen Layout (Vorbild: Lese-Apps). Ein Hauptknopf, zwei Reiter „Über“ und „Übersicht“,
+   große Fragen als Überschriften, viel Luft, keine Kästen. Muster für weitere Räume. */
+dkStart=function(){var a=DK_A[DK.an%DK_A.length],t=DK.rht||"ueber";
+ var brett=(typeof dkBrett==="function")?dkBrett():"",ant=(typeof dkAntrag==="function")?dkAntrag():"";if(ant)brett=brett.replace(ant,"");
+ var h='<div class="rh"><button class="rhgo" data-dk="st:warm">Los, aufwärmen</button>'
+ +'<div class="rhtabs"><button class="'+(t==="ueber"?"on":"")+'" data-rht="ueber">Über</button><button class="'+(t==="ueb"?"on":"")+'" data-rht="ueb">Übersicht</button></div>';
+ h+='<div class="rhp"'+(t==="ueber"?'':' hidden')+' data-rhp="ueber">'
+ +'<h2>Worum geht’s?</h2><p>Zwei Teams zu zweit streiten über einen Antrag, der mit „Dieses Haus …“ beginnt. Es gewinnt, wer überzeugt: mit einem packenden Einstieg, klaren Argumenten, schnellen Erwiderungen und gern mit Humor. Abgelesen wird nicht.</p>'
+ +'<p class="rhfx">🦊 <i>„Hej! Ich bin heute euer Wikinger. Ablesen? Nej tak.“</i></p>'
+ +'<h2>Was ist anders als bei Jugend debattiert?</h2><table class="rhtab"><tr><th></th><th>Jugend debattiert</th><th>Dänisch</th></tr>'
+ +'<tr><td>Frage</td><td>„Soll …?“</td><td>„Dieses Haus …“, gern schräg</td></tr><tr><td>Redner</td><td>4 Einzelne</td><td>2 Teams zu zweit</td></tr>'
+ +'<tr><td>Einstieg</td><td>sachlich</td><td>packend: Bild, Witz, Provokation</td></tr><tr><td>In der Rede</td><td>keine Unterbrechung</td><td>Zwischenfragen der Gegenseite</td></tr>'
+ +'<tr><td>Am Schluss</td><td>Schlussrunde</td><td>1 Minute reine Erwiderung</td></tr><tr><td>Wertung</td><td>vier Kriterien</td><td>Argument für Argument</td></tr></table>'
+ +'<h2>Für wen ist das?</h2><p>Für alle, die Jugend debattiert kennen und freier reden wollen. Für Begegnungen und Debatten im Ausland, auch auf Englisch. Und für jede Diskussion, in der du schlagfertig überzeugen willst.</p>'
+ +'<h2>Gut zu wissen</h2><p>'+esc(a[0])+'</p><p class="rhsrc">Beleg: '+esc(a[1])+'</p><button class="rhlnk" data-dk="anek">Noch eine Geschichte</button>'
+ +'</div>';
+ h+='<div class="rhp"'+(t==="ueb"?'':' hidden')+' data-rhp="ueb"><div class="rhlist">'
+ +'<details><summary><span>1</span>Der Ablauf</summary><ol class="dkord"><li><b>Pro 1</b> eröffnet (Redezeit minus 1 Minute)</li><li><b>Contra 1</b></li><li><b>Pro 2</b></li><li><b>Contra 2</b></li><li><b>Pro 1</b> noch einmal: 1 Minute nur Erwiderung</li></ol><p>Jede Rede: packender Einstieg, Überblick, Erwiderung, 1 bis 3 Argumente nach PEE, packender Schluss. Und immer ansagen, wo du gerade bist.</p></details>'
+ +'<details><summary><span>2</span>Das Debattenbrett zum Durchklicken</summary><div id="dkbwrap">'+brett+'</div></details>'
+ +(ant?'<details><summary><span>3</span>Vier Arten von Anträgen</summary>'+ant.replace(/^<details class="dkantrag"><summary>[^<]*<\/summary>/,'').replace(/<\/details>$/,'')+'</details>':'')
+ +'<details><summary><span>4</span>Selbst üben</summary><p>Erst drei kurze Spiele zum Warmwerden, dann Schritt für Schritt: Einstieg, Argument, Erwiderung, Zwischenfragen, Team.</p><button class="rhgo" data-dk="st:warm">Los, aufwärmen</button><button class="rhlnk" data-dk="st:ein">Direkt zum Einstieg</button></details>'
+ +'</div></div>';
+ return h+'<p class="rhsrc rhfoot">Format und Übungsfolge nach Charlotte Ib, Unterrichtsmaterial für dänische Gymnasien auf <a href="https://emu.dk/node/10889" target="_blank" rel="noopener">emu.dk</a>, eigene Fassung.</p></div>';};
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rht]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ DK.rht=b.getAttribute("data-rht");var R=b.closest(".rh");if(!R)return;R.querySelectorAll("[data-rht]").forEach(function(x){x.classList.toggle("on",x===b);});
+ R.querySelectorAll("[data-rhp]").forEach(function(p){p.hidden=p.getAttribute("data-rhp")!==DK.rht;});},true);
+/* Ruhiges Prinzip, global: „Hier trainierst du / Das bringt dir“ als eine leise, aufklappbare Zeile statt Kasten. */
+zlBanner=function(){var R=null;try{R=rfCurRoom();}catch(e){}if(!R||!R.t)return;var v=document.querySelector("#app > .view, main > .view");if(!v||v.querySelector(".zlban"))return;
+ var C=null,lv=-1;try{C=zlCur();}catch(e){}if(C)C.lv.forEach(function(l,i){if(l[0]===R.id)lv=i;});
+ var d=document.createElement("details");d.className="zlban rhban";
+ d.innerHTML='<summary>'+(lv>=0?C.ic+' '+esc(C.n)+' · Level '+(lv+1):'Was du hier lernst')+'</summary><p><b>Hier trainierst du:</b> '+esc(R.t)+'</p>'+(R.w?'<p><b>Das bringt dir:</b> '+esc(R.w)+'</p>':'')+(lv>=0?'<p><b>Danach kannst du:</b> '+esc(C.lv[lv][1])+'</p>':'');
+ v.insertBefore(d,v.firstChild);};
 
 
 </script></body></html>
