@@ -8285,6 +8285,17 @@ header.top .bub{display:none!important}header.top .in{cursor:pointer}
 .rzbigs{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.rzbigs span{border:2px solid #2B2A4C;border-radius:999px;padding:10px 24px;font:700 clamp(16px,2.6vw,28px) Nunito,sans-serif}
 .rzbigf{margin-top:30px;font-size:clamp(15px,2.2vw,24px);color:#5e5a73}
 .rzbigx{position:absolute;top:16px;right:18px;background:none;border:0;font-size:28px;color:#8a8598;cursor:pointer}
+.slfmode{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:16px}
+.slfbu{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0 14px}
+.slfbu span{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:20px;background:#2B2A4C;color:#fff;font:700 52px Fredoka,Nunito,sans-serif}
+.slfbu em{font:600 18px Nunito,sans-serif;font-style:normal;color:#6b6688}.slfbu em b{font-size:28px;color:#c8642a}
+.slfrow{display:block;margin:0 0 12px}.slfrow span{display:block;font:700 15px Nunito,sans-serif;color:#2B2A4C;margin:0 0 4px}
+.slfrow input{width:100%;box-sizing:border-box;border:1.5px solid #d9c3ad;border-radius:12px;padding:12px;font:inherit;font-size:16px}
+.slfres{background:#fff;border:1px solid #e6d7c6;border-radius:14px;overflow:hidden}
+.slfr{padding:11px 14px}.slfr+.slfr{border-top:1px solid #efe4d7}.slfk{font:700 13px Nunito,sans-serif;color:#8a8598;margin:0 0 4px;text-transform:uppercase;letter-spacing:.03em}
+.slfr p{margin:2px 0;font-size:16px}.slffx{color:#5e5a73}
+.slfok{margin-left:6px;background:#f3ede4;border:0;border-radius:999px;padding:2px 10px;font:700 12.5px Nunito,sans-serif;color:#8a8598;cursor:pointer}.slfok.on{background:#e6f3dc;color:#3d6b22}
+.slfsum{text-align:center;font:600 20px Fredoka,Nunito,sans-serif;margin:16px 0 4px}
 </style>
 <script>
 /* =====================================================================
@@ -20542,6 +20553,44 @@ window.addEventListener("click",function(e){var b=e.target.closest&&e.target.clo
  var S=rzSt(),Z=rzById(S.z),G=Z&&Z.gs[S.g];if(!G)return;var o=document.createElement("div");o.className="rzbig";
  o.innerHTML='<button class="rzbigx" aria-label="Schließen">✕</button><p class="rzbigk">'+esc(Z.n)+' · Diskutiert in der Gruppe</p><h1>'+esc(G.q)+'</h1>'+(G.s?'<div class="rzbigs">'+G.s.map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+'</div>':'')+'<p class="rzbigf">🦊 Erst eine Minute allein nachdenken, dann zu zweit, dann alle.</p>';
  o.addEventListener("click",function(ev){if(ev.target.closest(".rzbigx"))o.remove();});document.body.appendChild(o);},true);
+
+/* Stadt, Land, Fuchs (23.12.2026): ein Buchstabe, vier Kategorien, 60 Sekunden, dann deckt der Fuchs auf. Allein bewertest du selbst, in der Gruppe stimmt die Klasse ab. */
+var SLF_L="ABDEFGHKLMNPRST".split("");
+var SLF_K=[
+ ["Land",{A:"Argentinien",B:"Brasilien",D:"Dänemark",E:"Estland",F:"Finnland",G:"Griechenland",H:"Honduras",K:"Kanada",L:"Litauen",M:"Mexiko",N:"Norwegen",P:"Portugal",R:"Rumänien",S:"Schweden",T:"Tunesien"}],
+ ["Stadt",{A:"Athen",B:"Bremen",D:"Dresden",E:"Essen",F:"Frankfurt",G:"Genf",H:"Hamburg",K:"Köln",L:"Leipzig",M:"München",N:"Neapel",P:"Paris",R:"Rom",S:"Stockholm",T:"Tokio"}],
+ ["Tier",{A:"Affe",B:"Biber",D:"Dachs",E:"Esel",F:"Fuchs",G:"Giraffe",H:"Hase",K:"Krokodil",L:"Luchs",M:"Maus",N:"Nashorn",P:"Pinguin",R:"Rabe",S:"Schnecke",T:"Tiger"}],
+ ["Philosoph oder Philosophin",{A:"Arendt",B:"Beauvoir",D:"Descartes",E:"Epikur",F:"Foucault",G:"Gadamer",H:"Hume",K:"Kant",L:"Locke",M:"Montaigne",N:"Nietzsche",P:"Platon",R:"Rousseau",S:"Sokrates",T:"Thales"}],
+ ["Stilmittel",{A:"Anapher",D:"Diminutiv",E:"Ellipse",H:"Hyperbel",K:"Klimax",L:"Litotes",M:"Metapher",N:"Neologismus",P:"Parallelismus",R:"Rhetorische Frage",S:"Synekdoche",T:"Trikolon"}],
+ ["Eine Ausrede fürs Zuspätkommen",{A:"Aliens haben meinen Bus entführt",B:"Bus kam, ich nicht",D:"Der Wecker hat verschlafen",E:"Eichhörnchen auf dem Radweg",F:"Fuchsbau hatte keinen Ausgang",H:"Hausaufgaben hielten mich fest",K:"Kaffee war noch zu heiß",M:"Montag",S:"Socken verschwunden, beide"}],
+ ["Das sagt ein Redner besser nie",{D:"Das lese ich jetzt einfach ab",E:"Eigentlich hab ich nichts vorbereitet",K:"Kurz gesagt … (und dann eine Stunde)",L:"Langweilt euch ruhig",S:"Sorry, ich bin so nervös",N:"Nur noch drei kurze Punkte",M:"Muss ich das jetzt vorlesen?"}]];
+var SLF={st:0,l:"",k:[],a:{},ok:{},t:0,grp:0,tm:null};
+function slfNeu(){SLF.l=SLF_L[Math.floor(Math.random()*SLF_L.length)];var I=[0,1,2,3,4,5,6].sort(function(){return Math.random()-.5;}).slice(0,4);SLF.k=I;SLF.a={};SLF.ok={};SLF.st=1;SLF.t=60;
+ clearInterval(SLF.tm);SLF.tm=setInterval(function(){SLF.t--;var c=document.getElementById("slft");if(c)c.textContent=SLF.t;if(SLF.t<=0||ST.tab!=="slf"){clearInterval(SLF.tm);if(ST.tab==="slf"&&SLF.st===1){slfSave();SLF.st=2;render();}}},1000);}
+function slfSave(){SLF.k.forEach(function(k){var e=document.getElementById("slf"+k);if(e)SLF.a[k]=e.value.trim();});}
+function slfNorm(x){return (x||"").toLowerCase().replace(/[^a-zäöüß ]/g,"").trim().split(" ")[0];}
+function viewSlf(){var h='<div class="sthub slf"><h1>Stadt, Land, Fuchs</h1>';
+ if(!SLF.st)return h+'<p class="lead">Ein Buchstabe, vier Kategorien, eine Minute. Dann deckt der Fuchs seine Antworten auf. Wer schlägt wen?</p><div class="slfmode"><button class="rhgo" data-slf="los">Allein gegen den Fuchs</button><button class="rhlnk" data-slf="grp">Mit der Gruppe spielen ›</button></div></div>';
+ h+='<div class="slfbu"><span>'+SLF.l+'</span>'+(SLF.st===1?'<em><b id="slft">'+SLF.t+'</b> Sek.</em>':'')+'</div>';
+ if(SLF.st===1){SLF.k.forEach(function(k){h+='<label class="slfrow"><span>'+esc(SLF_K[k][0])+'</span>'+(SLF.grp?'':'<input id="slf'+k+'" autocomplete="off" placeholder="'+SLF.l+' …" value="'+esc(SLF.a[k]||"")+'">')+'</label>';});
+  return h+'<button class="rhgo" data-slf="fertig">'+(SLF.grp?'Fuchs aufdecken':'Fertig')+'</button></div>';}
+ var du=0,fu=0;h+='<div class="slfres">';
+ SLF.k.forEach(function(k){var f=SLF_K[k][1][SLF.l]||"",a=SLF.a[k]||"",ok=SLF.ok[k]!==0&&!!a&&a.charAt(0).toUpperCase()===SLF.l,same=ok&&f&&slfNorm(a)===slfNorm(f),p=ok?(same?5:10):0;du+=p;fu+=f?(same?5:10):0;
+  h+='<div class="slfr"><p class="slfk">'+esc(SLF_K[k][0])+'</p>'+(SLF.grp?'':'<p class="slfdu"><b>Du:</b> '+(a?esc(a):'<i>leer</i>')+(a?' <button class="slfok'+(ok?' on':'')+'" data-slf="ok:'+k+'" aria-label="Zählt">'+(ok?'✓ zählt':'zählt nicht')+'</button>':'')+'</p>')+'<p class="slffx"><b>Fuchs:</b> '+(f?esc(f):'<i>Da muss ich passen.</i>')+'</p></div>';});
+ h+='</div>';
+ if(!SLF.grp){h+='<p class="slfsum">Du <b>'+du+'</b> · Fuchs <b>'+fu+'</b></p><p class="bkfx">🦊 '+(du>fu?'Du hast mich geschlagen! Das freut mich ehrlich, so lerne ich auch was.':du===fu?'Unentschieden. Fair ist fair.':'Diesmal hatte ich Glück. Revanche?')+'</p><p class="rhsrc">Gleiche Antwort wie der Fuchs: 5 Punkte, eigene Antwort: 10. Ob eine witzige Antwort zählt, entscheidest du selbst.</p>';}
+ else h+='<p class="bkfx">🦊 Jetzt ihr: Lest eure Antworten vor. Die Klasse stimmt ab, welche zählen. Die witzigste bekommt einen Extrapunkt.</p>';
+ return h+'<button class="rhgo" data-slf="los">Neue Runde</button><button class="rhlnk" data-slf="ende">Zurück zur Auswahl</button></div>';}
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-slf],[data-slfgo]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ if(b.hasAttribute("data-slfgo")){SLF.st=0;ST.tab="slf";render();window.scrollTo(0,0);return;}
+ var k=b.getAttribute("data-slf");
+ if(k==="los"){SLF.grp=SLF.grp&&SLF.st?SLF.grp:0;slfNeu();}else if(k==="grp"){SLF.grp=1;slfNeu();}
+ else if(k==="fertig"){slfSave();clearInterval(SLF.tm);SLF.st=2;try{addPts&&addPts("slf",2);}catch(x){}}
+ else if(k==="ende"){SLF.st=0;SLF.grp=0;clearInterval(SLF.tm);}
+ else if(k.indexOf("ok:")===0){var i=+k.slice(3);SLF.ok[i]=SLF.ok[i]===0?1:0;}
+ render();if(k!=="fertig"&&k.indexOf("ok:")<0)window.scrollTo(0,0);setTimeout(function(){var f=document.querySelector(".slfrow input");if(f&&SLF.st===1&&k!=="ok")f.focus();},50);},true);
+viewInfo=(function(old){return function(){if(ST.tab==="slf")return viewSlf();
+ var h=old.apply(this,arguments);if(ST.tab==="sthub"&&ST.sthub===3)h=h.replace(/<\/div><\/div>$/,'<button class="sttur" data-slfgo="1"><span>🔤</span><b>Stadt, Land, Fuchs<small>Ein Buchstabe, vier Kategorien, eine Minute. Spiel gegen den Fuchs oder mit der Gruppe.</small></b><i>›</i></button><button class="sttur" data-stbk="1"><span>📚</span><b>Bücherkiste mit Wortfuchs<small>Bücher entdecken und Begriffe erraten</small></b><i>›</i></button></div></div>');return h;};})(viewInfo);
 
 
 </script></body></html>
