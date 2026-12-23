@@ -20434,6 +20434,7 @@ window.addEventListener("click",function(e){var b=e.target.closest&&e.target.clo
 function stErfMark(){var E=+ld("erfahrung",0);if(!E)return;var L=document.querySelectorAll("#app .zlsp .wglv");if(!L.length)return;var Z=null;try{Z=zlCur();}catch(x){}if(!Z)return;
  var any=Z.lv.some(function(l){return l[0]&&zlDone(l[0]);});if(any)return;var el=L[E-1];if(!el||el.querySelector(".sterfhier"))return;
  var t=el.querySelector(".wglt");if(t){var s=document.createElement("span");s.className="sterfhier";s.textContent="Hier fängst du an";t.insertBefore(s,t.firstChild);}
+ Array.prototype.forEach.call(L,function(x){var b=x.querySelector(".wglt > button.btn");if(!b)return;if(x===el){b.classList.remove("ghost");b.textContent="Los ›";x.classList.add("auf");}else if(b.textContent==="Los ›"){b.classList.add("ghost");b.textContent="Öffnen";x.classList.remove("auf");}});
  if(E>1&&ST.zlfok)setTimeout(function(){el.scrollIntoView({block:"center",behavior:"smooth"});},300);}
 render=(function(old){return function(){var r=old.apply(this,arguments);if(ST.tab==="spur")setTimeout(stErfMark,60);return r;};})(render);
 
