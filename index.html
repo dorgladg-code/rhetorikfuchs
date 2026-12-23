@@ -8544,6 +8544,15 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 @keyframes eghop{0%{transform:translateY(8px);opacity:0}60%{transform:translateY(-6px);opacity:1}100%{transform:none}}
 @keyframes egein{from{transform:translateY(10px) scale(.95);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.egfox,.egprop{animation:none}}
+.dwcard{background:#FFF6F6;border:1px solid #F1C9C9;border-radius:16px;padding:12px;margin:18px 0}
+.dwkopf{display:flex;gap:10px;align-items:center;margin-bottom:8px}.dwfx{width:54px;height:54px;flex:none}.dwfx svg{width:100%;height:100%}
+.dwl{display:block;background:#A3172A;color:#fff!important;text-decoration:none;border-radius:12px;padding:11px 13px;margin:7px 0}
+.dwl b{display:block;font-size:1.02rem}.dwl span{font-size:.88rem;opacity:.9}
+.dwtipp{font-size:.88rem;color:#5a4a4a;margin:8px 2px 0}
+.dwklein{background:none;border:0;padding:0;text-align:center}.dwauf{border:1px dashed #A3172A;background:#fff;color:#A3172A;border-radius:999px;padding:9px 14px;font:inherit;font-weight:700}
+.dwbar{display:block;width:100%;text-align:left;border:1px solid #F1C9C9;background:#fff;border-radius:12px;padding:9px 12px;margin:6px 0;font:inherit}
+.dwbar span{font-weight:700;font-size:.92rem}.dwbar i{display:block;height:8px;background:#F6E1E1;border-radius:9px;margin:6px 0 4px;overflow:hidden}.dwbar em{display:block;height:100%;background:#A3172A}
+.dwbar small{display:block;color:#A3172A}.dwabz{display:inline-block;background:#F6C453;color:#5a3a00;font-weight:800;font-size:.8rem;border-radius:999px;padding:3px 10px;margin-bottom:4px}
 </style>
 <script>
 /* =====================================================================
@@ -21535,7 +21544,7 @@ function lsZurueck(){var b=ld("lsback",null);if(!b||Date.now()-b.t<4000||Date.no
  document.body.appendChild(d);}
 var LSB={gelesen:["Stark! Was hat dich überrascht?",["Ein Satz, der hängen bleibt","Dass es so alt und so aktuell ist","Dass ich anders denke"]],spaeter:["Gut, ich merke es dir vor. Unter „Ich“ findest du deine Leseliste.",null],schwer:["Ganz normal: Originale sind dicht. Tipp: Lies nur den ersten Absatz und such einen Satz, den du schon aus dem Spiel kennst.",null]};
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-lsb],[data-lsb2]");if(!t)return;var d=document.getElementById("lsback");if(!d)return;var b=ld("lsback",{});
- if(t.dataset.lsb){var r=LSB[t.dataset.lsb];if(t.dataset.lsb==="gelesen"&&typeof addPts==="function")addPts(2);if(t.dataset.lsb==="spaeter"){var L=ld("lsliste",[]);L.push({u:b.u,n:b.n});sv("lsliste",L.slice(-20));}
+ if(t.dataset.lsb){var r=LSB[t.dataset.lsb];if(t.dataset.lsb==="spaeter"){var L=ld("lsliste",[]);L.push({u:b.u,n:b.n});sv("lsliste",L.slice(-20));}
   d.querySelector("div").innerHTML='<b>'+esc(r[0])+'</b>'+(r[1]?'<div class="lsbopt">'+r[1].map(function(x){return '<button data-lsb2="1">'+esc(x)+'</button>';}).join("")+'</div>':'<div class="lsbopt"><button data-lsb2="1">Okay</button></div>');}
  else{d.querySelector("div").innerHTML='<b>Genau dafür ist die Brücke da. Erzähl es im nächsten Raum weiter!</b>';setTimeout(function(){d.remove();},2600);}
  if(!t.dataset.lsb||t.dataset.lsb!=="gelesen")sv("lsback",null);else{b.t=0;sv("lsback",null);}},true);
@@ -21579,6 +21588,26 @@ function egTor(id){var w=(typeof rfWelt==="function"&&rfWelt(id))||"_",C=EG_W[w]
  return '<div class="egtor" style="--wc:'+C[0]+';--wb:'+C[1]+'"><svg class="eghill" viewBox="0 0 360 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 Q 90 70 180 104 T 360 92 V150 H0Z" fill="'+C[0]+'" opacity=".18"/><path d="M0 128 Q 120 100 240 124 T 360 120 V150 H0Z" fill="'+C[0]+'" opacity=".28"/></svg>'
   +'<span class="egfox">'+(typeof foxSVG==="function"?foxSVG(["winken","melden","sieg"][id.length%3],""):"")+'</span>'+egProp(p,C[0])+'</div>';}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{var id=ST.tab;if(!EG_SKIP[id]&&typeof rfRoom==="function"&&rfRoom(id)){var v=document.querySelector("main > .view")||document.querySelector("#app .view");var h1=v&&v.querySelector("h1"),rn=(rfRoom(id).n||"").split(/[:\s]/)[0];if(v&&!v.querySelector(".egtor")&&(!h1||!rn||h1.textContent.indexOf(rn)>=0)){var d=document.createElement("div");d.innerHTML=egTor(id);var at=v.querySelector(".raumhead")||v.querySelector("h1");if(at)at.parentNode.insertBefore(d.firstChild,at);else v.insertBefore(d.firstChild,v.firstChild);}}}catch(e){}return r;};})(render);
+
+/* Brücke aus dem Debattenraum hinaus: Wo wird in Berlin wirklich debattiert? Wer schon gut ist, wird vom Fuchs eingeladen. */
+var DW_L=[["Streitkultur Berlin","Jeden Mittwochabend eine Debatte zu einem aktuellen Thema im „en passant“, Schönhauser Allee 58. Gäste sind willkommen, manchmal gibt es Einführungsabende.","https://streitkultur-berlin.net/category/thema-der-woche/"],["Jugend debattiert","Der große Schulwettbewerb: erst in der Schule, dann Region, Land, Bund.","https://www.jugend-debattiert.de"],
+ ["Landesfinale im Abgeordnetenhaus","Berlins Beste debattieren im Plenarsaal. Zuschauen lohnt sich.","https://parlament-berlin.de/deinagh/fuer-paedagogen/jugend-debattiert"],
+ ["Join the Debate (FU Berlin)","Debattieren auf Englisch für Schulen.","https://www.polsoz.fu-berlin.de/polwiss/forschung/sozialkunde/politikdidaktik/Aktuelles/Join-the-Debate-Flyer.pdf"]];
+var DW_T={deb:1,daen:1,disput:1,boss_deb:1,thesen:1};
+var DW_K=["rede","streit","konter"],DW_KR={rede:"Ausdrucksvermögen",streit:"Überzeugungskraft",konter:"Gesprächsfähigkeit"};
+function dwStand(){return DW_K.map(function(k){var A=MT.filter(function(a){return a.k===k;})[0];var p=mtPts(A);return {A:A,p:p,l:mtLevel(p)};});}
+function dwCard(){var S=dwStand(),reif=S.every(function(x){return x.l>=3;}),offen=ld("dwoffen",0);
+ if(reif&&!ld("dwabz",0))sv("dwabz",Date.now());
+ if(!offen&&!reif)return '<div class="dwcard dwklein"><button class="dwauf" data-dwauf="1">Willst du einmal bei einem echten Debattenwettbewerb mitmachen? ›</button></div>';
+ var h='<div class="dwcard">'+lsBruecke("Fuchs","echte Bühne","#A3172A");
+ if(!reif){h+='<div class="dwkopf"><span class="dwfx">'+foxSVG("denk","")+'</span><b>Gute Idee! Damit du dich dort nicht blamierst, trainieren wir erst. Bei Jugend debattiert bewertet die Jury vier Dinge. Genau die trainieren wir. Bist du in den ersten drei Meisterin oder Meister, öffne ich dir die Brücke.</b></div>'
+  +S.map(function(x){var z=MTSTUFE[2],w=Math.min(100,Math.round(x.p/z*100));return '<button class="dwbar" '+x.A.go+'><span>'+esc(DW_KR[x.A.k])+' · '+esc(x.l?x.A.st[x.l-1]:"noch kein Abzeichen")+'</span><i><em style="width:'+w+'%"></em></i><small>'+(x.l>=3?"geschafft":"weiter in: "+esc(x.A.raum)+" ›")+'</small></button>';}).join("")+'<button class="dwbar" data-go="akt"><span>Sachkenntnis · immer aktuell</span><small>Die Jury fragt: Weißt du, worüber du redest? Übe mit der Meldung des Tages ›</small></button>'
+  +'<p class="dwtipp">Wettbewerbe gibt es zum Beispiel bei Jugend debattiert. Die Links zeige ich dir, wenn du bereit bist.</p></div>';return h;}
+ h+='<div class="dwkopf"><span class="dwfx">'+foxSVG("sieg","")+'</span><div><span class="dwabz">Abzeichen: Bühnenreif</span><b>Du bist jetzt richtig gut: Reden, Streiten und Kontern auf Meisterstufe. Trau dich auf eine echte Bühne!</b></div></div>'
+  +DW_L.map(function(l){return '<a class="rfdrueben dwl" href="'+l[2]+'" target="_blank" rel="noopener"><b>'+esc(l[0])+' ›</b><span>'+esc(l[1])+'</span></a>';}).join("")
+  +'<p class="dwtipp">Tipp: Frag deine Lehrerin oder deinen Lehrer, ob es an deiner Schule einen Debattierclub oder Jugend debattiert gibt.</p></div>';return h;}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-dwauf]");if(!t)return;e.preventDefault();e.stopPropagation();sv("dwoffen",1);var c=t.closest(".dwcard"),d=document.createElement("div");d.innerHTML=dwCard();c.parentNode.replaceChild(d.firstChild,c);},true);
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(DW_T[ST.tab]){var v=document.querySelector("main > .view")||document.querySelector("#app .view");if(v&&!v.querySelector(".dwcard")){var d=document.createElement("div");d.innerHTML=dwCard();v.appendChild(d.firstChild);}}}catch(e){}return r;};})(render);
 
 
 </script></body></html>
