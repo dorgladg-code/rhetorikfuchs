@@ -8575,6 +8575,8 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .nsbox{background:#F3E8FF;border:2px solid #6B3FA0;border-radius:16px;padding:12px 14px;margin:10px 0 14px}.nsbox b{font-size:1.08rem}
 .nsbar{height:8px;background:#E2D4F2;border-radius:9px;overflow:hidden;margin-bottom:6px}.nsbar i{display:block;height:100%;background:#6B3FA0;transition:width 1s linear}
 .nssatz{font-family:Georgia,serif;font-size:1.06rem;margin:10px 0}.nsbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nsbtn button{border:0;border-radius:12px;padding:14px 8px;font:inherit;font-weight:800;color:#fff;background:#6B3FA0}.nsbtn button+button{background:#C8642A}
+.nstuer{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#F3E8FF;border:2px solid #6B3FA0;border-radius:16px;padding:10px 12px;margin:10px 0;font:inherit;color:#2A2F3A}
+.nstfx{width:52px;height:52px;flex:none}.nstfx svg{width:100%;height:100%}.nstuer b{display:block;font-size:1.05rem;color:#6B3FA0}.nstuer small{display:block;color:#555;font-size:.86rem}.nstuer i{font-style:normal;font-size:1.4rem;color:#6B3FA0}
 .rsbox{background:#FFF8F0;border:2px solid #C8372D;border-radius:16px;padding:12px 14px;margin:10px 0 14px}.rsbox>b{font-size:1.08rem}
 .rsblatt{background:#fff;background-image:repeating-linear-gradient(transparent 0 27px,#DCE6F2 27px 28px);border-radius:8px;padding:6px 8px;margin:8px 0}
 .rssatz{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 4px;font:inherit;font-family:"Comic Sans MS","Chalkboard SE",cursive;font-size:.98rem;color:#24324A;border-radius:6px}
@@ -21773,6 +21775,12 @@ function nsHTML(){if(!NS.on)return '<div class="nsbox"><b>Schnellspiel: Nacherz�
 function nsDraw(){var e=document.querySelector(".nswrap");if(e)e.innerHTML=nsHTML();}
 asHub=(function(old){return function(){var h=old.apply(this,arguments);return h.replace('<div class="gtgrid">','<div class="nswrap">'+nsHTML()+'</div><div class="gtgrid">');};})(asHub);
 window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ns]");if(!b)return;e.preventDefault();e.stopPropagation();var k=b.dataset.ns;if(k==="start")nsStart();else if(NS.on===1&&NS.t>0&&NS.L[NS.i])nsAnswer(k);},true);
+/* Sichtbare Tür zu „Standort finden“: im Lernweg „Argumente durchschauen“ und im Raum „Was tut der Autor?“ */
+function nsTuer(){return '<button class="nstuer" data-nstuer="1"><span class="nstfx">'+foxSVG("melden","")+'</span><span><b>Standort finden</b><small>Schnellspiel, Rotstift-Klausur und der erste Satz. Damit du nicht nacherzählst, sondern zeigst, wo der Autor steht.</small></span><i>›</i></button>';}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{var v=document.querySelector("main .view")||document.querySelector("main");if(v&&!v.querySelector(".nstuer")){
+ if(ST.tab==="spur"&&ld("ziel","")==="struktur"){var p=v.querySelector(".zlpath");if(p)p.insertAdjacentHTML("beforebegin",nsTuer());}
+ else if(ST.tab==="sprech"){var h=v.querySelector("h1");if(h)h.insertAdjacentHTML("afterend",nsTuer());}}}catch(e){}return r;};})(render);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-nstuer]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="duel";ST.duel=null;AS.id=null;AS.alt=0;try{AH.id=null;}catch(x){}render();setTimeout(function(){var n=document.querySelector(".nswrap");if(n)window.scrollTo(0,n.getBoundingClientRect().top+scrollY-90);},50);},true);
 
 /* Rotstift-Klausur: Der Fuchs hat Kant analysiert, und zwar schlecht. Du korrigierst. Nur antippen, nichts schreiben. */
 var RS_S=[["In dem Text „Beantwortung der Frage: Was ist Aufklärung?“ von 1784 geht es um Aufklärung.",1,"Nur das Thema, kein Standort",["In seinem Aufsatz von 1784 fordert Kant die Leser auf, selbst zu denken, und gibt ihnen die Schuld an ihrer Unmündigkeit.","In dem Text von 1784 geht es um Aufklärung und Unmündigkeit.","Kant hat 1784 einen Text über Aufklärung geschrieben, der sehr bekannt ist."],0],
