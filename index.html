@@ -19732,7 +19732,7 @@ function viewZiele(){var C=zlCur(),h='<div class="zlwrap"><h1>🎯 Was willst du
  h+='<details class="zldip"><summary>🎓 Dein Weg zum Rhetorik-Diplom</summary>'+(typeof viewDWeg==="function"?viewDWeg().replace('<h1>🐾 Die Fuchsspur</h1>',''):'')+'</details>';
  return h+'</div>';}
 viewInfo=(function(old){return function(){if(ST.tab==="spur"&&!ST.dwalt)return viewZiele();return old.apply(this,arguments);};})(viewInfo);
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-zl]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();sv("ziel",b.getAttribute("data-zl"));ST.tab="spur";ST.dwalt=0;render();var p=document.querySelector(".zlpath");if(p)p.scrollIntoView({block:"start"});},true);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-zl]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();sv("ziel",b.getAttribute("data-zl"));ST.tab="spur";ST.dwalt=0;render();ST.zlfok=1;render();window.scrollTo(0,0);},true);
 /* Startseite: Dein Ziel statt Etappe */
 if(typeof etKurz==="function")etKurz=(function(old){return function(){var C=zlCur();if(!C)return '<button class="dwkurz" data-dwgo="1"><span>🎯</span><span><small>Dein Weg</small><b>Was willst du lernen?</b><em>Redeprofi, Debattieren, Argumente durchschauen, Schlagfertig, Gut urteilen</em></span><span class="tqgo">›</span></button>';
  var n=zlCnt(C),nx=null;C.lv.forEach(function(l){if(!nx&&l[0]&&!zlDone(l[0]))nx=l;});
@@ -21776,7 +21776,7 @@ function nsDraw(){var e=document.querySelector(".nswrap");if(e)e.innerHTML=nsHTM
 asHub=(function(old){return function(){var h=old.apply(this,arguments);return h.replace('<div class="gtgrid">','<div class="nswrap">'+nsHTML()+'</div><div class="gtgrid">');};})(asHub);
 window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ns]");if(!b)return;e.preventDefault();e.stopPropagation();var k=b.dataset.ns;if(k==="start")nsStart();else if(NS.on===1&&NS.t>0&&NS.L[NS.i])nsAnswer(k);},true);
 /* Sichtbare Tür zu „Standort finden“: im Lernweg „Argumente durchschauen“ und im Raum „Was tut der Autor?“ */
-function nsTuer(){return '<button class="nstuer" data-nstuer="1"><span class="nstfx">'+foxSVG("melden","")+'</span><span><b>Standort finden</b><small>Schnellspiel, Rotstift-Klausur und der erste Satz. Damit du nicht nacherzählst, sondern zeigst, wo der Autor steht.</small></span><i>›</i></button>';}
+function nsTuer(){return '<button class="nstuer" data-nstuer="1"><span class="nstfx">'+foxSVG("melden","")+'</span><span><b>Standort finden: das Duell mit Kant</b><small>Mit Schnellspiel, Rotstift-Klausur und dem ersten Satz. Damit du nicht nacherzählst, sondern zeigst, wo der Autor steht.</small></span><i>›</i></button>';}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{var v=document.querySelector("main .view")||document.querySelector("main");if(v&&!v.querySelector(".nstuer")){
  if(ST.tab==="spur"&&ld("ziel","")==="struktur"){var p=v.querySelector(".zlpath");if(p)p.insertAdjacentHTML("beforebegin",nsTuer());}
  else if(ST.tab==="sprech"){var h=v.querySelector("h1");if(h)h.insertAdjacentHTML("afterend",nsTuer());}}}catch(e){}return r;};})(render);
