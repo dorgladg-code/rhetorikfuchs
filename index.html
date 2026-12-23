@@ -20177,6 +20177,13 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 document.addEventListener("input",function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains("stsuche"))return;e.stopImmediatePropagation();window.ST_Q=t.value;var r=t.nextElementSibling;if(r&&typeof favRes==="function")r.innerHTML=favRes(t.value);},true);
 ["keydown","keyup","keypress"].forEach(function(ev){window.addEventListener(ev,function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains("stsuche"))return;e.stopImmediatePropagation();
  if(ev==="keydown"&&e.key==="Enter"){var f=t.nextElementSibling&&t.nextElementSibling.querySelector(".surow");if(f)f.click();}},true);});
+/* Fokus: Wer von der Startseite einen Lernweg wählt, sieht nur diesen einen Weg, nicht die ganze Zielübersicht. */
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".sttop [data-zl]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ sv("ziel",b.getAttribute("data-zl"));ST.tab="spur";ST.dwalt=0;ST.zlfok=1;render();window.scrollTo(0,0);},true);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-zlalle]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();ST.zlfok=0;render();window.scrollTo(0,0);},true);
+viewZiele=(function(old){return function(){var C=null;try{C=zlCur();}catch(x){}if(!ST.zlfok||!C)return old.apply(this,arguments);
+ return '<div class="zlwrap stfok"><button class="btn ghost" data-stback>‹ Start</button><div class="zlpath">'+zlPath(C)+'</div><button class="btn alt" data-zlalle>Alle Lernwege ansehen</button></div>';};})(viewZiele);
+render=(function(old){return function(){if(ST.tab!=="spur")ST.zlfok=0;return old.apply(this,arguments);};})(render);
 
 
 </script></body></html>
