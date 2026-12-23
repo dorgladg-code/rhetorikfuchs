@@ -22481,7 +22481,7 @@ function tgView(){var T=TG_T,h='<div class="view tg"><button class="lnk" data-go
  return h+'</div>';}
 function tgStill(){var T=TG_T,L=[];T.st.forEach(function(s,i){s.q.forEach(function(q,j){if(q[1]==="still"&&TG.q["s"+i+"_"+j])L.push({i:i,f:q[0],l:q[4]||q[0]});});});return L;}
 function tgEnde(){var L=tgStill(),h='<h2>Der Autor schweigt an '+L.length+(L.length===1?' Stelle':' Stellen')+'</h2>';
- h+=tgFig("sok","Siehst du? Jetzt weißt du, was der Autor sagt, und wo er dir die Antwort schuldig bleibt. Genau da setzt eine gute Antwort an.",1);
+ h+=tgFig("sok","Siehst du? Jetzt weißt du, was der Autor sagt, und wo er dir die Antwort schuldig bleibt. Auf Social Media reagieren viele schon nach dem ersten Stichwort, ohne zu verstehen. Du hast erst verstanden und dann getroffen. Genau da setzt eine gute Antwort an.",1);
  if(!L.length)return h+'<p>Du hast keine Stelle gefunden, an der er schweigt. Geh noch einmal zurück und frag mutiger nach.</p><button class="opdgo" data-tg="neu">Nochmal von vorn</button>';
  h+='<div class="tgso"><b>Misch dich ein: dein Leserkommentar</b><p>Unter vielen Artikeln im Netz stehen Leserkommentare. Ein guter Kommentar gibt den Autor fair wieder und stellt dann die Frage, die er offen lässt. Tipp an, welche Fragen hineinsollen.</p>'
   +L.map(function(x,n){return '<button class="tglk'+(TG.lk.indexOf("|"+n+"|")>=0?' on':'')+'" data-tg="lk:'+n+'">'+esc(x.l)+'</button>';}).join("")+'</div>';
