@@ -8186,6 +8186,7 @@ header.top .bub{display:none!important}header.top .in{cursor:pointer}
 .sterf{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}.sterf button{flex:1 1 30%;background:#fff;border:1px solid #e0d2c0;border-radius:999px;padding:8px 6px;font:600 13.5px Nunito,sans-serif;color:#2B2A4C;cursor:pointer;white-space:nowrap}
 .sterf button.on{background:#2B2A4C;color:#fff;border-color:#2B2A4C}
 .sterfhier{display:inline-block;background:#c8642a;color:#fff;border-radius:8px;font:700 12px Nunito,sans-serif;padding:2px 8px;margin:0 0 4px}
+.pcsb.pcsnv span{display:flex;align-items:center;justify-content:center}.pcsb.pcsnv span svg{width:24px;height:24px}
 .rh{margin:4px 0 10px;color:#2B2A4C}
 .rhgo{display:block;width:100%;background:#2B2A4C;color:#fff;border:0;border-radius:999px;padding:14px 18px;font:700 17px Nunito,sans-serif;cursor:pointer;margin:6px 0 14px}
 .rhtabs{display:flex;gap:26px;border-bottom:1px solid #e6dccf;margin:4px 0 6px}
@@ -8581,6 +8582,7 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .dwbar{display:block;width:100%;text-align:left;border:1px solid #F1C9C9;background:#fff;border-radius:12px;padding:9px 12px;margin:6px 0;font:inherit}
 .dwbar span{font-weight:700;font-size:.92rem}.dwbar i{display:block;height:8px;background:#F6E1E1;border-radius:9px;margin:6px 0 4px;overflow:hidden}.dwbar em{display:block;height:100%;background:#A3172A}
 .dwbar small{display:block;color:#A3172A}.dwabz{display:inline-block;background:#F6C453;color:#5a3a00;font-weight:800;font-size:.8rem;border-radius:999px;padding:3px 10px;margin-bottom:4px}
+.dwtrain{margin-top:10px}.dwtrain>summary{cursor:pointer;font-weight:700;color:#A3172A;padding:6px 0}
 .opdsub{color:#5a5a6a}.opdstep{display:flex;gap:6px;margin:8px 0}.opdstep span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#F1E4E4;font-weight:800;color:#A3172A}.opdstep .on{background:#A3172A;color:#fff}.opdstep .ok{background:#E9C6C6}
 .opdsitz{background:#fff;border:1px solid #F1C9C9;border-radius:12px;padding:10px 12px;margin:6px 0}.opdsitz summary{font-weight:800;cursor:pointer}
 .opdopt{display:grid;gap:8px;margin:8px 0}.opdopt button{text-align:left;border:1px solid #DDD;background:#fff;border-radius:12px;padding:11px 12px;font:inherit}.opdopt .ok{border-color:#1E7A45;background:#E2F6E9}.opdopt .no{border-color:#C8372D;background:#FDECEC}
@@ -20908,6 +20910,10 @@ function stErfMark(){var E=+ld("erfahrung",0);if(!E)return;var L=document.queryS
  Array.prototype.forEach.call(L,function(x){var b=x.querySelector(".wglt > button.btn");if(!b)return;if(x===el){b.classList.remove("ghost");b.textContent="Los ›";x.classList.add("auf");}else if(b.textContent==="Los ›"){b.classList.add("ghost");b.textContent="Öffnen";x.classList.remove("auf");}});
  if(E>1&&ST.zlfok)setTimeout(function(){el.scrollIntoView({block:"center",behavior:"smooth"});},300);}
 render=(function(old){return function(){var r=old.apply(this,arguments);if(ST.tab==="spur")setTimeout(stErfMark,60);return r;};})(render);
+/* 23.12.: PC-Leiste links wie die untere Handy-Leiste: Start · Lernen · Mitreden · Entdecken · Bücherkiste · Ich (keine alten Namen Fuchsbau/Fuchsspur mehr) */
+if(typeof pcsNav==="function")pcsNav=function(){var t=ST.tab||"start",k=t==="start"?"start":t==="spur"?"spur":(t==="sthub"&&ST.sthub===2)||t==="zeitung"?"mit":/^(fwelten|fwelt)$/.test(t)||(t==="sthub"&&ST.sthub===3)?"bau":t==="buecher"?"buch":(t==="profil"||(t==="sthub"&&ST.sthub===4))?"ich":(ST.nvlast||"");
+ var it=[["start","start","Start",'data-go="start"'],["spur","spur","Lernen",'data-vzgo="1"'],["mit","mit","Mitreden",'data-stb="2"'],["bau","bau","Entdecken",'data-znbau="1"'],["buch","buch","Bücherkiste",'data-stbk="1"'],["ich","ich","Ich",'data-stich="1"']];
+ return it.map(function(x){return '<button class="pcsb pcsnv'+(x[0]===k?' on':'')+'" '+x[3]+'><span>'+nvSvg(x[1])+'</span>'+x[2]+'</button>';}).join("");};
 
 /* ruhig (23.12.2026): Dänische Debatte im ruhigen Layout (Vorbild: Lese-Apps). Ein Hauptknopf, zwei Reiter „Über“ und „Übersicht“,
    große Fragen als Überschriften, viel Luft, keine Kästen. Muster für weitere Räume. */
@@ -21904,13 +21910,14 @@ function dwCard(){var S=dwStand(),reif=S.every(function(x){return x.l>=3;}),offe
  if(reif&&!ld("dwabz",0))sv("dwabz",Date.now());
  if(!offen&&!reif)return '<div class="dwcard dwklein"><button class="dwauf" data-dwauf="1">Lust, mal bei einer echten Debatte mitzumachen? ›</button></div>';
  var h='<div class="dwcard">'+lsBruecke("Fuchs","echte Bühne","#A3172A");
- if(!reif){h+='<div class="dwkopf"><span class="dwfx">'+foxSVG("denk","")+'</span><b>Gute Idee! Damit du dich dort sicher fühlst, trainieren wir vorher zusammen. Bei Jugend debattiert bewertet die Jury vier Dinge, bei der Streitkultur kommt Urteilskraft dazu. Genau die trainieren wir. Bist du in den ersten drei Meisterin oder Meister, öffne ich dir die Brücke.</b></div>'
+ h+=reif?'<div class="dwkopf"><span class="dwfx">'+foxSVG("sieg","")+'</span><div><span class="dwabz">Abzeichen: Bühnenreif</span><b>Du bist jetzt richtig gut: Reden, Streiten und Kontern auf Meisterstufe. Trau dich auf eine echte Bühne!</b></div></div>'
+  :'<div class="dwkopf"><span class="dwfx">'+foxSVG("denk","")+'</span><b>Hier wird in Berlin wirklich debattiert. Geh hin, wann immer du Lust hast, auch bevor du hier trainiert hast. Ein Abzeichen brauchst du dafür nicht. Zuschauen ist der beste Anfang: Beim ersten Mal musst du nicht selbst reden.</b></div>';
+ h+=DW_L.map(function(l){return '<a class="rfdrueben dwl" href="'+l[2]+'" target="_blank" rel="noopener"><b>'+esc(l[0])+' ›</b><span>'+esc(l[1])+'</span></a>';}).join("")
+  +'<p class="dwtipp">Tipp: Frag deine Lehrerin oder deinen Lehrer, ob es an deiner Schule einen Debattierclub oder Jugend debattiert gibt.</p>';
+ if(!reif){h+='<details class="dwtrain"><summary>Willst du dich vorher sicher fühlen? Trainier mit dem Fuchs ›</summary><p class="dwtipp">Bei Jugend debattiert bewertet die Jury vier Dinge, bei der Streitkultur kommt Urteilskraft dazu. Genau die kannst du hier üben. Wer alle drei Meisterstufen schafft, bekommt das Abzeichen „Bühnenreif“, ganz freiwillig.</p>'
   +S.map(function(x){var z=MTSTUFE[2],w=Math.min(100,Math.round(x.p/z*100));return '<button class="dwbar" '+x.A.go+'><span>'+esc(DW_KR[x.A.k])+' · '+esc(x.l?x.A.st[x.l-1]:"noch kein Abzeichen")+'</span><i><em style="width:'+w+'%"></em></i><small>'+(x.l>=3?"geschafft":"weiter in: "+esc(x.A.raum)+" ›")+'</small></button>';}).join("")+'<button class="dwbar" data-go="akt"><span>Sachkenntnis · immer aktuell</span><small>Die Jury fragt: Weißt du, worüber du redest? Übe mit der Meldung des Tages ›</small></button>'
-  +'<button class="dwbar" data-go="opd"><span>Urteilskraft · für die Streitkultur</span><i><em style="width:'+Math.min(100,ld("opdurteil",0)*34)+'%"></em></i><small>'+(ld("opdurteil",0)>=3?"geschafft":"Generalprobe in der Offenen Parlamentarischen Debatte ›")+'</small></button>'
-  +'<p class="dwtipp">Wettbewerbe gibt es zum Beispiel bei Jugend debattiert. Die Links zeige ich dir, wenn du bereit bist.</p></div>';return h;}
- h+='<div class="dwkopf"><span class="dwfx">'+foxSVG("sieg","")+'</span><div><span class="dwabz">Abzeichen: Bühnenreif</span><b>Du bist jetzt richtig gut: Reden, Streiten und Kontern auf Meisterstufe. Trau dich auf eine echte Bühne!</b></div></div>'
-  +DW_L.map(function(l){return '<a class="rfdrueben dwl" href="'+l[2]+'" target="_blank" rel="noopener"><b>'+esc(l[0])+' ›</b><span>'+esc(l[1])+'</span></a>';}).join("")
-  +'<p class="dwtipp">Tipp: Frag deine Lehrerin oder deinen Lehrer, ob es an deiner Schule einen Debattierclub oder Jugend debattiert gibt.</p></div>';return h;}
+  +'<button class="dwbar" data-go="opd"><span>Urteilskraft · für die Streitkultur</span><i><em style="width:'+Math.min(100,ld("opdurteil",0)*34)+'%"></em></i><small>'+(ld("opdurteil",0)>=3?"geschafft":"Generalprobe in der Offenen Parlamentarischen Debatte ›")+'</small></button></details>';}
+ return h+'</div>';}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-dwauf]");if(!t)return;e.preventDefault();e.stopPropagation();sv("dwoffen",1);var c=t.closest(".dwcard"),d=document.createElement("div");d.innerHTML=dwCard();c.parentNode.replaceChild(d.firstChild,c);},true);
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(DW_T[ST.tab]){var v=document.querySelector("main > .view")||document.querySelector("#app .view");if(v&&!v.querySelector(".dwcard")){var d=document.createElement("div");d.innerHTML=dwCard();v.appendChild(d.firstChild);}}}catch(e){}return r;};})(render);
 
@@ -21947,7 +21954,7 @@ try{rfWelt&&0;}catch(e){}
 try{EG_R.opd="pult";}catch(e){}
 /* Ziel sichtbar machen: In der Arena steht oben die Brücke zur echten Bühne, als Anreiz für Profis */
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="fwelt"&&ST.welt==="streit"&&!document.querySelector(".dwziel")){var m=document.querySelector("main");var p=m&&(m.querySelector(".wziel")||m.querySelector(".whero"));if(p){var S=dwStand(),n=S.filter(function(x){return x.l>=3;}).length,reif=n===3;
- p.insertAdjacentHTML("afterend",'<div class="dwziel">'+lsBruecke("Arena","echte Bühne","#A3172A")+'<b>'+(reif?"Bühnenreif! Die echte Bühne wartet auf dich.":"Lust auf eine echte Bühne?")+'</b><p>'+(reif?"Jugend debattiert, die Streitkultur Berlin und mehr.":"Kein Muss, nur eine Einladung: Wer Reden, Streiten und Kontern meistert, bekommt das Abzeichen „Bühnenreif“. Dann zeigt dir der Fuchs, wo in Berlin wirklich debattiert wird.")+'</p><span class="dwzst">'+n+' von 3 Meisterstufen</span><button class="dwauf" data-dwziel="1">Zeig mir den Weg ›</button></div>');}}}catch(e){}return r;};})(render);
+ p.insertAdjacentHTML("afterend",'<div class="dwziel">'+lsBruecke("Arena","echte Bühne","#A3172A")+'<b>'+(reif?"Bühnenreif! Die echte Bühne wartet auf dich.":"Lust auf eine echte Bühne?")+'</b><p>'+(reif?"Jugend debattiert, die Streitkultur Berlin und mehr.":"Kein Muss, nur eine Einladung: Der Fuchs zeigt dir, wo in Berlin wirklich debattiert wird. Wer Reden, Streiten und Kontern meistert, bekommt dazu freiwillig das Abzeichen „Bühnenreif“.")+'</p><span class="dwzst">Abzeichen „Bühnenreif“ (freiwillig): '+n+' von 3 Meisterstufen</span><button class="dwauf" data-dwziel="1">Zeig mir den Weg ›</button></div>');}}}catch(e){}return r;};})(render);
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-dwziel]");if(!t)return;e.preventDefault();e.stopPropagation();sv("dwoffen",1);var z=t.closest(".dwziel"),d=document.createElement("div");d.innerHTML=dwCard();z.parentNode.replaceChild(d.firstChild,z);},true);
 
 /* Stimmen von heute im Autorenduell: dieselbe Spurensuche wie bei Kant, aber mit Zeitungskarte statt Porträt.
