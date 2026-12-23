@@ -8644,6 +8644,13 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .ufjfuchs{background:#fff3e6;border-color:#f3d2b5}.uftrampel{animation:uftrampel .9s ease-in-out infinite}
 @keyframes uftrampel{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.9)}45%{transform:translateY(-18px) rotate(-8deg) scale(.95,1.06)}65%{transform:translateY(0) scale(1.1,.88)}80%{transform:translateY(-6px) rotate(6deg)}}
 .ufjtier{margin-top:6px;border:0;background:#E07B39;color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.ufrbtn{display:block;width:100%;margin:10px 0 4px;border:1.5px dashed #E07B39;background:#fff8f1;color:#b4561c;border-radius:14px;padding:10px 12px;font:inherit;font-weight:600;cursor:pointer}
+.ufrede{margin:12px 0 6px;padding:12px;border:1px solid #f3d2b5;background:#fff8f1;border-radius:14px}.ufrhint{font-size:.85rem;color:#8a7a60;margin:2px 0 8px}
+.ufrthemen{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.ufrthemen button{border:1px solid #eadfc9;background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:.85rem;cursor:pointer}.ufrthemen button.on{background:#E07B39;color:#fff;border-color:#E07B39}
+.ufschmoll{display:flex;gap:10px;align-items:flex-end;background:#f2efe9;border:1px solid #e2dccf;border-radius:14px;padding:10px 12px;margin-top:10px}
+.ufschmoll p{margin:0;font-size:.92rem;flex:1}.ufschfox{position:relative;width:62px;flex:none;transform:scaleX(-1) rotate(-6deg);filter:saturate(.6);animation:ufschmoll 2.4s ease-in-out infinite;transform-origin:50% 100%}.ufschfox svg{width:62px;height:auto}
+.ufpff{position:absolute;top:-6px;left:-4px;transform:scaleX(-1);background:#fff;border:1px solid #d9d2c4;border-radius:10px;padding:1px 6px;font-size:.75rem;color:#6b5d48}
+@keyframes ufschmoll{0%,100%{transform:scaleX(-1) rotate(-6deg)}50%{transform:scaleX(-1) rotate(-2deg) translateY(1px)}}
 </style>
 <script>
 /* =====================================================================
@@ -22064,7 +22071,7 @@ function viewUf(){var h='<div class="view uf"><button class="back" data-go="zita
 viewInfo=(function(old){return function(){if(ST.tab==="uefalle")return viewUf();return old.apply(this,arguments);};})(viewInfo);
 document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="uefalle"]');if(g){e.preventDefault();e.stopImmediatePropagation();ST.tab="uefalle";render();window.scrollTo(0,0);return;}
  var b=e.target.closest&&e.target.closest("[data-uf]");if(!b||ST.tab!=="uefalle")return;e.preventDefault();e.stopImmediatePropagation();var k=b.dataset.uf,y=window.scrollY;
- if(k==="neu")UFS={i:0,a:{}};else if(k==="weiter"){UFS.i++;y=0;UFS.zeig=-1;}else{UFS.a[UFS.i]=+k;try{addPts("zit",UF[UFS.i].r===+k?1:0);}catch(x){}}
+ if(k==="neu")UFS={i:0,a:{}};else if(k==="weiter"){UFS.i++;y=0;UFS.zeig=-1;UFR.i=-1;}else{UFS.a[UFS.i]=+k;try{addPts("zit",UF[UFS.i].r===+k?1:0);}catch(x){}}
  render();window.scrollTo(0,y);},true);
 try{RFR.push({id:"uefalle",ic:"🐒",n:"I hold it in the head not out! Fallen und Brücken",reg:"D",d:1,go:'data-go="uefalle"',tab:"uefalle",e:"Redensarten wörtlich übersetzen? Lieber nicht. Was sagen Engländer, Franzosen und Spanier wirklich?",t:"Redensarten in anderen Sprachen kennen: Fallen vermeiden, Brücken entdecken.",w:"Wenn du Spaß an Sprachen hast."});}catch(e){}
 try{EG_R.uefalle="zitat";}catch(e){}
@@ -22178,6 +22185,25 @@ function ufSisuJubel(){var k='';for(var i=0;i<14;i++){k+='<i style="--x:'+(Math.
  var fahne='<svg class="ufflagge" viewBox="0 0 60 70" width="54" height="63" aria-hidden="true"><rect x="4" y="4" width="3" height="64" fill="#7a5a3a"/><g class="ufwedel"><rect x="7" y="6" width="48" height="30" fill="#fff" stroke="#d6dde6" stroke-width=".6"/><rect x="20" y="6" width="8" height="30" fill="#003580"/><rect x="7" y="17" width="48" height="8" fill="#003580"/></g></svg>';
  return '<div class="ufjubel">'+k+'<div class="ufjfox">'+(typeof foxSVG==="function"?foxSVG("sieg"):"🦊")+'</div>'+fahne+'<p><b>Sisu? Das kann ich gut gebrauchen!</b> Ab heute bin ich auch ein bisschen Finne. Kiitos, Suomi! Danke, Finnland!</p></div>';}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="uefalle"&&!UFK.on){var U=UF[UFS.i],k=document.querySelector(".view.uf .ufkarte");if(U&&U.de==="Dafür braucht man einen langen Atem."&&k&&k.querySelector(".ufwelt")&&!k.querySelector(".ufjubel")){var w=k.querySelector(".ufwelt"),d=document.createElement("div");d.innerHTML=ufSisuJubel();w.parentNode.insertBefore(d.firstChild,w);}}}catch(e){}return r;};})(render);
+/* Mach eine Rede draus: drei Redeanfänge zum Antippen */
+var UFR={i:-1,t:0,a:-1,p:null};
+var UFR_T=["das Handyverbot an Schulen","das Böllerverbot an Silvester","KI bei den Hausaufgaben"];
+var UFR_V={Englisch:"Die Engländer",Französisch:"Die Franzosen",Italienisch:"Die Italiener",Spanisch:"Die Spanier",Schwedisch:"Die Schweden",Russisch:"Die Russen",Finnisch:"Die Finnen","Dänisch":"Die Dänen",Norwegisch:"Die Norweger","Niederländisch":"Die Niederländer",Japanisch:"Die Japaner",Chinesisch:"Die Chinesen"};
+function ufrVolk(n){var k=String(n).split(/[ (]/)[0];if(/Swahili/.test(n))return "In Ostafrika sagt man";if(/Ägypten/.test(n))return "In Ägypten sagt man";if(/Latein/.test(n))return "Schon die Römer sagten";return UFR_V[k]?UFR_V[k]+" sagen":"In anderen Sprachen sagt man";}
+function ufrBild(U){var pr=["Russisch","Japanisch","Norwegisch","Chinesisch","Swahili","Finnisch","Arabisch","Schwedisch","Dänisch","Spanisch","Italienisch","Französisch","Englisch"];var c=U.welt.filter(function(w){return w[2]&&!/^genau|^Genau|^das Original|^die gemeinsame/.test(w[2]);});c.sort(function(a,b){function r(w){for(var i=0;i<pr.length;i++)if(w[0].indexOf(pr[i])>=0)return i;return 99;}return r(a)-r(b);});return c[0]||null;}
+function ufrSaetze(U,t){var w=ufrBild(U),T=UFR_T[t],g=w?w[2].split(/\. |! /)[0].replace(/[.!]+$/,""):"";
+ var A=w?ufrVolk(w[0])+": „"+g+"!“ Wir sagen: „"+U.de.replace(/[.!]$/,"")+"“. Und genau darum geht es heute, wenn wir über "+T+" reden.":"„"+U.de.replace(/[.!]$/,"")+"“: Dieser Satz passt genau zu dem, worüber wir heute reden, nämlich "+T+".";
+ return [{s:A,ok:2,f:"Der zieht! Ein überraschendes Bild aus einer anderen Sprache, dann der Vergleich mit uns. Da wird jeder neugierig, wie das zum Thema passt."},
+ {s:"Kennt ihr den Satz „"+U.de.replace(/[.!]$/,"")+"“? Beim Thema "+T+" passt er erstaunlich gut.",ok:1,f:"Gar nicht schlecht: Die Frage holt das Publikum ab. Noch stärker wird es mit einem überraschenden Bild, so wie im besten Anfang."},
+ {s:"Ich möchte heute über "+T+" sprechen.",ok:0,f:"Ehrlich? Da schläft der Saal ein. Kein Haken, kein Bild, keine Neugier. Die Redensart wäre dein Türöffner gewesen."}];}
+function ufrHtml(i){var U=UF[i],S=ufrSaetze(U,UFR.t);if(!UFR.p||UFR.i!==i){UFR.p=[0,1,2];for(var k=2;k>0;k--){var j=Math.floor(Math.random()*(k+1)),x=UFR.p[k];UFR.p[k]=UFR.p[j];UFR.p[j]=x;}}
+ var h='<div class="ufrede"><p class="ufwh">Mach eine Rede draus</p><p class="ufrhint">Wähl ein Thema und tipp den Redeanfang an, der am besten zieht.</p><div class="ufrthemen">'+UFR_T.map(function(t,j){return '<button data-ufrt="'+j+'" class="'+(j===UFR.t?"on":"")+'">'+esc(t.replace(/^das |^die /,"").replace(/^KI bei den Hausaufgaben$/,"KI bei Hausaufgaben"))+'</button>';}).join("")+'</div><div class="opdopt">'+UFR.p.map(function(j){var o=S[j];return '<button class="'+(UFR.a<0?"":S[UFR.a].ok===0?(j===UFR.a?"no":""):o.ok===2?"ok":j===UFR.a?"no":"")+'" data-ufra="'+j+'">'+esc(o.s)+'</button>';}).join("")+'</div>';
+ if(UFR.a>=0){var o=S[UFR.a];if(o.ok===0){h+='<div class="ufschmoll"><div class="ufschfox">'+(typeof foxSVG==="function"?foxSVG("neutral"):"🦊")+'<span class="ufpff">Pff.</span></div><p><b>Der Fuchs ist beleidigt und schmollt in der Ecke.</b> So eine schöne Redensart, und du sagst einfach nur das Thema an? Kein Haken, kein Bild, keine Neugier. Tipp lieber einen anderen Anfang an, dann kommt er vielleicht wieder raus.</p></div>';}else{h+=asFx(o.f+(o.ok===2?" Sag ihn jetzt laut, wenn du magst, und schau dabei ins Publikum.":""),o.ok===2?"sieg":"freude");}}
+ return h+'</div>';}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="uefalle"&&!UFK.on){var k=document.querySelector(".view.uf .ufkarte");if(k&&k.querySelector(".ufwelt")&&!k.querySelector(".ufrbtn")&&UFS.a[UFS.i]!==undefined){var d=document.createElement("div");d.innerHTML=UFR.i===UFS.i?ufrHtml(UFS.i):'<button class="ufrbtn" data-ufrgo="1">Mach eine Rede draus ›</button>';var nx=k.querySelector('[data-uf="weiter"]');k.insertBefore(d.firstChild,nx||null);}}}catch(e){}return r;};})(render);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ufrgo],[data-ufrt],[data-ufra]");if(!b||ST.tab!=="uefalle")return;e.preventDefault();e.stopImmediatePropagation();var y=window.scrollY;
+ if(b.dataset.ufrgo){UFR={i:UFS.i,t:UFR.t||0,a:-1,p:null};}else if(b.dataset.ufrt!==undefined){UFR.t=+b.dataset.ufrt;UFR.a=-1;}else if(UFR.a<0||ufrSaetze(UF[UFS.i],UFR.t)[UFR.a].ok===0){UFR.a=+b.dataset.ufra;try{addPts("zit",ufrSaetze(UF[UFS.i],UFR.t)[UFR.a].ok===2?1:0);}catch(x){}}
+ render();window.scrollTo(0,y);},true);
 
 
 </script></body></html>
