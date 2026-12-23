@@ -8397,6 +8397,7 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .mrfp+.akwquiz{margin-top:-8px}
 .akwbar button,.akwbar button.on,.akwbar button.ok{background:none!important;border:0!important;box-shadow:none!important;color:inherit!important;border-radius:0!important;min-height:0!important;padding:0 2px!important;margin:0!important}
 .akwbar button .akwl{background:none!important;border:0!important;padding:0!important}
+.akzu>summary{cursor:pointer;padding:4px 0;list-style:none}.akzu>summary::after{content:" ›";color:#888}.akzu[open]>summary::after{content:""}
 .rfmic{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 12px}
 .rfmicb{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #2A2F3A;background:#fff;color:#2A2F3A;border-radius:999px;padding:10px 16px;font:700 15px Nunito,sans-serif;cursor:pointer}
 .rfmicdot{width:12px;height:12px;border-radius:50%;background:#C8372D;display:inline-block}
@@ -8603,6 +8604,8 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .rsalt s{color:#888}.rsalt em{display:block;color:#C8372D;font-style:normal;font-weight:800;font-size:.88rem}
 .rsnote{display:flex;align-items:center;gap:10px;margin-top:10px}.rsn{flex:none;width:54px;height:54px;border:3px solid #C8372D;border-radius:50%;display:grid;place-items:center;color:#C8372D;font-size:1.8rem;font-weight:900;transform:rotate(-8deg)}
 .sptchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.sptchips small{color:#666}.sptchips button{border:1px solid #ccc;background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:.88rem}.sptchips .on{background:#2A2F3A;color:#fff;border-color:#2A2F3A}
+.bkfach{font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:#7A4E25;margin:14px 2px 4px}
+.lscard a.lnk+a.lnk{margin-top:8px}
 </style>
 <script>
 /* =====================================================================
@@ -21098,6 +21101,16 @@ function akwQuizBtn(){var n=(typeof FV_TAG!=="undefined"&&FV_TAG)?FV_TAG.n:0;
 if(typeof viewMitreden==="function")viewMitreden=(function(old){return function(){var h=old.apply(this,arguments);try{var j=h.indexOf('<h2');var q=akwQuizBtn();return j>0?h.slice(0,j)+q+h.slice(j):h+q;}catch(e){return h;}};})(viewMitreden);
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="start"){var m=document.querySelector('#app [data-stb="1"]');if(m&&!document.querySelector("#app .akwstq")){var b=document.createElement("button");b.className=m.className+" akwstq";b.setAttribute("data-go","voraus");b.innerHTML=m.innerHTML;var bb=b.querySelector("b"),sm=b.querySelector("small");if(bb)bb.textContent="Tagesquiz: Schneller als der Fuchs?";var s0=b.querySelector("span");if(s0)s0.textContent="🏃";if(sm)sm.textContent="Schneller als der Fuchs? Fragen aus den Nachrichten.";else{var sp=b.querySelectorAll("span");if(sp.length>1)sp[1].textContent="Tagesquiz";}
  m.parentNode.insertBefore(b,m.nextSibling);}}}catch(e){}return r;};})(render);
+/* 23.12. Aktuelle Runde gestrafft: pro Etappe nur, was dazugehört. Lange Neuigkeiten zugeklappt, Weiterüben erst am Ende. */
+function akwStraff(){if(ST.tab!=="akt")return;var v=document.querySelector("#app .view")||document.querySelector("#app");if(!v)return;
+ var key=(typeof AKTSEL!=="undefined"&&AKTSEL)||"eu",cur=(ST.akstg&&ST.akstg[key])||1,show=function(sel,st){Array.prototype.forEach.call(v.querySelectorAll(sel),function(e){e.style.display=cur===st?"":"none";});};
+ show(".euakt:not(.eurhet)",2);show(".eurhet",3);show(".hfurteil",4);show(".akwweiter",4);
+ var neu=v.querySelector(".aktneu");if(neu&&!neu.dataset.zu){neu.dataset.zu=1;var h=neu.querySelector("h3,h2,b,strong"),t=(h&&h.textContent)||"Neu";var d=document.createElement("details");d.className="panel aktneu akzu";d.dataset.zu=1;d.innerHTML='<summary><b>Neu:</b> '+esc(t)+'</summary>';while(neu.firstChild)d.appendChild(neu.firstChild);neu.parentNode.replaceChild(d,neu);}
+ var sb=v.querySelector(".streitbanner"),bar=v.querySelector(".akstbar");if(sb&&bar&&cur===3&&sb.compareDocumentPosition(bar)&Node.DOCUMENT_POSITION_FOLLOWING){bar.parentNode.insertBefore(sb,bar.nextSibling);}
+ var ww=v.querySelector(".akwweiter"),nx=v.querySelector(".aknext");if(cur===3&&ww&&nx&&ww.compareDocumentPosition(nx)&Node.DOCUMENT_POSITION_FOLLOWING){}
+ var sbn=v.querySelector(".aknext");if(sbn&&cur!==4){var tg=null;Array.prototype.some.call(v.querySelectorAll(".euakt,.hfurteil,.rhab"),function(e){if(e.style.display!=="none"&&e.parentNode===sbn.parentNode){tg=e;return true;}});if(tg)tg.parentNode.insertBefore(sbn,tg);}}
+akApply=(function(old){return function(){var r=old.apply(this,arguments);try{akwStraff();}catch(e){}return r;};})(akApply);
+render=(function(old){return function(){var r=old.apply(this,arguments);try{akwStraff();var v=document.querySelector("#app .view")||document.querySelector("#app"),key=(typeof AKTSEL!=="undefined"&&AKTSEL)||"eu",cur=(ST.akstg&&ST.akstg[key])||1,n=v&&v.querySelector(".akzu");if(n&&ST.tab==="akt")n.style.display=cur===1?"":"none";}catch(e){}return r;};})(render);
 
 /* Tagesquiz mit echter Jagd: Fuchs-Sprint, Eilmeldung, Fuchs-Bluff, Fotofinish.
    Kuriositäten-Album: Wer eine Frage in 60 Sekunden erklärt, klebt eine Sammelkarte ein.
@@ -21871,6 +21884,33 @@ viewSprech=(function(old){return function(){sptApply();var s=spS(),h=old.apply(t
  var chips='<div class="sptchips"><small>Thema:</small>'+Object.keys(SPT).map(function(x){return '<button class="'+(x===k?"on":"")+'" data-spt="'+x+'">'+esc(SPT[x].n)+'</button>';}).join("")+'</div>';
  return h.replace('<div class="spbox">',chips+'<div class="spbox">');};})(viewSprech);
 window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-spt]");if(!b)return;e.preventDefault();e.stopPropagation();sv("spthema",b.dataset.spt);var s=spS();s.i=0;for(var j=0;j<20;j++)delete s.a["s"+j];spSv(s);sptApply();render();},true);
+
+/* Bücherkiste: neue Bücher vom Schreibtisch und Fächer nach Art. Alles sinngemäß. Der Zauberberg ist seit 1.1.2026 gemeinfrei, daher Brücke zum Originaltext. */
+(function(){var G={"SPQR":"sach","Die Kunst, Recht zu behalten":"klass","Gedankenexperimente":"sach","Über den Redner":"klass","Rhetorik":"klass"};BKX.forEach(function(b){b.g=b.g||G[b.t]||"sach";});
+BKX.push(
+ {t:"Der Zauberberg",u:"Roman",a:"Thomas Mann",j:"1924",c:"#3E6B5A",r:"deb",g:"roman",o:"https://www.gutenberg.org/ebooks/65661",
+  k:["Hans Castorp besucht seinen Vetter in einem Sanatorium in Davos. Er will drei Wochen bleiben, und es werden sieben Jahre.","Zwei Lehrer ringen um ihn: Settembrini glaubt an Vernunft, Fortschritt und Demokratie. Naphta hält dagegen und setzt auf Autorität und Strenge.","Hans Castorp hört beiden zu und entscheidet sich für keinen ganz. Er lernt, selbst zu denken, zwischen den Fronten."],
+  f:"Wem würdest du eher zuhören: dem Fortschrittsgläubigen oder dem strengen Zweifler?",w:["SANATORIUM","Dort spielt der Roman, hoch in den Bergen"]},
+ {t:"Der Schwarze Schwan",u:"Die Macht höchst unwahrscheinlicher Ereignisse",a:"Nassim Nicholas Taleb",j:"2007",c:"#2A2F3A",g:"sach",r:"stat",
+  k:["Ein Schwarzer Schwan ist ein Ereignis, mit dem niemand rechnet, das alles verändert und das man hinterher so erklärt, als hätte man es kommen sehen.","Der Truthahn wird tausend Tage gefüttert und hält den Bauern für seinen Freund. Dann kommt Thanksgiving.","Wir überschätzen, was wir wissen. Klüger ist, sich auf das Unerwartete vorzubereiten, statt es vorherzusagen."],
+  f:"Kann man aus der Vergangenheit die Zukunft vorhersagen?",w:["TRUTHAHN","Taleb erklärt mit ihm, warum Erfahrung täuschen kann"]},
+ {t:"Kapitalismus",u:"Geschichte einer Weltrevolution",a:"Sven Beckert",j:"2025",c:"#7A4E25",g:"sach",r:"wirt",
+  k:["Der Kapitalismus war von Anfang an global, nicht nur eine Erfindung Europas.","Beckert erzählt rund tausend Jahre: von Händlern und Plantagen bis zu Fabriken und Weltkonzernen.","Wohlstand und Zwang gehören zur selben Geschichte. Staatsmacht und Geschäftsinteressen waren oft eng verbunden."],
+  f:"Hat der Kapitalismus der Welt mehr Wohlstand gebracht oder mehr Zwang?",w:["WELTREVOLUTION","So nennt Beckert den Kapitalismus im Untertitel"]},
+ {t:"Die Schlange im Wolfspelz",u:"Das Geheimnis großer Literatur",a:"Michael Maar",j:"2020",c:"#5A7A2E",g:"sach",r:"stil",
+  k:["Was macht guten Stil aus, und wann wird Sprache zu Literatur? Dieser Frage geht Maar in fünfzig Porträts nach.","Er zeigt Manier, Jargon und Fehlerfallen, in die auch große Autoren tappen.","Gut geschriebene Bücher überleben ihre Zeit. Wer genau liest, merkt den Unterschied an einzelnen Sätzen."],
+  f:"Was macht für dich einen Satz gut: dass er klar ist oder dass er überrascht?",w:["STIL","Darum geht es in Maars ganzem Buch"]},
+ {t:"Demokratietheorien",u:"Eine Einführung",a:"Manfred G. Schmidt",j:"Springer VS",c:"#1F5A9A",g:"sach",r:"urteil",
+  k:["Demokratie ist nicht gleich Demokratie: Es gibt viele Theorien, von der Antike bis heute.","Manche setzen auf direkte Beteiligung der Bürger, andere auf gewählte Vertreter, wieder andere auf das gute Gespräch, in dem Argumente zählen.","Schmidt fragt auch nüchtern: Was leistet die Demokratie, und wo hat sie Schwächen?"],
+  f:"Sollen Bürger öfter direkt abstimmen, oder sollen gewählte Vertreter entscheiden?",w:["DEMOKRATIE","Herrschaft des Volkes, auf Griechisch"]});
+})();
+var BK_G=[["roman","Romane"],["sach","Sachbücher"],["klass","Klassiker"]];
+viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try{
+ if(BKS.b<0&&BKS.auf){var i=h.indexOf('<div class="bkregal">'),j=h.indexOf('</div>',i);if(i>=0&&j>i){
+  var reg=BK_G.map(function(g){var L=[];BKX.forEach(function(b,k){if(b.g===g[0])L.push('<button class="bkrue" data-bk="b:'+k+'" style="--bc:'+b.c+'"><b>'+esc(b.t)+'</b><small>'+esc(b.a)+'</small></button>');});return L.length?'<p class="bkfach">'+g[1]+'</p><div class="bkregal">'+L.join("")+'</div>':'';}).join("");
+  h=h.slice(0,i)+reg+h.slice(j+6);}}
+ else if(BKS.b>=0){var B=BKX[BKS.b];if(B&&B.o&&BKS.c>=B.k.length&&BKS["m"+BKS.b]){h=h.replace(/<\/div>$/,'<div class="lscard">'+(typeof lsBruecke==="function"?lsBruecke("Kiste","Original"):"")+'<p class="mdk">Jetzt im Original</p><p>Der Roman ist frei. Die großen Streitgespräche zwischen Settembrini und Naphta stehen vor allem im zweiten Band.</p><a class="lnk" href="'+B.o+'" target="_blank" rel="noopener">Band 1 lesen</a><a class="lnk" href="https://www.gutenberg.org/ebooks/65662" target="_blank" rel="noopener">Band 2 lesen</a></div></div>');}}
+ }catch(e){}return h;};})(viewBuecher);
 
 
 </script></body></html>
