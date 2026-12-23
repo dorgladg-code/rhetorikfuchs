@@ -8362,6 +8362,37 @@ header.top .bub{display:none!important}header.top .in{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.fpbg{animation:none}}
 .mrfp{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #E3DCCD;border-radius:14px;padding:14px 16px;margin:0 0 18px;cursor:pointer;font:inherit}
 .mrfp b{display:block;font:700 17px Nunito,sans-serif;color:#2A2F3A}.mrfp small{display:block;font:14px Nunito,sans-serif;color:#6b6578;margin-top:2px}
+/* Ruhiger Raumkopf */
+main .raumhead{background:none!important;border:0!important;box-shadow:none!important;padding:4px 0 2px!important;margin:6px 0 8px!important;color:#2A2F3A!important;display:block!important}
+main .raumhead h1,main .raumhead h2,main .raumhead b{color:#2A2F3A!important;font-size:30px;line-height:1.15;margin:0 0 6px}
+main .raumhead p,main .raumhead small,main .raumhead span{color:#6b6578!important;font-size:17px;line-height:1.45}
+/* Sprechblasen: leise statt Comic-Rahmen */
+main .trsay .trbub{border:0!important;border-radius:14px!important;box-shadow:none!important;background:#F4EFE4!important;padding:10px 14px!important}
+main .trsay .trbub .wer{color:#8a6a3a!important;font-size:12px;letter-spacing:.03em;text-transform:uppercase}
+main .trsay .trmini .trsvg,main .trsay .trmini .foxsvg{width:48px!important;height:52px!important}
+main .trsay{margin:10px 0 14px!important}
+/* Kacheln: dünne Linie, keine Schatten */
+main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;background:#fff!important;border-radius:14px!important}
+.akwbar{position:sticky;z-index:20;background:#FFF8EE;display:grid!important;grid-template-columns:repeat(4,1fr);gap:0!important;padding:10px 0 8px!important;margin:8px 0 12px!important;border-bottom:1px solid #E3DCCD}
+.akwbar button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;text-align:center;padding:0 2px}
+.akwbar button::before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:2px;background:#E3DCCD;z-index:-1}
+.akwbar button:first-child::before{display:none}
+.akwbar button.ok::before,.akwbar button.on::before{background:#E07B2E}
+.akwn{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 14px Nunito,sans-serif;background:#fff;border:2px solid #CFC5B3;color:#6b6578}
+.akwl{font:700 12.5px/1.2 Nunito,sans-serif;color:#6b6578}
+.akwbar button.on .akwn{background:#E07B2E;border-color:#E07B2E;color:#fff}
+.akwbar button.on .akwl{color:#2A2F3A}
+.akwbar button.ok .akwn{background:#FCE6D2;border-color:#E07B2E;color:#B35A15}
+.akwweiter{margin:18px 0 10px}
+.akwweiter h3{font:700 18px Nunito,sans-serif;margin:0 0 8px;color:#2A2F3A}
+.akwlist{background:#fff;border:1px solid #E3DCCD;border-radius:14px;overflow:hidden}
+.akwr{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;width:100%;padding:12px 16px;border-top:1px solid #EFE8DA}
+.akwr:first-child{border-top:0}
+.akwr b{font:700 16px Nunito,sans-serif;color:#2A2F3A}.akwr small{grid-column:1;font:14px Nunito,sans-serif;color:#6b6578}
+.akwr span{grid-column:2;grid-row:1/3;align-self:center;color:#B8AE9A;font-size:20px}
+.mrfp+.akwquiz{margin-top:-8px}
+.akwbar button,.akwbar button.on,.akwbar button.ok{background:none!important;border:0!important;box-shadow:none!important;color:inherit!important;border-radius:0!important;min-height:0!important;padding:0 2px!important;margin:0!important}
+.akwbar button .akwl{background:none!important;border:0!important;padding:0!important}
 </style>
 <script>
 /* =====================================================================
@@ -20810,6 +20841,47 @@ window.addEventListener("click",function(e){var b=e.target.closest&&e.target.clo
 if(typeof viewMitreden==="function")viewMitreden=(function(old){return function(){var h=old.apply(this,arguments);try{var S=fpbStat(),n=0;WO.h.forEach(function(c){if(S.v[c.t])n++;});
  var x='<button class="mrfp" data-go="zeitung"><span><b>Die Fuchspost</b><small>'+(n?'Zu '+n+' von '+WO.h.length+' Meldungen hast du Stellung bezogen.':WO.h.length+' Meldungen dieser Woche. Zu jeder kannst du mitreden.')+'</small></span><span class="wogo">›</span></button>';
  var j=h.indexOf('<h2');return j>0?h.slice(0,j)+x+h.slice(j):h+x;}catch(e){return h;}};})(viewMitreden);
+
+/* Ruhiger Raumkopf für alle Räume: eine Überschrift, ein Satz, höchstens EINE Stimme.
+   - Raumkopf ohne Figur und ohne Rahmen
+   - aufeinanderfolgende Sprechblasen derselben Figur werden zu einer
+   - Deko-Emojis vor Namen fallen weg */
+function rkRuhe(){try{var v=document.querySelector("main > .view");if(!v)return;
+ Array.prototype.forEach.call(v.querySelectorAll(".raumhead"),function(rh){if(rh.getAttribute("data-rk"))return;rh.setAttribute("data-rk","1");
+  Array.prototype.forEach.call(rh.children,function(c){if(c.tagName&&c.tagName.toLowerCase()==="svg")c.style.display="none";else if(c.querySelector&&c.querySelector("svg")&&!c.querySelector("h1,h2,b,p"))c.style.display="none";});});
+ var L=v.querySelectorAll(".trsay");Array.prototype.forEach.call(L,function(t){if(t.getAttribute("data-rk"))return;t.setAttribute("data-rk","1");
+  var w=t.querySelector(".trbub .wer");if(w)w.textContent=w.textContent.replace(/^[^A-Za-zÄÖÜäöüß]+/,"");
+  var p=t.previousElementSibling;if(p&&p.classList&&p.classList.contains("trsay")&&t.classList.contains("trcont")){var pb=p.querySelector(".trbub"),tb=t.querySelector(".trbub");
+   if(pb&&tb){Array.prototype.forEach.call(tb.childNodes,function(n){if(n.nodeType===1&&n.classList.contains("wer"))return;var q=n.nodeType===1&&n.tagName==="P"?n:null;if(!q){q=document.createElement("p");q.appendChild(n.cloneNode(true));}else q=n.cloneNode(true);pb.appendChild(q);});t.style.display="none";}}});
+}catch(e){}}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{rkRuhe();}catch(e){}return r;};})(render);
+/* Statistik-Duell: keine erfundenen Sätze für reale Personen. Der Fuchs spricht, der Spruch ist nur zugeschrieben. */
+if(typeof viewStat==="function")viewStat=(function(old){return function(){var h=old.apply(this,arguments);try{h=h.replace(' Sokrates fragt nach, Schopenhauer stichelt.',' Du lernst, schiefe Zahlen zu erkennen.');
+ var i=h.indexOf('Man sagt, es gebe L');if(i<0)return h;var a=h.lastIndexOf('<div class="trsay',i),e=h.indexOf('<div class="swgrid"',i);if(a<0||e<0)return h;
+ var fx='<div class="trsay fuchs"><div class="trmini">'+(typeof foxSVG==="function"?foxSVG("denken",""):"")+'</div><div class="trbub"><span class="wer">Fuchs</span><p>„Es gibt Lügen, verdammte Lügen und Statistiken.“ Das soll Disraeli gesagt haben, belegt ist es nicht. Ich finde: Zahlen lügen selten. Aber man kann sie schief zeigen. Mal sehen, ob du es merkst.</p></div></div>';
+ return h.slice(0,a)+fx+h.slice(e);}catch(x){return h;}};})(viewStat);
+
+/* Aktuelle Runde: klarer Weg von „Worum geht's?“ bis „Urteil“ und unten der Sprung in passende Übungsräume.
+   Dazu: Das Tagesquiz ist bei Mitreden und auf der Startseite wieder sichtbar. */
+AKSTG=[["1","","Worum geht’s?"],["2","","Wissen"],["3","","Streiten"],["4","","Urteil"]];
+var AKW_R={eu:["deb","duel","wirt","stat"],vb:["deb","duel","wirt","stat"],sa:["deb","duel","fakt","aufreger"],fgb:["deb","duel","fakt","aufreger"],fw:["deb","duel","insel"],_:["deb","duel","fakt"]};
+var AKW_T={deb:"Die Frage im Team debattieren",duel:"Gegen einen echten Standpunkt argumentieren",wirt:"Die Wirtschaft dahinter verstehen",stat:"Zahlen zum Thema prüfen",fakt:"Behauptungen zum Thema prüfen",aufreger:"Sachlich bleiben, wenn es hitzig wird",insel:"Staat und Regeln selbst durchspielen"};
+akApply=(function(old){return function(){var r=old.apply(this,arguments);try{akwApply();}catch(e){}return r;};})(akApply);
+function akwApply(){if(ST.tab!=="akt")return;var v=document.querySelector("#app .view")||document.querySelector("#app");if(!v)return;
+ var bar=v.querySelector(".akstbar");if(bar){bar.classList.add("akwbar");var bs=bar.querySelectorAll("button"),i;for(i=0;i<bs.length;i++){var b=bs[i];if(!b.querySelector(".akwn")){var t=b.textContent.trim();b.innerHTML='<span class="akwn">'+(i+1)+'</span><span class="akwl">'+esc(t)+'</span>';}}
+  var hd=document.querySelector("header.top");try{bar.style.top=(hd&&getComputedStyle(hd).position.match(/sticky|fixed/)?hd.offsetHeight:0)+"px";}catch(e){}}
+ var nx=v.querySelector(".aknext");if(nx){var nb=nx.querySelector("button");if(nb)nb.textContent=nb.textContent.replace(/^Weiter:\s*/,"Weiter zu: ").replace(/\s+›$/," ›");var p=nx.querySelector("p");if(p)p.textContent="Geschafft. Du hast alle Etappen dieser Runde gesehen.";}
+ var old=v.querySelector(".akwweiter");if(old)old.parentNode.removeChild(old);
+ var key=(typeof AKTSEL!=="undefined"&&AKTSEL)||"eu",L=(AKW_R[key]||AKW_R._).filter(function(id){return rfRoom(id);});if(!L.length||!nx)return;
+ var d=document.createElement("div");d.className="akwweiter";
+ d.innerHTML='<h3>Mit diesem Thema weiterüben</h3><div class="akwlist">'+L.map(function(id){var r=rfRoom(id);return '<button class="akwr" '+r.go+'><b>'+esc(r.n.replace(/:.*$/,""))+'</b><small>'+esc(AKW_T[id]||"")+'</small><span>›</span></button>';}).join("")+'</div>';
+ nx.parentNode.insertBefore(d,nx.nextSibling);}
+/* Tagesquiz wieder sichtbar */
+function akwQuizBtn(){var n=(typeof FV_TAG!=="undefined"&&FV_TAG)?FV_TAG.n:0;
+ return '<button class="mrfp akwquiz" data-go="voraus"><span><b>Das Tagesquiz: Schneller als der Fuchs?</b><small>'+(n?'Heute '+(n===1?'eine Frage':n+' Fragen')+' aus den Nachrichten.':'Fragen aus den Nachrichten, jeden Tag neu.')+'</small></span><span class="wogo">›</span></button>';}
+if(typeof viewMitreden==="function")viewMitreden=(function(old){return function(){var h=old.apply(this,arguments);try{var j=h.indexOf('<h2');var q=akwQuizBtn();return j>0?h.slice(0,j)+q+h.slice(j):h+q;}catch(e){return h;}};})(viewMitreden);
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="start"){var m=document.querySelector('#app [data-stb="1"]');if(m&&!document.querySelector("#app .akwstq")){var b=document.createElement("button");b.className=m.className+" akwstq";b.setAttribute("data-go","voraus");b.innerHTML=m.innerHTML;var bb=b.querySelector("b"),sm=b.querySelector("small");if(bb)bb.textContent="Tagesquiz: Schneller als der Fuchs?";var s0=b.querySelector("span");if(s0)s0.textContent="🏃";if(sm)sm.textContent="Schneller als der Fuchs? Fragen aus den Nachrichten.";else{var sp=b.querySelectorAll("span");if(sp.length>1)sp[1].textContent="Tagesquiz";}
+ m.parentNode.insertBefore(b,m.nextSibling);}}}catch(e){}return r;};})(render);
 
 
 </script></body></html>
