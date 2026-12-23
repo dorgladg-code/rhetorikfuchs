@@ -11795,6 +11795,21 @@ viewGedanken=(function(old){return function(){
  h+='<details class="rhmore"><summary>Wie funktioniert ein Gedankenexperiment?</summary><p>Jedes Gedankenexperiment hat vier Teile: eine Frage, ein Szenario, das es so nicht gibt, das aber widerspruchsfrei denkbar ist, eine Feststellung, was in dem Szenario passiert, und eine Schlussfolgerung, die die Frage beantwortet.</p><p class="rhsrc">Nach J. Pfister / T. Zürcher (Hg.), Gedankenexperimente in der Philosophie, Reclam 2022.</p></details>';
  return h+'</div>';};})(viewGedanken);
 window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rhin]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();GL.intro=GL.s;render();window.scrollTo(0,0);},true);
+/* Weniger Emojis (23.12.): In Räumen fallen Deko-Emojis am Anfang von Überschriften, Knöpfen, Reitern und Kärtchen weg.
+   Funktionale Zeichen bleiben (✓ ✅ ❌ ✗ ✔, Flaggen). In Übersichten (Start, Fuchsbau, Fuchsspur) bleiben die Erkennungszeichen. */
+var RH_E="(?:[\\u2600-\\u27BF\\u2B00-\\u2BFF\\u2300-\\u23FF]|\\uD83C[\\uDC00-\\uDFFF]|\\uD83D[\\uDC00-\\uDFFF]|\\uD83E[\\uDC00-\\uDFFF])";
+var RH_LEAD=new RegExp("^\\s*(?:"+RH_E+"(?:\\uFE0F|\\u20E3|\\uD83C[\\uDFFB-\\uDFFF]|\\u200D"+RH_E+")*\\s*)+");
+var RH_KEEP=/^\s*(?:[\u2713\u2714\u2705\u274C\u2717\u2718]|\uD83C[\uDDE6-\uDDFF])/;
+var RH_SEL="h1,h2,h3,h4,summary,button,.kapb,b,strong,label,.tag";
+var RH_SKIPTAB={start:1,fwelten:1,fuchsbau:1,spur:1,sthub:1,profil:1};
+var RH_SKIPIN=".sttop,.rhrows,.stchips,.zlgrid,.zlpath,.favbox,.fbx,.rffox,.dkb,.dkbacts,.glpass,.abzgrid,.azgrid,nav,.tabbar,.fxbtn";
+function rhStrip(root){if(!root||RH_SKIPTAB[ST.tab])return;var L=root.querySelectorAll(RH_SEL);
+ for(var i=0;i<L.length;i++){var el=L[i];if(el.closest(RH_SKIPIN))continue;var n=el.firstChild;
+  while(n&&n.nodeType===1&&/^(SPAN|I|EM|B|STRONG)$/.test(n.tagName)&&!n.textContent.replace(RH_LEAD,"").trim()&&!RH_KEEP.test(n.textContent)){var nx=n.nextSibling;n.parentNode.removeChild(n);n=nx;}
+  if(n&&n.nodeType===3&&!RH_KEEP.test(n.nodeValue)){var v=n.nodeValue.replace(RH_LEAD,"");if(v!==n.nodeValue&&(v.trim()||el.textContent.replace(RH_LEAD,"").trim()))n.nodeValue=v;}}}
+(function(){var t=null,A=null;function run(){t=null;try{rhStrip(document.getElementById("app"));}catch(e){}}
+ function hook(){A=document.getElementById("app");if(!A||!window.MutationObserver)return;new MutationObserver(function(){if(!t)t=setTimeout(run,0);}).observe(A,{childList:true,subtree:true});run();}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook);else setTimeout(hook,0);})();
 
 /* =====================================================================
    🗺️ LANDKARTE NEU (7.12.2026): Kategorien, klare Inhaltsangaben,
@@ -20395,6 +20410,21 @@ viewGedanken=(function(old){return function(){
  h+='<details class="rhmore"><summary>Wie funktioniert ein Gedankenexperiment?</summary><p>Jedes Gedankenexperiment hat vier Teile: eine Frage, ein Szenario, das es so nicht gibt, das aber widerspruchsfrei denkbar ist, eine Feststellung, was in dem Szenario passiert, und eine Schlussfolgerung, die die Frage beantwortet.</p><p class="rhsrc">Nach J. Pfister / T. Zürcher (Hg.), Gedankenexperimente in der Philosophie, Reclam 2022.</p></details>';
  return h+'</div>';};})(viewGedanken);
 window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rhin]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();GL.intro=GL.s;render();window.scrollTo(0,0);},true);
+/* Weniger Emojis (23.12.): In Räumen fallen Deko-Emojis am Anfang von Überschriften, Knöpfen, Reitern und Kärtchen weg.
+   Funktionale Zeichen bleiben (✓ ✅ ❌ ✗ ✔, Flaggen). In Übersichten (Start, Fuchsbau, Fuchsspur) bleiben die Erkennungszeichen. */
+var RH_E="(?:[\\u2600-\\u27BF\\u2B00-\\u2BFF\\u2300-\\u23FF]|\\uD83C[\\uDC00-\\uDFFF]|\\uD83D[\\uDC00-\\uDFFF]|\\uD83E[\\uDC00-\\uDFFF])";
+var RH_LEAD=new RegExp("^\\s*(?:"+RH_E+"(?:\\uFE0F|\\u20E3|\\uD83C[\\uDFFB-\\uDFFF]|\\u200D"+RH_E+")*\\s*)+");
+var RH_KEEP=/^\s*(?:[\u2713\u2714\u2705\u274C\u2717\u2718]|\uD83C[\uDDE6-\uDDFF])/;
+var RH_SEL="h1,h2,h3,h4,summary,button,.kapb,b,strong,label,.tag";
+var RH_SKIPTAB={start:1,fwelten:1,fuchsbau:1,spur:1,sthub:1,profil:1};
+var RH_SKIPIN=".sttop,.rhrows,.stchips,.zlgrid,.zlpath,.favbox,.fbx,.rffox,.dkb,.dkbacts,.glpass,.abzgrid,.azgrid,nav,.tabbar,.fxbtn";
+function rhStrip(root){if(!root||RH_SKIPTAB[ST.tab])return;var L=root.querySelectorAll(RH_SEL);
+ for(var i=0;i<L.length;i++){var el=L[i];if(el.closest(RH_SKIPIN))continue;var n=el.firstChild;
+  while(n&&n.nodeType===1&&/^(SPAN|I|EM|B|STRONG)$/.test(n.tagName)&&!n.textContent.replace(RH_LEAD,"").trim()&&!RH_KEEP.test(n.textContent)){var nx=n.nextSibling;n.parentNode.removeChild(n);n=nx;}
+  if(n&&n.nodeType===3&&!RH_KEEP.test(n.nodeValue)){var v=n.nodeValue.replace(RH_LEAD,"");if(v!==n.nodeValue&&(v.trim()||el.textContent.replace(RH_LEAD,"").trim()))n.nodeValue=v;}}}
+(function(){var t=null,A=null;function run(){t=null;try{rhStrip(document.getElementById("app"));}catch(e){}}
+ function hook(){A=document.getElementById("app");if(!A||!window.MutationObserver)return;new MutationObserver(function(){if(!t)t=setTimeout(run,0);}).observe(A,{childList:true,subtree:true});run();}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook);else setTimeout(hook,0);})();
 
 
 </script></body></html>
