@@ -8575,6 +8575,12 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .nsbox{background:#F3E8FF;border:2px solid #6B3FA0;border-radius:16px;padding:12px 14px;margin:10px 0 14px}.nsbox b{font-size:1.08rem}
 .nsbar{height:8px;background:#E2D4F2;border-radius:9px;overflow:hidden;margin-bottom:6px}.nsbar i{display:block;height:100%;background:#6B3FA0;transition:width 1s linear}
 .nssatz{font-family:Georgia,serif;font-size:1.06rem;margin:10px 0}.nsbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nsbtn button{border:0;border-radius:12px;padding:14px 8px;font:inherit;font-weight:800;color:#fff;background:#6B3FA0}.nsbtn button+button{background:#C8642A}
+.rsbox{background:#FFF8F0;border:2px solid #C8372D;border-radius:16px;padding:12px 14px;margin:10px 0 14px}.rsbox>b{font-size:1.08rem}
+.rsblatt{background:#fff;background-image:repeating-linear-gradient(transparent 0 27px,#DCE6F2 27px 28px);border-radius:8px;padding:6px 8px;margin:8px 0}
+.rssatz{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 4px;font:inherit;font-family:"Comic Sans MS","Chalkboard SE",cursive;font-size:.98rem;color:#24324A;border-radius:6px}
+.rssatz.rot{text-decoration:underline wavy #C8372D 2px;text-underline-offset:4px;background:#FDECEC}
+.rsalt s{color:#888}.rsalt em{display:block;color:#C8372D;font-style:normal;font-weight:800;font-size:.88rem}
+.rsnote{display:flex;align-items:center;gap:10px;margin-top:10px}.rsn{flex:none;width:54px;height:54px;border:3px solid #C8372D;border-radius:50%;display:grid;place-items:center;color:#C8372D;font-size:1.8rem;font-weight:900;transform:rotate(-8deg)}
 </style>
 <script>
 /* =====================================================================
@@ -21767,6 +21773,32 @@ function nsHTML(){if(!NS.on)return '<div class="nsbox"><b>Schnellspiel: Nacherz�
 function nsDraw(){var e=document.querySelector(".nswrap");if(e)e.innerHTML=nsHTML();}
 asHub=(function(old){return function(){var h=old.apply(this,arguments);return h.replace('<div class="gtgrid">','<div class="nswrap">'+nsHTML()+'</div><div class="gtgrid">');};})(asHub);
 window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ns]");if(!b)return;e.preventDefault();e.stopPropagation();var k=b.dataset.ns;if(k==="start")nsStart();else if(NS.on===1&&NS.t>0&&NS.L[NS.i])nsAnswer(k);},true);
+
+/* Rotstift-Klausur: Der Fuchs hat Kant analysiert, und zwar schlecht. Du korrigierst. Nur antippen, nichts schreiben. */
+var RS_S=[["In dem Text „Beantwortung der Frage: Was ist Aufklärung?“ von 1784 geht es um Aufklärung.",1,"Nur das Thema, kein Standort",["In seinem Aufsatz von 1784 fordert Kant die Leser auf, selbst zu denken, und gibt ihnen die Schuld an ihrer Unmündigkeit.","In dem Text von 1784 geht es um Aufklärung und Unmündigkeit.","Kant hat 1784 einen Text über Aufklärung geschrieben, der sehr bekannt ist."],0],
+ ["Kant sagt, Aufklärung ist der Ausgang aus der Unmündigkeit.",1,"Nacherzählt: „sagt“",["Kant sagt außerdem, dass Unmündigkeit schlecht ist.","Kant definiert Aufklärung als Ausgang aus selbstverschuldeter Unmündigkeit und gibt damit den Menschen selbst die Schuld.","Aufklärung ist laut Kant der Ausgang aus der Unmündigkeit."],1],
+ ["Dann sagt er, dass Faulheit und Feigheit die Ursachen sind.",1,"Additiv: „dann sagt er“",["Danach nennt er Faulheit und Feigheit.","Dann sagt er noch, dass es bequem ist, unmündig zu sein.","Er begründet seine These mit Faulheit und Feigheit und wirft den Lesern damit Bequemlichkeit vor."],2],
+ ["Mit der Aufforderung „Habe Mut, dich deines eigenen Verstandes zu bedienen!“ appelliert Kant direkt an die Leser.",0,"",null,0],
+ ["Ich finde, Kant hat recht.",1,"Eigene Meinung in der Analyse",["Kant hat auf jeden Fall recht, finde ich.","Die eigene Meinung gehört in die Erörterung. Hier: Kant will die Leser nicht nur informieren, sondern verändern.","Ich finde Kants Text schwer zu verstehen."],1],
+ ["Kant kritisiert die Vormünder, die die Menschen absichtlich klein halten.",0,"",null,0]];
+var RS={st:0,mk:{},fx:{}};
+function rsHTML(){var h='<div class="rsbox"><b>Rotstift-Klausur</b><p>Der Fuchs hat Kant analysiert, und zwar schlecht. Du bist die Lehrkraft. '+(RS.st===0?'Tippe alle Sätze an, die du rot anstreichen würdest.':RS.st===1?'Jetzt verbessern: Welche Fassung ist besser?':'')+'</p>';
+ if(RS.st===0){h+='<div class="rsblatt">'+RS_S.map(function(s,i){return '<button class="rssatz'+(RS.mk[i]?" rot":"")+'" data-rs="mk:'+i+'">'+esc(s[0])+'</button>';}).join("")+'</div><button class="opdgo" data-rs="ab">Korrektur abgeben ›</button></div>';return h;}
+ var hit=0,falsch=0;RS_S.forEach(function(s,i){if(s[1]&&RS.mk[i])hit++;if(!s[1]&&RS.mk[i])falsch++;});
+ if(RS.st===1){h+='<p class="opdfb">Du hast '+hit+' von 4 Fehlern gefunden'+(falsch?' und '+falsch+' gute Sätze zu Unrecht angestrichen':'')+'.</p>';
+  RS_S.forEach(function(s,i){if(!s[1])return;h+='<div class="gtstep"><p class="rsalt"><s>'+esc(s[0])+'</s> <em>'+esc(s[2])+'</em></p>';
+   if(RS.fx[i]===undefined)h+='<div class="opdopt">'+s[3].map(function(o,j){return '<button data-rs="fx:'+i+':'+j+'">'+esc(o)+'</button>';}).join("")+'</div>';
+   else h+='<p class="opdfb">'+(RS.fx[i]===s[4]?"Genau so: ":"Besser wäre: ")+esc(s[3][s[4]])+'</p>';h+='</div>';});
+  var alle=RS_S.every(function(s,i){return !s[1]||RS.fx[i]!==undefined;});
+  if(alle){var ok=RS_S.filter(function(s,i){return s[1]&&RS.fx[i]===s[4];}).length,note=hit+ok>=7?"1":hit+ok>=5?"2":hit+ok>=3?"3":"4";
+   h+='<div class="rsnote"><span class="rsn">'+note+'</span>'+asFx(note==="1"?"Autsch, du bist streng! Aber gerecht. Dank dir bin ich wieder fuchsig: Nicht nacherzählen, sondern sagen, was Kant will.":"Danke! So werde ich langsam wieder fuchsig. Merke ich mir: Erst der Standort, dann die Belege.","verlegen")+'</div><button class="opdgo" data-rs="neu">Nochmal korrigieren ›</button>';}
+  return h+'</div>';}
+ return h+'</div>';}
+function rsDraw(){var e=document.querySelector(".rswrap");if(e)e.innerHTML=rsHTML();}
+asHub=(function(old){return function(){var h=old.apply(this,arguments);return h.replace('<div class="gtgrid">','<div class="rswrap">'+rsHTML()+'</div><div class="gtgrid">');};})(asHub);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rs]");if(!b)return;e.preventDefault();e.stopPropagation();var p=b.dataset.rs.split(":");
+ if(p[0]==="mk")RS.mk[+p[1]]=!RS.mk[+p[1]];else if(p[0]==="ab")RS.st=1;else if(p[0]==="fx"){RS.fx[+p[1]]=+p[2];try{addPts("duel",RS_S[+p[1]][4]===+p[2]?1:0);}catch(x){}}else if(p[0]==="neu")RS={st:0,mk:{},fx:{}};
+ rsDraw();},true);
 
 
 </script></body></html>
