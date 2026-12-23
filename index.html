@@ -8249,6 +8249,8 @@ header.top .bub{display:none!important}header.top .in{cursor:pointer}
 .view>.rfstrip.kstrip{display:none!important}
 .rhsub{font-size:15px;line-height:1.5;color:#6b6688;margin:8px 2px 4px}
 .kuleiste{display:none!important}
+
+.rhfxw{display:flex;align-items:center;gap:12px;margin:10px 0 16px}.rhfxav{flex:none;width:78px;height:78px}.rhfxav svg{width:100%;height:100%}.rhfxw p{margin:0;color:#4a4558}
 .bk2 h1{margin-bottom:4px}
 .bkkbtn{display:flex;flex-direction:column;align-items:center;width:100%;background:none;border:0;cursor:pointer;padding:6px 0 0;font:inherit}
 .bkkiste{width:min(300px,86%);height:auto}
@@ -8321,6 +8323,27 @@ header.top .bub{display:none!important}header.top .in{cursor:pointer}
 .mrst b{display:block;font:700 16.5px Nunito,sans-serif}.mrst small{display:block;color:#6b6688;font-size:13.5px;margin:1px 0 6px}
 .mrch{display:flex;flex-wrap:wrap;gap:6px}.mrch button{background:#f6efe5;border:0;border-radius:999px;padding:6px 12px;font:600 13.5px Nunito,sans-serif;color:#2B2A4C;cursor:pointer}
 .mrzahl{text-align:center;color:#6b6688;font-size:14px;margin:14px 0}
+.rdraum h1{margin-bottom:4px}
+.rdsz{display:block;width:100%;height:auto;border-radius:14px;margin:12px 0 14px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.rdo{cursor:pointer;outline:none;transition:transform .2s ease,filter .2s ease;transform-box:fill-box;transform-origin:center bottom}
+.rdo:hover,.rdo:focus-visible{filter:drop-shadow(0 0 5px rgba(31,90,154,.55))}
+.rdo.sel{filter:drop-shadow(0 0 6px rgba(224,123,46,.9));transform:translateY(-3px)}
+.rdlb{fill:#5A3E1E}
+.rdring{opacity:0;animation:rdring 1.6s ease .8s 2}
+.rdtel{transform-box:fill-box;transform-origin:center;animation:rdwack .5s ease .8s 2}
+@keyframes rdring{0%,100%{opacity:0}30%,70%{opacity:1}}
+@keyframes rdwack{0%,100%{transform:none}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.rdring,.rdtel{animation:none}.rdo{transition:none}}
+.rdhint{display:flex;align-items:center;gap:10px;color:#6b6578;font:600 16px Nunito,sans-serif;padding:4px 2px 10px}
+.rdhint p{margin:0;flex:1;text-align:left}
+.rdfox{flex:none;width:46px;height:46px;display:block}.rdfox svg{width:100%;height:100%}
+.rdkarte{background:#FBF8F1;border:1px solid #E3DCCD;border-radius:14px;padding:16px 18px 18px;margin-bottom:14px;animation:rdein .25s ease both}
+.rdkarte small{display:block;font:700 12px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#B3362C;margin-bottom:4px}
+.rdkarte h2{margin:0 0 6px;font-size:22px}
+.rdkarte p{margin:0 0 14px;color:#4a4558;line-height:1.45}
+@keyframes rdein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rdkarte{animation:none}}
+.rdliste{list-style:none;padding:0;margin:6px 0}.rdliste li{margin:6px 0}
 </style>
 <script>
 /* =====================================================================
@@ -20454,11 +20477,10 @@ render=(function(old){return function(){var r=old.apply(this,arguments);if(ST.ta
    große Fragen als Überschriften, viel Luft, keine Kästen. Muster für weitere Räume. */
 dkStart=function(){var a=DK_A[DK.an%DK_A.length],t=DK.rht||"ueber";
  var brett=(typeof dkBrett==="function")?dkBrett():"",ant=(typeof dkAntrag==="function")?dkAntrag():"";if(ant)brett=brett.replace(ant,"");
- var h='<div class="rh"><button class="rhgo" data-dk="st:warm">Los, aufwärmen</button>'
+ var h='<div class="rh"><div class="rhfxw"><span class="rhfxav">'+(typeof dkFox==="function"?dkFox("winken"):"")+'</span><p><i>„Hej! Ich bin heute euer Wikinger. Ablesen? Nej tak.“</i></p></div><button class="rhgo" data-dk="st:warm">Los, aufwärmen</button>'
  +'<div class="rhtabs"><button class="'+(t==="ueber"?"on":"")+'" data-rht="ueber">Über</button><button class="'+(t==="ueb"?"on":"")+'" data-rht="ueb">Übersicht</button></div>';
  h+='<div class="rhp"'+(t==="ueber"?'':' hidden')+' data-rhp="ueber">'
  +'<h2>Worum geht’s?</h2><p>Zwei Teams zu zweit streiten über einen Antrag, der mit „Dieses Haus …“ beginnt. Es gewinnt, wer überzeugt: mit einem packenden Einstieg, klaren Argumenten, schnellen Erwiderungen und gern mit Humor. Abgelesen wird nicht.</p>'
- +'<p class="rhfx">🦊 <i>„Hej! Ich bin heute euer Wikinger. Ablesen? Nej tak.“</i></p>'
  +'<h2>Was ist anders als bei Jugend debattiert?</h2><table class="rhtab"><tr><th></th><th>Jugend debattiert</th><th>Dänisch</th></tr>'
  +'<tr><td>Frage</td><td>„Soll …?“</td><td>„Dieses Haus …“, gern schräg</td></tr><tr><td>Redner</td><td>4 Einzelne</td><td>2 Teams zu zweit</td></tr>'
  +'<tr><td>Einstieg</td><td>sachlich</td><td>packend: Bild, Witz, Provokation</td></tr><tr><td>In der Rede</td><td>keine Unterbrechung</td><td>Zwischenfragen der Gegenseite</td></tr>'
@@ -20679,6 +20701,56 @@ window.addEventListener("click",function(e){var b=e.target.closest&&e.target.clo
  if(k==="grund"){var t=document.getElementById("mrgr");if(!t||t.value.trim().length<5){if(t)t.focus();return;}S.g++;S.gt=T.t;try{addPts&&addPts("mitreden",3);}catch(x){}}
  else{if(!S.v[T.t])S.m++;S.v[T.t]=k;try{addPts&&addPts("mitreden",1);}catch(x){}}
  sv("mrstat",S);render();var c=document.querySelector(".mrheute");if(c)c.scrollIntoView({block:"start"});},true);
+
+/* Die Redaktion als Zeitungsraum: Gegenstände antippen statt Listen lesen */
+var RD_O=[
+ {k:"akt",o:"Die Pinnwand",t:"Hier hängt die Streitfrage des Tages. Du hörst beide Seiten und beziehst Stellung."},
+ {k:"zeitung",o:"Der Zeitungsstapel",t:"Obenauf liegt die Fuchspost: die Meldungen der Woche, kurz erklärt."},
+ {k:"news",o:"Das Radio",t:"Aus einer Meldung wird eine These. Du übst, daraus eine Debattenfrage zu machen."},
+ {k:"aufreger",o:"Das rote Telefon",t:"Der Aufreger der Woche ruft an. Was regt alle auf, und was ist wirklich dran?"},
+ {k:"fakt",o:"Die Lupe",t:"Stimmt das überhaupt? Du prüfst Behauptungen wie ein Faktenchecker."}];
+var RD_SEL=null;
+function rdSzene(){var s=function(k){return ' class="rdo'+(RD_SEL===k?' sel':'')+'" data-rdo="'+k+'" role="button" tabindex="0" aria-label="'+esc(rdO(k).o)+'"';};
+ return '<svg class="rdsz" viewBox="0 0 360 204">'
+ +'<rect width="360" height="172" fill="#E8EDF3"/><rect y="172" width="360" height="32" fill="#DCCFB8"/>'
+ /* Uhr */
+ +'<g aria-hidden="true"><circle cx="300" cy="50" r="20" fill="#fff" stroke="#5C6B80" stroke-width="3"/><path d="M300 50V37M300 50l9 5" stroke="#2A2F3A" stroke-width="2.5" stroke-linecap="round"/><text x="300" y="86" font-size="8" text-anchor="middle" fill="#7A8698" font-family="Nunito,sans-serif" font-weight="700">REDAKTIONSSCHLUSS</text></g>'
+ /* Pinnwand */
+ +'<g'+s("akt")+'><rect x="22" y="14" width="160" height="88" rx="4" fill="#C9A46A" stroke="#8C6A3A" stroke-width="3"/>'
+ +'<g transform="rotate(-4 60 56)"><rect x="34" y="28" width="52" height="58" fill="#fff"/><rect x="40" y="36" width="40" height="5" fill="#B3362C"/><path d="M40 48h40M40 55h34M40 62h38M40 69h28" stroke="#9AA3AE" stroke-width="2"/></g>'
+ +'<g transform="rotate(3 132 56)"><rect x="100" y="26" width="70" height="62" fill="#FFF6D2"/><text x="135" y="42" font-size="9" text-anchor="middle" fill="#2A2F3A" font-family="Fredoka,Nunito,sans-serif" font-weight="700">STREITFRAGE</text><path d="M108 52h54M108 60h46M108 68h50M108 76h36" stroke="#B9AE8A" stroke-width="2"/></g>'
+ +'<path d="M60 30 Q 98 52 135 28" stroke="#B3362C" stroke-width="1.5" fill="none"/><circle cx="60" cy="30" r="4" fill="#B3362C"/><circle cx="135" cy="28" r="4" fill="#1F5A9A"/><rect x="72" y="4" width="60" height="15" rx="3" fill="#8C6A3A"/><text x="102" y="15" font-size="10" text-anchor="middle" fill="#fff" font-family="Nunito,sans-serif" font-weight="700">Pinnwand</text></g>'
+ /* Tisch */
+ +'<rect x="8" y="150" width="344" height="13" rx="3" fill="#8C5A32"/><rect x="22" y="163" width="10" height="41" fill="#74482A"/><rect x="328" y="163" width="10" height="41" fill="#74482A"/>'
+ /* Radio */
+ +'<g'+s("news")+'><path d="M44 112l-10-22" stroke="#2A2F3A" stroke-width="2.5" stroke-linecap="round"/><rect x="28" y="110" width="68" height="40" rx="8" fill="#2E5E8C"/><circle cx="48" cy="130" r="11" fill="#1E3F60"/><circle cx="48" cy="130" r="6" fill="none" stroke="#5E86AE" stroke-width="2"/><rect x="66" y="120" width="22" height="8" rx="2" fill="#F4EFE4"/><circle cx="72" cy="139" r="3" fill="#F4EFE4"/><circle cx="83" cy="139" r="3" fill="#F4EFE4"/></g>'
+ /* Zeitungsstapel mit Fuchspost */
+ +'<g'+s("zeitung")+'><rect x="112" y="140" width="98" height="10" fill="#E2DACB" stroke="#B8AE9A"/><rect x="116" y="132" width="94" height="9" fill="#EDE6D8" stroke="#B8AE9A"/>'
+ +'<g transform="rotate(-3 160 118)"><rect x="110" y="96" width="102" height="40" fill="#FBF8F1" stroke="#B8AE9A"/><text x="161" y="110" font-size="11" text-anchor="middle" fill="#2A2F3A" font-family="Georgia,serif" font-weight="700">Fuchspost</text><path d="M118 114h86" stroke="#2A2F3A" stroke-width="1"/><rect x="118" y="118" width="24" height="13" fill="#E07B2E" opacity=".75"/><path d="M148 120h56M148 125h50M148 130h54" stroke="#9AA3AE" stroke-width="1.6"/></g></g>'
+ /* Rotes Telefon */
+ +'<g'+s("aufreger")+'><g class="rdtel"><rect x="224" y="128" width="54" height="22" rx="6" fill="#B3362C"/><circle cx="251" cy="139" r="6" fill="#F4EFE4"/><path d="M220 124c8-12 54-12 62 0l-6 6c-10-6-40-6-50 0z" fill="#8E2A22"/></g>'
+ +'<path class="rdring" d="M214 112l-6-6M288 112l6-6M251 104v-8" stroke="#B3362C" stroke-width="2.5" stroke-linecap="round"/></g>'
+ /* Lupe */
+ +'<g'+s("fakt")+'><path d="M322 136l18 14" stroke="#4A3B2A" stroke-width="7" stroke-linecap="round"/><circle cx="310" cy="126" r="15" fill="#D8ECF8" fill-opacity=".8" stroke="#3A3F4A" stroke-width="4"/><path d="M302 120a9 9 0 0 1 8-5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>'
+ /* Beschriftungen */
+ +'<g font-family="Nunito,sans-serif" font-size="11" font-weight="700" fill="#5A5468" text-anchor="middle" aria-hidden="true"><text x="62" y="186">Radio</text><text x="161" y="186">Fuchspost</text><text x="251" y="186">Telefon</text><text x="306" y="186">Lupe</text></g>'
+ +'</svg>';}
+function rdO(k){for(var i=0;i<RD_O.length;i++)if(RD_O[i].k===k)return RD_O[i];return RD_O[0];}
+function rdKarte(){if(!RD_SEL)return '<div class="rdhint">'+(typeof foxSVG==="function"?'<span class="rdfox">'+foxSVG("zeigen","")+'</span>':'')+'<p>Tipp an, was dich interessiert.</p></div>';
+ var o=rdO(RD_SEL),r=rfRoom(o.k);
+ return '<div class="rdkarte"><small>'+esc(o.o)+'</small><h2>'+esc(r?r.n.replace(/:.*$/,""):o.k)+'</h2><p>'+esc(o.t)+'</p>'+(r?'<button class="btn" '+r.go+'>Hineingehen ›</button>':'')+'</div>';}
+function rdRaum(){var w=RFW.akt;
+ var h='<button class="back" data-go="fwelten">‹ Alle Welten</button><div class="rdraum"><h1>Die Redaktion</h1><p class="rhsub">Hier wird gerade diskutiert. Schau dich um.</p>'
+ +rdSzene()+'<div id="rdkwrap">'+rdKarte()+'</div>'
+ +'<details class="rhlist"><summary>Was du hier lernst ›</summary><p>'+esc(w.ziel)+'</p></details>'
+ +'<details class="rhlist"><summary>Alle Räume als Liste ›</summary><ul class="rdliste">';
+ RD_O.forEach(function(o){var r=rfRoom(o.k);if(r)h+='<li><button class="lnk" '+r.go+'>'+esc(r.n.replace(/:.*$/,""))+' ›</button></li>';});
+ return h+'</ul></details></div>';}
+viewWeltX=(function(old){return function(){if(ST.welt==="akt")return rdRaum();return old.apply(this,arguments);};})(viewWeltX);
+function rdWahl(k){RD_SEL=k;var sv=document.querySelectorAll(".rdsz .rdo");Array.prototype.forEach.call(sv,function(g){g.classList.toggle("sel",g.getAttribute("data-rdo")===k);});
+ var w=document.getElementById("rdkwrap");if(w){w.innerHTML=rdKarte();try{w.scrollIntoView({block:"nearest",behavior:"smooth"});}catch(e){}}}
+window.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest("[data-rdo]");if(!g)return;e.preventDefault();e.stopPropagation();rdWahl(g.getAttribute("data-rdo"));},true);
+window.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var g=e.target.closest&&e.target.closest("[data-rdo]");if(!g)return;e.preventDefault();rdWahl(g.getAttribute("data-rdo"));},true);
 
 
 </script></body></html>
