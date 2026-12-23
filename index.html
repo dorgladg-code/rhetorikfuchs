@@ -8689,6 +8689,18 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .tgturmbox{display:flex;flex-direction:column;align-items:center;margin:8px 0;position:relative;z-index:1}.tgturmbox svg{max-width:100%;height:auto}.tgturm g{transition:transform .6s}
 .tgkraft{display:flex;align-items:center;gap:8px;width:100%;max-width:320px;font-size:13px;color:#4a3f35}.tgkraft div{flex:1;height:10px;background:#eee3d4;border-radius:6px;overflow:hidden}.tgkraft i{display:block;height:100%;background:#A3172A}
 .view.tg .tghit{display:inline-block;margin-left:8px;background:#A3172A;color:#fff!important;font-style:normal;font-weight:800;font-size:12px;border-radius:999px;padding:2px 9px;animation:tghit .5s ease-out}@keyframes tghit{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.hmbtn{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin-right:6px;padding:0 9px;border:0;border-radius:12px;background:rgba(255,255,255,.55);cursor:pointer;flex:0 0 auto}
+.hmbtn i{display:block;height:3px;border-radius:2px;background:#2B2A4C;transition:transform .2s,opacity .2s}
+.hmbtn.auf i:nth-child(1){transform:translateY(8px) rotate(45deg)}.hmbtn.auf i:nth-child(2){opacity:0}.hmbtn.auf i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.hmpanel{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:rgba(43,42,76,.25);animation:hmfade .15s}
+.hmin{background:#FFF8EF;max-height:100%;overflow:auto;padding:8px 14px 90px;box-shadow:0 10px 24px rgba(0,0,0,.15);animation:hmdown .2s ease-out}
+@keyframes hmdown{from{transform:translateY(-12px);opacity:.3}to{transform:none;opacity:1}}@keyframes hmfade{from{opacity:0}to{opacity:1}}
+.hmsec{border-bottom:1px solid #eadfce;padding:8px 0 10px}.hmsec:last-child{border-bottom:0}.hmsec>p{margin:6px 0;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a7a6a}
+.hmb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:10px 6px;border-radius:10px;font:inherit;font-weight:700;font-size:16px;color:#2B2A4C;text-decoration:none;cursor:pointer}.hmb:hover{background:#F6EADB}.hmb span{width:26px;text-align:center;font-size:19px}
+.hmgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.hmw{background:var(--wb);color:var(--wc);font-size:14px;padding:9px 8px}
+body.hmon{overflow:hidden}
+body.pcs .hmbtn{display:none}
+@media(max-width:400px){.hmbtn{width:38px;height:38px;padding:0 8px;margin-right:2px}html body header.top svg.hlogo{display:none!important}}
 </style>
 <script>
 /* =====================================================================
@@ -22517,6 +22529,23 @@ tgView=(function(old){return function(){var h=old.apply(this,arguments);if(TG.ph
 tgEnde=(function(old){return function(){var h=old.apply(this,arguments),f=tgStill().length,M=tgStillMax(),kipp=f>=Math.ceil(M*.6);
  var fx=kipp?'Der Turm wackelt, das Fazit kippt! Der Autor stellt Behauptungen auf, die er nirgends belegt, und baut daraus sein Fazit. Ein Fazit, das jeglicher Belege entbehrt. Damit hast du eine hohe Schlagkraft gegen ihn.':(f?'Ein paar Risse hast du gefunden, aber der Turm steht noch. Frag beim nächsten Mal mutiger nach: Woher weißt du das? Gilt das immer?':'');
  if(kipp)h=h.replace(/<h2>[^<]*<\/h2>/,'<h2>Herausgefordert! Der Autor schweigt an '+f+' Stellen</h2>');return h.replace(/(<h2>[^<]*<\/h2>)/,'$1'+tgTurm(1)+(fx?'<div class="tgfx">🦊 '+fx+'</div>':''));};})(tgEnde);
+
+/* 24.12. (Doreen): Menü oben links mit drei Strichen, wie auf Nachrichtenseiten. Klappt herunter: Hauptbereiche, alle Welten, Werkzeuge, Infos. Am PC (linke Leiste) ausgeblendet. */
+var HM={auf:0};
+function hmItems(){var h='<div class="hmsec"><p>Hauptbereiche</p>'+[["start","🏠","Start",'data-go="start"'],["spur","🐾","Lernen",'data-vzgo="1"'],["mit","💬","Mitreden",'data-stb="2"'],["bau","🧭","Entdecken",'data-znbau="1"'],["buch","📚","Bücherkiste",'data-stbk="1"'],["ich","👤","Ich: Heft, Profil, Diplom",'data-stich="1"']].map(function(x){return '<button class="hmb" '+x[3]+'><span>'+x[1]+'</span>'+x[2]+'</button>';}).join("")+'</div>';
+ try{if(typeof RFWO!=="undefined"){h+='<div class="hmsec"><p>Alle Welten</p><div class="hmgrid">'+RFWO.map(function(k){var W=RFW[k];return W?'<button class="hmb hmw" data-fwelt="'+k+'" style="--wc:'+W.c+';--wb:'+W.bg+'"><span>'+W.ic+'</span>'+esc(W.n.replace(/^(Die|Das|Der) /,""))+'</button>':'';}).join("")+'</div></div>';}}catch(e){}
+ h+='<div class="hmsec"><p>Werkzeuge</p><button class="hmb" data-suopen="1"><span>🔍</span>Raum oder Thema suchen</button><button class="hmb" data-hfopen="1"><span>📓</span>Mein Heft</button></div>';
+ h+='<div class="hmsec"><p>Über den Fuchs</p><button class="hmb" data-go="info"><span>ℹ️</span>Über diese App · Impressum · Datenschutz</button><a class="hmb" href="mailto:rhetorikfuchs@outlook.de?subject=Nachricht%20an%20den%20Rhetorikfuchs"><span>✉️</span>Dem Fuchs schreiben</a></div>';
+ return h;}
+function hmEnsure(){var hd=document.querySelector("header.top .in");if(!hd)return;if(!hd.querySelector(".hmbtn")){var b=document.createElement("button");b.className="hmbtn";b.setAttribute("aria-label","Menü öffnen");b.setAttribute("aria-expanded","false");b.innerHTML='<i></i><i></i><i></i>';hd.insertBefore(b,hd.firstChild);}}
+function hmOpen(on){HM.auf=on;var p=document.querySelector(".hmpanel"),b=document.querySelector(".hmbtn");if(b){b.classList.toggle("auf",!!on);b.setAttribute("aria-expanded",on?"true":"false");b.setAttribute("aria-label",on?"Menü schließen":"Menü öffnen");}
+ if(on){if(!p){p=document.createElement("div");p.className="hmpanel";document.body.appendChild(p);}var hd=document.querySelector("header.top");p.style.top=(hd?hd.getBoundingClientRect().bottom:60)+"px";p.innerHTML='<div class="hmin">'+hmItems()+'</div>';document.body.classList.add("hmon");}
+ else{if(p)p.remove();document.body.classList.remove("hmon");}}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{hmEnsure();if(HM.auf)hmOpen(0);}catch(e){}return r;};})(render);
+setTimeout(function(){try{hmEnsure();}catch(e){}},60);
+window.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var b=t.closest(".hmbtn");if(b){e.preventDefault();e.stopImmediatePropagation();hmOpen(!HM.auf);return;}
+ if(!HM.auf)return;var p=t.closest(".hmpanel");if(!p){hmOpen(0);return;}if(t.closest(".hmb"))setTimeout(function(){if(HM.auf)hmOpen(0);},0);},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&HM.auf)hmOpen(0);});
 
 
 </script></body></html>
