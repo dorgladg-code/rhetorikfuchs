@@ -7429,6 +7429,7 @@ html body .rfgef[data-kuhome] b::before{content:"📘 "}
 .fklink{display:block;text-decoration:none;color:inherit;border:1.5px solid #E07B39;border-radius:12px;padding:8px 12px;margin:6px 0;background:#fff}.fklink b{color:#b4561c}.fklink small{display:block;color:#6b5d48}
 .fklnote{font-size:.78rem;color:#8a7a60;margin:6px 2px 0}
 .fkecht{margin:16px 0;padding:12px;border:1.5px dashed #E07B39;border-radius:14px;background:#fff8f1}.fkkm{font-size:.85rem;color:#8a7a60;margin:-4px 0 6px}.fksub{font-weight:700;font-size:.85rem;color:#6b5d48;margin:10px 0 2px}
+.fkprofi{margin:6px 0 8px 18px;padding:0}.fkprofi li{margin:3px 0}
 .mbentry{display:flex;flex-direction:column;gap:6px;background:#fff8ef;border:1px solid #efd9bd;border-left:4px solid #e07a2e;border-radius:12px;padding:12px 14px;margin:12px 0}
 .mbentry span{font-size:.92em;line-height:1.45}.mbentry .btn{align-self:flex-start}.mbentry small{color:#4c7a3f}
 .mbchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.mbchips .grtile{flex:1 1 45%}
@@ -16110,14 +16111,14 @@ function fkQuiz(S,key,L,kick){var A=S[key]=S[key]||{},j=0;while(j<L.length&&A[j]
 FK_STEPS.splice(FK_STEPS.length-1,0,"Zahlentricks","Wer steckt dahinter?");
 FK_TOOLS.push(["📊","Zahlen hinterfragen","Wo beginnt die Achse? Doppelt von wie viel? Gibt es Ausreißer?"],["🏷️","Wer bezahlt?","Impressum lesen und seitwärts prüfen: Was sagen andere über den Absender?"]);
 FK_TFB.push("Sehr gut! Zahlen wirken objektiv. Wer nach Achse, Bezugsgröße und Ausreißern fragt, lässt sich nicht blenden.","Genau! Wer eine Seite bezahlt, bestimmt oft, was dort steht. Impressum zuerst, dann seitwärts lesen.");
-fkScreen=(function(old){return function(S,i){var L=FK_STEPS.length;if(i===L-3)return fkQuiz(S,"zt",FKZ,"Zahlentricks");if(i===L-2)return fkQuiz(S,"wd",FKW,"Wer steckt dahinter?");
+fkScreen=(function(old){return function(S,i){var L=FK_STEPS.length;if(i===FK_STEPS.indexOf("Zahlentricks"))return fkQuiz(S,"zt",FKZ,"Zahlentricks");if(i===FK_STEPS.indexOf("Wer steckt dahinter?"))return fkQuiz(S,"wd",FKW,"Wer steckt dahinter?");
  var h=old(S,i);if(i===L-1){h=h.replace("Sechs Griffe","Acht Griffe");if(S.tool===6||S.tool===7)h=h.replace('<p><b>Welchen Griff',fkFig("are",FK_TFB[S.tool])+'<p><b>Welchen Griff');}return h;};})(fkScreen);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fkq]");if(!b||!FK.on)return;e.preventDefault();e.stopPropagation();var p=b.getAttribute("data-fkq").split(":"),S=fkS();S[p[0]]=S[p[0]]||{};S[p[0]][+p[1]]=+p[2];fkSave(S);fkDraw(1);var f=document.querySelector(".fkov .grsum");if(f&&f.scrollIntoView)f.scrollIntoView({block:"center"});},true);
 fkErgebnis=(function(old){return function(S){var E=old(S);E.zt=FKZ.filter(function(z,n){return S.zt&&z.o[S.zt[n]]&&z.o[S.zt[n]][1];}).length;E.wd=FKW.filter(function(z,n){return S.wd&&z.o[S.wd[n]]&&z.o[S.wd[n]][1];}).length;E.ok=E.ok&&E.zt>=2&&E.wd>=1;return E;};})(fkErgebnis);
 fkEnde=(function(old){return function(){old();try{var S=fkS(),E=fkErgebnis(S),o=document.querySelector(".fkov .fkerg");if(!o)return;var L=FK_STEPS.length;
  function z(t,v,g){return '<div class="fkerow'+(g?' ok':'')+'"><span>'+(g?'✅':'🔸')+'</span><b>'+t+'</b><em>'+v+'</em></div>';}
  o.insertAdjacentHTML("beforeend",z("Zahlentricks",E.zt+" von "+FKZ.length,E.zt>=2)+z("Wer steckt dahinter?",E.wd+" von "+FKW.length,E.wd>=1));
- if(!E.ok){var row=document.querySelector(".fkov [data-fkgo2]");var par=row?row.parentNode:null;if(par){if(E.zt<2)par.insertAdjacentHTML("beforeend",'<button class="grtile" data-fkgo2="'+(L-3)+'">Zahlentricks ›</button>');if(E.wd<1)par.insertAdjacentHTML("beforeend",'<button class="grtile" data-fkgo2="'+(L-2)+'">Wer steckt dahinter? ›</button>');}
+ if(!E.ok){var row=document.querySelector(".fkov [data-fkgo2]");var par=row?row.parentNode:null;if(par){if(E.zt<2)par.insertAdjacentHTML("beforeend",'<button class="grtile" data-fkgo2="'+FK_STEPS.indexOf("Zahlentricks")+'">Zahlentricks ›</button>');if(E.wd<1)par.insertAdjacentHTML("beforeend",'<button class="grtile" data-fkgo2="'+FK_STEPS.indexOf("Wer steckt dahinter?")+'">Wer steckt dahinter? ›</button>');}
   var w=document.querySelector(".fkov .grbody h2");if(w)w.textContent="Fast geschafft!";}}catch(x){}};})(fkEnde);
 viewFakt=(function(old){return function(){return old().replace("Fünf kurze Schritte:","Sieben Schritte:").replace("eine echte Schlagzeile erst im Kontext beurteilen","eine echte Schlagzeile erst im Kontext beurteilen, Zahlentricks durchschauen, prüfen, wer hinter einer Seite steckt,");};})(viewFakt);
 /* Brücke zu echten Faktencheckern und Berliner Angeboten (nur Links, die man selbst antippt) */
@@ -16140,6 +16141,34 @@ function fkEchtHtml(){function a(t,d,u){return '<a class="fklink" href="'+u+'" t
  +a("Journalismus macht Schule","Werkstattgespräche mit Profis über Desinformation, auch für die Oberstufe. In Berlin vermittelt die Medienanstalt Berlin-Brandenburg.","https://journalismus-macht-schule.org/")+'</div>';}
 fkEnde=(function(old){return function(){old();try{var b=document.querySelector(".fkov .grbody");if(b&&!b.querySelector(".fkecht")){var l=b.querySelector(".fklinks");var d=document.createElement("div");d.innerHTML=fkEchtHtml();if(l)b.insertBefore(d.firstChild,l);else b.appendChild(d.firstChild);}}catch(x){}};})(fkEnde);
 viewFakt=(function(old){return function(){return old()+fkEchtHtml();};})(viewFakt);
+
+/* Fall des Monats: ein echter Faktencheck zum Selbstprüfen (Dezember 2026, CORRECTIV, eigene Worte) */
+var FK_FALL={mon:"Dezember 2026",claim:"Ab 2027 kommt eine „Bratwurststeuer“: Wer beim Feuerwehr-, Kita- oder Schulfest Bratwurst oder Getränke verkauft, muss Umsatzsteuer zahlen. Schuld sei die EU.",wo:"In einem Video auf Facebook behauptet ein Landtagsabgeordneter das. Ein Kurzvideo mit der Behauptung kommt auf fast 300.000 Aufrufe.",
+ g:[["Ich suche nach Signalwörtern im Video.",1,"Ein guter Anfang, aber hier reicht das nicht. Die Behauptung klingt sehr sicher. Du musst nachsehen, was wirklich im Gesetz steht."],["Ich prüfe gegen: Was sagen Finanzministerien und das Gesetz selbst?",2,"Genau so arbeiten die Profis! Bei einer Behauptung über ein Gesetz ist die Gegenprobe beim Gesetzestext und bei offiziellen Stellen der wichtigste Griff."],["Ich schaue, wie viele Leute das Video geteilt haben.",0,"300.000 Aufrufe sagen nichts darüber, ob es stimmt. Viele Kopien sind keine Bestätigung."]],
+ u:[["Stimmt",0,"Nicht ganz. Es gibt tatsächlich neue Regeln, aber eine Steuer für jedes Schulfest folgt daraus nicht."],["Komplett erfunden",0,"Nicht ganz. Ganz erfunden ist es nicht: Es gibt ab 2027 wirklich neue Steuerregeln für Gemeinden."],["Irreführend: ein wahrer Kern, aber Wichtiges fehlt",1,"Genau das ist das Urteil von CORRECTIV. Ein wahrer Kern wird so zugespitzt, dass ein falscher Eindruck entsteht."]],
+ profi:["Das Originalvideo sichern, damit es nicht verschwindet.","Die Rechtsgrundlage suchen: das Umsatzsteuergesetz und die Übergangsfrist.","Die Hinweise mehrerer Landesfinanzministerien vergleichen.","Die Grenzen für Kleinunternehmer im Gesetz nachlesen.","Herausarbeiten, was im Video weggelassen wurde.","Den Politiker um eine Stellungnahme bitten. Er hatte bis zur Veröffentlichung nicht geantwortet."],
+ fakt:"Ab 1. Januar 2027 müssen Gemeinden Umsatzsteuer zahlen, wenn sie mit privaten Anbietern konkurrieren, etwa beim Verkauf von Essen. Das setzt eine EU-Regel um, deren Übergangsfrist mehrfach verlängert wurde. Ob ein Fest betroffen ist, hängt davon ab, wer es veranstaltet. Organisiert eine Schülergruppe das Schulfest, fällt sie meist unter die Kleinunternehmerregel. Ein Förderverein bleibt bis 25.000 Euro Umsatz im Vorjahr in der Regel steuerfrei.",
+ url:"https://correctiv.org/faktencheck/2026/12/15/keine-pauschale-bratwurststeuer-ehrenamtlicher-verkauf/",q:"CORRECTIV.Faktencheck, 15.12.2026"};
+function fkFallScreen(S){var F=S.fall=S.fall||{},h='<p class="grkick">Fakt oder Fake? · Fall des Monats · '+FK_FALL.mon+'</p><h2>Ein echter Fall: Jetzt prüfst du <small class="fklv">Profi</small></h2>';
+ h+=fkFig("are","Keine Übung mehr, sondern eine Behauptung, die gerade wirklich im Netz kursiert. Prüf erst selbst, dann zeige ich dir, wie die Profis es gemacht haben.");
+ h+='<div class="fkkhead"><b>„'+esc(FK_FALL.claim)+'“</b><small>'+esc(FK_FALL.wo)+'</small></div>';
+ h+='<p><b>1. Welchen Griff wählst du zuerst?</b></p>'+FK_FALL.g.map(function(o,n){var c=F.g===n?(o[1]===2?' ok':(o[1]===1?' sel':' no')):'';return '<button class="grtile wide'+c+'" data-fkf="g:'+n+'">'+esc(o[0])+'</button>';}).join("");
+ if(F.g===undefined)return h;h+='<div class="grsum">'+FK_FALL.g[F.g][2]+'</div>';
+ h+='<p><b>2. Dein Urteil:</b> Stimmt die Behauptung?</p>'+FK_FALL.u.map(function(o,n){var c=F.u===n?(o[1]?' ok':' no'):'';return '<button class="grtile wide'+c+'" data-fkf="u:'+n+'">'+esc(o[0])+'</button>';}).join("");
+ if(F.u===undefined)return h;h+='<div class="grsum">'+(FK_FALL.u[F.u][1]?'✅ ':'')+FK_FALL.u[F.u][2]+'</div>';
+ h+='<div class="fkkcard"><p class="fkkt">🔍 So haben die Profis geprüft</p><ol class="fkprofi">'+FK_FALL.profi.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ol><p><b>Was wirklich gilt:</b> '+esc(FK_FALL.fakt)+'</p><small>Zusammengefasst in eigenen Worten nach: '+esc(FK_FALL.q)+'</small></div>';
+ h+='<a class="fklink" href="'+FK_FALL.url+'" target="_blank" rel="noopener"><b>Den ganzen Faktencheck bei CORRECTIV lesen ›</b><small>Vergleiche: Hast du so geprüft wie die Profis?</small></a>';
+ h+=fkFig("are","Übrigens: An diesem Faktencheck haben auch Mitglieder des CORRECTIV.Faktenforums mitrecherchiert, ganz normale Leute. Das könntest irgendwann auch du sein.",1);
+ return h;}
+FK_STEPS.splice(FK_STEPS.length-1,0,"Fall des Monats");
+fkScreen=(function(old){return function(S,i){if(i===FK_STEPS.indexOf("Fall des Monats"))return fkFallScreen(S);return old(S,i);};})(fkScreen);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fkf]");if(!b||!FK.on)return;e.preventDefault();e.stopPropagation();var p=b.getAttribute("data-fkf").split(":"),S=fkS();S.fall=S.fall||{};S.fall[p[0]]=+p[1];fkSave(S);fkDraw(1);var f=document.querySelectorAll(".fkov .grsum");f=f[f.length-1];if(f&&f.scrollIntoView)f.scrollIntoView({block:"center"});},true);
+fkErgebnis=(function(old){return function(S){var E=old(S);E.fall=!!(S.fall&&S.fall.u!==undefined);E.ok=E.ok&&E.fall;return E;};})(fkErgebnis);
+fkEnde=(function(old){return function(){old();try{var S=fkS(),E=fkErgebnis(S),o=document.querySelector(".fkov .fkerg");if(!o)return;
+ o.insertAdjacentHTML("beforeend",'<div class="fkerow'+(E.fall?' ok':'')+'"><span>'+(E.fall?'✅':'🔸')+'</span><b>Fall des Monats</b><em>'+(E.fall?'geprüft':'noch offen')+'</em></div>');
+ if(!E.ok){var w=document.querySelector(".fkov .grbody h2");if(w)w.textContent="Fast geschafft!";var row=document.querySelector(".fkov [data-fkgo2]"),par=row?row.parentNode:null;if(par&&!E.fall)par.insertAdjacentHTML("beforeend",'<button class="grtile" data-fkgo2="'+FK_STEPS.indexOf("Fall des Monats")+'">Fall des Monats ›</button>');
+  var j=document.querySelector(".fkov .fkjubel");if(j)j.remove();}}catch(x){}};})(fkEnde);
+viewFakt=(function(old){return function(){return old().replace("prüfen, wer hinter einer Seite steckt,","prüfen, wer hinter einer Seite steckt, einen echten Fall des Monats selbst checken,").replace("Sieben Schritte:","Acht Schritte:");};})(viewFakt);
 
 /* WIE STARK IST EIN BILD? Abwertung durch Metapher (12.12.2026), in Schopenhauers Konterarena.
    Anlass: SZ-Kommentar zur Wahl in Sachsen-Anhalt: „das BSW, in Magdeburg der Blinddarm der AfD“.
