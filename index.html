@@ -8525,6 +8525,7 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .kilinie{display:block;width:100%;height:auto;margin:6px 0}
 .kivgl{background:#FBF8F1;border:1px solid #E3DCCD;border-radius:14px;padding:12px 14px;margin:16px 0}
 .zf .aslf{font-size:20px!important;margin:2px 0 6px}
+.kiabo{display:inline-block;background:#F4EFE4;border-radius:999px;padding:2px 8px;font-size:.8rem;font-weight:800;color:#6b5a3a;margin-left:4px}.kiabot{display:block;color:#777;font-size:.8rem;margin-top:4px}
 .lscard{background:#FBF8F1;border:1px solid #E3DCCD;border-left:5px solid #2E5E8C;border-radius:14px;padding:14px 16px;margin:18px 0}
 .lsq{font:700 16px/1.4 Nunito,sans-serif;margin:4px 0 6px}
 .lst{font:13px/1.4 Nunito,sans-serif;color:#6b6578;margin:0 0 8px}
@@ -21558,7 +21559,7 @@ function kiLinie(only){var h='<svg class="kilinie" viewBox="0 0 360 70"><line x1
  KI.z.forEach(function(z,i){if(only&&z.k!==only)return;if(!kiDone(z.k)&&!only)return;var x=20+z.p*320,y=only?24:(14+(i%2)*14);h+='<circle cx="'+x+'" cy="40" r="6" fill="'+z.c+'"/><text x="'+x+'" y="'+y+'" font-size="9" text-anchor="middle" fill="'+z.c+'" font-family="Nunito,sans-serif" font-weight="800">'+esc(z.n)+'</text>';});
  return h+'</svg>';}
 function kiKarte(){var k=KS.sel;if(!k)return '<div class="rdhint">'+(typeof foxSVG==="function"?'<span class="rdfox">'+foxSVG("melden","")+'</span>':'')+'<p>Vier Zeitungen, ein Thema. Tipp eine an.</p></div>';
- var z=kiZ(k),s=KS.st[k]||{},h='<div class="kikarte" style="border-top-color:'+z.c+'"><p class="kikopf" style="color:'+z.c+'">'+esc(z.n)+' · '+esc(z.d)+'</p><blockquote class="asq">„'+esc(z.q)+'“</blockquote><p class="kix">'+esc(z.x)+'</p><p class="fpsrc">'+esc(z.au)+' · <a href="'+z.u+'" target="_blank" rel="noopener">ganzer Text ›</a></p>';
+ var z=kiZ(k),s=KS.st[k]||{},h='<div class="kikarte" style="border-top-color:'+z.c+'"><p class="kikopf" style="color:'+z.c+'">'+esc(z.n)+' · '+esc(z.d)+'</p><blockquote class="asq">„'+esc(z.q)+'“</blockquote><p class="kix">'+esc(z.x)+'</p><p class="fpsrc">'+esc(z.au)+' · <a href="'+z.u+'" target="_blank" rel="noopener">ganzer Text ›</a>'+(/tagesspiegel\.de|berliner-zeitung\.de/.test(z.u)?' <span class="kiabo" title="Hinter einer Bezahlschranke">🔒 mit Abo</span><small class="kiabot">Ohne Abo siehst du Überschrift und Anfang. Für das Spiel reicht der Auszug hier.</small>':'')+'</p>';
  var step=function(t,key,L,lab,ok,fx){h+='<div class="kistep"><p class="gtq">'+t+'</p><div class="gtopts">'+L.map(function(o,i){var v=lab?o:i;return '<button class="gtopt'+(s[key]===v?' on':'')+'" data-ki="'+key+':'+v+'"'+(s[key]!==undefined?' disabled':'')+'>'+esc(lab?lab[o]:o[0])+'</button>';}).join("")+'</div>';
   if(s[key]===undefined){h+='</div>';return false;}var good=ok(s[key]);h+=asFx((good?'Genau. ':'Nicht ganz. ')+fx(good),good?'sieg':'denk')+'</div>';return true;};
  if(!step("Wer schreibt hier? Was ist das für ein Text?","ts",Object.keys(KI_TS),KI_TS,function(v){return v===z.ts;},function(g){return g?'':'Das ist '+KI_TS[z.ts]+'.';}))return h+'</div>';
