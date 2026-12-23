@@ -8174,6 +8174,9 @@ header.top .bub{display:none!important}header.top .in{cursor:pointer}
 .bkb summary b{display:block;font:700 16px/1.3 Fredoka,Nunito,sans-serif;color:#2B2A4C}.bkb summary small{display:block;font-size:13px;color:#6b6688;margin-top:3px}
 .bkb h3{font:700 15px Nunito,sans-serif;color:#8a8598;margin:10px 0 4px}.bkb p{font-size:16px;line-height:1.55;margin:0 0 6px}
 .bkq{font:600 17px/1.45 Fredoka,Nunito,sans-serif;color:#2B2A4C}.bkb .rhgo{margin:12px 0 14px}
+.sterf{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap}.sterf button{flex:1 1 30%;background:#fff;border:1px solid #e0d2c0;border-radius:999px;padding:8px 6px;font:600 13.5px Nunito,sans-serif;color:#2B2A4C;cursor:pointer;white-space:nowrap}
+.sterf button.on{background:#2B2A4C;color:#fff;border-color:#2B2A4C}
+.sterfhier{display:inline-block;background:#c8642a;color:#fff;border-radius:8px;font:700 12px Nunito,sans-serif;padding:2px 8px;margin:0 0 4px}
 .rh{margin:4px 0 10px;color:#2B2A4C}
 .rhgo{display:block;width:100%;background:#2B2A4C;color:#fff;border:0;border-radius:999px;padding:14px 18px;font:700 17px Nunito,sans-serif;cursor:pointer;margin:6px 0 14px}
 .rhtabs{display:flex;gap:26px;border-bottom:1px solid #e6dccf;margin:4px 0 6px}
@@ -20317,7 +20320,7 @@ render=(function(old){return function(){var r=old.apply(this,arguments);if(ST.ta
 var ST_BER=[["🎯","Trainieren","Reden, Debattieren, Argumente, Schlagfertigkeit, Urteilskraft: Level für Level, vom Einstieg bis zum Profi"],["📰","Informieren","Die Fuchspost: was diese Woche wichtig war, ohne Übungszwang"],["💬","Mitreden","Aktuelle Runde, Aufreger, Debattenraum und Duell"],["🎲","Entdecken","Quiz, Fuchs auf Reisen, Esprit, Kunst- und Begriffslabor"]];
 var ST_HUB={2:["💬 Mitreden","Sag deine Meinung zu dem, was gerade passiert, und streite fair.",["akt","aufreger","deb","duel"]],3:["🎲 Entdecken","Einfach so, weil es Freude macht.",["voraus","reise","esprit","kunst","begriff"]]};
 var ST_TUER=[["rede","🎤","Sicher vor Leuten sprechen"],["deb","⚔️","Überzeugen und debattieren"],["struktur","🔍","Argumente durchschauen"],["schlag","⚡","Schlagfertig reagieren"],["urteil","⚖️","Sich ein eigenes Urteil bilden"]];
-function stWeiter(){try{var Z=zlCur();if(!Z)return "";var nx=-1;Z.lv.forEach(function(l,i){if(nx<0&&l[0]&&!zlDone(l[0]))nx=i;});if(nx<0)return "";
+function stWeiter(){try{var Z=zlCur();if(!Z)return "";var nx=-1,E=+ld("erfahrung",0),any=Z.lv.some(function(l){return l[0]&&zlDone(l[0]);});Z.lv.forEach(function(l,i){if(nx<0&&l[0]&&!zlDone(l[0])&&(any||i>=Math.max(0,E-1)))nx=i;});if(nx<0)return "";
  var r=rfRoom(Z.lv[nx][0]);if(!r)return "";
  return '<button class="stweiter" '+r.go+'><small>Weiter auf deinem Weg: '+Z.ic+' '+esc(Z.n)+'</small><b>Level '+(nx+1)+': '+esc(r.n)+' ›</b></button>';}catch(e){return "";}}
 function stDip(){var n=0;try{var A=zlAbz();n=Object.keys(A).filter(function(k){return A[k];}).length;}catch(e){}if(n>3)n=3;
@@ -20329,7 +20332,7 @@ function stRaeume(){var T=[];try{T=favTop()||[];}catch(e){}
 function stTop(){var w=stWeiter(),C=null;try{C=zlCur();}catch(e){}
  var fx=(typeof foxSVG==="function")?foxSVG("winken"):"";
  var h='<div class="sttop">'+w+'<div class="stfox"><div class="stfoxi">'+fx+'</div><div class="stfoxb">Hallo! Schön, dass du da bist. <b>Wohin geht’s heute?</b></div></div>';
- h+='<h2 class="stsec">Lernen</h2><p class="stsecs">Der Fuchs führt dich Schritt für Schritt, vom leichten Einstieg bis zum Profi.</p><div class="sttuer">';
+ var E=+ld("erfahrung",0);h+='<h2 class="stsec">Lernen</h2><p class="stsecs">Der Fuchs führt dich Schritt für Schritt. Wie viel Erfahrung hast du schon?</p><div class="sterf">'+[[1,"🌱","Ich fange an"],[3,"🌿","Ich kenne mich aus"],[5,"🌳","Fordere mich"]].map(function(x){return '<button class="'+(E===x[0]?'on':'')+'" data-sterf="'+x[0]+'">'+x[1]+' '+x[2]+'</button>';}).join("")+'</div><div class="sttuer">';
  ST_TUER.forEach(function(t){h+='<button class="sttur'+(C&&C.id===t[0]?' on':'')+'" data-zl="'+t[0]+'"><span>'+t[1]+'</span><b>'+t[2]+'</b><i>›</i></button>';});
  h+='</div><h2 class="stsec">Frei entdecken</h2><p class="stsecs">Du gehst, wohin du willst.</p><div class="stwelten">';
  try{RFWO.forEach(function(k){var W=RFW[k];if(!W)return;h+='<button class="stwelt" data-fwelt="'+k+'" style="--wc:'+W.c+';--wb:'+W.bg+'"><span>'+W.ic+'</span><b>'+esc(W.n.replace(/^(Die|Das|Der) /,""))+'</b></button>';});}catch(e){}
@@ -20415,6 +20418,14 @@ window.addEventListener("click",function(e){var b=e.target.closest&&e.target.clo
 
 /* Kopf: Knopf „Fuchsspur“ heißt jetzt „Mein Weg“ und führt zum Lernen */
 render=(function(old){return function(){var r=old.apply(this,arguments);try{var b=document.getElementById("rlbtn");if(b&&b.textContent!=="Mein Weg")b.textContent="Mein Weg";}catch(e){}return r;};})(render);
+
+/* Erfahrungsfrage: Einsteiger beginnen bei Level 1, Fortgeschrittene bei Level 3, Profis bei Level 5. Ohne Klassenstufen. */
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-sterf]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var v=+b.getAttribute("data-sterf");sv("erfahrung",+ld("erfahrung",0)===v?0:v);render();},true);
+function stErfMark(){var E=+ld("erfahrung",0);if(!E)return;var L=document.querySelectorAll("#app .zlsp .wglv");if(!L.length)return;var Z=null;try{Z=zlCur();}catch(x){}if(!Z)return;
+ var any=Z.lv.some(function(l){return l[0]&&zlDone(l[0]);});if(any)return;var el=L[E-1];if(!el||el.querySelector(".sterfhier"))return;
+ var t=el.querySelector(".wglt");if(t){var s=document.createElement("span");s.className="sterfhier";s.textContent="Hier fängst du an";t.insertBefore(s,t.firstChild);}
+ if(E>1&&ST.zlfok)setTimeout(function(){el.scrollIntoView({block:"center",behavior:"smooth"});},300);}
+render=(function(old){return function(){var r=old.apply(this,arguments);if(ST.tab==="spur")setTimeout(stErfMark,60);return r;};})(render);
 
 /* ruhig (23.12.2026): Dänische Debatte im ruhigen Layout (Vorbild: Lese-Apps). Ein Hauptknopf, zwei Reiter „Über“ und „Übersicht“,
    große Fragen als Überschriften, viel Luft, keine Kästen. Muster für weitere Räume. */
