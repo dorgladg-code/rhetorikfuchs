@@ -21202,6 +21202,8 @@ document.addEventListener("click",function(e){var g=e.target.closest&&e.target.c
 /* Leitspruch über der Meldung des Tages */
 if(typeof mdCard==="function")mdCard=(function(old){return function(){var h=old.apply(this,arguments);if(!h)return h;
  return h.replace('<p class="mdk">','<p class="mdmotto">„Die Geschichte ist ein Gedicht, von dem jeder Tag ein Wort ist.“ <small>Die Rhetorikfüchsin, frei nach Mata Hari</small></p><p class="mdk">');};})(mdCard);
+/* Zitate sichtbar machen: eigene Zeile unter „Frei entdecken“ auf der Startseite */
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="start"&&!document.querySelector("#app .zfstart")){var m=document.querySelector('#app [data-stbk]');if(m&&m.tagName==="BUTTON"){var b=document.createElement("button");b.className=m.className+" zfstart";b.removeAttribute("data-stbk");b.setAttribute("data-go","zitate");b.innerHTML=m.innerHTML;var bb=b.querySelector("b"),sm=b.querySelector("small"),s0=b.querySelector("span");if(bb)bb.textContent="Zitate und Redensarten";if(sm)sm.textContent="Das passende Zitat finden, sammeln und Redensarten entdecken.";if(s0&&!s0.querySelector("svg"))s0.textContent="💬";m.parentNode.insertBefore(b,m.nextSibling);}}}catch(e){}return r;};})(render);
 
 /* Autorenduell als Spurensuche: Leitfrage → Tipp → Spuren (Was tut der Satz?) → Standort (Falle Nacherzählung) → Duell (Konterkarten, Schlagkraft) → eigener Standort.
    Winter (Nov–Feb): Spuren im Schnee, sonst im Sand. Kant-Zitate wörtlich nach „Beantwortung der Frage: Was ist Aufklärung?“ (1784); Antworten im Duell sinngemäß. */
