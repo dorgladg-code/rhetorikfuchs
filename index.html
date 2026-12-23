@@ -8323,6 +8323,10 @@ header.top .bub{display:none!important}header.top .in{cursor:pointer}
 .mrst b{display:block;font:700 16.5px Nunito,sans-serif}.mrst small{display:block;color:#6b6688;font-size:13.5px;margin:1px 0 6px}
 .mrch{display:flex;flex-wrap:wrap;gap:6px}.mrch button{background:#f6efe5;border:0;border-radius:999px;padding:6px 12px;font:600 13.5px Nunito,sans-serif;color:#2B2A4C;cursor:pointer}
 .mrzahl{text-align:center;color:#6b6688;font-size:14px;margin:14px 0}
+.mrrh{font:700 19px Nunito,sans-serif;margin:18px 0 10px}
+.mrraster{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.mrkach{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#fff;border:1px solid #E3DCCD;border-radius:14px;padding:12px;cursor:pointer;font:inherit;min-height:92px}
+.mrkach span{font-size:22px;line-height:1}.mrkach b{font:700 15.5px Nunito,sans-serif;color:#2A2F3A;margin-top:4px}.mrkach small{font:13px/1.3 Nunito,sans-serif;color:#6b6578}
 .rdraum h1{margin-bottom:4px}
 .rdsz{display:block;width:100%;height:auto;border-radius:14px;margin:12px 0 14px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
 .rdo{cursor:pointer;outline:none;transition:transform .2s ease,filter .2s ease;transform-box:fill-box;transform-origin:center bottom}
@@ -8502,6 +8506,18 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .rag.ok{opacity:.9}
 .rahk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rakarte{margin-bottom:12px}
+.kibild{display:block;width:100%;height:auto;border-radius:16px;margin:10px 0 14px}
+.kig{cursor:pointer;outline:none;transition:transform .2s ease,filter .2s ease;transform-box:fill-box;transform-origin:center top}
+.kig:hover,.kig:focus-visible{filter:drop-shadow(0 0 5px rgba(31,90,154,.55))}
+.kig.sel{transform:translateY(4px);filter:drop-shadow(0 0 7px rgba(224,123,46,.95))}
+@media (prefers-reduced-motion:reduce){.kig{transition:none}}
+.kikarte{background:#fff;border:1px solid #E3DCCD;border-top:5px solid #2A2F3A;border-radius:14px;padding:14px 16px;animation:rdein .25s ease both}
+.kikopf{font:800 13px Georgia,serif!important;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px!important}
+.kix{font:15.5px/1.5 Nunito,sans-serif;margin:0 0 6px}
+.kistep{border-top:1px solid #EFE8DA;margin-top:12px;padding-top:10px}
+.kilinie{display:block;width:100%;height:auto;margin:6px 0}
+.kivgl{background:#FBF8F1;border:1px solid #E3DCCD;border-radius:14px;padding:12px 14px;margin:16px 0}
+.zf .aslf{font-size:20px!important;margin:2px 0 6px}
 </style>
 <script>
 /* =====================================================================
@@ -20862,6 +20878,12 @@ window.addEventListener("click",function(e){var b=e.target.closest&&e.target.clo
  if(k==="grund"){var t=document.getElementById("mrgr");if(!t||t.value.trim().length<5){if(t)t.focus();return;}S.g++;S.gt=T.t;try{addPts&&addPts("mitreden",3);}catch(x){}}
  else{if(!S.v[T.t])S.m++;S.v[T.t]=k;try{addPts&&addPts("mitreden",1);}catch(x){}}
  sv("mrstat",S);render();var c=document.querySelector(".mrheute");if(c)c.scrollIntoView({block:"start"});},true);
+/* Alle Räume zum Mitreden auf einen Blick, gleich unter „Heute im Gespräch“ */
+var MR_R=[["zeitung","📰","Fuchspost","Die Meldungen der Woche"],["voraus","🏃","Tagesquiz","Schneller als der Fuchs?"],["news","📻","Nachrichten","Aus Meldungen werden Thesen"],["akt","🗣️","Aktuelle Runde","Die Streitfrage des Tages"],["kiosk","🗞️","Zeitungskiosk","Vier Zeitungen, ein Thema"],["fakt","🔍","Fakt oder Fake?","Behauptungen prüfen"],["aufreger","☎️","Aufreger","Sachlich bleiben"],["deb","🏛️","Debattenraum","Im Team streiten"]];
+function mrRaster(){var h='<h2 class="mrrh">Alle Räume zum Mitreden</h2><div class="mrraster">';
+ MR_R.forEach(function(x){if(x[0]==="kiosk"&&typeof viewKiosk!=="function")return;var r=rfRoom(x[0]),go=r?r.go:'data-go="'+x[0]+'"';h+='<button class="mrkach" '+go+'><span>'+x[1]+'</span><b>'+esc(x[2])+'</b><small>'+esc(x[3])+'</small></button>';});
+ return h+'</div>';}
+viewMitreden=(function(old){return function(){var h=old.apply(this,arguments).replace('Heute im Gespräch</p>','Nachricht des Tages</p>'),j=h.indexOf('<button class="mrfp"');if(j<0)j=h.indexOf('<h2');return j>0?h.slice(0,j)+mrRaster()+h.slice(j):h+mrRaster();};})(viewMitreden);
 
 /* Die Redaktion als Zeitungsraum: Gegenstände antippen statt Listen lesen */
 var RD_O=[
@@ -21379,6 +21401,71 @@ window.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")re
 if(typeof viewZitate==="function")viewZitate=(function(old){return function(){var h=old.apply(this,arguments);
  var door='<button class="zfdoor" data-go="redens"><span><b>Redensarten</b><small>Ein Wimmelbild: Was heißt das, und woher kommt es? Bibel, Rom, Schule oder Alltag?</small></span><span class="wogo">›</span></button>';
  var i=h.indexOf('<div class="zlchips">');return i>=0?h.slice(0,i)+door+h.slice(i):h+door;};})(viewZitate);
+
+/* Zeitungskiosk: vier Zeitungen, ein Thema. Wer schreibt? Was behauptet er? Womit belegt er es? Wo steht der Text?
+   Nur kurze wörtliche Ausschnitte (unter 15 Wörtern, je Quelle einer), sonst eigene Zusammenfassung, Link zum Original. */
+var KI={lf:"Hat die SPD die Arbeiter verloren?",pol:["kaum","ja, an die AfD"],th:"Arbeiterpartei",
+ z:[{k:"zdf",n:"ZDFheute",c:"#2E5E8C",au:"Jasmin Astaki-Bardeh",d:"05.05.2026",u:"https://www.zdfheute.de/politik/deutschland/arbeiter-waehlerschaft-spd-vertrauen-afd-wahlergebnisse-100.html",
+   q:"Viele Arbeiter fühlen sich politisch nicht mehr vertreten.",x:"Der Beitrag mischt Reportage vor dem Mercedes-Werk, Stimmen von Arbeitern und Gewerkschaftern und Expertenmeinungen. Er zeigt: Die SPD hat das Vertrauen ihrer früheren Kernwähler verloren, die AfD profitiert. Ein Politikwissenschaftler hält aber dagegen, die Politik der AfD diene den Arbeitern gar nicht.",
+   ts:"an",b:[["Die SPD hat das Vertrauen der Arbeiter verloren, die AfD profitiert davon.",1],["Die AfD macht die beste Politik für Arbeiter.",0],["Mercedes baut Stellen ab.",0]],
+   be:"zahl",bx:"Eine Zahl mit Quelle: Laut Infratest dimap wählte in Baden-Württemberg etwa jeder dritte Arbeiter AfD. Dazu kommen Stimmen von Betroffenen und eine Gegenstimme.",p:.7},
+  {k:"taz",n:"taz",c:"#B3362C",au:"Interview von Gareth Joswig mit dem Soziologen Klaus Dörre",d:"10.03.2026",u:"https://taz.de/Soziologe-ueber-AfD-Erfolg-bei-Arbeitern/!6160982/",
+   q:"Die SPD hat ein strukturelles Problem.",x:"Dörre erklärt, die SPD habe beim Modernisieren ihre Basis unter den Arbeitern verloren und wirke heute ohne Vision. Er dreht aber auch die Zahl um: Dass rund ein Drittel der Arbeiter in Baden-Württemberg rechts außen wählte, heißt auch, dass fast zwei Drittel es nicht taten.",
+   ts:"iv",b:[["Die SPD hat ein tiefes, strukturelles Problem mit den Arbeitern, aber die meisten wählen nicht rechts außen.",1],["Alle Arbeiter wählen inzwischen AfD.",0],["Die SPD sollte sich auflösen.",0]],
+   be:"zahl",bx:"Wahlzahlen, aber klug gedreht: 37 Prozent wählten AfD, also wählten 63 Prozent anders. Dieselbe Zahl, ein anderer Blick.",p:.55},
+  {k:"tsp",n:"Tagesspiegel",c:"#2A2F3A",au:"Stephan-Andreas Casdorff",d:"24.05.2025",u:"https://www.tagesspiegel.de/politik/wozu-noch-spd-die-partei-gerat-machtig-unter-erklarungsdruck-13730110.html",
+   q:"Die SPD hat nicht bloß ein Kommunikationsproblem.",x:"Ein Kommentar: Die SPD werde nicht mehr als Partei der Arbeit gesehen und verliere zugleich Wähler der Mitte. Sie habe den Draht zu Gewerkschaften, Initiativen und Kirchen verloren. Ändere sie sich nicht, verliere sie noch mehr.",
+   ts:"ko",b:[["Die SPD gilt nicht mehr als Partei der Arbeit und muss sich grundlegend ändern.",1],["Die SPD braucht nur bessere Werbung.",0],["Die Gewerkschaften sind schuld.",0]],
+   be:"bsp",bx:"Umfragewerte, ein altes Zitat aus der Partei und ein Positionspapier. Das sind Beispiele und Stimmen, keine Wahlanalyse der Arbeiter.",p:.75},
+  {k:"bz",n:"Berliner Zeitung",c:"#6B4A8E",au:"Katja Hoyer",d:"19.10.2024",u:"https://www.berliner-zeitung.de/politik-gesellschaft/katja-hoyer-afd-ist-die-neue-arbeiterpartei-spd-zerstoert-sich-selbst-li.2263678",
+   q:"In Thüringen, Sachsen und Brandenburg wählte jeder zweite Arbeiter die AfD.",x:"Ein Meinungsbeitrag mit zugespitzter These: Die AfD sei die neue Arbeiterpartei, die SPD zerstöre sich selbst. Anlass war der Rücktritt von SPD-Generalsekretär Kevin Kühnert im Herbst 2024.",
+   ts:"ko",b:[["Die AfD ist die neue Arbeiterpartei, die SPD zerstört sich selbst.",1],["Die AfD hat in allen Bundesländern die Mehrheit.",0],["Kevin Kühnert ist die neue Hoffnung der SPD.",0]],
+   be:"ohne",bx:"Eine starke Zahl, aber im frei lesbaren Teil ohne Quelle. Und: Sie gilt für drei Länder im Osten, die Überschrift gilt für ganz Deutschland. Die Behauptung ist größer als der Beleg.",p:.95}]};
+var KI_TS={an:"Bericht und Analyse",ko:"Kommentar oder Meinung",iv:"Interview"},KI_BE={zahl:"Eine Zahl mit Quelle",bsp:"Beispiele und Stimmen",ohne:"Eine Zahl ohne Quelle"};
+var KS={sel:null,st:{}};
+function kiZ(k){for(var i=0;i<KI.z.length;i++)if(KI.z[i].k===k)return KI.z[i];return null;}
+function kiDone(k){var s=KS.st[k];return s&&s.p!==undefined;}
+function kiBild(){var h='<svg class="kibild" viewBox="0 0 360 230" role="img" aria-label="Ein Zeitungskiosk"><rect width="360" height="230" fill="#E8EDF3"/><rect y="200" width="360" height="30" fill="#CFC3AE"/>'
+ +'<rect x="20" y="40" width="320" height="160" fill="#7A4E2D"/><path d="M10 40 h340 l-14 -26 h-312z" fill="#B3362C"/><path d="M10 40 h340" stroke="#fff" stroke-width="2" stroke-dasharray="12 12"/><text x="180" y="32" font-size="13" text-anchor="middle" fill="#fff" font-family="Fredoka,Nunito,sans-serif" font-weight="700">KIOSK</text>'
+ +'<path d="M34 62 h292" stroke="#D9CDBB" stroke-width="2"/>';
+ KI.z.forEach(function(z,i){var x=38+i*74,sel=KS.sel===z.k,dn=kiDone(z.k);
+  h+='<g class="kig'+(sel?' sel':'')+'" data-ki="sel:'+z.k+'" role="button" tabindex="0" aria-label="'+esc(z.n)+'"><rect x="'+x+'" y="66" width="64" height="118" fill="#FBF8F1" stroke="#B8AE9A"/><rect x="'+x+'" y="66" width="64" height="20" fill="'+z.c+'"/>'
+   +'<text x="'+(x+32)+'" y="80" font-size="'+(z.n.length>10?7.5:9.5)+'" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-weight="700">'+esc(z.n)+'</text>'
+   +'<path d="M'+(x+6)+' 96h52M'+(x+6)+' 104h46M'+(x+6)+' 112h50M'+(x+6)+' 126h52M'+(x+6)+' 134h40M'+(x+6)+' 142h48M'+(x+6)+' 156h52M'+(x+6)+' 164h44" stroke="#9AA3AE" stroke-width="2"/>'
+   +(dn?'<circle cx="'+(x+56)+'" cy="176" r="8" fill="#2E7D4F"/><path d="M'+(x+52)+' 176l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/>':'')+'<path d="M'+(x+32)+' 62v4" stroke="#555" stroke-width="2"/></g>';});
+ return h+'</svg>';}
+function kiLinie(only){var h='<svg class="kilinie" viewBox="0 0 360 70"><line x1="20" y1="40" x2="340" y2="40" stroke="#8a8598" stroke-width="2"/><text x="20" y="62" font-size="10" fill="#6b6578" font-family="Nunito,sans-serif">'+esc(KI.pol[0])+'</text><text x="340" y="62" font-size="10" text-anchor="end" fill="#6b6578" font-family="Nunito,sans-serif">'+esc(KI.pol[1])+'</text>';
+ KI.z.forEach(function(z,i){if(only&&z.k!==only)return;if(!kiDone(z.k)&&!only)return;var x=20+z.p*320,y=only?24:(14+(i%2)*14);h+='<circle cx="'+x+'" cy="40" r="6" fill="'+z.c+'"/><text x="'+x+'" y="'+y+'" font-size="9" text-anchor="middle" fill="'+z.c+'" font-family="Nunito,sans-serif" font-weight="800">'+esc(z.n)+'</text>';});
+ return h+'</svg>';}
+function kiKarte(){var k=KS.sel;if(!k)return '<div class="rdhint">'+(typeof foxSVG==="function"?'<span class="rdfox">'+foxSVG("melden","")+'</span>':'')+'<p>Vier Zeitungen, ein Thema. Tipp eine an.</p></div>';
+ var z=kiZ(k),s=KS.st[k]||{},h='<div class="kikarte" style="border-top-color:'+z.c+'"><p class="kikopf" style="color:'+z.c+'">'+esc(z.n)+' · '+esc(z.d)+'</p><blockquote class="asq">„'+esc(z.q)+'“</blockquote><p class="kix">'+esc(z.x)+'</p><p class="fpsrc">'+esc(z.au)+' · <a href="'+z.u+'" target="_blank" rel="noopener">ganzer Text ›</a></p>';
+ var step=function(t,key,L,lab,ok,fx){h+='<div class="kistep"><p class="gtq">'+t+'</p><div class="gtopts">'+L.map(function(o,i){var v=lab?o:i;return '<button class="gtopt'+(s[key]===v?' on':'')+'" data-ki="'+key+':'+v+'"'+(s[key]!==undefined?' disabled':'')+'>'+esc(lab?lab[o]:o[0])+'</button>';}).join("")+'</div>';
+  if(s[key]===undefined){h+='</div>';return false;}var good=ok(s[key]);h+=asFx((good?'Genau. ':'Nicht ganz. ')+fx(good),good?'sieg':'denk')+'</div>';return true;};
+ if(!step("Wer schreibt hier? Was ist das für ein Text?","ts",Object.keys(KI_TS),KI_TS,function(v){return v===z.ts;},function(g){return g?'':'Das ist '+KI_TS[z.ts]+'.';}))return h+'</div>';
+ var bord=[0,1,2].map(function(i){return z.b[(i+k.length)%3];});
+ if(!step("Was behauptet der Text?","bh",bord,null,function(v){return bord[v][1]===1;},function(g){return g?'Das ist die Behauptung.':'Die Behauptung lautet: '+z.b[0][0];}))return h+'</div>';
+ if(!step("Womit stützt er das?","be",Object.keys(KI_BE),KI_BE,function(v){return v===z.be;},function(){return z.bx;}))return h+'</div>';
+ h+='<div class="kistep"><p class="gtq">Wo steht der Text bei der Frage: '+esc(KI.lf)+'</p><div class="astipp">'+[0,.25,.5,.75,1].map(function(v,i){return '<button class="'+(s.p===v?'on':'')+'" data-ki="p:'+v+'"'+(s.p!==undefined?' disabled':'')+'>'+["kaum","eher kaum","teils","eher ja","ja, an die AfD"][i]+'</button>';}).join("")+'</div>';
+ if(s.p===undefined)return h+'</div></div>';var nah=Math.abs(s.p-z.p)<=.25;h+=asFx((nah?'Gut eingeschätzt. ':'Ich sehe ihn woanders. ')+'Hier steht der Text:','denk')+kiLinie(k)+'</div>';
+ h+='<p class="gtq">Dein Konter in einem Satz, laut gesprochen:</p>'+(typeof rfMic==="function"?rfMic("ki_"+k,"Aufnehmen und anhören"):'');
+ return h+'</div>';}
+function viewKiosk(){var n=KI.z.filter(function(z){return kiDone(z.k);}).length;
+ var h='<button class="back" data-go="zeitung">‹ Fuchspost</button><div class="zf"><h1>Zeitungskiosk</h1><p class="rhsub">Vier Zeitungen, ein Thema. Finde heraus, wer was behauptet, womit, und wo jeder steht.</p><p class="ask">Thema: '+esc(KI.th)+' · Leitfrage</p><h2 class="aslf">'+esc(KI.lf)+'</h2>'+kiBild()+'<div id="kiwrap">'+kiKarte()+'</div>';
+ if(n>=2)h+='<div class="kivgl"><p class="gtq">Wer steht wo? ('+n+' von '+KI.z.length+' Zeitungen)</p>'+kiLinie()+(n===KI.z.length?asFx('Alle vier gelesen. Siehst du es? Dieselben Wahlzahlen, vier Standorte. Genau deshalb liest man mehr als eine Zeitung.','sieg'):'')+'</div>';
+ return h+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="kiosk")return viewKiosk();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="kiosk"]');if(g){e.preventDefault();e.stopImmediatePropagation();ST.tab="kiosk";render();window.scrollTo(0,0);return;}
+ var b=e.target.closest&&e.target.closest("[data-ki]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var p=b.getAttribute("data-ki").split(":"),y=window.scrollY;
+ if(p[0]==="sel"){KS.sel=p[1];render();window.scrollTo(0,y);setTimeout(function(){var w=document.getElementById("kiwrap");if(w)try{w.scrollIntoView({block:"start",behavior:"smooth"});}catch(x){}},30);return;}
+ var k=KS.sel;if(!k)return;KS.st[k]=KS.st[k]||{};KS.st[k][p[0]]=(p[0]==="bh"||p[0]==="p")?+p[1]:p[1];try{addPts("kiosk",1);}catch(x){}
+ render();window.scrollTo(0,y);},true);
+window.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var g=e.target.closest&&e.target.closest("[data-ki^='sel:']");if(!g)return;e.preventDefault();g.dispatchEvent(new MouseEvent("click",{bubbles:true}));},true);
+/* Türen: Fuchspost, Mitreden, Redaktion */
+var KI_DOOR='<button class="zfdoor" data-go="kiosk"><span><b>Zeitungskiosk</b><small>Vier Zeitungen, ein Thema: Wer behauptet was, und wo steht wer?</small></span><span class="wogo">›</span></button>';
+if(typeof viewZeitung==="function")viewZeitung=(function(old){return function(){var h=old.apply(this,arguments),i=h.indexOf('<p class="fpbstand">');return i>0?h.slice(0,i)+KI_DOOR+h.slice(i):h+KI_DOOR;};})(viewZeitung);
+/* Mitreden: keine doppelten Zeilen, alles steht im Raster „Alle Räume zum Mitreden“ */
+if(typeof viewMitreden==="function")viewMitreden=(function(old){return function(){return old.apply(this,arguments).replace(/<button class="mrfp[^"]*"[\s\S]*?<\/button>/g,"");};})(viewMitreden);
+if(typeof rdRaum==="function")rdRaum=(function(old){return function(){var h=old.apply(this,arguments),j=h.indexOf('<details class="rhlist">');return j>0?h.slice(0,j)+KI_DOOR+h.slice(j):h;};})(rdRaum);
 
 
 </script></body></html>
