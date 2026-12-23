@@ -8495,6 +8495,13 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .zsabq{font:600 16px/1.45 Nunito,sans-serif;margin:4px 0 10px}
 .zsli{list-style:none;padding:0;margin:8px 0}.zsli li{font:15px/1.4 Georgia,serif;margin:0 0 10px}.zsli small{font:13px Nunito,sans-serif;color:#8a8598}
 .zsli span{display:block;font-size:11px;letter-spacing:2px;color:#E07B2E}.zsli span i{color:#D9D2C3;font-style:normal}
+.rabild{display:block;width:100%;height:auto;border-radius:16px;margin:10px 0 14px}
+.rag{cursor:pointer;outline:none;transition:filter .2s ease}
+.rag:hover,.rag:focus-visible{filter:drop-shadow(0 0 5px rgba(31,90,154,.55))}
+.rag.sel{filter:drop-shadow(0 0 7px rgba(224,123,46,.95))}
+.rag.ok{opacity:.9}
+.rahk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rakarte{margin-bottom:12px}
 </style>
 <script>
 /* =====================================================================
@@ -21301,6 +21308,75 @@ if(typeof viewZitate==="function")viewZitate=(function(old){return function(){va
  var door='<button class="zfdoor" data-go="zschatz"><span><b>Zitatschatz</b><small>'+(d?'Der Fuchs will '+(d===1?'ein Zitat':d+' Zitate')+' abfragen.':'Jeden Tag ein Zitat sammeln, der Fuchs fragt es später ab.')+'</small></span><span class="wogo">›</span></button>';
  var i=h.indexOf('<div class="zlchips">');return i>=0?h.slice(0,i)+door+h.slice(i):h+door;};})(viewZitate);
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="start"&&zsDue().length&&!document.querySelector("#app .zsstart")){var m=document.querySelector('#app .akwstq')||document.querySelector('#app [data-stb="1"]');if(m){var b=document.createElement("button");b.className=m.className.replace("akwstq","")+" zsstart";b.setAttribute("data-go","zschatz");b.innerHTML=m.innerHTML;var bb=b.querySelector("b"),sm=b.querySelector("small"),s0=b.querySelector("span");if(bb)bb.textContent="Der Fuchs fragt ein Zitat ab";if(sm)sm.textContent="Zwei Minuten: Sitzt dein Zitatschatz noch?";if(s0)s0.textContent="💬";m.parentNode.insertBefore(b,m.nextSibling);}}}catch(e){}return r;};})(render);
+
+/* Redensarten-Wimmelbild (nach dem Vorbild von Bruegels „Niederländischen Sprichwörtern“, 1559, Gemäldegalerie Berlin).
+   Eigene Zeichnung, der Fuchs spielt die Redensarten. Erklärungen in eigenen Worten; Fundorte belegt. */
+var RA=[
+ {k:"aalschwanz",r:"Den Aal beim Schwanz fassen",m:[["Etwas verkehrt anfangen, sodass es einem entgleitet",1],["Einen Fisch besonders geschickt fangen",0],["Jemanden am Ende doch noch erwischen",0]],
+  h:"alltag",ha:"Das Bild vom glitschigen Aal ist uralt. Als Redensart kennt man es seit dem Mittelalter. Pieter Bruegel hat es 1559 in sein Gemälde „Die niederländischen Sprichwörter“ gemalt, das heute in der Gemäldegalerie Berlin hängt. Auch Luther benutzt das Bild in seinen Briefen.",
+  w:"In der Debatte: „Sie fassen den Aal beim Schwanz. Wer mit der Lösung anfängt, bevor das Problem klar ist, dem entgleitet alles.“"},
+ {k:"aalglatt",r:"Glatt wie ein Aal sein",m:[["Schlau sein und sich immer herauswinden",1],["Sehr gepflegt aussehen",0],["Gut schwimmen können",0]],
+  h:"rom",ha:"Schon bei den Römern war das sprichwörtlich. In der Komödie „Pseudolus“ von Plautus heißt es: Anguilla est, elabitur, „Er ist ein Aal, er entwischt.“ Und Goethe lässt im „Faust“ jemanden durch die Menge „aalgleich“ schlüpfen.",
+  w:"Über einen Politiker, der jeder Frage ausweicht: „Er bleibt glatt wie ein Aal. Fragen wir also noch einmal ganz konkret.“"},
+ {k:"aundo",r:"Das A und O sein",m:[["Das Allerwichtigste, die Grundvoraussetzung",1],["Der erste und der letzte Versuch",0],["Ein Fehler im Alphabet",0]],
+  h:"bibel",ha:"Alpha und Omega sind der erste und der letzte Buchstabe im griechischen Alphabet. In der Offenbarung des Johannes (1,8) sagt Gott: Ich bin das A und das O. Deshalb steht „A und O“ für Anfang und Ende, also für das Ganze und das Wichtigste.",
+  w:"Am Anfang einer Rede: „Das A und O einer guten Debatte ist nicht die Lautstärke, sondern das Zuhören.“"},
+ {k:"asagen",r:"Wer A sagt, muss auch B sagen",m:[["Wer etwas anfängt, muss es auch weiterführen",1],["Man soll das Alphabet in der richtigen Reihenfolge lernen",0],["Wer redet, muss auch zuhören",0]],
+  h:"schule",ha:"A ist der erste Buchstabe, B der zweite, also steht A für den Anfang und B für das Weitermachen. Oft wird es nur angedeutet: „Du hast A gesagt.“ Gemeint ist: Du wusstest, worauf du dich einlässt.",
+  w:"Der perfekte Konter, wenn jemand einen Rückzieher macht: „Sie haben A gesagt. Dann sagen Sie jetzt bitte auch B.“"},
+ {k:"aalen",r:"Sich aalen",m:[["Sich faul und gemütlich ausstrecken, am liebsten in der Sonne",1],["Sich aus einer peinlichen Lage herauswinden",0],["Fische fangen gehen",0]],
+  h:"alltag",ha:"Diese Redensart ist vergleichsweise jung: Sie wurde erst im 19. Jahrhundert in ganz Deutschland gebräuchlich. Dahinter steckte ein Volksglaube: Der Aal gehe nachts gern an Land und werde dann auf feuchten Wiesen von der Sonne überrascht.",
+  w:"Für die Urlaubskarte: „Während ihr euch hier im Regen müht, aale ich mich in der Sonne. Ganz wissenschaftlich, wie der Aal.“"}];
+var RA_H={bibel:"Bibel",rom:"Alte Römer",schule:"Schule und Alphabet",alltag:"Alltag und Natur"};
+var RAS={sel:null,st:{}};
+function raS(){var s=ld("raschatz",null);return s&&typeof s==="object"?s:{};}
+function raGet(k){for(var i=0;i<RA.length;i++)if(RA[i].k===k)return RA[i];return null;}
+function raBild(){var g=function(k,inner){var S=raS();return '<g class="rag'+(RAS.sel===k?' sel':'')+(S[k]?' ok':'')+'" data-ra="sel:'+k+'" role="button" tabindex="0" aria-label="'+esc(raGet(k).r)+'">'+inner+'</g>';};
+ var fx=function(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-10 -6 L-14 -22 L-3 -12Z M10 -6 L14 -22 L3 -12Z" fill="#E07B2E"/><ellipse cx="0" cy="0" rx="13" ry="11" fill="#E07B2E"/><path d="M-6 4 Q0 10 6 4 Q0 14 -6 4Z" fill="#fff"/><circle cx="-5" cy="-2" r="1.8" fill="#2A2F3A"/><circle cx="5" cy="-2" r="1.8" fill="#2A2F3A"/><circle cx="0" cy="4" r="1.8" fill="#2A2F3A"/></g>';};
+ return '<svg class="rabild" viewBox="0 0 360 260" role="img" aria-label="Ein Dorf voller Redensarten"><rect width="360" height="260" fill="#EFE4CC"/><rect y="170" width="360" height="90" fill="#D9C79E"/>'
+ /* Haus mit Tür: Aal beim Schwanz */
+ +g("aalschwanz",'<rect x="16" y="40" width="110" height="130" fill="#C98F5A" stroke="#6E4A2A" stroke-width="2"/><path d="M8 44 L71 8 L134 44Z" fill="#8E4F2E" stroke="#6E4A2A" stroke-width="2"/><rect x="52" y="96" width="38" height="74" fill="#5A3A22"/><path d="M90 168 C 120 150, 150 182, 180 166 S 220 176, 236 168" stroke="#3C4A3A" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="234" cy="167" r="2" fill="#fff"/>'+fx(96,150,.9)+'<path d="M104 156 l-10 8" stroke="#E07B2E" stroke-width="4" stroke-linecap="round"/>')
+ /* Teich: glatt wie ein Aal */
+ +g("aalglatt",'<ellipse cx="290" cy="205" rx="62" ry="22" fill="#9CC3D9" stroke="#5E86AE" stroke-width="2"/><path d="M252 206 c 14 -12, 28 12, 42 0 s 28 12, 40 0" stroke="#3C4A3A" stroke-width="6" fill="none" stroke-linecap="round"/>'+fx(318,176,.75)+'<text x="290" y="240" font-size="10" text-anchor="middle" fill="#5E86AE" font-family="Georgia,serif" font-style="italic">elabitur!</text>')
+ /* Steintafel: A und O */
+ +g("aundo",'<path d="M168 60 q0 -22 26 -22 h20 q26 0 26 22 v70 h-72z" fill="#E8E1D3" stroke="#8A8070" stroke-width="2"/><text x="204" y="92" font-size="30" text-anchor="middle" fill="#2A2F3A" font-family="Georgia,serif">Α Ω</text><text x="204" y="118" font-size="9" text-anchor="middle" fill="#8A8070" font-family="Georgia,serif">Offb 1,8</text>')
+ /* Schiefertafel: A sagen */
+ +g("asagen",'<rect x="262" y="52" width="80" height="58" rx="4" fill="#2F3B35" stroke="#8C5A32" stroke-width="5"/><text x="282" y="92" font-size="24" fill="#fff" font-family="Georgia,serif">A</text><text x="312" y="92" font-size="24" fill="#fff" opacity=".35" font-family="Georgia,serif">B</text>'+fx(300,142,.8)+'<text x="300" y="164" font-size="9" text-anchor="middle" fill="#6b6578" font-family="Nunito,sans-serif">… und B?</text>')
+ /* Liegestuhl: sich aalen */
+ +g("aalen",'<circle cx="150" cy="28" r="12" fill="#F6C453"/><path d="M140 222 l40 -22 h40" stroke="#8C5A32" stroke-width="4" fill="none"/><path d="M146 222 h70" stroke="#B3362C" stroke-width="6"/>'+fx(176,200,.8)+'<path d="M186 204 q20 4 34 -2" stroke="#E07B2E" stroke-width="6" stroke-linecap="round" fill="none"/>')
+ +'</svg>';}
+function raKarte(){var k=RAS.sel;if(!k)return '<div class="rdhint">'+(typeof foxSVG==="function"?'<span class="rdfox">'+foxSVG("melden","")+'</span>':'')+'<p>Tipp eine Szene an. Ich spiele dir eine Redensart vor.</p></div>';
+ var R=raGet(k),st=RAS.st[k]||{},S=raS(),h='<div class="zfcard rakarte"><p class="mdk">Redensart</p><p class="zfq">'+esc(R.r)+'</p>';
+ h+='<p class="gtq">Was heißt das?</p><div class="gtopts">'+R.m.map(function(o,i){return '<button class="gtopt'+(st.m===i?' on':'')+'" data-ra="m:'+i+'"'+(st.m!==undefined?' disabled':'')+'>'+esc(o[0])+'</button>';}).join("")+'</div>';
+ if(st.m===undefined)return h+'</div>';var mo=R.m[st.m][1];h+=asFx(mo?'Genau.':'Nicht ganz. Gemeint ist: '+R.m.filter(function(o){return o[1];})[0][0]+'.',mo?'sieg':'denk');
+ h+='<p class="gtq">Woher kommt das?</p><div class="rahk">'+Object.keys(RA_H).map(function(x){return '<button class="gtopt'+(st.h===x?' on':'')+'" data-ra="h:'+x+'"'+(st.h?' disabled':'')+'>'+RA_H[x]+'</button>';}).join("")+'</div>';
+ if(!st.h)return h+'</div>';h+=asFx((st.h===R.h?'Richtig: '+RA_H[R.h]+'. ':'Eher: '+RA_H[R.h]+'. ')+R.ha,st.h===R.h?'sieg':'denk');
+ h+='<div class="zfsatz"><small>So sagst du es</small><p>'+esc(R.w)+'</p></div>'+(S[k]?'<p class="gtok">✓ In deinem Schatz. Der Fuchs fragt bald nach.</p>':'<button class="btn" data-ra="in">In meinen Schatz ›</button>');
+ return h+'</div>';}
+function raAbfrage(){var S=raS(),t=zsIso(0),D=Object.keys(S).filter(function(k){return S[k].next<=t&&raGet(k);});if(RAS.ab&&D.indexOf(RAS.ab.k)<0)D=[RAS.ab.k].concat(D);if(!D.length)return "";
+ var R=raGet(D[0]),A=RAS.ab&&RAS.ab.k===R.k?RAS.ab:null,h='<div class="zsab"><p class="mdk">Der Fuchs fragt nach</p><p class="zsabq">Was heißt <b>„'+esc(R.r)+'“</b>?</p><div class="gtopts">';
+ h+=R.m.map(function(o,i){return '<button class="gtopt'+(A&&A.i===i?' on':'')+'" data-ra="ab:'+i+'"'+(A?' disabled':'')+'>'+esc(o[0])+'</button>';}).join("")+'</div>';
+ if(A)h+=asFx(A.ok?'Sitzt.':'Fast. Gemeint ist: '+R.m.filter(function(o){return o[1];})[0][0]+'.',A.ok?'sieg':'denk')+'<button class="btn" data-ra="weiter">Weiter ›</button>';
+ return h+'</div>';}
+function viewRedens(){var S=raS(),n=Object.keys(S).length;
+ return '<button class="back" data-go="zitate">‹ Zitatraum</button><div class="zf"><h1>Redensarten</h1><p class="rhsub">Ein Dorf voller Redensarten, wie auf Bruegels berühmtem Wimmelbild. Was heißen sie, und woher kommen sie?</p>'+raAbfrage()
+  +raBild()+'<div id="rakwrap">'+raKarte()+'</div><p class="zsstand">Gesammelt: <b>'+n+' von '+RA.length+'</b></p>'
+  +'<details class="rhlist"><summary>Das Vorbild ›</summary><p>Pieter Bruegel der Ältere malte 1559 „Die niederländischen Sprichwörter“, ein Dorf, in dem über hundert Redensarten wörtlich genommen werden. Das Original hängt in der Gemäldegalerie Berlin am Kulturforum. Hingehen und suchen lohnt sich.</p></details></div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="redens")return viewRedens();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="redens"]');if(g){e.preventDefault();e.stopImmediatePropagation();ST.tab="redens";render();window.scrollTo(0,0);return;}
+ var b=e.target.closest&&e.target.closest("[data-ra]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var p=b.getAttribute("data-ra").split(":"),k=RAS.sel,S=raS(),y=window.scrollY;
+ if(p[0]==="sel"){RAS.sel=p[1];render();window.scrollTo(0,y);setTimeout(function(){var w=document.getElementById("rakwrap");if(w)try{w.scrollIntoView({block:"start",behavior:"smooth"});}catch(x){}},30);return;}
+ if(p[0]==="m"){RAS.st[k]=RAS.st[k]||{};RAS.st[k].m=+p[1];}
+ else if(p[0]==="h"){RAS.st[k].h=p[1];try{addPts("redens",1);}catch(x){}}
+ else if(p[0]==="in"){S[k]={box:1,next:zsIso(2)};sv("raschatz",S);}
+ else if(p[0]==="ab"){if(RAS.ab)return;var t=zsIso(0),D=Object.keys(S).filter(function(x){return S[x].next<=t&&raGet(x);});if(!D.length)return;var R=raGet(D[0]),ok=!!R.m[+p[1]][1],c=S[R.k];c.box=ok?Math.min(4,c.box+1):1;c.next=ok?zsIso(ZS_INT[c.box]):zsIso(1);sv("raschatz",S);RAS.ab={k:R.k,i:+p[1],ok:ok};}
+ else if(p[0]==="weiter")RAS.ab=null;
+ render();window.scrollTo(0,y);},true);
+window.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var g=e.target.closest&&e.target.closest("[data-ra^='sel:']");if(!g)return;e.preventDefault();g.dispatchEvent(new MouseEvent("click",{bubbles:true}));},true);
+/* Tür im Zitatraum */
+if(typeof viewZitate==="function")viewZitate=(function(old){return function(){var h=old.apply(this,arguments);
+ var door='<button class="zfdoor" data-go="redens"><span><b>Redensarten</b><small>Ein Wimmelbild: Was heißt das, und woher kommt es? Bibel, Rom, Schule oder Alltag?</small></span><span class="wogo">›</span></button>';
+ var i=h.indexOf('<div class="zlchips">');return i>=0?h.slice(0,i)+door+h.slice(i):h+door;};})(viewZitate);
 
 
 </script></body></html>
