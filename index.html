@@ -8583,6 +8583,10 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .dwbar span{font-weight:700;font-size:.92rem}.dwbar i{display:block;height:8px;background:#F6E1E1;border-radius:9px;margin:6px 0 4px;overflow:hidden}.dwbar em{display:block;height:100%;background:#A3172A}
 .dwbar small{display:block;color:#A3172A}.dwabz{display:inline-block;background:#F6C453;color:#5a3a00;font-weight:800;font-size:.8rem;border-radius:999px;padding:3px 10px;margin-bottom:4px}
 .dwtrain{margin-top:10px}.dwtrain>summary{cursor:pointer;font-weight:700;color:#A3172A;padding:6px 0}
+.opdhear{margin:10px 0 12px}.opdhear small{display:block;color:#6b5e52;margin-top:6px;font-size:13px}
+.opd [data-opsp]{cursor:pointer;border-radius:8px;transition:background .2s}.opd [data-opsp]:hover{background:rgba(0,0,0,.04)}.opd .opdspk{background:#FFF1C9!important;box-shadow:0 0 0 2px #F2C14E}
+.opdsb{margin:14px 0;padding:12px;border:1px solid #eadfce;border-radius:14px;background:#fffaf3}.opdsbz{margin:10px 0}.opdsbz>span{display:block;font-size:15px;margin-bottom:6px}
+.opdsbk{display:flex;gap:6px}.opdsbk button{flex:1;border:1.5px solid #d9cbb8;background:#fff;border-radius:10px;padding:7px 4px;font:inherit;font-size:14px;cursor:pointer}.opdsbk button.on{border-color:#A3172A;background:#FBE9EB;color:#A3172A;font-weight:700}
 .opdsub{color:#5a5a6a}.opdstep{display:flex;gap:6px;margin:8px 0}.opdstep span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#F1E4E4;font-weight:800;color:#A3172A}.opdstep .on{background:#A3172A;color:#fff}.opdstep .ok{background:#E9C6C6}
 .opdsitz{background:#fff;border:1px solid #F1C9C9;border-radius:12px;padding:10px 12px;margin:6px 0}.opdsitz summary{font-weight:800;cursor:pointer}
 .opdopt{display:grid;gap:8px;margin:8px 0}.opdopt button{text-align:left;border:1px solid #DDD;background:#fff;border-radius:12px;padding:11px 12px;font:inherit}.opdopt .ok{border-color:#1E7A45;background:#E2F6E9}.opdopt .no{border-color:#C8372D;background:#FDECEC}
@@ -21956,6 +21960,37 @@ try{EG_R.opd="pult";}catch(e){}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="fwelt"&&ST.welt==="streit"&&!document.querySelector(".dwziel")){var m=document.querySelector("main");var p=m&&(m.querySelector(".wziel")||m.querySelector(".whero"));if(p){var S=dwStand(),n=S.filter(function(x){return x.l>=3;}).length,reif=n===3;
  p.insertAdjacentHTML("afterend",'<div class="dwziel">'+lsBruecke("Arena","echte Bühne","#A3172A")+'<b>'+(reif?"Bühnenreif! Die echte Bühne wartet auf dich.":"Lust auf eine echte Bühne?")+'</b><p>'+(reif?"Jugend debattiert, die Streitkultur Berlin und mehr.":"Kein Muss, nur eine Einladung: Der Fuchs zeigt dir, wo in Berlin wirklich debattiert wird. Wer Reden, Streiten und Kontern meistert, bekommt dazu freiwillig das Abzeichen „Bühnenreif“.")+'</p><span class="dwzst">Abzeichen „Bühnenreif“ (freiwillig): '+n+' von 3 Meisterstufen</span><button class="dwauf" data-dwziel="1">Zeig mir den Weg ›</button></div>');}}}catch(e){}return r;};})(render);
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-dwziel]");if(!t)return;e.preventDefault();e.stopPropagation();sv("dwoffen",1);var z=t.closest(".dwziel"),d=document.createElement("div");d.innerHTML=dwCard();z.parentNode.replaceChild(d.firstChild,z);},true);
+/* 23.12. (Doreen): Zuhören zum Anhören (Sprachausgabe des Geräts) und echte Generalprobe: freiwillige Aufnahme, anhören, kurze Selbstbewertung */
+var OPDV={on:0,q:[]};
+function opdVoice(){try{var V=speechSynthesis.getVoices().filter(function(v){return /^de/i.test(v.lang);}),L=V.filter(function(v){return v.localService;});return L.length?L:V.filter(function(v){return !/google|online|natural|neural/i.test(v.name);});}catch(e){return [];}}
+function opdSay(list){try{if(!window.speechSynthesis)return false;speechSynthesis.cancel();var V=opdVoice();OPDV.on=1;
+ list.forEach(function(x,i){var u=new SpeechSynthesisUtterance(x[1]);u.lang="de-DE";u.rate=.95;if(V.length)u.voice=V[x[0]==="opp"&&V.length>1?1:0];u.pitch=x[0]==="opp"?.85:x[0]==="pres"?1.1:1;
+  u.onstart=function(){Array.prototype.forEach.call(document.querySelectorAll(".opd [data-opsp]"),function(p){p.classList.toggle("opdspk",p.getAttribute("data-opsp")===x[2]);});};
+  if(i===list.length-1)u.onend=function(){OPDV.on=0;opdHearBtns();};speechSynthesis.speak(u);});opdHearBtns();return true;}catch(e){return false;}}
+function opdStop(){try{speechSynthesis.cancel();}catch(e){}OPDV.on=0;opdHearBtns();}
+function opdHearBtns(){Array.prototype.forEach.call(document.querySelectorAll(".opd .opdspk"),function(p){if(!OPDV.on)p.classList.remove("opdspk");});var b=document.querySelector(".opd [data-ophall]");if(b)b.innerHTML=OPDV.on?"⏹ Anhalten":"▶ Die ganze Debatte anhören";}
+function opdDebatte(){var R=OPD.reg,O=OPD.opp;return [["pres","Die Debatte ist eröffnet. Das Thema: "+OPD.t+" Die Regierung hat das Wort.","p"],["reg",R[0][0],"r0"],["pres","Die Opposition hat das Wort.","p"],["opp",O[0][0],"o0"],["pres","Noch einmal die Regierung.","p"],["reg",R[1][0],"r1"],["pres","Und die Opposition.","p"],["opp",O[1][0],"o1"]];}
+var OPD_SB=[["Ich habe am Anfang klar gesagt, auf welche Seite ich mich stelle."],["Ich habe das stärkste Argument der Gegenseite aufgegriffen und beantwortet."],["Mein Schlusssatz bleibt hängen."],["Ich habe frei gesprochen und nicht nur abgelesen."]];
+function opdSelbst(){var A=OPDV.sb||{},n=Object.keys(A).length,ja=0;Object.keys(A).forEach(function(k){if(A[k]===2)ja++;});
+ var h='<div class="opdsb"><p class="opdq"><b>Kurze Selbstbewertung</b> <small>Hör dir deine Aufnahme an oder denk an deine Rede zurück.</small></p>'
+  +OPD_SB.map(function(q,i){return '<div class="opdsbz"><span>'+esc(q[0])+'</span><div class="opdsbk">'+[["Ja",2],["Halb",1],["Noch nicht",0]].map(function(o){return '<button class="'+(A[i]===o[1]?"on":"")+'" data-opsb="'+i+':'+o[1]+'">'+o[0]+'</button>';}).join("")+'</div></div>';}).join("");
+ if(n===OPD_SB.length){var tip=A[1]!==2?"Übe noch einmal den Mittelteil: „Die Gegenseite sagt …, und das ist ein ernstes Argument. Trotzdem …“ Genau darauf achtet die Jury bei der Streitkultur.":A[0]!==2?"Nenn deine Seite gleich im ersten Satz. Dann weiß das Publikum sofort, wohin die Reise geht.":A[2]!==2?"Feile an deinem letzten Satz. Kurz, klar, mit einem Bild. Der bleibt hängen.":A[3]!==2?"Nimm dir nur drei Stichworte auf einen Zettel und sprich den Rest frei.":"";
+  h+='<div class="opdfb">'+(ja===4?"Stark! So könntest du bei der Streitkultur aufstehen und reden.":tip)+'</div>';}
+ return h+'</div>';}
+opdView=(function(old){return function(){var h=old.apply(this,arguments);
+ if(OS.s===1){var i=0;h=h.replace(/<div class="opdreg"><b>Regierung sagt<\/b>([\s\S]*?)<\/div><div class="opdopp"><b>Opposition sagt<\/b>([\s\S]*?)<\/div><\/div>/,function(m,a,b){var k=0,l=0;a=a.replace(/<p>/g,function(){return '<p data-opsp="r'+(k++)+'">';});b=b.replace(/<p>/g,function(){return '<p data-opsp="o'+(l++)+'">';});
+   return '<div class="opdreg"><b>Regierung sagt</b>'+a+'</div><div class="opdopp"><b>Opposition sagt</b>'+b+'</div></div>';});
+  h=h.replace(/(<div class="opdbank">)/,'<div class="opdhear"><button class="opdgo opdhb" data-ophall="1">'+(OPDV.on?"⏹ Anhalten":"▶ Die ganze Debatte anhören")+'</button><small>Die Stimme kommt aus deinem Gerät. Hör zu wie im Saal: Wer überzeugt dich mehr? Oder tippe einen Beitrag an, um nur ihn zu hören.</small></div>$1');}
+ if(OS.s===4){h=h.replace('Sprich sie laut, das Mikrofon nimmt nur auf deinem Gerät auf.','Sprich sie laut. Wenn du magst, nimm dich auf und hör dich danach an. Die Aufnahme bleibt nur auf deinem Gerät.');
+  h=h.replace('<button class="opdgo" data-opfertig="1">',(typeof rfMic==="function"?rfMic("opd_rede","Rede aufnehmen (freiwillig)"):'')+opdSelbst()+'<button class="opdgo" data-opfertig="1">');}
+ return h;};})(opdView);
+document.addEventListener("click",function(e){if(ST.tab!=="opd")return;var t=e.target.closest&&e.target.closest("[data-ophall],[data-opsp],[data-opsb],[data-ops],[data-opseite]");if(!t)return;
+ if(t.hasAttribute("data-ops")||t.hasAttribute("data-opseite")){if(OPDV.on)opdStop();return;}
+ e.preventDefault();e.stopPropagation();
+ if(t.hasAttribute("data-ophall")){if(OPDV.on){opdStop();return;}if(!opdSay(opdDebatte()))t.insertAdjacentHTML("afterend",'<p class="opdfb">Dein Gerät kann hier leider nicht vorlesen. Lies die Beiträge halblaut vor, das wirkt fast genauso.</p>');return;}
+ if(t.hasAttribute("data-opsp")){var id=t.getAttribute("data-opsp"),x=opdDebatte().filter(function(d){return d[2]===id;})[0];if(x)opdSay([x]);return;}
+ if(t.hasAttribute("data-opsb")){var p=t.getAttribute("data-opsb").split(":");OPDV.sb=OPDV.sb||{};OPDV.sb[+p[0]]=+p[1];var b=document.querySelector(".opd .opdsb");if(b)b.outerHTML=opdSelbst();}
+},true);
 
 /* Stimmen von heute im Autorenduell: dieselbe Spurensuche wie bei Kant, aber mit Zeitungskarte statt Porträt.
    Lebende Autoren werden nicht gezeichnet und bekommen keine erfundenen Sätze: alles sinngemäß, mit Quelle und Link zum Originaltext. */
