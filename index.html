@@ -8626,6 +8626,9 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .ufsub{margin:-6px 0 6px;color:#8A5A00;font-weight:800;text-transform:uppercase;font-size:.82rem}
 .ufkont{display:inline-block;background:#2E7D4F;color:#fff;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:800;vertical-align:1px}
 .ufbr{display:inline-block;background:#1F5A9A;color:#fff;border-radius:999px;padding:1px 8px;font-size:.72rem;text-transform:none;letter-spacing:0;margin-right:4px}
+.ufsuche{margin:10px 0 14px}.ufsuche input{width:100%;box-sizing:border-box;padding:11px 14px;border:1.5px solid #e3d7bf;border-radius:14px;font:inherit;font-size:1rem;background:#fffdf8}
+.ufsuche input:focus{outline:none;border-color:#e07b39}.ufsres{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ufshit{text-align:left;background:#fff;border:1px solid #eadfc9;border-radius:12px;padding:9px 12px;font:inherit;cursor:pointer}.ufsnone{color:#8a7a60;font-size:.9rem;margin:6px 2px}
 </style>
 <script>
 /* =====================================================================
@@ -22016,6 +22019,13 @@ document.addEventListener("click",function(e){var g=e.target.closest&&e.target.c
 try{RFR.push({id:"uefalle",ic:"🐒",n:"I hold it in the head not out! Fallen und Brücken",reg:"D",d:1,go:'data-go="uefalle"',tab:"uefalle",e:"Redensarten wörtlich übersetzen? Lieber nicht. Was sagen Engländer, Franzosen und Spanier wirklich?",t:"Redensarten in anderen Sprachen kennen: Fallen vermeiden, Brücken entdecken.",w:"Wenn du Spaß an Sprachen hast."});}catch(e){}
 try{EG_R.uefalle="zitat";}catch(e){}
 if(typeof viewZitate==="function")viewZitate=(function(old){return function(){var h=old.apply(this,arguments);var door='<button class="zfdoor" data-go="uefalle"><span><b>I hold it in the head not out!</b><small>Fallen und Brücken: Was sagen die anderen Sprachen wirklich?</small></span><span class="wogo">›</span></button>';var i=h.indexOf('<div class="zlchips">');return i>=0?h.slice(0,i)+door+h.slice(i):h+door;};})(viewZitate);
+/* Suche im Raum Fallen und Brücken */
+function ufNorm(t){return String(t).toLowerCase().replace(/[„“"'’.,!?;:()]/g," ").replace(/\s+/g," ");}
+function ufTreffer(q){q=ufNorm(q).trim();if(q.length<2)return [];var w=q.split(" ");return UF.map(function(u,i){var t=ufNorm(u.de+" "+u.falle+" "+u.opt.join(" ")+" "+u.welt.map(function(x){return x.join(" ")+(/Swahili|Ägypten|Afrika/.test(x[0])?" afrika":/Japan|Chines|Asien/.test(x[0])?" asien":"")}).join(" ")+(u.br?" brücke":" falle")+" "+u.fx);var de=ufNorm(u.de);return {i:i,ok:w.every(function(x){return t.indexOf(x)>=0}),top:w.every(function(x){return de.indexOf(x)>=0})};}).filter(function(r){return r.ok}).sort(function(a,b){return (b.top-a.top)||(a.i-b.i)});}
+function ufListe(q){var r=ufTreffer(q);if(ufNorm(q).trim().length<2)return "";if(!r.length)return '<p class="ufsnone">Dazu hat der Fuchs noch nichts. Versuch ein anderes Stichwort.</p>';return r.slice(0,8).map(function(x){var u=UF[x.i];return '<button class="ufshit" data-ufgo="'+x.i+'">'+(u.br?'<span class="ufbr">Brücke</span> ':'')+'„'+esc(u.de)+'“</button>';}).join("");}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="uefalle"&&!document.querySelector(".ufsuche")){var l=document.querySelector(".view.uf .lead");if(l){var d=document.createElement("div");d.className="ufsuche";d.innerHTML='<input type="search" placeholder="Stichwort suchen, z. B. Kopf, Katze, Afrika" aria-label="Redensart suchen" value="'+esc(UFS.q||"")+'"><div class="ufsres">'+ufListe(UFS.q||"")+'</div>';l.parentNode.insertBefore(d,l.nextSibling);}}}catch(e){}return r;};})(render);
+document.addEventListener("input",function(e){if(!e.target.closest||!e.target.closest(".ufsuche"))return;UFS.q=e.target.value;var res=document.querySelector(".ufsres");if(res)res.innerHTML=ufListe(UFS.q);},true);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ufgo]");if(!b||ST.tab!=="uefalle")return;e.preventDefault();e.stopImmediatePropagation();UFS.i=+b.dataset.ufgo;UFS.q="";render();var k=document.querySelector(".ufkarte");if(k)window.scrollTo(0,k.getBoundingClientRect().top+window.scrollY-70);},true);
 
 
 </script></body></html>
