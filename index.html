@@ -21799,6 +21799,16 @@ asHub=(function(old){return function(){var h=old.apply(this,arguments);return h.
 window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rs]");if(!b)return;e.preventDefault();e.stopPropagation();var p=b.dataset.rs.split(":");
  if(p[0]==="mk")RS.mk[+p[1]]=!RS.mk[+p[1]];else if(p[0]==="ab")RS.st=1;else if(p[0]==="fx"){RS.fx[+p[1]]=+p[2];try{addPts("duel",RS_S[+p[1]][4]===+p[2]?1:0);}catch(x){}}else if(p[0]==="neu")RS={st:0,mk:{},fx:{}};
  rsDraw();},true);
+/* Kleine Karte: Der erste Satz der Klausur. Welcher Einstieg problematisiert, statt nur das Thema zu nennen? */
+var EI_O=[["In dem Text „Beantwortung der Frage: Was ist Aufklärung?“ von Immanuel Kant aus dem Jahr 1784 geht es um Aufklärung.",0,"Das nennt nur Titel und Thema. Es reproduziert, es macht nicht neugierig."],
+ ["Wer denkt eigentlich für uns, wenn Algorithmen entscheiden, was wir lesen? Schon 1784 fragte Kant, warum Menschen so gern andere für sich denken lassen.",1,"Genau. Eine echte Frage, eine Brücke ins Heute, dann Autor und Text. So wird das Thema zum Problem."],
+ ["Aufklärung ist ein sehr wichtiges Thema, das uns alle betrifft.",0,"Klingt groß, sagt aber nichts. Wo ist das Problem, und wer ist der Autor?"]];
+var EI={w:null};
+function eiHTML(){var h='<div class="rsbox eibox"><b>Der erste Satz</b><p>Welcher Einstieg führt problematisierend ein?</p><div class="opdopt">';
+ EI_O.forEach(function(o,i){h+='<button class="'+(EI.w===i?(o[1]?"ok":"no"):"")+'" data-ei="'+i+'">'+esc(o[0])+'</button>';});
+ h+='</div>';if(EI.w!==null)h+='<p class="opdfb">'+esc(EI_O[EI.w][2])+'</p>';return h+'</div>';}
+asHub=(function(old){return function(){var h=old.apply(this,arguments);return h.replace('<div class="gtgrid">','<div class="eiwrap">'+eiHTML()+'</div><div class="gtgrid">');};})(asHub);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ei]");if(!b)return;e.preventDefault();e.stopPropagation();EI.w=+b.dataset.ei;var w=document.querySelector(".eiwrap");if(w)w.innerHTML=eiHTML();},true);
 
 
 </script></body></html>
