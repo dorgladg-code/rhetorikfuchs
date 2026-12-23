@@ -8096,6 +8096,22 @@ body.onstart .rfweek:empty{display:none}
 .zlsp .wglt{background:rgba(255,255,255,.88);border-radius:12px;padding:6px 9px}
 .zlsp .wgnr{width:46px;height:46px;font-size:17px}
 .zlsp .wglv:not(.ok):not(.boss) .wgnr:before{content:"🐾";font-size:13px;margin-right:1px;opacity:.75}
+.zlst{display:inline-block;font-size:11.5px;font-weight:700;border-radius:20px;padding:1px 8px;margin-bottom:2px}.zlste{background:#e6f3dc;color:#3d6b22}.zlsta{background:#fdf0d8;color:#8a5a12}.zlstp{background:#f6e0d4;color:#9a3e12}
+.sttop{margin:4px 0 14px}
+.sth{font:600 24px/1.2 Fredoka,Nunito,sans-serif;margin:8px 0 10px}
+.stweiter{display:block;width:100%;text-align:left;background:#c8642a;color:#fff;border:0;border-radius:16px;padding:12px 14px;margin:0 0 6px;font:inherit;cursor:pointer;box-shadow:0 3px 0 #a14d1d}
+.stweiter small{display:block;opacity:.9;font-size:13px}.stweiter b{font:600 19px Fredoka,Nunito,sans-serif}
+.sttuer{display:flex;flex-direction:column;gap:8px}
+.sttur{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid #2B2A4C;border-radius:16px;padding:12px 14px;font:inherit;color:#2B2A4C;cursor:pointer;box-shadow:0 3px 0 #2B2A4C}
+.sttur span{font-size:28px;flex:none}.sttur b{flex:1;font:600 17px/1.25 Fredoka,Nunito,sans-serif}.sttur i{font-style:normal;font-size:22px;color:#c8642a}
+.sttur.on{background:#fff8ef;border-color:#c8642a;box-shadow:0 3px 0 #c8642a}
+.sttur:active,.stweiter:active{transform:translateY(2px);box-shadow:none}
+.stklein{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 8px}
+.stklein button{flex:1 1 45%;background:#f3ede4;border:1px solid #e0d2c0;border-radius:12px;padding:9px 10px;font:600 14px Nunito,sans-serif;color:#2B2A4C;cursor:pointer;text-align:left}
+.stsuche{width:100%;box-sizing:border-box;border:1.5px solid #d9c3ad;border-radius:12px;padding:10px 12px;font:inherit;margin:4px 0}
+.stdip{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #e6d7c6;margin-top:8px;padding:10px 2px;font:700 15px Nunito,sans-serif;color:#c8642a;cursor:pointer}
+.stmehr{border-top:1px solid #e6d7c6;margin-top:6px;padding-top:4px}.stmehr>summary{cursor:pointer;font:600 17px Fredoka,Nunito,sans-serif;color:#2B2A4C;padding:10px 2px}
+.sthint{font-size:13.5px;color:#6b6688;margin:8px 2px 0}
 </style>
 <script>
 /* =====================================================================
@@ -20092,7 +20108,7 @@ function dkAntrag(){var D=(typeof DKB!=="undefined"&&DKB.en)?DKA.en:DKA.de;
 if(typeof dkBrett==="function")dkBrett=(function(old){return function(){return old.apply(this,arguments)+dkAntrag();};})(dkBrett);
 
 /* zlspur (21.12.2026): Der Weg eines Ziels wieder als echte Fuchsspur: Stationen im Zickzack auf der Wanderkarte, verbunden durch eine geschwungene Spur. */
-zlPath=(function(old){return function(Z){return old.apply(this,arguments).replace('<ol class="wgpath">','<div class="sptrail zltrail"><ol class="wgpath zlsp">').replace('</ol>','</ol></div>');};})(zlPath);
+zlPath=(function(old){return function(Z){return old.apply(this,arguments).replace('<ol class="wgpath">','<div class="sptrail zltrail"><ol class="wgpath zlsp">').replace('</ol>','</ol></div>').replace(/<div class="wglt"><b>Level (\d)/g,function(m,n){n=+n;var t=n<=2?['🌱','Einstieg','e']:n<=4?['🌿','Aufbau','a']:['🌳','Profi','p'];return '<div class="wglt"><span class="zlst zlst'+t[2]+'">'+t[0]+' '+t[1]+'</span><b>Level '+n;});};})(zlPath);
 function zlspDraw(){var T=document.querySelector("#app .zltrail");if(!T||T.querySelector(".zlspsvg"))return;
  var N=Array.prototype.slice.call(T.querySelectorAll(".wgnr"));if(N.length<2)return;
  var r0=T.getBoundingClientRect(),P=N.map(function(b){var r=b.getBoundingClientRect();return [r.left-r0.left+r.width/2,r.top-r0.top+r.height/2];});
@@ -20105,6 +20121,27 @@ function zlspDraw(){var T=document.querySelector("#app .zltrail");if(!T||T.query
  T.insertBefore(s,T.firstChild);}
 render=(function(old){return function(){var r=old.apply(this,arguments);if(ST.tab==="spur")setTimeout(zlspDraw,40);return r;};})(render);
 window.addEventListener("resize",function(){var s=document.querySelector(".zlspsvg");if(s){s.remove();zlspDraw();}});
+
+/* starttuer (23.12.2026): Bedürfnisorientierte Startseite. „Was brauchst du heute?“ Fünf Lerntüren groß, Mitreden und Spaß klein,
+   Suche, Diplom-Stand, darunter alles Bisherige zugeklappt unter „Mehr entdecken“. Wer ein Ziel hat, sieht oben „Weiter“. */
+var ST_TUER=[["rede","🎤","Ich will vor Leuten sicherer sprechen"],["deb","⚔️","Ich will überzeugen und debattieren"],["struktur","🔍","Ich will Argumente durchschauen"],["schlag","⚡","Mir fehlen im entscheidenden Moment die Worte"],["urteil","⚖️","Ich will mir ein eigenes Urteil bilden"]];
+function stWeiter(){try{var Z=zlCur();if(!Z)return "";var nx=-1;Z.lv.forEach(function(l,i){if(nx<0&&l[0]&&!zlDone(l[0]))nx=i;});if(nx<0)return "";
+ var r=rfRoom(Z.lv[nx][0]);if(!r)return "";
+ return '<button class="stweiter" '+r.go+'><small>Weiter auf deinem Weg: '+Z.ic+' '+esc(Z.n)+'</small><b>Level '+(nx+1)+': '+esc(r.n)+' ›</b></button>';}catch(e){return "";}}
+function stDip(){var n=0;try{var A=zlAbz();n=Object.keys(A).filter(function(k){return A[k];}).length;}catch(e){}if(n>3)n=3;
+ return '<button class="stdip" data-dipauf>🎓 Dein Diplom: '+n+' von 3 Abzeichen ›</button>';}
+function stTop(){var w=stWeiter(),C=null;try{C=zlCur();}catch(e){}
+ var h='<div class="sttop">'+w+'<h1 class="sth">🦊 Was brauchst du heute?</h1><div class="sttuer">';
+ ST_TUER.forEach(function(t){h+='<button class="sttur'+(C&&C.id===t[0]?' on':'')+'" data-zl="'+t[0]+'"><span>'+t[1]+'</span><b>'+t[2]+'</b><i>›</i></button>';});
+ h+='</div><p class="sthint">🌱 Jeder Weg beginnt leicht und wird Level für Level anspruchsvoller.</p><div class="stklein"><button data-stz="0">🗞️ Ich will mitreden, was gerade passiert</button><button data-stz="1">🎲 Ich will einfach Spaß</button></div>';
+ var q=window.ST_Q||"";h+='<input class="stsuche" type="search" placeholder="Raum oder Thema suchen …" autocomplete="off" aria-label="Suchen" value="'+esc(q)+'"><div class="stres">'+(q&&typeof favRes==="function"?favRes(q):"")+'</div>';
+ return h+stDip()+'</div>';}
+viewStart=(function(old){return function(){var h=old.apply(this,arguments);return stTop()+'<details class="stmehr"><summary>✨ Mehr entdecken</summary>'+h+'</details>';};})(viewStart);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-stz]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ var k=+b.getAttribute("data-stz");ST.tab="spur";ST.dwalt=0;render();setTimeout(function(){var a=document.querySelectorAll("#app .zlart")[k];if(a)a.scrollIntoView({block:"start",behavior:"smooth"});},60);},true);
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains("stsuche"))return;e.stopImmediatePropagation();window.ST_Q=t.value;var r=t.nextElementSibling;if(r&&typeof favRes==="function")r.innerHTML=favRes(t.value);},true);
+["keydown","keyup","keypress"].forEach(function(ev){window.addEventListener(ev,function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains("stsuche"))return;e.stopImmediatePropagation();
+ if(ev==="keydown"&&e.key==="Enter"){var f=t.nextElementSibling&&t.nextElementSibling.querySelector(".surow");if(f)f.click();}},true);});
 
 
 </script></body></html>
