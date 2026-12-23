@@ -8527,6 +8527,23 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .lsstempel{display:inline-block;transform:rotate(-4deg);border:3px solid #2E5E8C;color:#2E5E8C;border-radius:10px;padding:6px 12px;font:800 15px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-top:6px}
 .lsstempel small{display:block;font:600 11px Nunito,sans-serif;text-transform:none;letter-spacing:0}
 .lsbadge{font:14px Nunito,sans-serif;color:#2E5E8C;margin:0 0 6px}
+.lsbr{display:block;width:100%;height:auto;border-radius:12px;margin:8px 0 10px}
+.lsfx{animation:lsgo 2.4s ease-in-out .3s 1 both}
+@keyframes lsgo{0%{transform:translate(40px,86px)}50%{transform:translate(170px,40px)}100%{transform:translate(300px,86px)}}
+@media (prefers-reduced-motion:reduce){.lsfx{animation:none;transform:translate(300px,86px)}}
+.lscard a.lnk{display:block;text-align:center;background:#E07B2E;color:#fff!important;font-weight:800;padding:12px 14px;border-radius:12px;text-decoration:none;margin-top:8px;font-size:1.05rem}
+.lscard a.lnk::after{content:" ›"}
+.lsback{position:fixed;left:12px;right:12px;bottom:84px;z-index:60;display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #E07B2E;border-radius:16px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.15);animation:egein .4s ease both}
+.lsbfx{width:56px;height:56px;flex:none}.lsbfx svg{width:100%;height:100%}
+.lsbopt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lsbopt button{border:1px solid #E07B2E;background:#FFF1E6;border-radius:999px;padding:7px 12px;font:inherit;font-size:.9rem;color:#8A3E0A}
+.egtor{position:relative;height:150px;border-radius:18px;background:linear-gradient(180deg,var(--wb),#fff);overflow:hidden;margin:6px 0 12px;border:1px solid rgba(0,0,0,.05)}
+.eghill{position:absolute;inset:0;width:100%;height:100%}
+.egfox{position:absolute;left:18px;bottom:8px;width:104px;height:104px;animation:eghop .6s ease .3s 1 both}
+.egfox svg{width:100%;height:100%}
+.egprop{position:absolute;right:22px;bottom:10px;width:126px;height:130px;animation:egein .5s ease both}
+@keyframes eghop{0%{transform:translateY(8px);opacity:0}60%{transform:translateY(-6px);opacity:1}100%{transform:none}}
+@keyframes egein{from{transform:translateY(10px) scale(.95);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.egfox,.egprop{animation:none}}
 </style>
 <script>
 /* =====================================================================
@@ -21501,6 +21518,67 @@ if(typeof gtView==="function")gtView=(function(old){return function(id){var h=ol
 if(typeof asView==="function")asView=(function(old){return function(){var h=old.apply(this,arguments);try{if(AS.me!==null&&LS_T[AS.id])h=h.replace(/<\/div><\/div>$/,lsCard(AS.id)+'</div></div>');}catch(e){}return h;};})(asView);
 if(typeof gtHub==="function")gtHub=(function(old){return function(){var h=old.apply(this,arguments),n=lsAnzahl();return n?h.replace('</p><div class="gtgrid">','</p><p class="lsbadge">Leser-Stempel: <b>'+n+'</b></p><div class="gtgrid">'):h;};})(gtHub);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ls]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var S=lsS(),d=new Date();S[b.getAttribute("data-ls")]=d.getDate()+"."+(d.getMonth()+1)+"."+d.getFullYear();sv("leser",S);try{addPts("leser",3);}catch(x){}var y=window.scrollY;render();window.scrollTo(0,y);},true);
+/* Die Brücke als Bild: links das Spiel, rechts das Original bzw. das Heute. Der Fuchs geht hinüber. */
+function lsBruecke(l,r,farbe){var c=farbe||"#2E5E8C";
+ return '<svg class="lsbr" viewBox="0 0 340 120" role="img" aria-label="Eine Brücke von '+esc(l)+' zu '+esc(r)+'"><rect width="340" height="120" fill="#EEF4FA"/><path d="M0 92 q40 -10 70 0 v28 h-70z M270 92 q30 -10 70 0 v28 h-70z" fill="#B9C9A0"/><path d="M70 104 q100 40 200 0 v16 h-200z" fill="#9CC3D9"/>'
+  +'<path d="M62 86 Q170 20 278 86" stroke="'+c+'" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M62 92 Q170 34 278 92" stroke="'+c+'" stroke-width="3" fill="none" opacity=".6"/>'
+  +[100,135,170,205,240].map(function(x){var y=86-(1-Math.pow((x-170)/108,2))*48;return '<path d="M'+x+' '+(y+2)+' V'+(y+18)+'" stroke="'+c+'" stroke-width="2" opacity=".6"/>';}).join("")
+  +'<text x="34" y="112" font-size="11" text-anchor="middle" fill="#2A2F3A" font-family="Nunito,sans-serif" font-weight="800">'+esc(l)+'</text><text x="306" y="112" font-size="11" text-anchor="middle" fill="#2A2F3A" font-family="Nunito,sans-serif" font-weight="800">'+esc(r)+'</text>'
+  +'<g class="lsfx"><g transform="translate(0 -14)">'+'<path d="M-9 -4 L-12 -18 L-2 -9Z M9 -4 L12 -18 L2 -9Z" fill="#E07B2E"/><ellipse cx="0" cy="0" rx="11" ry="9" fill="#E07B2E"/><path d="M-5 3 Q0 8 5 3 Q0 11 -5 3Z" fill="#fff"/><circle cx="-4" cy="-2" r="1.6" fill="#2A2F3A"/><circle cx="4" cy="-2" r="1.6" fill="#2A2F3A"/></g></g></svg>';}
+lsCard=(function(old){return function(id){var h=old.apply(this,arguments);return h?h.replace('<p class="mdk">Jetzt im Original</p>','<p class="mdk">Jetzt im Original</p>'+lsBruecke("Spiel","Original")):h;};})(lsCard);
+if(typeof gtView==="function")gtView=(function(old){return function(id){var h=old.apply(this,arguments);return h.replace('<div class="gtheute"><b>Und heute?</b>','<div class="gtheute"><b>Und heute?</b>'+lsBruecke("damals","heute","#2E7D4F"));};})(gtView);
+/* Wer über die Brücke gegangen ist und zurückkommt, wird vom Fuchs gefragt, wie es drüben war. */
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lscard a.lnk, .mdcard a, .kioskq a, a.rfdrueben");if(!a)return;try{sv("lsback",{u:a.href,n:(a.textContent||"").slice(0,60),t:Date.now()});}catch(x){}},true);
+function lsZurueck(){var b=ld("lsback",null);if(!b||Date.now()-b.t<4000||Date.now()-b.t>36e5*6||document.getElementById("lsback"))return;
+ var d=document.createElement("div");d.id="lsback";d.className="lsback";
+ d.innerHTML='<span class="lsbfx">'+foxSVG("melden","")+'</span><div><b>Schön, dass du zurück bist! Wie war’s drüben?</b><div class="lsbopt"><button data-lsb="gelesen">Hab reingelesen</button><button data-lsb="spaeter">Lese ich später</button><button data-lsb="schwer">War schwer</button></div></div>';
+ document.body.appendChild(d);}
+var LSB={gelesen:["Stark! Was hat dich überrascht?",["Ein Satz, der hängen bleibt","Dass es so alt und so aktuell ist","Dass ich anders denke"]],spaeter:["Gut, ich merke es dir vor. Unter „Ich“ findest du deine Leseliste.",null],schwer:["Ganz normal: Originale sind dicht. Tipp: Lies nur den ersten Absatz und such einen Satz, den du schon aus dem Spiel kennst.",null]};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-lsb],[data-lsb2]");if(!t)return;var d=document.getElementById("lsback");if(!d)return;var b=ld("lsback",{});
+ if(t.dataset.lsb){var r=LSB[t.dataset.lsb];if(t.dataset.lsb==="gelesen"&&typeof addPts==="function")addPts(2);if(t.dataset.lsb==="spaeter"){var L=ld("lsliste",[]);L.push({u:b.u,n:b.n});sv("lsliste",L.slice(-20));}
+  d.querySelector("div").innerHTML='<b>'+esc(r[0])+'</b>'+(r[1]?'<div class="lsbopt">'+r[1].map(function(x){return '<button data-lsb2="1">'+esc(x)+'</button>';}).join("")+'</div>':'<div class="lsbopt"><button data-lsb2="1">Okay</button></div>');}
+ else{d.querySelector("div").innerHTML='<b>Genau dafür ist die Brücke da. Erzähl es im nächsten Raum weiter!</b>';setTimeout(function(){d.remove();},2600);}
+ if(!t.dataset.lsb||t.dataset.lsb!=="gelesen")sv("lsback",null);else{b.t=0;sv("lsback",null);}},true);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(lsZurueck,400);});
+window.addEventListener("focus",function(){setTimeout(lsZurueck,400);});
+
+/* Eingangstor für jeden Raum: Bild statt Text. Weltfarbe, Landschaft, der Fuchs und ein großer Gegenstand, der zeigt, worum es geht.
+   Räume mit eigener Szene (Kiosk, Redensarten, Gedankenlabor, Spurensuche, Tagesquiz …) behalten ihre. */
+var EG_W={entk:["#6B3FA0","#F3E8FF"],streit:["#A3172A","#FFE3E3"],ueber:["#8A5A00","#FFF1D6"],labor:["#2E5E8C","#E6F0FA"],akt:["#1F5A9A","#E3F0FF"],entd:["#1E7A45","#E2F6E9"],esc:["#4A4A6A","#ECECF4"],_:["#C8642A","#FFF1E6"]};
+var EG_R={rede:"pult",cic:"pult",einstieg:"bild",boss_rede:"pult",reden:"pult",redeart:"pult",stimme:"mic",kurs:"mic",stil:"feder",treff:"feder",wortgesch:"feder",begriff:"feder",
+ duel:"handschuh",sch:"handschuh",konter:"handschuh",boss_sch:"handschuh",stamm2:"handschuh",mc:"pingpong",fakt:"lupe",wahr:"lupe",dossier:"lupe",sprech:"lupe",fehl:"lupe",
+ stat:"balken",zahl:"balken",zfrage:"balken",mathe:"balken",urteil:"waage",thesen:"waage",deb:"waage",disput:"waage",daen:"waage",boss_deb:"waage",lw_m8:"waage",lw_mst:"waage",
+ zitate:"zitat",reise:"globus",welten:"globus",zeit:"sanduhr",insel:"insel",wirt:"muenzen",crash:"tulpe",esc:"schloss",kunst:"staffelei",esprit:"birne",gemein:"herz",ehrlich:"herz",rueck:"herz",
+ news:"zeitung",aufreger:"telefon",futter:"buch"};
+var EG_SKIP={kiosk:1,redens:1,zfind:1,zschatz:1,gedanken:1,voraus:1,zeitung:1,akt:1,box:1,fvalbum:1,slf:1,buecher:1};
+function egProp(p,c){var k='stroke="#2A2F3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';var P={
+ pult:'<path d="M20 40 h80 l-10 18 h-60z" fill="'+c+'" '+k+'/><rect x="44" y="58" width="32" height="56" fill="#C98F5A" '+k+'/><rect x="34" y="112" width="52" height="8" fill="#8C5A32" '+k+'/><path d="M56 40 v-18 a6 6 0 0 1 12 0 v18" fill="#555" '+k+'/>',
+ mic:'<rect x="44" y="14" width="32" height="54" rx="16" fill="'+c+'" '+k+'/><path d="M34 52 a26 26 0 0 0 52 0" fill="none" '+k+'/><path d="M60 78 v30 M40 110 h40" fill="none" '+k+'/><path d="M50 30 h20 M50 40 h20 M50 50 h20" stroke="#fff" stroke-width="3" opacity=".7"/>',
+ feder:'<path d="M90 12 C 50 20, 30 60, 32 104 L 44 96 C 54 60, 70 36, 90 12z" fill="#fff" '+k+'/><path d="M32 104 l-8 14" '+k+'/><rect x="14" y="112" width="70" height="8" rx="3" fill="'+c+'" '+k+'/><path d="M60 40 l-16 40" stroke="'+c+'" stroke-width="2"/>',
+ handschuh:'<path d="M26 40 q0 -26 28 -26 h14 q24 0 24 26 v30 q0 22 -22 22 h-22 q-22 0 -22 -22z" fill="'+c+'" '+k+'/><path d="M30 60 q-14 0 -14 14 q0 10 14 10" fill="'+c+'" '+k+'/><rect x="30" y="92" width="52" height="22" rx="4" fill="#fff" '+k+'/>',
+ pingpong:'<circle cx="52" cy="54" r="34" fill="'+c+'" '+k+'/><rect x="46" y="86" width="14" height="32" rx="5" fill="#8C5A32" '+k+'/><circle cx="96" cy="26" r="9" fill="#fff" '+k+'/>',
+ lupe:'<circle cx="50" cy="50" r="32" fill="#D8ECF8" '+k+'/><path d="M74 74 l28 28" stroke="#4A3B2A" stroke-width="12" stroke-linecap="round"/><path d="M36 40 a16 16 0 0 1 14 -10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',
+ balken:'<path d="M14 114 h96" '+k+'/><rect x="22" y="70" width="18" height="44" fill="'+c+'" '+k+'/><rect x="50" y="40" width="18" height="74" fill="'+c+'" '+k+' opacity=".75"/><rect x="78" y="18" width="18" height="96" fill="'+c+'" '+k+'/><path d="M20 60 L60 30 L96 10" stroke="#C8372D" stroke-width="3" fill="none" stroke-dasharray="5 4"/>',
+ waage:'<path d="M60 14 v92 M36 114 h48 M18 34 h84" '+k+' fill="none"/><path d="M18 34 l-12 30 h24z M102 34 l-12 30 h24z" fill="'+c+'" '+k+'/><circle cx="60" cy="14" r="6" fill="#fff" '+k+'/>',
+ zitat:'<path d="M12 22 h70 a10 10 0 0 1 10 10 v34 a10 10 0 0 1 -10 10 h-40 l-16 14 v-14 h-14 a10 10 0 0 1 -10 -10 v-34 a10 10 0 0 1 10 -10z" fill="#fff" '+k+'/><text x="46" y="66" font-size="44" text-anchor="middle" fill="'+c+'" font-family="Georgia,serif" font-weight="700">„“</text><rect x="52" y="86" width="60" height="12" fill="'+c+'" '+k+'/><rect x="58" y="98" width="56" height="12" fill="#C98F5A" '+k+'/><rect x="50" y="110" width="62" height="10" fill="#2E5E8C" '+k+'/>',
+ globus:'<circle cx="60" cy="56" r="40" fill="#9CC3D9" '+k+'/><path d="M34 40 q14 -6 22 4 q6 10 -6 18 q-12 4 -14 14 M70 26 q10 8 4 18 q14 6 16 22" fill="#7FB069" stroke="#2A2F3A" stroke-width="2"/><path d="M60 96 v14 M40 116 h40" '+k+'/>',
+ sanduhr:'<path d="M28 14 h64 M28 112 h64" '+k+'/><path d="M34 14 q0 34 26 50 q-26 16 -26 48 h52 q0 -32 -26 -48 q26 -16 26 -50z" fill="#fff" '+k+'/><path d="M42 30 h36 q-4 20 -18 30 q-14 -10 -18 -30z M40 108 q4 -22 20 -28 q16 6 20 28z" fill="'+c+'"/>',
+ insel:'<ellipse cx="60" cy="100" rx="52" ry="14" fill="#E3C48E" '+k+'/><path d="M58 98 q4 -40 -2 -64" '+k+' fill="none"/><path d="M56 34 q-26 -6 -36 10 q20 -6 36 -10 q10 -20 34 -16 q-22 4 -34 16 q22 4 30 22 q-18 -16 -30 -22z" fill="#2E7D4F" '+k+'/>',
+ muenzen:'<ellipse cx="44" cy="100" rx="30" ry="10" fill="#E0A21E" '+k+'/><ellipse cx="44" cy="88" rx="30" ry="10" fill="#F6C453" '+k+'/><ellipse cx="44" cy="76" rx="30" ry="10" fill="#F6C453" '+k+'/><circle cx="88" cy="46" r="22" fill="#F6C453" '+k+'/><text x="88" y="54" font-size="22" text-anchor="middle" fill="#8A5A00" font-family="Georgia,serif" font-weight="700">€</text>',
+ tulpe:'<path d="M60 114 v-56" stroke="#2E7D4F" stroke-width="5"/><path d="M60 86 q-24 -4 -30 -24 q22 2 30 24z" fill="#2E7D4F"/><path d="M38 34 q0 28 22 28 q22 0 22 -28 l-10 10 l-12 -16 l-12 16z" fill="#C8372D" '+k+'/>',
+ schloss:'<rect x="24" y="52" width="72" height="62" rx="8" fill="'+c+'" '+k+'/><path d="M38 52 v-14 a22 22 0 0 1 44 0 v14" fill="none" '+k+'/><circle cx="60" cy="78" r="8" fill="#fff"/><path d="M60 84 v14" stroke="#fff" stroke-width="5"/>',
+ staffelei:'<path d="M30 116 L52 20 M90 116 L68 20 M60 16 v100" '+k+'/><rect x="24" y="30" width="72" height="54" fill="#fff" '+k+'/><circle cx="48" cy="52" r="10" fill="#F6C453"/><path d="M28 80 l20 -18 l14 10 l18 -20 l14 28z" fill="'+c+'"/>',
+ birne:'<path d="M60 14 a32 32 0 0 1 20 56 q-6 6 -6 16 h-28 q0 -10 -6 -16 a32 32 0 0 1 20 -56z" fill="#F6E27A" '+k+'/><rect x="46" y="88" width="28" height="18" rx="3" fill="#9AA3AE" '+k+'/><path d="M60 40 v24 M50 50 l10 10 l10 -10" stroke="#C8642A" stroke-width="3" fill="none"/>',
+ herz:'<path d="M60 108 C 20 80, 10 54, 26 38 C 40 24, 56 32, 60 44 C 64 32, 80 24, 94 38 C 110 54, 100 80, 60 108z" fill="'+c+'" '+k+'/>',
+ zeitung:'<rect x="16" y="22" width="88" height="90" fill="#FBF8F1" '+k+'/><rect x="24" y="30" width="72" height="14" fill="'+c+'"/><path d="M24 54 h34 M24 62 h30 M24 70 h34 M24 78 h28 M24 92 h72 M24 100 h60" stroke="#9AA3AE" stroke-width="3"/><rect x="64" y="52" width="32" height="32" fill="#E07B2E" opacity=".7"/>',
+ telefon:'<rect x="18" y="66" width="84" height="44" rx="10" fill="#B3362C" '+k+'/><circle cx="60" cy="88" r="12" fill="#F4EFE4" '+k+'/><path d="M10 60 c16 -26 84 -26 100 0 l-12 12 c-18 -12 -58 -12 -76 0z" fill="#8E2A22" '+k+'/>',
+ buch:'<path d="M60 30 q-24 -12 -48 -4 v80 q24 -8 48 4 q24 -12 48 -4 v-80 q-24 -8 -48 4z" fill="#fff" '+k+'/><path d="M60 30 v80" '+k+'/>',
+ bild:'<rect x="14" y="18" width="92" height="74" fill="#fff" '+k+'/><circle cx="40" cy="44" r="10" fill="#F6C453"/><path d="M18 88 l26 -26 l18 14 l20 -22 l20 34z" fill="'+c+'"/><path d="M30 104 h60 M40 114 h40" '+k+'/>'};
+ return '<svg class="egprop" viewBox="0 0 120 124" aria-hidden="true">'+(P[p]||P.buch)+'</svg>';}
+function egTor(id){var w=(typeof rfWelt==="function"&&rfWelt(id))||"_",C=EG_W[w]||EG_W._,p=EG_R[id]||"buch";
+ return '<div class="egtor" style="--wc:'+C[0]+';--wb:'+C[1]+'"><svg class="eghill" viewBox="0 0 360 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 Q 90 70 180 104 T 360 92 V150 H0Z" fill="'+C[0]+'" opacity=".18"/><path d="M0 128 Q 120 100 240 124 T 360 120 V150 H0Z" fill="'+C[0]+'" opacity=".28"/></svg>'
+  +'<span class="egfox">'+(typeof foxSVG==="function"?foxSVG(["winken","melden","sieg"][id.length%3],""):"")+'</span>'+egProp(p,C[0])+'</div>';}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{var id=ST.tab;if(!EG_SKIP[id]&&typeof rfRoom==="function"&&rfRoom(id)){var v=document.querySelector("main > .view")||document.querySelector("#app .view");var h1=v&&v.querySelector("h1"),rn=(rfRoom(id).n||"").split(/[:\s]/)[0];if(v&&!v.querySelector(".egtor")&&(!h1||!rn||h1.textContent.indexOf(rn)>=0)){var d=document.createElement("div");d.innerHTML=egTor(id);var at=v.querySelector(".raumhead")||v.querySelector("h1");if(at)at.parentNode.insertBefore(d.firstChild,at);else v.insertBefore(d.firstChild,v.firstChild);}}}catch(e){}return r;};})(render);
 
 
 </script></body></html>
