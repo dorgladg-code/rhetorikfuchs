@@ -8157,6 +8157,23 @@ body.onstart .rfweek:empty{display:none}
 .stwelt span{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:#fff;border:1.5px solid var(--wc);font-size:24px}
 .stwelt b{font:700 13.5px/1.2 Nunito,sans-serif;color:var(--wc);text-align:center}
 .stwelt:active{transform:translateY(1px)}
+nav.bar[data-nv] button{display:flex;flex-direction:column;align-items:center;gap:1px;color:#6b6688;background:none;font:inherit;padding:6px 2px 4px;min-width:0}
+nav.bar[data-nv] button b{font:700 12.5px Nunito,sans-serif;line-height:1.1}
+nav.bar[data-nv] button small{font:500 10.5px Nunito,sans-serif;line-height:1.1;color:#9a95aa;white-space:nowrap}
+nav.bar[data-nv] button[aria-current="page"]{color:#c8642a}
+nav.bar[data-nv] button[aria-current="page"] small{color:#c8642a}
+nav.bar[data-nv] button svg{margin-bottom:2px}
+
+header.top .bub{display:none!important}header.top .in{cursor:pointer}
+.bklist{display:flex;flex-direction:column;gap:10px}
+.bkb{background:#fff;border:1px solid #e6d7c6;border-radius:14px;padding:0 14px}
+.bkb summary{list-style:none;display:flex;gap:14px;align-items:center;padding:12px 0;cursor:pointer}
+.bkb summary::-webkit-details-marker{display:none}
+.bkcov{flex:none;width:52px;height:72px;border-radius:3px 8px 8px 3px;background:hsl(var(--h) 45% 42%);box-shadow:inset 6px 0 0 rgba(0,0,0,.18);display:flex;align-items:flex-end;padding:6px 5px;box-sizing:border-box}
+.bkcov i{font:700 9.5px/1.1 Nunito,sans-serif;color:#fff;font-style:normal;opacity:.9}
+.bkb summary b{display:block;font:700 16px/1.3 Fredoka,Nunito,sans-serif;color:#2B2A4C}.bkb summary small{display:block;font-size:13px;color:#6b6688;margin-top:3px}
+.bkb h3{font:700 15px Nunito,sans-serif;color:#8a8598;margin:10px 0 4px}.bkb p{font-size:16px;line-height:1.55;margin:0 0 6px}
+.bkq{font:600 17px/1.45 Fredoka,Nunito,sans-serif;color:#2B2A4C}.bkb .rhgo{margin:12px 0 14px}
 .rh{margin:4px 0 10px;color:#2B2A4C}
 .rhgo{display:block;width:100%;background:#2B2A4C;color:#fff;border:0;border-radius:999px;padding:14px 18px;font:700 17px Nunito,sans-serif;cursor:pointer;margin:6px 0 14px}
 .rhtabs{display:flex;gap:26px;border-bottom:1px solid #e6dccf;margin:4px 0 6px}
@@ -20266,7 +20283,7 @@ function stTop(){var w=stWeiter(),C=null;try{C=zlCur();}catch(e){}
  ST_TUER.forEach(function(t){h+='<button class="sttur'+(C&&C.id===t[0]?' on':'')+'" data-zl="'+t[0]+'"><span>'+t[1]+'</span><b>'+t[2]+'</b><i>›</i></button>';});
  h+='</div><h2 class="stsec">Frei entdecken</h2><p class="stsecs">Du gehst, wohin du willst.</p><div class="stwelten">';
  try{RFWO.forEach(function(k){var W=RFW[k];if(!W)return;h+='<button class="stwelt" data-fwelt="'+k+'" style="--wc:'+W.c+';--wb:'+W.bg+'"><span>'+W.ic+'</span><b>'+esc(W.n.replace(/^(Die|Das|Der) /,""))+'</b></button>';});}catch(e){}
- h+='</div><div class="sttuer stzwei"><button class="sttur" data-stb="1"><span>🗞️</span><b>Mitreden, was gerade passiert</b><i>›</i></button><button class="sttur" data-stb="3"><span>🎲</span><b>Spiel und Spaß</b><i>›</i></button></div>';
+ h+='</div><div class="sttuer stzwei"><button class="sttur" data-stb="1"><span>🗞️</span><b>Mitreden, was gerade passiert</b><i>›</i></button><button class="sttur" data-stbk="1"><span>📚</span><b>Bücherkiste</b><i>›</i></button><button class="sttur" data-stb="3"><span>🎲</span><b>Spiel und Spaß</b><i>›</i></button></div>';
  var q=window.ST_Q||"";h+='<input class="stsuche" type="search" placeholder="Raum oder Thema suchen …" autocomplete="off" aria-label="Suchen" value="'+esc(q)+'"><div class="stres">'+(q&&typeof favRes==="function"?favRes(q):"")+'</div>';
  return h+stRaeume()+stDip()+'</div>';}
 viewStart=(function(old){return function(){var h=old.apply(this,arguments);return stTop()+'<details class="stmehr"><summary><span><b>Mehr vom Fuchs</b><small>Bücherfuchs, Fuchspost, Zitat der Woche, Aufreger und mehr</small></span><i>⌄</i></summary>'+h+'</details>';};})(viewStart);
@@ -20299,6 +20316,55 @@ function stMehrAufr(){var M=document.querySelector("#app .stmehr");if(!M||M.getA
  var R=RH_SKIPTAB;RH_SKIPTAB={};try{rhStrip(M);}catch(e){}RH_SKIPTAB=R;}
 render=(function(old){return function(){var r=old.apply(this,arguments);if(ST.tab==="start")setTimeout(stMehrAufr,0);return r;};})(render);
 document.addEventListener("toggle",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("stmehr"))stMehrAufr();},true);
+/* 23.12.: Untere Leiste neu: Start · Mitreden · Fuchsbau (alle Räume) · Fuchsspur (mein Weg) · Ich (Heft und Profil). Schlichte Linien-Symbole, kleine Erklärzeile. */
+var NV_IC={start:'<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+ mit:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ bau:'<path d="M4 20V10l8-6 8 6v10"/><path d="M10 20v-5a2 2 0 0 1 4 0v5"/>',
+ spur:'<circle cx="7" cy="17" r="2"/><circle cx="12" cy="11" r="2"/><circle cx="17" cy="5" r="2"/><path d="M8.5 15.5 10.5 12.5M13.5 9.5 15.5 6.5" stroke-dasharray="1.5 2"/>',
+ buch:'<path d="M4 5h5a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-5a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h6z"/>',
+ ich:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
+function nvSvg(k){return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NV_IC[k]+'</svg>';}
+function nvBuild(){var n=document.querySelector("nav.bar");if(!n)return;
+ if(!n.getAttribute("data-nv")){n.setAttribute("data-nv","1");
+  n.innerHTML='<button data-vzgo="1" data-nvk="spur">'+nvSvg("spur")+'<b>Lernen</b></button>'
+  +'<button data-stb="2" data-nvk="mit">'+nvSvg("mit")+'<b>Mitreden</b></button>'
+  +'<button data-znbau="1" data-nvk="bau">'+nvSvg("bau")+'<b>Entdecken</b></button>'
+  +'<button data-stbk="1" data-nvk="buch">'+nvSvg("buch")+'<b>Bücherkiste</b></button>'
+  +'<button data-stich="1" data-hfnav="1" data-nvk="ich">'+nvSvg("ich")+'<b>Ich</b></button>';}
+ var t=ST.tab,k=t==="spur"?"spur":(t==="sthub"&&ST.sthub===2)||t==="zeitung"?"mit":/^(fwelten|fwelt)$/.test(t)||(t==="sthub"&&ST.sthub===3)?"bau":t==="buecher"?"buch":(t==="profil"||(t==="sthub"&&ST.sthub===4))?"ich":t==="start"?"":(ST.nvlast||"");
+ if(k&&t!=="start")ST.nvlast=k;if(t==="start")ST.nvlast="";
+ Array.prototype.forEach.call(n.querySelectorAll("[data-nvk]"),function(b){if(b.getAttribute("data-nvk")===k)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+ Array.prototype.forEach.call(n.children,function(c){if(!c.hasAttribute("data-nvk"))c.parentNode.removeChild(c);});}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{nvBuild();}catch(e){}return r;};})(render);
+setTimeout(function(){try{nvBuild();}catch(e){}},50);
+ST_HUB[2]=["Mitreden","Lies, was gerade passiert, sag deine Meinung und streite fair.",["zeitung","akt","aufreger","deb","duel"]];
+ST_HUB[4]=["Ich","Dein Heft, deine Abzeichen und dein Fortschritt.",[]];
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-stich]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="sthub";ST.sthub=4;render();window.scrollTo(0,0);},true);
+viewInfo=(function(old){return function(){if(ST.tab==="sthub"&&ST.sthub===4){
+ return '<div class="sthub"><h1>Ich</h1><p class="lead">Dein Heft, deine Abzeichen und dein Fortschritt.</p><div class="sttuer">'
+ +'<button class="sttur" data-hfopen="1"><span>📓</span><b>Mein Heft<small>Alles, was du geschrieben und gesammelt hast</small></b><i>›</i></button>'
+ +'<button class="sttur" data-go="profil"><span>📈</span><b>Mein Profil<small>Punkte, Abzeichen und Urkunden</small></b><i>›</i></button>'
+ +'<button class="sttur" data-dipauf><span>🎓</span><b>Mein Diplom<small>So sieht es aus, wenn du es geschafft hast</small></b><i>›</i></button>'
+ +'</div></div>';}return old.apply(this,arguments);};})(viewInfo);
+
+/* Bücherkiste (23.12.): die Bücher hinter dem Fuchs. Pro Buch: worum es geht, ein Gedanke (sinngemäß), eine Frage, der passende Raum. */
+var BK=[
+ {t:"SPQR. Die tausendjährige Geschichte Roms",a:"Mary Beard",j:"2015, deutsch 2016",w:"Die Althistorikerin erzählt Rom neu und fragt dabei immer mit: Woher wissen wir das eigentlich, und wessen Stimme fehlt?",g:"Sinngemäß: Vieles über Rom sehen wir nur durch die Augen eines Einzigen, Cicero, mit seinen Vorurteilen.",f:"Wer erzählt eigentlich die Geschichte, die du für wahr hältst?",r:"zitrede"},
+ {t:"Die Kunst, Recht zu behalten",a:"Arthur Schopenhauer",j:"um 1830, erschienen 1864",w:"Eine spöttische Sammlung von Kniffen, mit denen man im Streit gewinnt, auch wenn man unrecht hat. Gedacht, damit man sie erkennt.",g:"Sinngemäß: Wer streitet, will meist recht behalten, nicht die Wahrheit finden.",f:"Wann hast du zuletzt gestritten, um zu gewinnen, und nicht, um etwas herauszufinden?",r:"sch"},
+ {t:"Gedankenexperimente in der Philosophie",a:"Jonas Pfister, Tobias Zürcher (Hg.)",j:"Reclam 2022",w:"Die berühmtesten Gedankenexperimente, vom Ring des Gyges bis zum Kind im Teich, mit Fragen zum Weiterdenken.",g:"Ein Gedankenexperiment prüft eine Behauptung an einer Situation, die es nicht gibt, die man sich aber vorstellen kann.",f:"Welche Situation würdest du dir ausdenken, um eine große Frage zu prüfen?",r:"gedanken"},
+ {t:"Über den Redner (De oratore)",a:"Cicero",j:"55 v. Chr.",w:"Ein Gespräch unter Rednern darüber, was einen guten Redner ausmacht: Wissen, Sprache, Auftreten und Menschenkenntnis.",g:"Sinngemäß: Ein Redner muss beweisen, was er vertritt, die Zuhörer für sich gewinnen und sie bewegen (Buch II, 115).",f:"Welche Rede hat dich zuletzt wirklich bewegt, und warum?",r:"cic"},
+ {t:"Rhetorik",a:"Aristoteles",j:"4. Jahrhundert v. Chr.",w:"Das erste große Lehrbuch der Redekunst. Es unterscheidet drei Wege zu überzeugen: durch den Charakter des Redners, durch Gefühle und durch Argumente.",g:"Sinngemäß: Überzeugen gelingt durch Ethos, Pathos und Logos.",f:"Was überzeugt dich mehr: wer etwas sagt oder was gesagt wird?",r:"redeart"}];
+function viewBuecher(){var h='<div class="sthub bkwrap"><h1>Bücherkiste</h1><p class="lead">Die Bücher hinter dem Fuchs. Lies, worum es geht, und sag, wie du es siehst.</p><div class="bklist">';
+ BK.forEach(function(b,i){var r=rfRoom(b.r);h+='<details class="bkb"><summary><span class="bkcov" style="--h:'+(i*57%360)+'"><i>'+esc(b.a.split(/[ ,]/)[0])+'</i></span><span><b>'+esc(b.t)+'</b><small>'+esc(b.a)+' · '+esc(b.j)+'</small></span></summary>'
+  +'<h3>Worum geht’s?</h3><p>'+esc(b.w)+'</p><h3>Ein Gedanke daraus</h3><p>'+esc(b.g)+'</p><h3>Wie siehst du das?</h3><p class="bkq">'+esc(b.f)+'</p>'+(r?'<button class="rhgo" '+r.go+'>Weiter im Raum „'+esc(r.n)+'“</button>':'')+'</details>';});
+ return h+'</div><p class="rhsrc">Die Gedanken sind sinngemäß wiedergegeben. Den genauen Wortlaut findest du im Buch selbst.</p></div>';}
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-stbk]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="buecher";render();window.scrollTo(0,0);},true);
+viewInfo=(function(old){return function(){if(ST.tab==="buecher")return viewBuecher();return old.apply(this,arguments);};})(viewInfo);
+/* Zur Startseite über den Fuchs im Kopf */
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("header.top .in");if(!b||e.target.closest("button,a,input"))return;ST.tab="start";render();window.scrollTo(0,0);},true);
+
+/* Kopf: Knopf „Fuchsspur“ heißt jetzt „Mein Weg“ und führt zum Lernen */
+render=(function(old){return function(){var r=old.apply(this,arguments);try{var b=document.getElementById("rlbtn");if(b&&b.textContent!=="Mein Weg")b.textContent="Mein Weg";}catch(e){}return r;};})(render);
 
 /* ruhig (23.12.2026): Dänische Debatte im ruhigen Layout (Vorbild: Lese-Apps). Ein Hauptknopf, zwei Reiter „Über“ und „Übersicht“,
    große Fragen als Überschriften, viel Luft, keine Kästen. Muster für weitere Räume. */
