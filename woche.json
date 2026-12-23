@@ -53,7 +53,17 @@
      "say": "{w}: Aus Sicht des Auftrags stimmt das. Der Chip blieb liegen.",
      "r": "Ist eine KI, die nicht gehorcht, kaputt oder klug?"
     }
-   ]
+   ],
+   "o": [
+    "Kreativität",
+    "Beides",
+    "Aufgabe verfehlt"
+   ],
+   "g": [
+    "Die Agenten haben nur Muster aus ihren Trainingsdaten neu gemischt. Ohne eigene Absicht ist das keine Kreativität.",
+    "Auch Menschen erfinden oft dann etwas Neues, wenn sie vom Auftrag abweichen. Vielleicht zeigt sich gerade darin etwas Kreatives."
+   ],
+   "a": "Dieses Haus glaubt, dass Maschinen kreativ sein können."
   },
   {
    "ic": "🇪🇺",
@@ -92,7 +102,17 @@
      "say": "{w}: Der Krieg spielt mit. Für die einen ist der Beitritt ein Signal der Solidarität, für andere ein Risiko.",
      "r": "Sollte ein Land im Krieg schneller in die EU dürfen?"
     }
-   ]
+   ],
+   "o": [
+    "Ja, mit Mehrheit",
+    "Teils",
+    "Nein, Veto behalten"
+   ],
+   "g": [
+    "Mit Mehrheitsentscheidungen könnten kleine Länder einfach überstimmt werden. Das Veto schützt sie davor, dass die Großen über ihren Kopf hinweg entscheiden.",
+    "Wenn ein einziges Land alles blockieren kann, ist die EU in Krisen handlungsunfähig. Dann warten 26 Länder auf eines."
+   ],
+   "a": "Dieses Haus würde das Vetorecht in der EU-Außenpolitik abschaffen."
   },
   {
    "ic": "🏛️",
@@ -143,7 +163,17 @@
      "say": "{w}: Richtig, entscheiden würde am Ende das Bundesverfassungsgericht. Deshalb sammelt die Arbeitsgruppe zuerst Belege.",
      "r": "Warum ist es wohl sinnvoll, erst zu prüfen und dann zu entscheiden?"
     }
-   ]
+   ],
+   "o": [
+    "Prüfen",
+    "Beides",
+    "Politisch stellen"
+   ],
+   "g": [
+    "Ein Verbotsverfahren kann eine Partei zum Opfer machen und ihr neue Anhänger bringen. Wähler überzeugt man mit Argumenten, nicht vor Gericht.",
+    "Das Grundgesetz sieht Parteiverbote ausdrücklich als Schutz der Demokratie vor. Prüfen heißt nur, dieses Werkzeug ernst zu nehmen."
+   ],
+   "a": "Dieses Haus glaubt, dass man Parteien politisch statt juristisch stellen sollte."
   },
   {
    "ic": "📱",
@@ -185,7 +215,17 @@
      "say": "{w}: Das ist das stärkste Gegenargument. Darf der Staat entscheiden, was zu viel ist?",
      "r": "Wo ist für dich die Grenze zwischen Schutz und Bevormundung?"
     }
-   ]
+   ],
+   "o": [
+    "Viel",
+    "Kommt drauf an",
+    "Wenig"
+   ],
+   "g": [
+    "Für einen Konzern, der Milliarden umsetzt, ist so eine Strafe vielleicht eher ein Preisschild als eine Strafe.",
+    "Es geht nicht nur ums Geld. Die Strafe zeigt allen Plattformen, dass die Regeln der EU auch für sie gelten."
+   ],
+   "a": "Dieses Haus würde soziale Netzwerke für Jugendliche strenger regeln."
   }
  ]
 }

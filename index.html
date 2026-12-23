@@ -8344,6 +8344,24 @@ header.top .bub{display:none!important}header.top .in{cursor:pointer}
 @keyframes rdein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rdkarte{animation:none}}
 .rdliste{list-style:none;padding:0;margin:6px 0}.rdliste li{margin:6px 0}
+.fpbstand{font:15px Nunito,sans-serif;color:#5a5468;margin:6px 0 4px}
+.fpb{margin-top:8px}
+.fpbq{font:700 16px/1.4 Nunito,sans-serif!important;color:#2A2F3A;margin:4px 0 10px!important}
+.fpbm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fpbk{border:1.5px solid #2A2F3A;background:#fff;border-radius:14px;padding:10px 6px;font:700 14px/1.2 Nunito,sans-serif;color:#2A2F3A;cursor:pointer;min-height:48px}
+.fpbk.on{background:#2A2F3A;color:#fff}
+.fpbg{display:flex;gap:10px;align-items:flex-start;background:#F4EFE4;border-radius:12px;padding:10px 12px;margin:12px 0 10px;animation:rdein .25s ease both}
+.fpbg b{font:700 12px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#B3362C}
+.fpbg p{font:15px/1.45 Nunito,sans-serif!important;margin:4px 0 0!important}
+.fpbfox{flex:none;width:44px;height:44px}.fpbfox svg{width:100%;height:100%}
+.fpblab{display:block;font:700 14px Nunito,sans-serif;margin:6px 0 4px;color:#2A2F3A}
+.fpbbr{border-top:1px dashed #C9BFAE;margin-top:12px;padding-top:10px}
+.fpbbr small{display:block;font:700 12px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#8a8598}
+.fpbbr p{font:italic 17px/1.4 Georgia,serif!important;margin:4px 0 10px!important}
+.fpbweiter{margin-top:8px!important}
+@media (prefers-reduced-motion:reduce){.fpbg{animation:none}}
+.mrfp{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #E3DCCD;border-radius:14px;padding:14px 16px;margin:0 0 18px;cursor:pointer;font:inherit}
+.mrfp b{display:block;font:700 17px Nunito,sans-serif;color:#2A2F3A}.mrfp small{display:block;font:14px Nunito,sans-serif;color:#6b6578;margin-top:2px}
 </style>
 <script>
 /* =====================================================================
@@ -20679,14 +20697,17 @@ window.addEventListener("click",function(e){var b=e.target.closest&&e.target.clo
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook);else setTimeout(hook,0);})();
 
 /* Mitreden (23.12.2026): eigener Bereich. Oben „Heute im Gespräch“ mit Meinung per Knopf, dann der Weg des Mitredens in vier Schritten, Gruppenansicht, Wochenzähler. */
-var MR_WEG=[["Verstehen","Erst wissen, worum es geht.",["zeitung","news"]],["Meinung bilden","Was denkst du, und stimmt das überhaupt?",["aufreger","fakt"]],["Streiten","Mit Gründen, fair und auch mit der Gegenseite.",["akt","duel"]],["Debattieren","Nach Regeln, im Team, auch auf Englisch.",["deb","daen"]]];
+var MR_WEG=[["Ich verstehe Zusammenhänge","Erst wissen, worum es geht.",["zeitung","news"]],["Ich habe eine Meinung","Stellung beziehen und begründen.",["aufreger","akt"]],["Ich kann mitreden","Mit Gründen streiten, fair und mit der Gegenseite.",["duel","deb","daen"]],["Ich kann beurteilen","Abwägen und am Ende selbst urteilen.",["fakt","stat"]],["Ich durchschaue Manipulation","Tricks und Strategien erkennen, die dich lenken wollen.",["sch","mc"]]];
 function mrWoche(){var d=new Date(),j=new Date(d.getFullYear(),0,1);return d.getFullYear()+"-"+Math.ceil(((d-j)/864e5+j.getDay()+1)/7);}
 function mrStat(){var s=ld("mrstat",null);if(!s||s.w!==mrWoche())s={w:mrWoche(),m:0,g:0,v:{}};return s;}
 function viewMitreden(){var T=(typeof WO!=="undefined"&&WO.h&&WO.h[0])?WO.h[0]:null,S=mrStat(),v=T?S.v[T.t]:null;
  var h='<div class="sthub mrwrap"><h1>Mitreden</h1><p class="lead">Verstehen, was passiert. Eine Meinung bilden. Fair streiten.</p>';
- if(T){h+='<div class="mrheute"><p class="mrk">Heute im Gespräch</p><div class="mrhk"><span class="mric">'+T.ic+'</span><b>'+esc(T.t)+'</b></div><p class="mrx">'+esc(T.x)+'</p><p class="mrf">🦊 '+esc(T.f)+'</p>';
-  if(!v)h+='<div class="bkmein"><button data-mrm="ja">Stimme zu</button><button data-mrm="teils">Teils</button><button data-mrm="nein">Sehe ich anders</button></div>';
-  else{h+='<p class="bkfx">'+({ja:"Du stimmst zu. Und was würde jemand sagen, der es anders sieht?",teils:"Teils. Welcher Teil überzeugt dich, welcher nicht?",nein:"Du siehst es anders. Was ist dein stärkster Grund?"})[v]+'</p>';
+ if(T){h+='<div class="mrheute"><p class="mrk">Heute im Gespräch</p><div class="mrhk"><b>'+esc(T.t)+'</b></div><p class="mrx">'+esc(T.x)+'</p><p class="mrf">'+esc(T.f)+'</p>';
+  var OL=(T.o&&T.o.length===3)?T.o:["Stimme zu","Teils","Sehe ich anders"],GG=T.g||[];
+  if(!v)h+='<div class="bkmein"><button data-mrm="ja">'+esc(OL[0])+'</button><button data-mrm="teils">'+esc(OL[1])+'</button><button data-mrm="nein">'+esc(OL[2])+'</button></div>';
+  else{var gx=(v==="ja"?[GG[0]]:v==="nein"?[GG[1]]:[GG[0],GG[1]]).filter(function(x){return x;});
+   h+=gx.length?'<div class="fpbg"><span class="fpbfox">'+(typeof foxSVG==="function"?foxSVG("denken",""):"")+'</span><div><b>Die Gegenseite</b>'+gx.map(function(x){return '<p>Darauf würde jemand sagen: '+esc(x)+'</p>';}).join("")+'</div></div>'
+   :'<p class="bkfx">'+({ja:"Du stimmst zu. Und was würde jemand sagen, der es anders sieht?",teils:"Teils. Welcher Teil überzeugt dich, welcher nicht?",nein:"Du siehst es anders. Was ist dein stärkster Grund?"})[v]+'</p>';
    h+=(S.g&&S.gt===T.t)?'<p class="mrok">✓ Begründet. Danke, so geht Mitreden.</p>':'<textarea id="mrgr" rows="2" placeholder="In einem Satz: Warum?"></textarea><button class="rhgo" data-mrm="grund">Fertig</button>';}
   h+='<p class="mrsrc">'+esc(T.src||"")+'</p><button class="rhlnk" data-mrbig="1">Groß zeigen für die Gruppe ›</button>'+(T.go?' <button class="rhlnk" data-go="'+T.go+'">'+esc(T.gl||"Weiter")+' ›</button>':'')+'</div>';}
  h+='<h2 class="stsec">Der Weg des Mitredens</h2><div class="mrweg">';
@@ -20696,7 +20717,7 @@ function viewMitreden(){var T=(typeof WO!=="undefined"&&WO.h&&WO.h[0])?WO.h[0]:n
 viewInfo=(function(old){return function(){if(ST.tab==="sthub"&&ST.sthub===2)return viewMitreden();return old.apply(this,arguments);};})(viewInfo);
 window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-mrm],[data-mrbig]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
  var T=WO.h[0],S=mrStat();
- if(b.hasAttribute("data-mrbig")){var o=document.createElement("div");o.className="rzbig";o.innerHTML='<button class="rzbigx" aria-label="Schließen">✕</button><p class="rzbigk">Heute im Gespräch</p><h1>'+esc(T.t)+'</h1><p class="rzbigf" style="margin:0 0 24px">'+esc(T.f)+'</p><div class="rzbigs"><span>Stimme zu</span><span>Teils</span><span>Sehe ich anders</span></div><p class="rzbigf">🦊 Handzeichen! Dann: Wer erklärt die Gegenseite so gut, dass sie zustimmen würde?</p>';o.addEventListener("click",function(ev){if(ev.target.closest(".rzbigx"))o.remove();});document.body.appendChild(o);return;}
+ if(b.hasAttribute("data-mrbig")){var o=document.createElement("div");o.className="rzbig";o.innerHTML='<button class="rzbigx" aria-label="Schließen">✕</button><p class="rzbigk">Heute im Gespräch</p><h1>'+esc(T.t)+'</h1><p class="rzbigf" style="margin:0 0 24px">'+esc(T.f)+'</p><div class="rzbigs"><span>Stimme zu</span><span>Teils</span><span>Sehe ich anders</span></div><p class="rzbigf">Handzeichen! Dann: Wer erklärt die Gegenseite so gut, dass sie zustimmen würde?</p>';o.addEventListener("click",function(ev){if(ev.target.closest(".rzbigx"))o.remove();});document.body.appendChild(o);return;}
  var k=b.getAttribute("data-mrm");
  if(k==="grund"){var t=document.getElementById("mrgr");if(!t||t.value.trim().length<5){if(t)t.focus();return;}S.g++;S.gt=T.t;try{addPts&&addPts("mitreden",3);}catch(x){}}
  else{if(!S.v[T.t])S.m++;S.v[T.t]=k;try{addPts&&addPts("mitreden",1);}catch(x){}}
@@ -20751,6 +20772,44 @@ function rdWahl(k){RD_SEL=k;var sv=document.querySelectorAll(".rdsz .rdo");Array
  var w=document.getElementById("rdkwrap");if(w){w.innerHTML=rdKarte();try{w.scrollIntoView({block:"nearest",behavior:"smooth"});}catch(e){}}}
 window.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest("[data-rdo]");if(!g)return;e.preventDefault();e.stopPropagation();rdWahl(g.getAttribute("data-rdo"));},true);
 window.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var g=e.target.closest&&e.target.closest("[data-rdo]");if(!g)return;e.preventDefault();rdWahl(g.getAttribute("data-rdo"));},true);
+
+/* Fuchspost-Brücke: Jede Meldung führt zum Mitreden.
+   Lesen → Stellung (antippen) → Gegenseite (Fuchs) → ein Satz Warum → „Diese Frage debattieren“.
+   woche.json je Meldung optional: o:[3 Knopftexte], g:[Gegenargument zu Knopf 1, Gegenargument zu Knopf 3], a:"Dieses Haus …" */
+var FPB_K=["ja","teils","nein"],FPB_L=["Stimme zu","Teils","Sehe ich anders"];
+function fpbStat(){return (typeof mrStat==="function")?mrStat():{v:{},m:0,g:0};}
+function fpbSave(S){try{sv("mrstat",S);}catch(e){}}
+function fpbArt(c,i){var S=fpbStat(),m=S.v[c.t],L=(c.o&&c.o.length===3)?c.o:FPB_L,G=c.g||[],R=FP.r[i];
+ var h='<article class="fpart'+(i===0?' fplead':'')+'"><h2>'+esc(c.t)+'</h2><p>'+esc(c.x)+'</p><p class="fpsrc">'+esc(c.src||"")+'</p>'
+  +'<div class="fpb"><p class="fpbq">'+esc(c.f)+'</p><div class="fpbm">';
+ FPB_K.forEach(function(k,j){h+='<button class="fpbk'+(m===k?' on':'')+'" data-fpb="m:'+i+':'+k+'">'+esc(L[j])+'</button>';});
+ h+='</div>';
+ if(m){var gg=m==="ja"?[G[0]]:m==="nein"?[G[1]]:[G[0],G[1]];gg=gg.filter(function(x){return x;});
+  h+='<div class="fpbg"><span class="fpbfox">'+(typeof foxSVG==="function"?foxSVG("denken",""):"")+'</span><div><b>Die Gegenseite</b>'
+   +(gg.length?gg.map(function(x){return '<p>Darauf würde jemand sagen: '+esc(x)+'</p>';}).join(""):'<p>Wer sieht das anders? Überleg kurz, was die stärkste Gegenstimme wäre.</p>')+'</div></div>';
+  var gid='fpk'+i+'_'+WO.stand;
+  h+='<label class="fpblab" for="'+gid+'">Und warum? In einem Satz.</label><textarea id="'+gid+'" class="dkta" rows="2" placeholder="Ich finde das, weil …">'+esc(FP.k[i]||"")+'</textarea><button class="btn sm" data-fpb="g:'+i+'">Dem Fuchs sagen</button>'
+   +(R?'<div class="dksay">'+R.x.map(function(x){return '<p>'+x+'</p>';}).join("")+(R.r?'<p><b>'+esc(R.r)+'</b></p>':'')+'</div>':'');
+  var r=c.go&&rfRoom(c.go);
+  if(R&&r)h+='<div class="fpbbr">'+(c.a?'<small>Antrag zum Debattieren</small><p>„'+esc(c.a)+'“</p>':'')+'<button class="btn" '+r.go+'>Diese Frage debattieren ›</button></div>';
+  else if(r)h+='<p class="fpbweiter"><button class="lnk" '+r.go+'>'+esc(c.gl||"Weiter zum Raum")+' ›</button></p>';}
+ return h+'</div></article>';}
+viewZeitung=function(){var d=new Date(),tage=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],S=fpbStat(),n=0;
+ WO.h.forEach(function(c){if(S.v[c.t])n++;});
+ var h='<div class="fpwrap"><div class="fpmast"><span>Ausgabe '+tage[d.getDay()]+', '+d.toLocaleDateString("de-DE")+'</span><h1>Die Fuchspost</h1><span>Lesen. Stellung beziehen. Mitreden.</span></div>'
+  +'<p class="fpbstand">'+(n?'Du hast zu <b>'+n+' von '+WO.h.length+'</b> Meldungen Stellung bezogen.':'Lies eine Meldung und sag, wie du es siehst.')+'</p>';
+ WO.h.forEach(function(c,i){h+=fpbArt(c,i);});
+ return h+'<p class="small muted">Was du schreibst, bleibt auf diesem Gerät. Nichts wird veröffentlicht.</p></div>';};
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fpb]");if(!b||ST.tab!=="zeitung")return;e.preventDefault();e.stopPropagation();
+ var p=b.getAttribute("data-fpb").split(":"),k=p[0],i=+p[1],c=WO.h[i];if(!c)return;var S=fpbStat();
+ var ta=document.getElementById("fpk"+i+"_"+WO.stand);if(ta)FP.k[i]=ta.value;
+ if(k==="m"){if(!S.v[c.t])S.m++;S.v[c.t]=p[2];fpbSave(S);try{addPts("fuchspost",1);}catch(x){}}
+ else if(k==="g"){if(!(FP.k[i]||"").trim()){FP.r[i]={c:"",x:["Ein Satz reicht mir schon. Warum siehst du das so?"],r:""};}else{FP.r[i]=fpCheck(FP.k[i],i);if(!FP.r[i].done){S.g++;fpbSave(S);}FP.r[i].done=1;try{addPts("fuchspost",1);}catch(x){}}}
+ var y=window.scrollY;render();window.scrollTo(0,y);},true);
+/* Mitreden zeigt den Weg durch die Fuchspost */
+if(typeof viewMitreden==="function")viewMitreden=(function(old){return function(){var h=old.apply(this,arguments);try{var S=fpbStat(),n=0;WO.h.forEach(function(c){if(S.v[c.t])n++;});
+ var x='<button class="mrfp" data-go="zeitung"><span><b>Die Fuchspost</b><small>'+(n?'Zu '+n+' von '+WO.h.length+' Meldungen hast du Stellung bezogen.':WO.h.length+' Meldungen dieser Woche. Zu jeder kannst du mitreden.')+'</small></span><span class="wogo">›</span></button>';
+ var j=h.indexOf('<h2');return j>0?h.slice(0,j)+x+h.slice(j):h+x;}catch(e){return h;}};})(viewMitreden);
 
 
 </script></body></html>
