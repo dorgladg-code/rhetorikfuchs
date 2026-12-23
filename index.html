@@ -8145,6 +8145,18 @@ body.onstart .rfweek:empty{display:none}
 .stmk{margin:0 0 12px}.stmk>*{margin:0!important}
 .stmk .zdwcard,.stmk .thcard,.stmk .pultcard{box-shadow:none!important;border:1px solid #e6d7c6!important}
 .stmk .zdwwas button,.stmk .zdwcb button{box-shadow:none!important}
+
+.stfox{display:flex;align-items:flex-end;gap:10px;margin:8px 0 6px}
+.stfoxi{width:92px;flex:none}.stfoxi svg{width:100%;height:auto;display:block}
+.stfoxb{position:relative;background:#fff;border:1px solid #e6d7c6;border-radius:16px 16px 16px 4px;padding:12px 14px;font:500 16px/1.45 Nunito,sans-serif;color:#2B2A4C;margin-bottom:18px}
+.stfoxb b{display:block;font:700 20px/1.25 Fredoka,Nunito,sans-serif;margin-top:2px}
+.stsec{font:700 20px Fredoka,Nunito,sans-serif;margin:18px 2px 2px;color:#2B2A4C}
+.stsecs{font-size:14px;color:#6b6688;margin:0 2px 8px}
+.stwelten{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stwelt{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--wb);border:1px solid color-mix(in srgb,var(--wc) 30%,transparent);border-radius:14px;padding:12px 6px 10px;cursor:pointer;font:inherit}
+.stwelt span{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:#fff;border:1.5px solid var(--wc);font-size:24px}
+.stwelt b{font:700 13.5px/1.2 Nunito,sans-serif;color:var(--wc);text-align:center}
+.stwelt:active{transform:translateY(1px)}
 .rh{margin:4px 0 10px;color:#2B2A4C}
 .rhgo{display:block;width:100%;background:#2B2A4C;color:#fff;border:0;border-radius:999px;padding:14px 18px;font:700 17px Nunito,sans-serif;cursor:pointer;margin:6px 0 14px}
 .rhtabs{display:flex;gap:26px;border-bottom:1px solid #e6dccf;margin:4px 0 6px}
@@ -20246,11 +20258,15 @@ function stDip(){var n=0;try{var A=zlAbz();n=Object.keys(A).filter(function(k){r
 function stRaeume(){var T=[];try{T=favTop()||[];}catch(e){}
  var h='<div class="straeume"><p class="stlab">⭐ Deine Räume</p>';
  h+=T.length?'<div class="stchips">'+T.slice(0,6).map(function(r){return '<button class="stchip" '+r.go+'><span>'+r.ic+'</span>'+esc(r.n.replace(/:.*$/,""))+'</button>';}).join("")+'</div>':'<p class="stleer">Sobald du Räume besuchst, findest du sie hier wieder.</p>';
- return h+'<button class="stalle" data-znbau="1">🚪 Alle Räume im Fuchsbau ›</button></div>';}
+ return h+'<button class="stalle" data-znbau="1">Alle Räume im Fuchsbau ›</button></div>';}
 function stTop(){var w=stWeiter(),C=null;try{C=zlCur();}catch(e){}
- var h='<div class="sttop">'+w+'<h1 class="sth">🦊 Wohin geht’s heute?</h1><div class="sttuer">';
+ var fx=(typeof foxSVG==="function")?foxSVG("winken"):"";
+ var h='<div class="sttop">'+w+'<div class="stfox"><div class="stfoxi">'+fx+'</div><div class="stfoxb">Hallo! Schön, dass du da bist. <b>Wohin geht’s heute?</b></div></div>';
+ h+='<h2 class="stsec">Lernen</h2><p class="stsecs">Der Fuchs führt dich Schritt für Schritt, vom leichten Einstieg bis zum Profi.</p><div class="sttuer">';
  ST_TUER.forEach(function(t){h+='<button class="sttur'+(C&&C.id===t[0]?' on':'')+'" data-zl="'+t[0]+'"><span>'+t[1]+'</span><b>'+t[2]+'</b><i>›</i></button>';});
- h+='</div><p class="sthint">Jeder Weg beginnt leicht und wird Level für Level anspruchsvoller.</p><div class="sttuer stzwei"><button class="sttur" data-stb="1"><span>🗞️</span><b>Mitreden, was gerade passiert</b><i>›</i></button><button class="sttur" data-stb="3"><span>🎲</span><b>Entdecken und Spaß haben</b><i>›</i></button></div>';
+ h+='</div><h2 class="stsec">Frei entdecken</h2><p class="stsecs">Du gehst, wohin du willst.</p><div class="stwelten">';
+ try{RFWO.forEach(function(k){var W=RFW[k];if(!W)return;h+='<button class="stwelt" data-fwelt="'+k+'" style="--wc:'+W.c+';--wb:'+W.bg+'"><span>'+W.ic+'</span><b>'+esc(W.n.replace(/^(Die|Das|Der) /,""))+'</b></button>';});}catch(e){}
+ h+='</div><div class="sttuer stzwei"><button class="sttur" data-stb="1"><span>🗞️</span><b>Mitreden, was gerade passiert</b><i>›</i></button><button class="sttur" data-stb="3"><span>🎲</span><b>Spiel und Spaß</b><i>›</i></button></div>';
  var q=window.ST_Q||"";h+='<input class="stsuche" type="search" placeholder="Raum oder Thema suchen …" autocomplete="off" aria-label="Suchen" value="'+esc(q)+'"><div class="stres">'+(q&&typeof favRes==="function"?favRes(q):"")+'</div>';
  return h+stRaeume()+stDip()+'</div>';}
 viewStart=(function(old){return function(){var h=old.apply(this,arguments);return stTop()+'<details class="stmehr"><summary><span><b>Mehr vom Fuchs</b><small>Bücherfuchs, Fuchspost, Zitat der Woche, Aufreger und mehr</small></span><i>⌄</i></summary>'+h+'</details>';};})(viewStart);
