@@ -8278,6 +8278,13 @@ header.top .bub{display:none!important}header.top .in{cursor:pointer}
 .wfkeys button.hit{background:#e6f3dc;color:#3d6b22;border-color:#c5e0b4}.wfkeys button.miss{background:#f3ede4;color:#b9a48e}
 .wfok,.wfno{font-size:16px;margin:6px 0}
 .wfscene{display:flex;align-items:flex-end;justify-content:center;gap:0}.wffox{width:58px;margin-left:-16px}.wffox svg{width:100%;height:auto;display:block}.wffox.hupf{animation:wfh .5s ease 2}@keyframes wfh{50%{transform:translateY(-12px)}}@media (prefers-reduced-motion:reduce){.wffox.hupf,.bkkiste.auf .bkraus,.bkkarte{animation:none}}
+.rzbonus{margin:10px 0 0}.rzmehr{margin-top:4px}
+.rzbig{position:fixed;inset:0;z-index:9999;background:#FFF8EE;display:flex;flex-direction:column;justify-content:center;padding:6vh 7vw;text-align:center;color:#2B2A4C}
+.rzbig h1{font:700 clamp(30px,6vw,64px)/1.2 Fredoka,Nunito,sans-serif;margin:10px 0 26px}
+.rzbigk{font:700 clamp(14px,2vw,22px) Nunito,sans-serif;color:#8a8598;text-transform:uppercase;letter-spacing:.05em}
+.rzbigs{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.rzbigs span{border:2px solid #2B2A4C;border-radius:999px;padding:10px 24px;font:700 clamp(16px,2.6vw,28px) Nunito,sans-serif}
+.rzbigf{margin-top:30px;font-size:clamp(15px,2.2vw,24px);color:#5e5a73}
+.rzbigx{position:absolute;top:16px;right:18px;background:none;border:0;font-size:28px;color:#8a8598;cursor:pointer}
 </style>
 <script>
 /* =====================================================================
@@ -20521,6 +20528,20 @@ window.addEventListener("click",function(e){var t=e.target.closest&&e.target.clo
  else if(w&&w.indexOf("k:")===0){var ch=w.slice(2);if(BKS.wf&&BKS.wf.g.indexOf(ch)<0)BKS.wf.g.push(ch);
   render();var x=document.querySelector(".wf");if(x)x.scrollIntoView({block:"center"});return;}
  render();if(k==="kiste"&&BKS.auf){setTimeout(function(){var r=document.querySelector(".bkregal");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});},250);}else if(k!=="kiste")window.scrollTo(0,0);},true);
+
+/* Fuchs auf Reisen kürzer (23.12.2026): Wo sind wir? → Kurzporträt → Ins Gespräch. Die Karten-Rätsel sind ein freiwilliger Bonus. Gesprächsfrage auch groß für die Gruppe. */
+viewReise=(function(old){return function(){var h=old.apply(this,arguments),S=rzSt(),Z=S.z?rzById(S.z):null;if(!Z)return h;
+ h=h.replace(/<span class="[a-z]*">3 Rätsel<\/span>/,"").replace(/(<span class="[a-z]*">)4 Ins Gespräch/,"$13 Ins Gespräch");
+ if((S.st||0)===1){
+  h=h.replace(/data-rzst="2"([^>]*)>Zu den Rätseln ›/,'data-rzst="3"$1>Ins Gespräch kommen ›');
+  h=h.replace(/(<div class="panel">)((?:<p>[\s\S]*?<\/p>){2})((?:<p>[\s\S]*?<\/p>)+)(<\/div>)/,'$1$2<details class="rhmore rzmehr"><summary>Mehr über die Insel</summary>$3</details>$4');
+  h+='<p class="rzbonus"><button class="rhlnk" data-rzst="2">Bonus: Orte auf der Karte finden ›</button></p>';}
+ if((S.st||0)===3&&S.g!=null&&S.g!==undefined&&Z.gs[S.g]){h=h.replace(/(<h1>[^]*?<\/h1>)/,'$1<p><button class="rhlnk" data-rzbig="1">Groß zeigen für die Gruppe ›</button></p>');}
+ return h;};})(viewReise);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rzbig]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ var S=rzSt(),Z=rzById(S.z),G=Z&&Z.gs[S.g];if(!G)return;var o=document.createElement("div");o.className="rzbig";
+ o.innerHTML='<button class="rzbigx" aria-label="Schließen">✕</button><p class="rzbigk">'+esc(Z.n)+' · Diskutiert in der Gruppe</p><h1>'+esc(G.q)+'</h1>'+(G.s?'<div class="rzbigs">'+G.s.map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+'</div>':'')+'<p class="rzbigf">🦊 Erst eine Minute allein nachdenken, dann zu zweit, dann alle.</p>';
+ o.addEventListener("click",function(ev){if(ev.target.closest(".rzbigx"))o.remove();});document.body.appendChild(o);},true);
 
 
 </script></body></html>
