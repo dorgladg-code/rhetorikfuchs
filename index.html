@@ -8458,6 +8458,16 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .mdcard>p{font:16px/1.5 Nunito,sans-serif;margin:0 0 8px}
 .mdk{font:700 12px Nunito,sans-serif!important;text-transform:uppercase;letter-spacing:.06em;color:#C8372D;margin:0 0 4px!important}
 .mdhg{margin:4px 0 8px}.mdhg summary{cursor:pointer;font:700 14px Nunito,sans-serif;color:#2E5E8C}.mdhg p{font:15px/1.5 Nunito,sans-serif;margin:6px 0 0}
+.mrheute.mdzt{background:#FBF8F1;border:1px solid #D9D0C0;border-radius:6px;padding:0 14px 12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.mdztkopf{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px double #2A2F3A;margin:0 -14px 8px;padding:10px 14px 6px}
+.mdztlogo{font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:1.25rem;letter-spacing:.02em;color:#2A2F3A}.mdztdat{font-size:.78rem;color:#666}
+.mdztres{margin:4px 0}.mdztlive{display:inline-block;background:#C8372D;color:#fff;font-weight:800;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:3px}
+.mdzt .mrhk b{font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;line-height:1.2;display:block;margin:4px 0}
+.mdzt .mrx{font-family:Georgia,"Times New Roman",serif;font-size:1rem;line-height:1.5;color:#2A2F3A}
+.mdzt .mrf{border-top:1px solid #D9D0C0;padding-top:10px}.mdzt .mrsrc{font-size:.75rem;color:#777;font-style:italic}
+.mdztdl{font-weight:800;text-transform:uppercase;font-size:.78rem;letter-spacing:.04em;color:#C8372D;font-family:Nunito,sans-serif}
+.mrraster .mrkiosk{grid-column:1/-1;background:#FBF8F1;border:2px solid #2A2F3A}.mrraster .mrkiosk b{font-family:Georgia,serif;font-size:1.15rem}
+.mrstufe{margin:18px 0 6px}.mrsth{margin:0;font-size:1.25rem}.mrsts{margin:2px 0 8px;color:#666;font-size:.9rem}
 .zfdoor{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#FBF8F1;border:1px solid #E3DCCD;border-radius:14px;padding:14px 16px;margin:8px 0 16px;cursor:pointer;font:inherit}
 .zfdoor b{display:block;font:700 17px Nunito,sans-serif;color:#2A2F3A}.zfdoor small{display:block;font:14px/1.35 Nunito,sans-serif;color:#6b6578;margin-top:2px}
 .zf h1{margin:8px 0 4px}
@@ -21283,6 +21293,25 @@ window.addEventListener("click",function(e){var b=e.target.closest&&e.target.clo
  var S=mrStat();if(!S.v[M.t])S.m++;S.v[M.t]=b.getAttribute("data-mdm");try{sv("mrstat",S);}catch(x){}try{addPts("meldung",1);}catch(x){}
  var c=document.getElementById("mdcard");if(c&&ST.tab==="akt"){c.outerHTML=mdCard();}else{var y=window.scrollY;render();window.scrollTo(0,y);}},true);
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="akt"&&mdCur()&&!document.getElementById("mdcard")){var v=document.querySelector("#app .view")||document.querySelector("#app"),h1=v&&v.querySelector("h1");if(h1){var d=document.createElement("div");d.innerHTML=mdCard();h1.parentNode.insertBefore(d.firstChild,h1.nextSibling);}}}catch(e){}return r;};})(render);
+/* Mitreden: Die Nachricht des Tages sieht aus wie eine echte Meldung: Zeitungskopf mit Datum, Schlagzeile, Vorspann, Quelle als Agenturzeile. */
+function mdZeitung(){var c=document.querySelector("main .mrwrap .mrheute");if(!c||c.classList.contains("mdzt"))return;c.classList.add("mdzt");
+ var d=new Date(),tag=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"][d.getDay()]+", "+d.getDate()+". "+["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"][d.getMonth()]+" "+d.getFullYear();
+ var k=c.querySelector(".mrk");if(k)k.outerHTML='<div class="mdztkopf"><span class="mdztlogo">Die Fuchspost</span><span class="mdztdat">'+tag+'</span></div><p class="mdztres"><span class="mdztlive">Meldung des Tages</span></p>';
+ var x=c.querySelector(".mrx"),sr=c.querySelector(".mrsrc"),dl=sr?sr.textContent.split(";")[0].replace(/\s*\(.*\)\s*$/,"").split(",")[0].trim():"";if(x){var t=x.textContent,i=t.indexOf(". ");x.innerHTML=(dl?'<span class="mdztdl">'+esc(dl)+' –</span> ':'')+(i>20?'<b>'+esc(t.slice(0,i+1))+'</b> '+esc(t.slice(i+2)):esc(t));}
+ var s=c.querySelector(".mrsrc");if(s&&!/^Quelle/.test(s.textContent))s.textContent="Quellen: "+s.textContent;}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{mdZeitung();}catch(e){}return r;};})(render);
+
+/* Mitreden nach Tempo: Heute, Diese Woche, Üben. Jede Tür bekommt eine klare Aufgabe. */
+var MR_ST=[["Heute","Kurz und jeden Tag neu",[["voraus","Tagesquiz","Fünf Fragen zu den Nachrichten von heute"]]],
+ ["Diese Woche","Ein großes Thema, gründlich",[["akt","Aktuelle Runde","Das Wochenthema: verstehen, wissen, streiten, urteilen"],["kiosk","Zeitungskiosk","Was schreiben die Zeitungen? Ein Thema, vier Blickwinkel"],["zeitung","Fuchspost","Rückblick: die Meldungen der Woche"]]],
+ ["Üben","Werkzeuge fürs Mitreden",[["fakt","Fakt oder Fake?","Behauptungen prüfen"],["news","Thesen bauen","Aus einer Meldung eine These machen"],["aufreger","Aufreger","Sachlich bleiben, wenn es hitzig wird"],["deb","Debattenraum","Im Team streiten"]]]];
+render=(function(old){return function(){var r=old.apply(this,arguments);try{var g=document.querySelector("main .mrwrap .mrraster");if(g&&!g.dataset.st){g.dataset.st=1;var T={};Array.prototype.forEach.call(g.querySelectorAll(".mrkach"),function(b){var k=b.dataset.go||(/Aufreger/.test(b.textContent)?"aufreger":"");if(k)T[k]=b;});
+ var h=g.previousElementSibling;if(h&&h.classList.contains("mrrh"))h.style.display="none";
+ var box=document.createElement("div");box.className="mrstufen";
+ MR_ST.forEach(function(st){var sec=document.createElement("section");sec.className="mrstufe";sec.innerHTML='<h2 class="mrsth">'+st[0]+'</h2><p class="mrsts">'+st[1]+'</p>';var gr=document.createElement("div");gr.className="mrraster";
+  st[2].forEach(function(x,j){var b=T[x[0]];if(!b)return;var bb=b.querySelector("b"),sm=b.querySelector("small");if(bb)bb.textContent=x[1];if(sm)sm.textContent=x[2];if(st[0]==="Diese Woche"&&j===0)b.classList.add("mrkiosk");gr.appendChild(b);});
+  sec.appendChild(gr);box.appendChild(sec);});
+ g.parentNode.replaceChild(box,g);}}catch(e){}return r;};})(render);
 
 /* Zitatfinder: Situation antippen → passende Zitate mit Quelle und fertigem ersten Satz.
    Nur belegte Zitate; Unbelegtes ist als „zugeschrieben“ gekennzeichnet. Übersetzungen aus Latein/Englisch: eigene Übersetzung. */
