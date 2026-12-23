@@ -8393,6 +8393,34 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .mrfp+.akwquiz{margin-top:-8px}
 .akwbar button,.akwbar button.on,.akwbar button.ok{background:none!important;border:0!important;box-shadow:none!important;color:inherit!important;border-radius:0!important;min-height:0!important;padding:0 2px!important;margin:0!important}
 .akwbar button .akwl{background:none!important;border:0!important;padding:0!important}
+.rfmic{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 12px}
+.rfmicb{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #2A2F3A;background:#fff;color:#2A2F3A;border-radius:999px;padding:10px 16px;font:700 15px Nunito,sans-serif;cursor:pointer}
+.rfmicdot{width:12px;height:12px;border-radius:50%;background:#C8372D;display:inline-block}
+.rfmicb.on{background:#C8372D;border-color:#C8372D;color:#fff}.rfmicb.on .rfmicdot{background:#fff;animation:rfmicp 1s ease infinite}
+@keyframes rfmicp{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.rfmicb.on .rfmicdot{animation:none}}
+.rfmict{font:700 14px Nunito,sans-serif;color:#C8372D;min-width:30px}
+.rfmic audio{width:100%;max-width:340px;height:40px}
+.rfmic small{flex-basis:100%;font:12.5px Nunito,sans-serif;color:#8a8598}
+.fvjeil{background:#C8372D;color:#fff;border-radius:10px;padding:8px 12px;margin:10px 0 4px;font:600 14px/1.35 Nunito,sans-serif}
+.fvjeil b{text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+.fvjeng{background:#FCE6D2;color:#8A3D0A;border-radius:10px;padding:8px 12px;margin:10px 0 4px;font:700 14px Nunito,sans-serif}
+.fvjfoto{background:#2A2F3A;color:#fff;border-radius:10px;padding:10px 12px;margin:10px 0 4px;font:600 15px Nunito,sans-serif}
+.fvjfoto b{color:#FFB46B;margin-right:6px}#fvjtime{font-weight:800;font-size:18px;color:#FFB46B}
+.fvjtip{display:flex;gap:10px;align-items:center;background:#F4EFE4;border-radius:12px;padding:8px 12px;margin:8px 0 10px}
+.fvjtip span{flex:none;width:42px;height:42px}.fvjtip span svg{width:100%;height:100%}.fvjtip p{margin:0;font:600 15px/1.4 Nunito,sans-serif}
+.fvjx{font:700 15px Nunito,sans-serif;color:#8A3D0A;margin:8px 0}
+.fvjmsg{font:600 15px/1.45 Nunito,sans-serif;color:#4a4558;margin:10px 0}
+.fvjgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px}
+.fvjcard{background:#FBF8F1;border:1px solid #E3DCCD;border-radius:14px;padding:12px;margin:12px 0}
+.fvjgrid .fvjcard{margin:0}
+.fvjcard summary{list-style:none;cursor:pointer}.fvjcard summary::-webkit-details-marker{display:none}
+.fvjcard small{display:block;font:700 11px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#8a8598}
+.fvjcard p{font:14px/1.35 Nunito,sans-serif;margin:4px 0 6px;color:#4a4558}
+.fvjcard b{display:block;font:700 17px/1.25 Georgia,serif;color:#2A2F3A}
+.fvjcard span{display:block;margin-top:6px;color:#E0A21E;font-size:16px;letter-spacing:2px}.fvjcard span i{color:#D9D2C3;font-style:normal}
+.fvjcard.gold{background:linear-gradient(160deg,#FFF4D0,#F5D77A);border-color:#D9A92A}
+.fvje{font-size:13.5px!important;border-top:1px dashed #D9CDBB;padding-top:6px}
 </style>
 <script>
 /* =====================================================================
@@ -20882,6 +20910,76 @@ function akwQuizBtn(){var n=(typeof FV_TAG!=="undefined"&&FV_TAG)?FV_TAG.n:0;
 if(typeof viewMitreden==="function")viewMitreden=(function(old){return function(){var h=old.apply(this,arguments);try{var j=h.indexOf('<h2');var q=akwQuizBtn();return j>0?h.slice(0,j)+q+h.slice(j):h+q;}catch(e){return h;}};})(viewMitreden);
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="start"){var m=document.querySelector('#app [data-stb="1"]');if(m&&!document.querySelector("#app .akwstq")){var b=document.createElement("button");b.className=m.className+" akwstq";b.setAttribute("data-go","voraus");b.innerHTML=m.innerHTML;var bb=b.querySelector("b"),sm=b.querySelector("small");if(bb)bb.textContent="Tagesquiz: Schneller als der Fuchs?";var s0=b.querySelector("span");if(s0)s0.textContent="🏃";if(sm)sm.textContent="Schneller als der Fuchs? Fragen aus den Nachrichten.";else{var sp=b.querySelectorAll("span");if(sp.length>1)sp[1].textContent="Tagesquiz";}
  m.parentNode.insertBefore(b,m.nextSibling);}}}catch(e){}return r;};})(render);
+
+/* Tagesquiz mit echter Jagd: Fuchs-Sprint, Eilmeldung, Fuchs-Bluff, Fotofinish.
+   Kuriositäten-Album: Wer eine Frage in 60 Sekunden erklärt, klebt eine Sammelkarte ein.
+   rfMic: Aufnahme nur auf dem Gerät (MediaRecorder, nichts wird gesendet oder gespeichert). */
+var FVJ_BASE=FV_Q.length,FVJ_TM=null;
+function fvjQi(){return FV.order[FV.n%FV.order.length];}
+function fvjAlbum(){var a=ld("fvalbum",null);return a&&typeof a==="object"?a:{};}
+/* ---------- Mikrofon ---------- */
+var RFMIC={rec:null,id:"",url:{},t0:0,iv:null};
+function rfMic(id,lbl){var u=RFMIC.url[id],on=RFMIC.rec&&RFMIC.id===id;
+ return '<div class="rfmic" data-micbox="'+id+'"><button class="rfmicb'+(on?' on':'')+'" data-mic="'+id+'"><span class="rfmicdot"></span>'+(on?'Stopp':(u?'Noch einmal aufnehmen':(lbl||'Aufnehmen')))+'</button><span class="rfmict">'+(on?'0 s':'')+'</span>'
+  +(u&&!on?'<audio controls src="'+u+'"></audio>':'')+'<small>Die Aufnahme bleibt nur auf diesem Gerät und verschwindet, wenn du die Seite schließt.</small></div>';}
+function rfMicStop(){try{if(RFMIC.rec&&RFMIC.rec.state!=="inactive")RFMIC.rec.stop();}catch(e){}}
+function rfMicStart(id){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){rfMicMsg(id,"Hier kann ich nicht aufnehmen. Nimm die Sprachmemo-App deines Handys.");return;}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){var rec=new MediaRecorder(st),ch=[];RFMIC.rec=rec;RFMIC.id=id;RFMIC.t0=Date.now();
+  rec.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data);};
+  rec.onstop=function(){try{st.getTracks().forEach(function(t){t.stop();});}catch(e){}clearInterval(RFMIC.iv);if(RFMIC.url[id])try{URL.revokeObjectURL(RFMIC.url[id]);}catch(e){}
+   RFMIC.url[id]=URL.createObjectURL(new Blob(ch,{type:rec.mimeType||"audio/webm"}));RFMIC.rec=null;rfMicRe(id);};
+  rec.start();rfMicRe(id);RFMIC.iv=setInterval(function(){var b=document.querySelector('[data-micbox="'+id+'"] .rfmict');if(b)b.textContent=Math.round((Date.now()-RFMIC.t0)/1000)+" s";if(Date.now()-RFMIC.t0>180000)rfMicStop();},500);
+ }).catch(function(){rfMicMsg(id,"Ohne Erlaubnis für das Mikrofon geht es nicht. Du kannst sie in den Einstellungen des Browsers geben.");});}
+function rfMicRe(id){var b=document.querySelector('[data-micbox="'+id+'"]');if(b)b.outerHTML=rfMic(id);}
+function rfMicMsg(id,t){var b=document.querySelector('[data-micbox="'+id+'"] small');if(b)b.textContent=t;}
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-mic]");if(!b)return;e.preventDefault();e.stopPropagation();var id=b.getAttribute("data-mic");if(RFMIC.rec){var same=RFMIC.id===id;rfMicStop();if(same)return;}rfMicStart(id);},true);
+/* Überall, wo man laut sprechen soll: Mikrofon neben den Start-Knopf */
+var RFMIC_RE=/laut sprechen|ich höre zu|Eine Minute|Rede starten|laut vor|Sprich sie laut/i;
+function rfMicAuto(){var v=document.querySelector("main > .view");if(!v)return;Array.prototype.forEach.call(v.querySelectorAll("button"),function(b,i){if(b.closest(".rfmic")||b.getAttribute("data-micdone"))return;if(!RFMIC_RE.test(b.textContent||""))return;b.setAttribute("data-micdone","1");
+ var id=(ST.tab||"x")+"_"+i,d=document.createElement("div");d.innerHTML=rfMic(id,"Aufnehmen und anhören");b.parentNode.insertBefore(d.firstChild,b.nextSibling);});}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{rfMicAuto();}catch(e){}return r;};})(render);
+/* ---------- Jagd ---------- */
+fvSolve=(function(old){return function(why){var qi=fvjQi(),n=FV.n,tip=FV.tip&&FV.tip.n===n?FV.tip:null,late=FV.late;FV.late=0;var r=old.apply(this,arguments);try{var R=FV.res,ok=R.a;R.x=[];
+ if(late)R.x.push("Zu langsam! Beim Fotofinish zählt jede Sekunde.");
+ if(qi>=FVJ_BASE&&ok&&!R.end){FV.y=Math.min(10,FV.y+1);R.x.push("Eilmeldung richtig: zwei Schritte nach vorn!");}
+ if(tip)R.x.push(tip.ok?"Mein Tipp stimmte. Diesmal.":(FV.sel===tip.i?"Erwischt: Ich habe geblufft. Prüf lieber, statt mir zu glauben.":"Ich habe geblufft, und du hast es gemerkt. Respekt."));
+ R.end=FV.y>=10||FV.f>=FV.y;
+ if(!R.end&&n>=2&&FV.f<FV.y-1&&Math.random()<.22){FV.f++;R.x.push("Der Fuchs hat Rückenwind und springt ein Feld vor!");FV.pose="sieg";}
+ }catch(e){}return r;};})(fvSolve);
+function fvjTip(q){if(FV.tip&&FV.tip.n===FV.n)return FV.tip;var t={n:FV.n,show:false};if(!q[3]&&FV.n>=1&&Math.random()<.3){t.show=true;t.ok=Math.random()<.6;t.i=t.ok?0:(Math.random()<.5?1:2);}FV.tip=t;return t;}
+viewVoraus=(function(old){return function(){var h=old.apply(this,arguments);try{
+ h=h.replace('<h1>🏃 Dem Fuchs voraus</h1>','<h1>Schneller als der Fuchs?</h1>');
+ if(!FV.mode||FV.mode==="grp")return h;
+ if(FV.ph==="album"){var A=FV.alb||{};return h.replace(/<h2 class="fvq">[\s\S]*$/,'')+'<div class="fvjcard'+(A.s===3?' gold':'')+'"><small>Kuriositäten-Album</small><p>'+esc(A.q||"")+'</p><b>'+esc(A.a||"")+'</b><span>'+"★★★".slice(0,A.s||0)+'<i>'+"★★★".slice(0,3-(A.s||0))+'</i></span></div>'
+  +'<p class="fvjmsg">'+(A.s===3?'Goldkarte! Aufhänger, Fakt und Eselsbrücke, alles dabei.':'Eingeklebt. Mit allen drei Häkchen wird die Karte golden.')+'</p><div class="sxcol"><button class="btn" data-go="fvalbum">Zum Album ›</button><button class="lnk" data-fv="neu">Noch einmal spielen</button></div></div>';}
+ if(FV.ph==="talk"){var qi=FV.talk;h=h.replace(/<input type="checkbox">/g,'<input type="checkbox" class="fvjc">')
+   .replace('<button class="btn" data-fv="tgo">Los, ich höre zu</button>','<button class="btn" data-fv="tgo">Uhr starten</button>'+rfMic("fv"+qi,"Aufnehmen und anhören"))
+   .replace('<div class="sxcol"><button class="lnk" data-fv="neu">Fertig, noch einmal spielen</button></div>','<p class="hint">Hak ab, was dir gelungen ist. Dann klebst du die Karte ins Album.</p><div class="sxcol"><button class="btn" data-fvj="alb:'+qi+'">Karte ins Album kleben</button><button class="lnk" data-fv="neu">Ohne Karte weiterspielen</button></div>');
+  var qq=FV_Q[qi]||[];h=h.replace(/(<h2 class="fvq">60 Sekunden, laut gesprochen<\/h2>)<p class="hint">[\s\S]*?<\/p>/,'$1<div class="fvjcard"><small>Deine Frage</small><p>'+esc(qq[0]||"")+'</p><b>'+esc((qq[1]||[""])[0])+'</b><p class="fvje">'+esc(qq[2]||"")+'</p></div><p class="fvjmsg">Erklär das dem Fuchs: erst ein Aufhänger, dann der Fakt, dann eine Eselsbrücke.</p>');
+  return h.replace('60 Sekunden, laut gesprochen','Erklär es in 60 Sekunden');}
+ if(FV.ph==="ende")return h.replace('<div class="kbopts">','<p class="fvjmsg">Wähl eine Frage und erklär sie. Dafür bekommst du eine Sammelkarte für dein Kuriositäten-Album.</p><div class="kbopts">');
+ if(FV.ph==="menu")return h;
+ var q=fvQ(),qi2=fvjQi(),top='';
+ if(!FV.res&&FV.sel<0){
+  if(qi2>=FVJ_BASE)top+='<div class="fvjeil"><b>Eilmeldung</b> Aus den Nachrichten von heute. Richtig heißt: zwei Schritte vor.</div>';
+  if(FV.f===FV.y-1)top+=(FV.y>=8?'<div class="fvjfoto"><b>Fotofinish!</b> Der Fuchs atmet dir in den Nacken. <span id="fvjtime">10</span> Sekunden.</div>':'<div class="fvjeng">Der Fuchs ist direkt hinter dir.</div>');
+  var t=fvjTip(q);if(t.show&&FV.ph!=="why")h=h.replace('<div class="kbopts">','<div class="fvjtip">'+(typeof foxSVG==="function"?'<span>'+foxSVG("denken","")+'</span>':'')+'<p>Der Fuchs flüstert: „Ich bin ziemlich sicher, es ist '+esc(q[1][t.i])+'.“ Traust du ihm?</p></div><div class="kbopts">');}
+ if(top)h=h.replace('<h2 class="fvq">',top+'<h2 class="fvq">');
+ if(FV.res&&FV.res.x&&FV.res.x.length)h=h.replace('<button class="btn kbgo" data-fv="weiter">',FV.res.x.map(function(x){return '<p class="fvjx">'+esc(x)+'</p>';}).join("")+'<button class="btn kbgo" data-fv="weiter">');
+ }catch(e){}return h;};})(viewVoraus);
+render=(function(old){return function(){clearInterval(FVJ_TM);var r=old.apply(this,arguments);try{var el=document.getElementById("fvjtime");if(el&&ST.tab==="voraus"){var n=10,key=FV.n;FVJ_TM=setInterval(function(){n--;var e2=document.getElementById("fvjtime");if(!e2||FV.n!==key||FV.sel>=0){clearInterval(FVJ_TM);return;}e2.textContent=n;if(n<=0){clearInterval(FVJ_TM);FV.late=1;var b=document.querySelector('[data-fv="pick:1"]');if(b)b.click();}},1000);}}catch(e){}return r;};})(render);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fvj]");if(!b)return;e.preventDefault();e.stopPropagation();var p=b.getAttribute("data-fvj").split(":");
+ if(p[0]==="alb"){var q=FV_Q[+p[1]];if(!q)return;var s=document.querySelectorAll(".fvjc:checked").length;if(!s){var m=document.querySelector(".fvjneed");if(!m){m=document.createElement("p");m.className="fvjx fvjneed";m.textContent="Mindestens ein Häkchen, dann klebt die Karte.";b.parentNode.parentNode.insertBefore(m,b.parentNode);}return;}
+  var A=fvjAlbum(),k=q[0].slice(0,80),old=A[k],ns=Math.max(s,old?old.s:0);A[k]={q:q[0],a:q[1][0],e:q[2],s:ns,d:fvToday()};sv("fvalbum",A);try{addPts("album",s);}catch(x){}
+  clearInterval(FV_TM);rfMicStop();FV.alb=A[k];FV.ph="album";render();window.scrollTo(0,0);}},true);
+/* ---------- Album ---------- */
+function viewAlbum(){var A=fvjAlbum(),K=Object.keys(A),g=K.filter(function(k){return A[k].s===3;}).length;
+ var h='<button class="back" data-stich="1">‹ Ich</button><div class="sthub"><h1>Kuriositäten-Album</h1><p class="lead">'+(K.length?K.length+(K.length===1?' Karte':' Karten')+', davon '+g+' golden.':'Noch leer. Im Tagesquiz erklärst du am Ende eine Frage, dann bekommst du hier eine Karte.')+'</p><div class="fvjgrid">';
+ K.sort(function(a,b){return (A[b].d||"").localeCompare(A[a].d||"");}).forEach(function(k){var c=A[k];h+='<details class="fvjcard'+(c.s===3?' gold':'')+'"><summary><p>'+esc(c.q)+'</p><b>'+esc(c.a)+'</b><span>'+"★★★".slice(0,c.s)+'<i>'+"★★★".slice(0,3-c.s)+'</i></span></summary><p class="fvje">'+esc(c.e||"")+'</p></details>';});
+ return h+'</div><div class="sxcol"><button class="btn" data-go="voraus">Zum Tagesquiz ›</button></div></div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="fvalbum")return viewAlbum();if(ST.tab==="sthub"&&ST.sthub===4){var h=old.apply(this,arguments),n=Object.keys(fvjAlbum()).length;
+ return h.replace('</div></div>','<button class="sttur" data-go="fvalbum"><span>🃏</span><b>Kuriositäten-Album<small>'+(n?n+(n===1?' Sammelkarte':' Sammelkarten')+' aus dem Tagesquiz':'Sammelkarten aus dem Tagesquiz')+'</small></b><i>›</i></button></div></div>');}return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-go="fvalbum"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="fvalbum";render();window.scrollTo(0,0);},true);
 
 
 </script></body></html>
