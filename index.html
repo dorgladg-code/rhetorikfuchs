@@ -8299,6 +8299,16 @@ header.top .bub{display:none!important}header.top .in{cursor:pointer}
 .slfr p{margin:2px 0;font-size:16px}.slffx{color:#5e5a73}
 .slfok{margin-left:6px;background:#f3ede4;border:0;border-radius:999px;padding:2px 10px;font:700 12.5px Nunito,sans-serif;color:#8a8598;cursor:pointer}.slfok.on{background:#e6f3dc;color:#3d6b22}
 .slfsum{text-align:center;font:600 20px Fredoka,Nunito,sans-serif;margin:16px 0 4px}
+.rhab{margin-top:22px}.rhab .hfroom,.rhab .ukbox{margin:8px 0!important}
+.schmehr{margin:-6px 0 10px}.schmehr>summary,.schtipp>summary{cursor:pointer;list-style:none;font:700 14px Nunito,sans-serif;color:#c8642a;padding:2px 0}
+.schmehr>summary::-webkit-details-marker,.schtipp>summary::-webkit-details-marker{display:none}
+.schmehr>summary:after{content:" ›"}.schmehr[open]>summary{display:none}
+.schtipp{margin:8px 0}.schtipp>summary:before{content:"💡 "}.schtipp>summary:after{content:" ›";color:#b9a48e}.schtipp[open]>summary:after{content:" ⌄"}
+/* Kästen flacher, überall */
+.view .panel,.view .card,.view .dkcard,.view .gmform,.view .kcard{box-shadow:none!important;border:1px solid #e6d7c6!important;border-radius:14px!important}
+.view .hint{border-left-width:3px!important;background:none!important}
+.view .uklink{font-size:13.5px}
+.schpg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.schpg span{font:600 14px Nunito,sans-serif;color:#8a8598}.schpg .rhgo{width:auto;margin:0;padding:11px 24px}
 </style>
 <script>
 /* =====================================================================
@@ -20602,6 +20612,36 @@ window.addEventListener("click",function(e){var b=e.target.closest&&e.target.clo
  render();if(k!=="fertig"&&k.indexOf("ok:")<0)window.scrollTo(0,0);setTimeout(function(){var f=document.querySelector(".slfrow input");if(f&&SLF.st===1&&k!=="ok")f.focus();},50);},true);
 viewInfo=(function(old){return function(){if(ST.tab==="slf")return viewSlf();
  var h=old.apply(this,arguments);if(ST.tab==="sthub"&&ST.sthub===3)h=h.replace(/<\/div><\/div>$/,'<button class="sttur" data-slfgo="1"><span>🔤</span><b>Stadt, Land, Fuchs<small>Ein Buchstabe, vier Kategorien, eine Minute. Spiel gegen den Fuchs oder mit der Gruppe.</small></b><i>›</i></button><button class="sttur" data-stbk="1"><span>📚</span><b>Bücherkiste mit Wortfuchs<small>Bücher entdecken und Begriffe erraten</small></b><i>›</i></button></div></div>');return h;};})(viewInfo);
+
+/* Schere (23.12.2026): in allen Räumen dasselbe ruhige Muster.
+   1. Notizen und „Bau abschließen“ unten zusammen in einer leisen, aufklappbaren Zeile.
+   2. Lange Einleitungen: der erste Satz bleibt, der Rest ist aufklappbar.
+   3. Hinweiskästen werden zu leisen Tipps zum Aufklappen. */
+var SCH_SKIP={start:1,spur:1,sthub:1,fwelten:1,fwelt:1,buecher:1,slf:1,profil:1};
+function schSatz(t){var m=t.match(/^[\s\S]{40,}?[.!?](?=\s+[A-ZÄÖÜ„])/);return m?m[0]:"";}
+function schSchneide(){if(SCH_SKIP[ST.tab])return;var V=document.querySelector("#app > .view, main > .view");if(!V||V.getAttribute("data-sch")===ST.tab+"|"+(V.childElementCount))return;
+ var hf=V.querySelector(".hfroom"),uk=V.querySelector(".ukbox");
+ if((hf||uk)&&!V.querySelector(".rhab")){var d=document.createElement("details");d.className="rhab rhmore";d.innerHTML="<summary>Notizen und Abschluss</summary>";
+  var anchor=hf||uk;anchor.parentNode.insertBefore(d,anchor);if(hf)d.appendChild(hf);if(uk)d.appendChild(uk);var ul=V.querySelector(".uklink");if(ul&&!d.contains(ul))d.appendChild(ul);}
+ Array.prototype.forEach.call(V.querySelectorAll("p.lead"),function(p){if(p.getAttribute("data-sch")||p.textContent.length<170||p.querySelector("input,button,select,textarea"))return;var s=schSatz(p.textContent);if(!s||s.length>p.textContent.length-25)return;
+  p.setAttribute("data-sch","1");var rest=p.textContent.slice(s.length).trim(),dd=document.createElement("details");dd.className="schmehr";dd.innerHTML='<summary>mehr</summary><p class="lead">'+esc(rest)+'</p>';p.textContent=s;p.parentNode.insertBefore(dd,p.nextSibling);});
+ Array.prototype.forEach.call(V.querySelectorAll("p.hint, div.hint"),function(p){if(p.closest("details")||p.querySelector("input,button,select,textarea")||p.textContent.length<90)return;var dd=document.createElement("details");dd.className="schtipp";dd.innerHTML="<summary>Tipp</summary>";p.parentNode.insertBefore(dd,p);dd.appendChild(p);});
+ V.setAttribute("data-sch",ST.tab+"|"+V.childElementCount);}
+(function(){var t=null;function run(){t=null;try{schSchneide();}catch(e){}}
+ function hook(){var A=document.getElementById("app");if(!A||!window.MutationObserver)return;new MutationObserver(function(){if(!t)t=setTimeout(run,30);}).observe(A,{childList:true,subtree:true});run();}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook);else setTimeout(hook,0);})();
+/* Eine Aufgabe nach der anderen: Wo viele gleiche Übungskarten untereinander stehen (z. B. Schlagfertig-Training), zeigt der Raum nur eine, mit „Nächste“. */
+var SCH_P={};
+function schPager(){if(SCH_SKIP[ST.tab])return;var V=document.querySelector("#app > .view");if(!V)return;var L=V.querySelectorAll(".panel.mcq");if(L.length<5||V.querySelector(".schpg"))return;
+ var k=ST.tab,i=Math.min(SCH_P[k]||0,L.length-1);
+ Array.prototype.forEach.call(L,function(p,j){p.style.display=j===i?"":"none";});
+ var nav=document.createElement("div");nav.className="schpg";nav.innerHTML='<button class="rhlnk" data-schpg="-1"'+(i?'':' disabled')+'>‹ Vorige</button><span>'+(i+1)+' von '+L.length+'</span><button class="rhgo" data-schpg="1"'+(i<L.length-1?'':' disabled')+'>Nächste ›</button>';
+ L[L.length-1].parentNode.insertBefore(nav,L[L.length-1].nextSibling);}
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-schpg]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ var k=ST.tab;SCH_P[k]=Math.max(0,(SCH_P[k]||0)+(+b.getAttribute("data-schpg")));var V=document.querySelector("#app > .view");var n=V&&V.querySelector(".schpg");if(n)n.remove();schPager();var f=V&&V.querySelector(".panel.mcq:not([style*=none])");if(f)f.scrollIntoView({block:"start",behavior:"smooth"});},true);
+(function(){var t=null;function run(){t=null;try{schPager();}catch(e){}}
+ function hook(){var A=document.getElementById("app");if(!A||!window.MutationObserver)return;new MutationObserver(function(){if(!t)t=setTimeout(run,40);}).observe(A,{childList:true,subtree:true});run();}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook);else setTimeout(hook,0);})();
 
 
 </script></body></html>
