@@ -8499,6 +8499,7 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .asgeg{display:flex;gap:12px;align-items:center;background:#F4F1EA;border-radius:16px;padding:10px 12px;margin:6px 0 10px}
 .askant{width:92px;height:100px;flex:none}.asgegt small{display:block;color:#6b6b78;font-size:.82rem}
 .asgegsay{position:relative;background:#fff;border-radius:12px;padding:8px 10px;margin:6px 0 0;font-size:.94rem}
+.aspol{display:flex;justify-content:space-between;font-weight:800;font-size:.95rem;color:#5E7C99;margin:4px 2px}
 .zsstand{font:15px Nunito,sans-serif;color:#5a5468;margin:4px 0 12px}
 .zsab{background:#FFF8EE;border:1px solid #F0D9BC;border-radius:16px;padding:14px 16px;margin:0 0 16px}
 .zsabq{font:600 16px/1.45 Nunito,sans-serif;margin:4px 0 10px}
@@ -8592,12 +8593,15 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .nsjubel .jubel{animation:nshuepf 1.1s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes nshuepf{0%,100%{transform:translateY(0) scale(1,1)}15%{transform:translateY(0) scale(1.08,.9)}40%{transform:translateY(-22px) rotate(-8deg) scale(.96,1.06)}60%{transform:translateY(-22px) rotate(8deg)}85%{transform:translateY(0) scale(1.06,.92)}}
 .nsmini.jubel{animation:nshuepf .55s ease-in-out 2}
+.nsbox{position:relative}.nsmini{width:68px;height:68px}.nsmini.jubel{animation:nshuepf .6s ease-in-out 3}.nsmini.wackel{animation:nswack .35s ease 0s 4}
+.nsruf{position:absolute;right:76px;top:10px;background:#fff;border-radius:12px;padding:4px 10px;font-weight:900;font-size:1rem;box-shadow:0 2px 6px rgba(0,0,0,.12);animation:egein .3s ease both}.nsruf.ok{color:#2E7D4F}.nsruf.no{color:#C8372D}
 .rsbox{background:#FFF8F0;border:2px solid #C8372D;border-radius:16px;padding:12px 14px;margin:10px 0 14px}.rsbox>b{font-size:1.08rem}
 .rsblatt{background:#fff;background-image:repeating-linear-gradient(transparent 0 27px,#DCE6F2 27px 28px);border-radius:8px;padding:6px 8px;margin:8px 0}
 .rssatz{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 4px;font:inherit;font-family:"Comic Sans MS","Chalkboard SE",cursive;font-size:.98rem;color:#24324A;border-radius:6px}
 .rssatz.rot{text-decoration:underline wavy #C8372D 2px;text-underline-offset:4px;background:#FDECEC}
 .rsalt s{color:#888}.rsalt em{display:block;color:#C8372D;font-style:normal;font-weight:800;font-size:.88rem}
 .rsnote{display:flex;align-items:center;gap:10px;margin-top:10px}.rsn{flex:none;width:54px;height:54px;border:3px solid #C8372D;border-radius:50%;display:grid;place-items:center;color:#C8372D;font-size:1.8rem;font-weight:900;transform:rotate(-8deg)}
+.sptchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.sptchips small{color:#666}.sptchips button{border:1px solid #ccc;background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:.88rem}.sptchips .on{background:#2A2F3A;color:#fff;border-color:#2A2F3A}
 </style>
 <script>
 /* =====================================================================
@@ -21323,7 +21327,7 @@ render=(function(old){return function(){var r=old.apply(this,arguments);try{if(S
    Winter (Nov–Feb): Spuren im Schnee, sonst im Sand. Kant-Zitate wörtlich nach „Beantwortung der Frage: Was ist Aufklärung?“ (1784); Antworten im Duell sinngemäß. */
 var AS_T={kant:{n:"Immanuel Kant",w:"Beantwortung der Frage: Was ist Aufklärung?",j:"1784",
  lf:"Sollen wir selbst denken oder andere für uns denken lassen?",pol:["andere denken lassen","selbst denken"],
- ind:[["Aufklärung ist der Ausgang des Menschen aus seiner selbstverschuldeten Unmündigkeit.","er","selbstverschuldeten","Er erklärt, was Aufklärung ist. Aber im Wort „selbstverschuldet“ steckt schon Kritik: Er gibt uns selbst die Schuld.",.64],
+ ind:[["Aufklärung ist der Ausgang des Menschen aus seiner selbstverschuldeten Unmündigkeit.","er","selbstverschuldeten","Er definiert, was Aufklärung ist. Aber im Wort „selbstverschuldet“ steckt schon Kritik: Er gibt uns selbst die Schuld.",.64],
   ["Faulheit und Feigheit sind die Ursachen, warum ein so großer Teil der Menschen … gerne zeitlebens unmündig bleiben …","be","Ursachen","Er begründet: Schuld sind Faulheit und Feigheit. Das Signalwort ist „Ursachen“. Und es ist ein Vorwurf an uns.",.76],
   ["Es ist so bequem, unmündig zu sein.","bh","bequem","Eine Behauptung mit Stachel. Er stichelt gegen uns Leser: Unmündig bleiben ist bequem.",.86],
   ["Habe Mut, dich deines eigenen Verstandes zu bedienen!","af","Habe Mut","Eine klare Aufforderung. Hier springt Kant ganz nach rechts. Er will nicht nur erklären, er will uns verändern.",.97]],
@@ -21343,15 +21347,15 @@ function asLand(){var T=AS_T[AS.id],w=asW(),n=T.ind.length,p=asPos(),f=0,i;for(i
   +'<path d="M0 120 Q 60 70 120 112 T 240 104 T 360 96 V170 H0Z" fill="'+dune+'"/>'
   +'<path d="M0 100 L40 58 L80 100Z" fill="'+(w?'#fff':'#E3C48E')+'" stroke="'+ink+'" stroke-width="1.5"/><path d="M280 100 L320 52 L360 100Z" fill="'+(w?'#fff':'#E3C48E')+'" stroke="'+ink+'" stroke-width="1.5"/>';
  for(i=0;i<n;i++){var x=60+i*62,y=128-((i%2)*12);h+='<g opacity="'+(AS.ind[i]?(AS.ind[i].ok?1:.55):.18)+'"><ellipse cx="'+x+'" cy="'+y+'" rx="6" ry="9" fill="'+pr+'"/><ellipse cx="'+(x+14)+'" cy="'+(y-8)+'" rx="6" ry="9" fill="'+pr+'"/></g>';}
- h+='<line x1="24" y1="156" x2="336" y2="156" stroke="'+ink+'" stroke-width="2"/><text x="24" y="168" font-size="9" fill="'+ink+'" font-family="Nunito,sans-serif">'+esc(T.pol[0])+'</text><text x="336" y="168" font-size="9" text-anchor="end" fill="'+ink+'" font-family="Nunito,sans-serif">'+esc(T.pol[1])+'</text>';
- if(AS.tipp!==null)h+='<g><path d="M'+(24+AS.tipp*312)+' 150 l-5 -10 h10z" fill="#E07B2E"/><text x="'+(24+AS.tipp*312)+'" y="137" font-size="9" text-anchor="middle" fill="#B35A15" font-family="Nunito,sans-serif" font-weight="700">dein Tipp</text></g>';
+ h+='<line x1="24" y1="156" x2="336" y2="156" stroke="'+ink+'" stroke-width="2"/><text x="24" y="168" font-size="13" font-weight="800" fill="'+ink+'" font-family="Nunito,sans-serif">'+esc(T.pol[0])+'</text><text x="336" y="168" font-size="13" font-weight="800" text-anchor="end" fill="'+ink+'" font-family="Nunito,sans-serif">'+esc(T.pol[1])+'</text>';
+ if(AS.tipp!==null)h+='<g><path d="M'+(24+AS.tipp*312)+' 150 l-5 -10 h10z" fill="#E07B2E"/><text x="'+(24+AS.tipp*312)+'" y="137" font-size="12" text-anchor="middle" fill="#B35A15" font-family="Nunito,sans-serif" font-weight="700">dein Tipp</text></g>';
  if(f)h+='<g class="asfig" style="transform:translateX('+(24+p*312)+'px)"><circle cx="0" cy="136" r="7" fill="#2A2F3A"/><rect x="-6" y="143" width="12" height="11" rx="3" fill="#2A2F3A"/><text x="0" y="124" font-size="9" text-anchor="middle" fill="#2A2F3A" font-family="Nunito,sans-serif" font-weight="800">'+esc(T.n.split(" ").pop())+'</text></g>';
  if(AS.me!==null)h+='<g><circle cx="'+(24+AS.me*312)+'" cy="148" r="6" fill="#2E7D4F"/><text x="'+(24+AS.me*312)+'" y="141" font-size="9" text-anchor="middle" fill="#2E7D4F" font-family="Nunito,sans-serif" font-weight="800">du</text></g>';
  return h+'</svg>';}
-var AS_ACT=[["bh","Behaupten"],["er","Erklären"],["be","Begründen"],["af","Auffordern"]];
+var AS_ACT=[["bh","Behaupten"],["er","Definieren, erklären"],["be","Begründen"],["af","Auffordern"]];
 function asFx(t,p){return '<div class="gtfx">'+(typeof foxSVG==="function"?'<span>'+foxSVG(p||"denk","")+'</span>':'')+'<p>'+esc(t)+'</p></div>';}
 function asView(){var T=AS_T[AS.id],h='<div class="as"><button class="lnk" data-as="hub">‹ Alle Gegner</button><p class="ask">Spurensuche · '+esc(T.n)+', „'+esc(T.w)+'“ ('+T.j+')</p><h1 class="aslf">'+esc(T.lf)+'</h1>'+asLand();
- if(AS.tipp===null)return h+'<p class="gtq">Bevor du liest: Wo steht '+esc(T.n.split(" ").pop())+' wohl? Tipp an.</p><div class="astipp">'+[0,.25,.5,.75,1].map(function(v,i){return '<button data-as="tipp:'+v+'">'+["ganz links","eher links","Mitte","eher rechts","ganz rechts"][i]+'</button>';}).join("")+'</div></div>';
+ if(AS.tipp===null)return h+'<p class="gtq">Bevor du liest: Wo steht '+esc(T.n.split(" ").pop())+' wohl? Tipp an.</p><p class="aspol"><span>‹ '+esc(T.pol[0])+'</span><span>'+esc(T.pol[1])+' ›</span></p><div class="astipp">'+[0,.25,.5,.75,1].map(function(v,i){return '<button data-as="tipp:'+v+'">'+["ganz links","eher links","Mitte","eher rechts","ganz rechts"][i]+'</button>';}).join("")+'</div></div>';
  var n=T.ind.length,i;
  for(i=0;i<n;i++){var I=T.ind[i],A=AS.ind[i];h+='<div class="gtstep"><h2><span>'+(i+1)+'</span>Spur '+(i+1)+': Was tut der Satz?</h2><blockquote class="asq">„'+esc(I[0]).replace(esc(I[2]),'<mark>'+esc(I[2])+'</mark>')+'“</blockquote>';
   if(!A)return h+'<div class="asacts">'+AS_ACT.map(function(a){return '<button data-as="ind:'+i+':'+a[0]+'">'+a[1]+'</button>';}).join("")+'</div></div></div>';
@@ -21784,14 +21788,14 @@ function nsTick(){clearInterval(NS.tm);NS.last=null;NS.t=7;NS.tm=setInterval(fun
 function nsAnswer(a){clearInterval(NS.tm);var S=NS.L[NS.i];if(!S)return;var ok=a===S[1];if(ok)NS.ok++;NS.last=ok?1:0;NS.fb=(a===null?"Zu langsam! ":ok?"Richtig! ":"Daneben. ")+(S[1]==="n"?"Nacherzählt: ":"Standort: ")+S[2];NS.i++;
  if(NS.i>=NS.L.length){NS.on=2;var b=ld("nsbest",0);if(NS.ok>b)sv("nsbest",NS.ok);try{addPts("duel",Math.round(NS.ok/3));}catch(e){}nsDraw();return;}
  nsDraw();setTimeout(nsTick,1400);}
-function nsHTML(){if(!NS.on)return '<div class="nsbox"><b>Schnellspiel: Nacherzählt oder Standort?</b><p>Zehn Sätze aus Analysen. Du hast jeweils sieben Sekunden. Gibt der Satz nur wieder, oder zeigt er, wo der Autor steht?</p>'+(ld("nsbest",0)?'<small>Dein Rekord: '+ld("nsbest",0)+' von 10</small>':'')+'<button class="opdgo" data-ns="start">Los ›</button></div>';
+function nsHTML(){if(!NS.on)return '<div class="nsbox"><b>Schnellspiel: Nacherzählt oder Standort?</b><p>Zehn Sätze aus Analysen, über Kant, Ulrike Herrmann und andere Autoren. Du hast jeweils sieben Sekunden. Gibt der Satz nur wieder, oder zeigt er, wo der Autor steht?</p>'+(ld("nsbest",0)?'<small>Dein Rekord: '+ld("nsbest",0)+' von 10</small>':'')+'<button class="opdgo" data-ns="start">Los ›</button></div>';
  if(NS.on===2){var k=NS.ok,sieg=k>=8;return '<div class="nsbox">'+(sieg?'<div class="nsjubel"><span class="nsfx jubel">'+foxSVG("sieg","")+'</span><i></i><i></i><i></i><i></i><i></i><i></i></div><b class="nssieg">Du hast den Fuchs geschlagen!</b>':'')+'<b>'+k+' von 10</b>'+asFx(k>=9?"Stark! Du erkennst Standort-Sätze im Schlaf. Genau so schreibst du in der Klausur.":k>=6?"Gut! Merk dir die Signalwörter: fordert, kritisiert, lehnt ab, will überzeugen.":"Noch einmal! Achte auf die Verben: sagt und schreibt geben wieder, fordert und kritisiert zeigen den Standort.",k>=9?"sieg":"denk")+'<button class="opdgo" data-ns="start">Nochmal ›</button></div>';}
- var S=NS.L[NS.i];return '<div class="nsbox"><span class="nsfx nsmini '+(NS.last===1?'jubel':NS.last===0?'wackel':'')+'">'+foxSVG(NS.last===1?"sieg":NS.last===0?"verlegen":"denk","")+'</span><div class="nsbar"><i id="nst" style="width:'+(NS.t/7*100)+'%"></i></div><small>Satz '+(NS.i+1)+' von 10 · '+NS.ok+' richtig</small><p class="nssatz">„'+esc(S[0])+'“</p><div class="nsbtn"><button data-ns="n">Nacherzählt</button><button data-ns="s">Standort</button></div>'+(NS.fb?'<p class="opdfb">'+esc(NS.fb)+'</p>':'')+'</div>';}
+ var S=NS.L[NS.i];return '<div class="nsbox"><span class="nsfx nsmini '+(NS.last===1?'jubel':NS.last===0?'wackel':'')+'">'+foxSVG(NS.last===1?"sieg":NS.last===0?"verlegen":"denk","")+'</span>'+(NS.last===1?'<span class="nsruf ok">Juhu!</span>':NS.last===0?'<span class="nsruf no">Hoppla!</span>':'')+'<div class="nsbar"><i id="nst" style="width:'+(NS.t/7*100)+'%"></i></div><small>Satz '+(NS.i+1)+' von 10 · '+NS.ok+' richtig</small><p class="nssatz">„'+esc(S[0])+'“</p><div class="nsbtn"><button data-ns="n">Nacherzählt</button><button data-ns="s">Standort</button></div>'+(NS.fb?'<p class="opdfb">'+esc(NS.fb)+'</p>':'')+'</div>';}
 function nsDraw(){var e=document.querySelector(".nswrap");if(e)e.innerHTML=nsHTML();}
 asHub=(function(old){return function(){var h=old.apply(this,arguments);return h.replace('<div class="gtgrid">','<div class="nswrap">'+nsHTML()+'</div><div class="gtgrid">');};})(asHub);
 window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ns]");if(!b)return;e.preventDefault();e.stopPropagation();var k=b.dataset.ns;if(k==="start")nsStart();else if(NS.on===1&&NS.t>0&&NS.L[NS.i])nsAnswer(k);},true);
 /* Sichtbare Tür zu „Standort finden“: im Lernweg „Argumente durchschauen“ und im Raum „Was tut der Autor?“ */
-function nsTuer(){return '<button class="nstuer" data-nstuer="1"><span class="nstfx">'+foxSVG("melden","")+'</span><span><b>Standort finden: das Duell mit Kant</b><small>Mit Schnellspiel, Rotstift-Klausur und dem ersten Satz. Damit du nicht nacherzählst, sondern zeigst, wo der Autor steht.</small></span><i>›</i></button>';}
+function nsTuer(){return '<button class="nstuer" data-nstuer="1"><span class="nstfx">'+foxSVG("melden","")+'</span><span><b>Standort finden</b><small>Schnellspiel, Rotstift-Klausur, der erste Satz und die Duelle mit Kant und Stimmen von heute. Damit du nicht nacherzählst, sondern zeigst, wo jemand steht.</small></span><i>›</i></button>';}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{var v=document.querySelector("main .view")||document.querySelector("main");if(v&&!v.querySelector(".nstuer")){
  if(ST.tab==="spur"&&ld("ziel","")==="struktur"){var p=v.querySelector(".zlpath");if(p)p.insertAdjacentHTML("beforebegin",nsTuer());}
  else if(ST.tab==="sprech"){var h=v.querySelector("h1");if(h)h.insertAdjacentHTML("afterend",nsTuer());}}}catch(e){}return r;};})(render);
@@ -21832,6 +21836,40 @@ function eiHTML(){var h='<div class="rsbox eibox"><b>Der erste Satz</b><p>Welche
  h+='</div>';if(EI.w!==null)h+='<p class="opdfb">'+esc(EI_O[EI.w][2])+'</p>';return h+'</div>';}
 asHub=(function(old){return function(){var h=old.apply(this,arguments);return h.replace('<div class="gtgrid">','<div class="eiwrap">'+eiHTML()+'</div><div class="gtgrid">');};})(asHub);
 window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ei]");if(!b)return;e.preventDefault();e.stopPropagation();EI.w=+b.dataset.ei;var w=document.querySelector(".eiwrap");if(w)w.innerHTML=eiHTML();},true);
+
+/* „Was tut der Autor?“ Stufe 1: nicht immer nur Handyverbot. Mehrere Themen zum Wechseln, Standard je nach Jahreszeit. Eigene Übungssätze, keine Zitate. */
+var SPT={handy:{n:"Handyverbot",s:SP_S.slice()},
+ boeller:{n:"Böllerverbot an Silvester",s:[["Ein Böllerverbot in den Städten ist längst fällig.","behauptet",["behauptet","raeumtein","fordert","belegt"]],
+  ["Zwar gehört Feuerwerk für viele zur Tradition, doch Tradition rechtfertigt keine verletzten Menschen.","raeumtein",["belegt","raeumtein","greiftan","fragt"]],
+  ["Denn jedes Jahr müssen Rettungskräfte in der Silvesternacht unzählige Verletzte versorgen.","begruendet",["begruendet","behauptet","schraenkt","folgert"]],
+  ["Ein Notarzt erzählt, dass er an Neujahr zuerst Finger versorgt und dann erst Betrunkene.","belegt",["beruft","belegt","gibtwieder","begruendet"]],
+  ["Wer da noch vom Recht auf Knallerei redet, war wohl nie in einer Notaufnahme.","greiftan",["widerlegt","fragt","greiftan","schraenkt"]],
+  ["Gegner eines Verbots sprechen von Bevormundung und Spaßbremse.","gibtwieder",["gibtwieder","behauptet","raeumtein","greiftan"]],
+  ["Doch auch das Rauchen in Restaurants war einmal normal, und niemand vermisst es.","widerlegt",["begruendet","widerlegt","folgert","schraenkt"]],
+  ["Wollen wir wirklich, dass Haustiere jedes Jahr eine Nacht lang in Panik sind?","fragt",["fordert","fragt","greiftan","behauptet"]],
+  ["Allerdings sollen öffentliche Feuerwerke von Profis erlaubt bleiben.","schraenkt",["raeumtein","widerlegt","schraenkt","folgert"]],
+  ["Die Städte sollten deshalb private Böller in der Innenstadt verbieten.","fordert",["folgert","fordert","behauptet","fragt"]],
+  ["Ein Verbot ist also kein Ende des Feierns, sondern ein Schutz für alle.","folgert",["behauptet","folgert","widerlegt","begruendet"]],
+  ["Tierschutzverbände und Ärztekammern fordern seit Jahren strengere Regeln.","beruft",["belegt","gibtwieder","beruft","begruendet"]]]},
+ ki:{n:"KI bei den Hausaufgaben",s:[["KI-Programme gehören nicht in die Hausaufgaben.","behauptet",["behauptet","raeumtein","fordert","belegt"]],
+  ["Zwar erklären sie manches schneller als ein Schulbuch, doch wer abschreibt, lernt nichts.","raeumtein",["belegt","raeumtein","greiftan","fragt"]],
+  ["Denn Lernen heißt, sich selbst durch eine schwierige Aufgabe zu kämpfen.","begruendet",["begruendet","behauptet","schraenkt","folgert"]],
+  ["Ein Mathelehrer berichtet, dass plötzlich alle Lösungswege gleich aussahen.","belegt",["beruft","belegt","gibtwieder","begruendet"]],
+  ["Wer KI für die Zukunft der Bildung hält, hat wohl nie einen Aufsatz selbst geschrieben.","greiftan",["widerlegt","fragt","greiftan","schraenkt"]],
+  ["Befürworter sagen, Schüler müssten den Umgang mit KI früh lernen.","gibtwieder",["gibtwieder","behauptet","raeumtein","greiftan"]],
+  ["Doch einen Taschenrechner bekommt man auch erst, wenn man rechnen kann.","widerlegt",["begruendet","widerlegt","folgert","schraenkt"]],
+  ["Wollen wir wirklich Abiturienten, die nur noch Fragen stellen, aber keine Antworten finden?","fragt",["fordert","fragt","greiftan","behauptet"]],
+  ["Allerdings kann KI im Unterricht sinnvoll sein, wenn die Lehrkraft sie begleitet.","schraenkt",["raeumtein","widerlegt","schraenkt","folgert"]],
+  ["Die Schulen sollten deshalb klare Regeln für KI bei Hausaufgaben aufstellen.","fordert",["folgert","fordert","behauptet","fragt"]],
+  ["KI ist also kein Feind, aber auch kein Ersatz fürs eigene Denken.","folgert",["behauptet","folgert","widerlegt","begruendet"]],
+  ["Lernforscherinnen und Lernforscher betonen, dass man vor allem durch eigenes Üben lernt.","beruft",["belegt","gibtwieder","beruft","begruendet"]]]}};
+function sptCur(){var d=new Date(),m=d.getMonth(),def=(m===11||m===0)?"boeller":"ki";var k=ld("spthema",def);return SPT[k]?k:def;}
+function sptApply(){var k=sptCur(),L=SPT[k].s;SP_S.length=0;L.forEach(function(x){SP_S.push(x);});}
+sptApply();
+viewSprech=(function(old){return function(){sptApply();var s=spS(),h=old.apply(this,arguments);if(s.st!==1)return h;var k=sptCur();
+ var chips='<div class="sptchips"><small>Thema:</small>'+Object.keys(SPT).map(function(x){return '<button class="'+(x===k?"on":"")+'" data-spt="'+x+'">'+esc(SPT[x].n)+'</button>';}).join("")+'</div>';
+ return h.replace('<div class="spbox">',chips+'<div class="spbox">');};})(viewSprech);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-spt]");if(!b)return;e.preventDefault();e.stopPropagation();sv("spthema",b.dataset.spt);var s=spS();s.i=0;for(var j=0;j<20;j++)delete s.a["s"+j];spSv(s);sptApply();render();},true);
 
 
 </script></body></html>
