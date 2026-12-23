@@ -1,35 +1,35 @@
 {
- "stand": "2026-12-22",
+ "stand": "2026-12-23",
  "fragen": [
   {
-   "q": "Wen trifft Israels neuer Ministerpräsident Gadi Eisenkot am 22. Dezember 2026 zum ersten Mal in Florida?",
-   "a": ["US-Präsident Donald Trump", "UN-Generalsekretär António Guterres", "Bundeskanzler Friedrich Merz"],
-   "e": "Eisenkot, Nachfolger von Benjamin Netanjahu, besucht Trump auf dessen Anwesen Mar-a-Lago. Hauptthema soll laut Eisenkot der Iran sein.",
+   "q": "Wie viel Geld werden die 90 Unternehmen in Dax und MDax laut einer Schätzung der Dekabank für das Geschäftsjahr 2026 an ihre Aktionäre ausschütten?",
+   "a": ["Rund 66,8 Milliarden Euro", "Rund 6,7 Milliarden Euro", "Rund 668 Milliarden Euro"],
+   "e": "Das wären knapp 2 Milliarden Euro oder 3 Prozent mehr als im Vorjahr. Allein für die Dax-Firmen erwartet die Dekabank einen Rekord von 58,4 Milliarden Euro.",
+   "src": "ZDFheute, 23.12.2026"
+  },
+  {
+   "q": "Wie viele Erwachsene befürworten in einer Umfrage für das Institut der deutschen Wirtschaft ein Social-Media-Verbot für Kinder unter 13 Jahren?",
+   "a": ["81 Prozent", "18 Prozent", "45 Prozent"],
+   "e": "Befragt wurden mehr als 5.400 Erwachsene. Für 13- bis 17-Jährige befürworten zwei Drittel eine begrenzte Nutzung unter Aufsicht.",
+   "src": "ZDFheute, 23.12.2026"
+  },
+  {
+   "q": "Was ändert sich laut Bundesinnenministerium ab 1. Januar bei den deutschen Grenzkontrollen?",
+   "a": ["Weniger feste, dafür mehr mobile Kontrollen", "Die Kontrollen werden ganz abgeschafft", "Nur noch Flughäfen werden kontrolliert"],
+   "e": "Die Kontrollen sollen flexibler werden, rund 12.000 Bundespolizisten bleiben im Einsatz. Zurückweisungen an der Grenze gibt es weiterhin.",
    "src": "ZDFheute, 22.12.2026"
   },
   {
-   "q": "Was lehnt Bundeskanzler Friedrich Merz (CDU, Stand 22.12.2026) beim Thema AfD-Verbot ab?",
-   "a": ["Eine gemeinsame Arbeitsgruppe von Bund und Ländern", "Jede Äußerung zum Thema", "Eine Abstimmung im Bundesrat"],
-   "e": "Der Bundesrat hatte die Bundesregierung gebeten, eine Bund-Länder-Arbeitsgruppe einzurichten. Merz sagt, die Länder könnten auch allein tätig werden.",
+   "q": "Was gelang SpaceX beim jüngsten Starship-Testflug zum ersten Mal?",
+   "a": ["Beide Raketenstufen wurden aufgefangen", "Eine Landung auf dem Mond", "Ein Flug mit Touristen an Bord"],
+   "e": "Die untere Stufe fingen Greifarme am Startturm in Texas. Die obere Stufe umrundete rund 24 Stunden die Erde und wurde danach ebenfalls aufgefangen.",
    "src": "ZDFheute, 22.12.2026"
   },
   {
-   "q": "Was soll ein Gesetzespaket, das der US-Kongress beschlossen hat, von China fernhalten?",
-   "a": ["Leistungsstarke KI-Chips", "Amerikanische Autos", "Getreide aus den USA"],
-   "e": "Senat und Repräsentantenhaus haben zugestimmt, nun fehlt noch die Unterschrift von Präsident Trump. Betroffen sein könnte auch der niederländische Maschinenbauer ASML.",
+   "q": "Worauf hofft Bundeswirtschaftsministerin Katherina Reiche (CDU, Stand 22.12.2026) bei der Atomkraft?",
+   "a": ["Auf eine Umkehr, also eine Rückkehr zur Atomkraft", "Auf den Abriss aller Windräder", "Auf ein weltweites Verbot von Atomkraft"],
+   "e": "Das sagte sie dem Sender Euronews. Deutschland hat seine letzten Atomkraftwerke im Frühjahr 2023 abgeschaltet, ein Endlager für hochradioaktiven Müll gibt es bislang nicht.",
    "src": "ZDFheute, 22.12.2026"
-  },
-  {
-   "q": "Was haben die EU und Großbritannien bei Elektroautos vereinbart?",
-   "a": ["Geplante Zölle von 10 Prozent werden erneut verschoben", "E-Autos werden ab Januar verboten", "Für E-Autos gilt ab sofort ein Zoll von 50 Prozent"],
-   "e": "Der Aufschlag sollte im Januar kommen und wird nun um bis zu drei Jahre verschoben. Er träfe Autos, deren Batterien nicht als in der EU oder Großbritannien hergestellt gelten.",
-   "src": "ZDFheute, 21.12.2026"
-  },
-  {
-   "q": "Was gelang SpaceX beim jüngsten Starship-Testflug in Texas?",
-   "a": ["Die untere Raketenstufe wurde mit Greifarmen am Startturm aufgefangen", "Eine Landung auf dem Mars", "Der erste Flug mit Passagieren zum Mond"],
-   "e": "Die Unterstufe trennte sich planmäßig und wurde am Turm gefangen. Wegen eines Problems beim Betanken startete der Flug einen Tag später als geplant.",
-   "src": "ZDFheute, 21.12.2026"
   }
  ]
 }
