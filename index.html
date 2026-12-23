@@ -22059,6 +22059,26 @@ function ufThemaListe(k){var r=[];UF.forEach(function(u,i){var x=UF_TH[u.de];if(
 render=(function(old){return function(){var r=old.apply(this,arguments);try{var su=document.querySelector(".view.uf .ufsuche");if(su&&!su.querySelector(".ufthemen")){var d=document.createElement("div");d.className="ufthemen";d.innerHTML=UF_TN.map(function(t){return '<button data-ufth="'+t[0]+'" class="'+(UFS.th===t[0]?"on":"")+'">'+t[1]+'</button>';}).join("");su.insertBefore(d,su.querySelector(".ufsres"));if(UFS.th&&!UFS.q)su.querySelector(".ufsres").innerHTML=ufThemaListe(UFS.th);}}catch(e){}return r;};})(render);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ufth]");if(!b||ST.tab!=="uefalle")return;e.preventDefault();e.stopImmediatePropagation();var k=b.dataset.ufth;UFS.th=UFS.th===k?"":k;UFS.q="";var su=document.querySelector(".ufsuche");su.querySelector("input").value="";su.querySelectorAll("[data-ufth]").forEach(function(x){x.classList.toggle("on",x.dataset.ufth===UFS.th);});su.querySelector(".ufsres").innerHTML=UFS.th?'<p class="ufthh">Wer nimmt welches Bild? Tipp an, um zur Karte zu springen.</p>'+ufThemaListe(UFS.th):"";},true);
 document.addEventListener("input",function(e){if(e.target.closest&&e.target.closest(".ufsuche")){UFS.th="";document.querySelectorAll(".ufthemen .on").forEach(function(x){x.classList.remove("on")});}},false);
+/* abstrakte Themen */
+(function(){function a(de,t,z){var x=UF_TH[de];if(!x){UF_TH[de]={t:[t],z:z};return;}if(x.t.indexOf(t)<0)x.t.push(t);if(z&&!x["z_"+t])x["z_"+t]=z;}
+a("Ich verstehe nur Bahnhof.","fremd","Bahnhof (DE), Griechisch (EN), Chinesisch (FR, ES), Arabisch (IT), Buch vom Himmel (ZH), Hebräisch (FI)");
+a("Eile mit Weile.","zeit","Weile (DE), langsam eilen (SV), Eile ohne Segen (Swahili)");
+a("Es ist noch nicht aller Tage Abend.","zeit","Abend (DE), dicke Dame (EN), letztes Wort (IT, ES)");
+a("Das ist Schnee von gestern.","zeit","Schnee (DE), Wasser (EN, IT, ES), Vergangenes ist tot (Ägypten)");
+a("Es ist noch kein Meister vom Himmel gefallen.","zeit","Übung (EN, SV), Schmieden (FR), Fehler (IT)");
+a("Du hast nicht mehr alle Tassen im Schrank.","staunen","Tassen (DE), Schraube (EN, ES, SV), Rädchen (IT)");
+a("Ich glaub, ich spinne!","staunen","spinnen (DE), träumen (FR)");
+a("Mich laust der Affe!","staunen","Affe (DE), Arme fallen ab (FR), halluzinieren (ES)");
+a("Ich halt's im Kopf nicht aus!","staunen","Kopf (DE, britisch EN), nicht mehr können (FR, IT, ES)");
+a("Das ist das A und O.","herkunft","Bibel: Offenbarung des Johannes");
+a("Stell dein Licht nicht unter den Scheffel!","herkunft","Bibel: Bergpredigt");
+a("Das ist meine Achillesferse.","herkunft","griechische Sage");
+a("Die Liebe besiegt alles.","herkunft","Vergil, Eklogen");
+a("Es ist noch nicht aller Tage Abend.","herkunft","Livius und Lukas 24,29");
+a("Adel verpflichtet.","herkunft","aus dem Französischen");
+a("Er hat sich geschickt aus der Affäre gezogen.","herkunft","aus dem Französischen");
+UF_TN.push(["fremd","Fremde Sprachen"],["zeit","Zeit und Geduld"],["staunen","Staunen und Spinnen"],["herkunft","Woher es kommt"]);
+var old=ufThemaListe;ufThemaListe=function(k){var r=[];UF.forEach(function(u,i){var x=UF_TH[u.de];if(x&&x.t.indexOf(k)>=0)r.push([i,x["z_"+k]||x.z]);});return r.map(function(x){var u=UF[x[0]];return '<button class="ufshit" data-ufgo="'+x[0]+'">'+(u.br?'<span class="ufbr">Brücke</span> ':'')+'„'+esc(u.de)+'“<small class="ufthz">'+esc(x[1])+'</small></button>';}).join("");};})();
 
 
 </script></body></html>
