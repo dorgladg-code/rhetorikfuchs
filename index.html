@@ -8496,11 +8496,15 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .asdein{background:#FBF8F1;border:1px solid #E3DCCD;border-radius:12px;padding:10px 14px}.asdein b{font:800 13px Nunito,sans-serif;color:#C8642A}.asdein p{margin:4px 0 0;font:15px/1.45 Nunito,sans-serif}
 .asmini{display:flex!important;align-items:center;justify-content:center;height:92px;font-size:40px;color:#9C7440}
 .asbald{cursor:default;opacity:.6}
+.asgeg{display:flex;gap:12px;align-items:center;background:#F4F1EA;border-radius:16px;padding:10px 12px;margin:6px 0 10px}
+.askant{width:92px;height:100px;flex:none}.asgegt small{display:block;color:#6b6b78;font-size:.82rem}
+.asgegsay{position:relative;background:#fff;border-radius:12px;padding:8px 10px;margin:6px 0 0;font-size:.94rem}
 .zsstand{font:15px Nunito,sans-serif;color:#5a5468;margin:4px 0 12px}
 .zsab{background:#FFF8EE;border:1px solid #F0D9BC;border-radius:16px;padding:14px 16px;margin:0 0 16px}
 .zsabq{font:600 16px/1.45 Nunito,sans-serif;margin:4px 0 10px}
 .zsli{list-style:none;padding:0;margin:8px 0}.zsli li{font:15px/1.4 Georgia,serif;margin:0 0 10px}.zsli small{font:13px Nunito,sans-serif;color:#8a8598}
 .zsli span{display:block;font-size:11px;letter-spacing:2px;color:#E07B2E}.zsli span i{color:#D9D2C3;font-style:normal}
+.zrmehr{margin:16px 0;border-top:1px solid #E6DED2;padding-top:10px}.zrmehr>summary{cursor:pointer;font-weight:700;color:#5a5a6a;padding:6px 0}
 .rabild{display:block;width:100%;height:auto;border-radius:16px;margin:10px 0 14px}
 .rag{cursor:pointer;outline:none;transition:filter .2s ease}
 .rag:hover,.rag:focus-visible{filter:drop-shadow(0 0 5px rgba(31,90,154,.55))}
@@ -21344,6 +21348,24 @@ window.addEventListener("click",function(e){var b=e.target.closest&&e.target.clo
  else if(p[0]==="du"){AS.du[+p[1]]={j:+p[2],p:T.du[+p[1]][1][+p[2]][2]};try{addPts("duel",AS.du[+p[1]].p);}catch(x){}}
  else if(p[0]==="me")AS.me=+p[1];
  render();if(top)window.scrollTo(0,0);else{window.scrollTo(0,y);setTimeout(function(){var L=document.querySelectorAll(".as .gtstep");if(L.length)try{L[L.length-1].scrollIntoView({block:"nearest",behavior:"smooth"});}catch(x){}},30);}},true);
+/* Kant als gezeichnetes Gegenüber: eigene Zeichnung im Stil des Fuchses, mit Zopfperücke, Halsbinde und dunklem Rock. */
+function asKantSVG(cls){var k='stroke="#2A2F3A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
+ return '<svg class="'+(cls||"askant")+'" viewBox="0 0 120 130" role="img" aria-label="Immanuel Kant, gezeichnet"><title>Immanuel Kant, gezeichnet</title>'
+ +'<path d="M18 130 Q20 96 60 92 Q100 96 102 130Z" fill="#3B3F5C" '+k+'/>'
+ +'<path d="M48 92 L60 112 L72 92Z" fill="#fff" '+k+'/><path d="M52 94 q8 10 16 0" fill="none" stroke="#2A2F3A" stroke-width="1.5"/>'
+ +'<rect x="52" y="78" width="16" height="16" fill="#F3D6B8" '+k+'/>'
+ +'<ellipse cx="60" cy="56" rx="22" ry="27" fill="#F3D6B8" '+k+'/>'
+ +'<path d="M36 52 Q34 24 60 22 Q86 24 84 52 Q80 36 60 34 Q40 36 36 52Z" fill="#F1F1F1" '+k+'/>'
+ +'<path d="M34 52 q-6 4 0 9 q-6 4 0 9" fill="#F1F1F1" '+k+'/><path d="M86 52 q6 4 0 9 q6 4 0 9" fill="#F1F1F1" '+k+'/>'
+ +'<path d="M84 46 q10 6 6 18" fill="none" '+k+'/><path d="M88 64 l6 6 l-8 2z" fill="#2A2F3A"/>'
+ +'<path d="M48 52 q4 -3 8 0 M64 52 q4 -3 8 0" fill="none" stroke="#2A2F3A" stroke-width="2"/>'
+ +'<circle cx="52" cy="58" r="2.2" fill="#2A2F3A"/><circle cx="68" cy="58" r="2.2" fill="#2A2F3A"/>'
+ +'<path d="M60 60 q-3 8 1 10" fill="none" stroke="#2A2F3A" stroke-width="2"/><path d="M53 74 q7 4 14 0" fill="none" stroke="#2A2F3A" stroke-width="2"/>'
+ +'</svg>';}
+function asGegenueber(){var T=AS_T[AS.id];if(AS.id!=="kant")return "";
+ var say="„Habe Mut, dich deines eigenen Verstandes zu bedienen!“";
+ return '<div class="asgeg">'+asKantSVG()+'<div class="asgegt"><b>Dein Gegenüber: Immanuel Kant</b><small>1724 bis 1804, Königsberg</small><p class="asgegsay">'+esc(say)+'</p></div></div>';}
+asView=(function(old){return function(){var h=old.apply(this,arguments);try{var g=asGegenueber();if(g)h=h.replace('<svg class="asland"',g+'<svg class="asland"');}catch(e){}return h;};})(asView);
 
 /* Zitatschatz: jeden Tag eine Zitatkarte („Wann passt das?“ → dein erster Satz → in den Schatz).
    Der Fuchs fragt gesammelte Zitate später wieder ab (Kästchen 1–4: nach 2, 5, 12, 30 Tagen), wie Vokabeln.
@@ -21388,6 +21410,12 @@ if(typeof viewZitate==="function")viewZitate=(function(old){return function(){va
  var door='<button class="zfdoor" data-go="zschatz"><span><b>Zitatschatz</b><small>'+(d?'Der Fuchs will '+(d===1?'ein Zitat':d+' Zitate')+' abfragen.':'Jeden Tag ein Zitat sammeln, der Fuchs fragt es später ab.')+'</small></span><span class="wogo">›</span></button>';
  var i=h.indexOf('<div class="zlchips">');return i>=0?h.slice(0,i)+door+h.slice(i):h+door;};})(viewZitate);
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="start"&&zsDue().length&&!document.querySelector("#app .zsstart")){var m=document.querySelector('#app .akwstq')||document.querySelector('#app [data-stb="1"]');if(m){var b=document.createElement("button");b.className=m.className.replace("akwstq","")+" zsstart";b.setAttribute("data-go","zschatz");b.innerHTML=m.innerHTML;var bb=b.querySelector("b"),sm=b.querySelector("small"),s0=b.querySelector("span");if(bb)bb.textContent="Der Fuchs fragt ein Zitat ab";if(sm)sm.textContent="Zwei Minuten: Sitzt dein Zitatschatz noch?";if(s0)s0.textContent="💬";m.parentNode.insertBefore(b,m.nextSibling);}}}catch(e){}return r;};})(render);
+/* Zitatraum entrümpelt: oben nur Bild, Titel und drei Türen. Abzeichen und Punkte ausgeblendet, alles Weitere zugeklappt. */
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="zitate"){var v=document.querySelector("main .view");if(v&&!v.querySelector(".zrmehr")){
+ ["mtglanz","zdwpts"].forEach(function(c){var e=v.querySelector("."+c);if(e)e.style.display="none";});
+ var doors=v.querySelectorAll(".zfdoor"),last=doors[doors.length-1];if(!last)return r;
+ var rest=[],n=last.nextElementSibling;while(n&&!n.classList.contains("rhab")){rest.push(n);n=n.nextElementSibling;}
+ if(rest.length){var d=document.createElement("details");d.className="zrmehr";d.innerHTML="<summary>Mehr im Zitatraum: Zitat der Woche, Lexikon, Jonglage</summary>";rest.forEach(function(x){d.appendChild(x);});last.parentNode.insertBefore(d,last.nextSibling);}}}}catch(e){}return r;};})(render);
 
 /* Redensarten-Wimmelbild (nach dem Vorbild von Bruegels „Niederländischen Sprichwörtern“, 1559, Gemäldegalerie Berlin).
    Eigene Zeichnung, der Fuchs spielt die Redensarten. Erklärungen in eigenen Worten; Fundorte belegt. */
