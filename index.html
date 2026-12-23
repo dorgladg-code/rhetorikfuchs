@@ -7421,6 +7421,9 @@ html body .rfgef[data-kuhome] b::before{content:"📘 "}
 .fkkcard .fkkt{font-weight:700;margin:0 0 4px}.fkkcard p{margin:0 0 6px;line-height:1.5}.fkkcard small{color:#7a6f63;font-size:.78em}
 .grtile.wide{display:block;width:100%;text-align:left}.grtile.sel{outline:2px solid #e07a2e}.grtile.ok{background:#e7f4e4;border-color:#7bb36e}.grtile.no{background:#fbe9e5;border-color:#d9907e}
 .fkrow .grtile[disabled]{opacity:.55;color:inherit}.fkrow .grtile.sel[disabled]{opacity:1;color:#1f1b16;font-weight:700}
+.fkerg{display:flex;flex-direction:column;gap:6px;margin:12px 0}.fkerow{display:flex;gap:8px;align-items:center;background:#faf6ef;border:1px solid #eadfc9;border-radius:12px;padding:8px 12px}
+.fkerow b{flex:1}.fkerow em{font-style:normal;color:#8a7a60;font-size:.9rem}.fkerow.ok{background:#eef7ee;border-color:#cfe6cf}
+.fkfrei{margin:8px 0}.fkfrei summary{cursor:pointer;color:#8a7a60;font-size:.9rem}.ufjubel.fkjubel{background:#fff3e6;border-color:#f3d2b5}
 .mbentry{display:flex;flex-direction:column;gap:6px;background:#fff8ef;border:1px solid #efd9bd;border-left:4px solid #e07a2e;border-radius:12px;padding:12px 14px;margin:12px 0}
 .mbentry span{font-size:.92em;line-height:1.45}.mbentry .btn{align-self:flex-start}.mbentry small{color:#4c7a3f}
 .mbchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.mbchips .grtile{flex:1 1 45%}
@@ -16041,6 +16044,43 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  fkSave(S);fkHeft(S);fkDraw(1);var f=document.querySelector(".fkov .grfb, .fkov .fkkcard:last-of-type");if(f&&f.scrollIntoView&&!b.hasAttribute("data-fkku"))f.scrollIntoView({block:"center"});},true);
 document.addEventListener("input",function(e){if(!FK.on||!e.target.classList||!e.target.classList.contains("fkkta"))return;var S=fkS();S.kx=S.kx||{n:0};S.kx.t=e.target.value;fkSave(S);},true);
 try{if(typeof SU_KW==="object"&&SU_KW)SU_KW.fakt=(SU_KW.fakt||"")+" schlagzeile kontext israel urteil";}catch(e){}
+
+/* FAKT ODER FAKE: Rückmeldung beim Werkzeugkasten und ein echter Abschluss (23.12.2026) */
+var FK_TFB=[
+ "Gute Wahl! Signalwörter sind der schnellste Griff: Ein einziges „soll“ oder „bekanntlich“ verrät, dass niemand etwas belegt hat.",
+ "Stark! Wer nach Quelle und Abstand fragt, merkt sofort: Ein Bericht 200 Jahre später ist eher Legende als Tatsache.",
+ "Sehr gut! Die Gegenprobe ist der Griff der Profis: Erst wenn eine zweite, unabhängige Quelle es bestätigt, wird es belastbar.",
+ "Genau! Wenn eine Geschichte dich sofort begeistert oder empört, will sie dich zum Weitererzählen bringen. Erst recht prüfen.",
+ "Klug! Erst Kontext, dann Urteil: So tust du eine zugespitzte Schlagzeile weder vorschnell als Fake ab, noch glaubst du ihr blind.",
+ "Ausgefuchst! Wer nachrechnet wie Archimedes, lässt sich von großen Zahlen nicht blenden."];
+fkScreen=(function(old){return function(S,i){var h=old(S,i);if(i===FK_STEPS.length-1){
+  h=h.replace("Tipp ihn an und schreib dazu, wo er dir zuletzt geholfen hätte.","Tipp ihn an.");
+  h=h.replace(/<textarea class="grta fktt"[^>]*>[\s\S]*?<\/textarea>/,function(m){return '<details class="fkfrei"'+(S.tt?' open':'')+'><summary>Selbst etwas dazuschreiben (freiwillig)</summary>'+m+'</details>';});
+  if(S.tool!==null&&S.tool!==undefined){var n=FK_TOOLS[S.tool]?FK_TOOLS[S.tool][1]:"",k=FK_TFB[FK_TFB.length>S.tool?S.tool:0];
+   var idx={"Signalwörter":0,"Quelle und Abstand":1,"Gegenprobe":2,"Zu schön, um wahr zu sein?":3,"Erst Kontext, dann Urteil":4,"Rechnen statt glauben":5}[n];if(idx!==undefined)k=FK_TFB[idx];
+   h=h.replace('<p><b>Welchen Griff',fkFig("are",k)+'<p><b>Welchen Griff');}
+ }return h;};})(fkScreen);
+function fkErgebnis(S){var sg=FK_SIG.filter(function(z,n){return S.sg[n]===z.r;}).length,it=FK_IT.filter(function(z,n){return S.it[n]===z.r;}).length,
+ rc=!!S.rcfb,kx=!!(S.kx&&S.kx.w!==undefined),tool=S.tool!==null&&S.tool!==undefined,ok=sg>=3&&it>=5&&rc&&kx&&tool;return {sg:sg,it:it,rc:rc,kx:kx,tool:tool,ok:ok};}
+function fkEnde(){var S=fkS(),E=fkErgebnis(S),o=document.querySelector(".grov.fkov");if(!o)return;
+ function z(t,v,g){return '<div class="fkerow'+(g?' ok':'')+'"><span>'+(g?'✅':'🔸')+'</span><b>'+t+'</b><em>'+v+'</em></div>';}
+ var k='';if(E.ok)for(var i=0;i<16;i++)k+='<i style="--x:'+Math.round(Math.cos(i*0.4)*130)+'px;--y:'+(-40-Math.round(Math.abs(Math.sin(i*0.8))*95))+'px;background:'+['#E07B39','#F6C453','#1F5A9A'][i%3]+';animation-delay:'+(i*0.05)+'s"></i>';
+ var h='<p class="grkick">Fakt oder Fake? · Abschluss</p><h2>'+(E.ok?'Geschafft! Raum bestanden.':'Fast geschafft!')+'</h2>'
+  +(E.ok?'<div class="ufjubel fkjubel">'+k+'<div class="ufjfox uftrampel">'+(typeof foxSVG==="function"?foxSVG("sieg"):"🦊")+'</div><p><b>Du bist jetzt Fake-Detektiv!</b> Dich legt so schnell keiner mehr rein.</p></div>':'')
+  +'<div class="fkerg">'+z("Signalwörter",E.sg+" von "+FK_SIG.length,E.sg>=3)+z("Fakt, Legende oder Fake",E.it+" von "+FK_IT.length,E.it>=5)+z("Rechnen statt glauben",E.rc?"erledigt":"noch offen",E.rc)+z("Erst Kontext, dann Urteil",E.kx?"erledigt":"noch offen",E.kx)+z("Dein erster Griff",E.tool?FK_TOOLS[S.tool][1]:"noch nicht gewählt",E.tool)+'</div>';
+ if(E.ok)h+=fkFig("are","Hannah Arendt hätte ihre Freude: Wer Tatsachen von Meinungen und Legenden unterscheiden kann, kann mitreden. Dein Abzeichen „Fake entlarvt“ liegt im Heft.",1);
+ else{var miss=[];if(E.sg<3)miss.push(["Signalwörter",0]);if(E.it<5)miss.push(["Fakt, Legende oder Fake",1]);if(!E.rc)miss.push(["Rechnen statt glauben",2]);if(!E.kx)miss.push(["Erst Kontext, dann Urteil",3]);if(!E.tool)miss.push(["Werkzeugkasten",FK_STEPS.length-1]);
+  h+=fkFig("are","Zum Bestehen brauchst du mindestens 3 Signalwörter und 5 Einordnungen richtig, dazu alle Stationen erledigt. Noch fehlt: "+miss.map(function(m){return m[0];}).join(", ")+". Kein Problem, du kannst gezielt zurückspringen.")
+  +'<div class="fkrow">'+miss.map(function(m){return '<button class="grtile" data-fkgo2="'+m[1]+'">'+esc(m[0])+' ›</button>';}).join("")+'</div>';}
+ h+='<div class="fkrow"><button class="grtile" data-fkneu="1">Nochmal von vorn</button></div>';
+ o.innerHTML='<div class="grin"><div class="grbar"><button class="grx" data-fkx="1" aria-label="Schließen">✕</button><div class="grprog"><i style="width:100%"></i></div><span class="grcnt">✓</span></div><div class="grbody">'+h+'</div><div class="grcta"><button class="grgo" data-fkx="1">'+(E.ok?'Zurück, und weiter mitreden ›':'Später weitermachen')+'</button></div></div>';
+ try{o.scrollTop=0;}catch(e){}
+ if(E.ok){try{if(typeof UK!=="undefined"&&!UK.f.fakt){UK.f.fakt={d:Date.now()};ukSave();}}catch(e){}try{addPts("fakt",3);}catch(e){}}}
+window.addEventListener("click",function(e){if(!FK.on)return;var b=e.target.closest&&e.target.closest("[data-fknext],[data-fkgo2],[data-fkneu]");if(!b)return;
+ if(b.hasAttribute("data-fknext")){if(FK.cur!==FK_STEPS.length-1)return;e.preventDefault();e.stopImmediatePropagation();var S=fkS();try{fkHeft(S);}catch(x){}fkEnde();return;}
+ e.preventDefault();e.stopImmediatePropagation();
+ if(b.hasAttribute("data-fkgo2")){FK.cur=+b.getAttribute("data-fkgo2");fkDraw();return;}
+ if(b.hasAttribute("data-fkneu")){fkSave({sg:{},it:{},rc:"",rcfb:null,tool:null,tt:""});FK.cur=0;fkDraw();}},true);
 
 /* WIE STARK IST EIN BILD? Abwertung durch Metapher (12.12.2026), in Schopenhauers Konterarena.
    Anlass: SZ-Kommentar zur Wahl in Sachsen-Anhalt: „das BSW, in Magdeburg der Blinddarm der AfD“.
