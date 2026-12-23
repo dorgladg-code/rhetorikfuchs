@@ -8246,6 +8246,38 @@ header.top .bub{display:none!important}header.top .in{cursor:pointer}
 .view>.rfstrip.kstrip{display:none!important}
 .rhsub{font-size:15px;line-height:1.5;color:#6b6688;margin:8px 2px 4px}
 .kuleiste{display:none!important}
+.bk2 h1{margin-bottom:4px}
+.bkkbtn{display:flex;flex-direction:column;align-items:center;width:100%;background:none;border:0;cursor:pointer;padding:6px 0 0;font:inherit}
+.bkkiste{width:min(300px,86%);height:auto}
+.bkkiste .bklid{transition:transform .5s ease}
+.bkkiste.auf .bkraus{animation:bkhoch .6s ease both}
+@keyframes bkhoch{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.bkkbtn span{font:600 15px Nunito,sans-serif;color:#8a8598;margin-top:4px;min-height:18px}
+.bkregal{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding:12px 2px 14px;border-bottom:6px solid #C98B4E;margin:4px 0 18px}
+.bkrue{flex:none;width:68px;height:190px;border:0;border-radius:4px 4px 2px 2px;background:var(--bc);color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:10px 4px;box-shadow:inset 5px 0 0 rgba(0,0,0,.18),inset -2px 0 0 rgba(255,255,255,.15)}
+.bkrue:nth-child(2n){height:172px}.bkrue:nth-child(3n){height:200px}
+.bkrue b{writing-mode:vertical-rl;transform:rotate(180deg);font:700 14px Fredoka,Nunito,sans-serif;line-height:1.15;max-height:130px;overflow:hidden}
+.bkrue small{font:600 9.5px Nunito,sans-serif;opacity:.85;text-align:center;line-height:1.1}
+.bkrue:active{transform:translateY(-6px)}
+.bkhead{display:flex;gap:14px;align-items:center;margin:10px 0 14px}
+.bkcov2{flex:none;width:70px;height:98px;border-radius:3px 8px 8px 3px;background:var(--bc);box-shadow:inset 6px 0 0 rgba(0,0,0,.2);display:flex;align-items:flex-end;padding:7px;box-sizing:border-box}
+.bkcov2 b{font:700 10px/1.15 Fredoka,Nunito,sans-serif;color:#fff}
+.bkhead span:last-child b{display:block;font:700 20px/1.2 Fredoka,Nunito,sans-serif}.bkhead small{display:block;color:#6b6688;font-size:14px;margin-top:2px}
+.bkkarte{background:#fff;border:1px solid #e6d7c6;border-radius:18px;padding:22px 20px;min-height:150px;display:flex;flex-direction:column;justify-content:center;animation:bkein .25s ease}
+@keyframes bkein{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.bkn{font:700 13px Nunito,sans-serif;color:#8a8598;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.bkk{font:600 20px/1.45 Fredoka,Nunito,sans-serif;color:#2B2A4C;margin:0}
+.bknav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 4px}.bknav .rhgo{width:auto;margin:0;padding:12px 26px}
+.bkmein{display:flex;gap:8px;margin:12px 0}.bkmein button{flex:1;background:#fff;border:1.5px solid #2B2A4C;border-radius:999px;padding:11px 4px;font:700 14.5px Nunito,sans-serif;color:#2B2A4C;cursor:pointer}
+.bkfx{font-size:16.5px;line-height:1.5;margin:14px 0 6px}
+.wf{border-top:1px solid #e6dccf;padding-top:6px;text-align:center}.wf h2{font:700 20px Fredoka,Nunito,sans-serif;margin:8px 0 2px}
+.wfh{color:#6b6688;margin:0 0 4px}.wftree{width:140px;height:auto}
+.wfw{display:flex;justify-content:center;gap:6px;margin:6px 0 12px}.wfw span{width:24px;border-bottom:2.5px solid #2B2A4C;font:700 22px Fredoka,Nunito,sans-serif;min-height:30px}
+.wfkeys{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:360px;margin:0 auto}
+.wfkeys button{width:34px;height:40px;border:1px solid #e0d2c0;border-radius:8px;background:#fff;font:700 16px Nunito,sans-serif;color:#2B2A4C;cursor:pointer}
+.wfkeys button.hit{background:#e6f3dc;color:#3d6b22;border-color:#c5e0b4}.wfkeys button.miss{background:#f3ede4;color:#b9a48e}
+.wfok,.wfno{font-size:16px;margin:6px 0}
+.wfscene{display:flex;align-items:flex-end;justify-content:center;gap:0}.wffox{width:58px;margin-left:-16px}.wffox svg{width:100%;height:auto;display:block}.wffox.hupf{animation:wfh .5s ease 2}@keyframes wfh{50%{transform:translateY(-12px)}}@media (prefers-reduced-motion:reduce){.wffox.hupf,.bkkiste.auf .bkraus,.bkkarte{animation:none}}
 </style>
 <script>
 /* =====================================================================
@@ -20429,6 +20461,66 @@ function rhStrip(root){if(!root||RH_SKIPTAB[ST.tab])return;var L=root.querySelec
  function hook(){A=document.getElementById("app");if(!A||!window.MutationObserver)return;new MutationObserver(function(){if(!t)t=setTimeout(run,0);}).observe(A,{childList:true,subtree:true});run();}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook);else setTimeout(hook,0);})();
 viewWelten=(function(old){return function(){return old.apply(this,arguments).replace("Jede Welt hat ein eigenes Ziel. Tritt ein und geh den Weg durch ihre Räume. Am Ende jedes Raums wartet eine Urkunde.","Hier liegen alle Räume, nach Welten sortiert. Geh, wohin du willst. Deinen Weg zu einem Ziel zeigt dir die Fuchsspur.");};})(viewWelten);
+
+/* Bücherkiste (23.12.2026): eine Kiste zum Aufklappen, Bücher als Buchrücken, Kernaussagen als Karten, Meinung per Knopf, Wortfuchs als Spiel. Alles sinngemäß, keine langen Zitate. */
+var BKX=[
+ {t:"SPQR",u:"Die tausendjährige Geschichte Roms",a:"Mary Beard",j:"2015",c:"#8E2F2B",r:"zitrede",
+  k:["Römische Geschichte ist eine Dauerbaustelle. Neue Funde schreiben sie ständig um, sogar Eisbohrkerne aus Grönland.","Vieles über Rom sehen wir nur durch die Augen eines Einzigen: Cicero, mit all seinen Vorurteilen.","Rom war nicht nur der gewalttätige kleine Bruder Griechenlands. Der Gegensatz ist zu einfach."],
+  f:"Wer erzählt eigentlich die Geschichte, die du für wahr hältst?",w:["SENAT","Wer neben dem Volk in SPQR steht"]},
+ {t:"Die Kunst, Recht zu behalten",u:"Eristische Dialektik",a:"Arthur Schopenhauer",j:"um 1830",c:"#5B4A8B",r:"sch",
+  k:["Wer streitet, will meist recht behalten, nicht die Wahrheit finden.","Es gibt Kniffe, mit denen man gewinnt, obwohl man unrecht hat, zum Beispiel die Behauptung des anderen übertreiben.","Der letzte Kniff ist, persönlich zu werden. Wer das tut, hat in der Sache meist schon verloren."],
+  f:"Willst du im Streit eher gewinnen oder eher herausfinden, wer recht hat?",w:["KUNSTGRIFF","So nennt Schopenhauer seine Tricks"]},
+ {t:"Gedankenexperimente",u:"in der Philosophie",a:"Pfister / Zürcher (Hg.)",j:"Reclam 2022",c:"#2E5E8C",r:"gedanken",
+  k:["Ein Gedankenexperiment prüft eine große Frage an einer Situation, die es nicht gibt, die man sich aber vorstellen kann.","Das Kind im Teich: Wenn du helfen musst, wenn es vor dir ertrinkt, warum dann nicht, wenn es weit weg ist?","Der Ring des Gyges: Wärst du gerecht, wenn dich niemand sehen könnte?"],
+  f:"Zählt es moralisch, ob jemand nah oder fern ist?",w:["SZENARIO","Die ausgedachte Situation im Gedankenexperiment"]},
+ {t:"Über den Redner",u:"De oratore",a:"Cicero",j:"55 v. Chr.",c:"#A8322B",r:"cic",
+  k:["Ein guter Redner braucht breites Wissen, nicht nur schöne Worte.","Er muss beweisen, die Zuhörer für sich gewinnen und sie bewegen.","Witz kann eine Rede tragen, wenn er zur Sache und zum Anlass passt."],
+  f:"Was ist dir wichtiger bei einer Rede: dass sie stimmt oder dass sie bewegt?",w:["REDNER","Um ihn geht es in Ciceros Buch"]},
+ {t:"Rhetorik",u:"Lehrbuch der Redekunst",a:"Aristoteles",j:"4. Jh. v. Chr.",c:"#8A5A00",r:"redeart",
+  k:["Man überzeugt auf drei Wegen: durch den Charakter des Redners, durch Gefühle und durch Argumente.","Diese drei heißen Ethos, Pathos und Logos.","Es gibt drei Arten von Reden: vor Gericht, in der Volksversammlung und bei Festen."],
+  f:"Was überzeugt dich mehr: wer etwas sagt oder was gesagt wird?",w:["PATHOS","Überzeugen durch Gefühle"]}];
+var BKS={auf:0,b:-1,c:0,wf:null};
+function bkKiste(auf){var L=auf?'<g class="bklid" transform="rotate(-24 22 52)">':'<g class="bklid">';
+ return '<svg class="bkkiste'+(auf?' auf':'')+'" viewBox="0 0 220 150" aria-hidden="true">'
+ +'<ellipse cx="110" cy="142" rx="92" ry="7" fill="#000" opacity=".08"/>'
+ +(auf?'<g class="bkraus"><rect x="58" y="40" width="16" height="38" rx="2" fill="#8E2F2B"/><rect x="78" y="32" width="14" height="46" rx="2" fill="#5B4A8B"/><rect x="96" y="38" width="18" height="40" rx="2" fill="#2E5E8C"/><rect x="118" y="30" width="14" height="48" rx="2" fill="#A8322B"/><rect x="136" y="36" width="16" height="42" rx="2" fill="#8A5A00"/></g>':'')
+ +'<rect x="22" y="70" width="176" height="70" rx="6" fill="#C98B4E" stroke="#7A4E25" stroke-width="2.5"/>'
+ +'<path d="M22 93h176M22 116h176" stroke="#A86F38" stroke-width="2"/><rect x="92" y="88" width="36" height="18" rx="4" fill="#F3E2C4" stroke="#7A4E25" stroke-width="2"/>'
+ +'<text x="110" y="101" font-size="9" text-anchor="middle" fill="#7A4E25" font-family="Fredoka,Nunito,sans-serif" font-weight="700">BÜCHER</text>'
+ +L+'<rect x="18" y="52" width="184" height="20" rx="5" fill="#D9A066" stroke="#7A4E25" stroke-width="2.5"/></g></svg>';}
+function bkWort(){var W=BKS.wf;if(!W)return "";var w=W.w,g=W.g,f=0,i;for(i=0;i<g.length;i++)if(w.indexOf(g[i])<0)f++;
+ var won=w.split("").every(function(ch){return g.indexOf(ch)>=0;}),lost=f>=7,lv=7-f;
+ var tree='<svg class="wftree" viewBox="0 0 120 110" aria-hidden="true"><path d="M60 108V60M60 74l-14-12M60 68l14-14" stroke="#7A4E25" stroke-width="5" stroke-linecap="round"/>';
+ var P=[[60,24],[38,36],[82,36],[28,56],[92,56],[48,50],[72,50]];P.forEach(function(p,j){tree+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="13" ry="10" fill="'+(j<lv?'#4F8F43':'#E7DCCB')+'" opacity="'+(j<lv?1:.5)+'"/>';});tree+='</svg>';tree='<div class="wfscene">'+tree+'<span class="wffox'+(won?' hupf':'')+'">'+(typeof foxSVG==="function"?foxSVG():"")+'</span></div>';
+ var h='<div class="wf"><h2>Wortfuchs</h2><p class="wfh">'+esc(W.h)+'</p>'+tree+'<p class="wfw">'+w.split("").map(function(ch){return '<span>'+(g.indexOf(ch)>=0||lost?ch:"")+'</span>';}).join("")+'</p>';
+ if(won)h+='<p class="wfok">🦊 Ausgefuchst! Du hast es mit '+f+' falschen Buchstaben geschafft.</p><button class="rhlnk" data-wf="neu">Noch ein Wort</button>';
+ else if(lost)h+='<p class="wfno">Alle Blätter sind gefallen. Das Wort war <b>'+w+'</b>. Beim nächsten Mal!</p><button class="rhlnk" data-wf="neu">Noch ein Wort</button>';
+ else{h+='<div class="wfkeys">';"ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ".split("").forEach(function(ch){var u=g.indexOf(ch)>=0;h+='<button data-wf="k:'+ch+'"'+(u?' disabled class="'+(w.indexOf(ch)>=0?'hit':'miss')+'"':'')+'>'+ch+'</button>';});h+='</div>';}
+ return h+'</div>';}
+function bkWfNeu(i){var b=BKX[i==null?Math.floor(Math.random()*BKX.length):i];BKS.wf={w:b.w[0],h:b.w[1],g:[]};}
+viewBuecher=function(){var h='<div class="sthub bk2"><h1>Bücherkiste</h1>';
+ if(BKS.b<0){h+='<button class="bkkbtn" data-bk="kiste">'+bkKiste(BKS.auf)+'<span>'+(BKS.auf?'':'Tipp auf die Kiste')+'</span></button>';
+  if(BKS.auf){h+='<div class="bkregal">';BKX.forEach(function(b,i){h+='<button class="bkrue" data-bk="b:'+i+'" style="--bc:'+b.c+'"><b>'+esc(b.t)+'</b><small>'+esc(b.a)+'</small></button>';});h+='</div>';
+   if(!BKS.wf)bkWfNeu();h+=bkWort();}
+  return h+'</div>';}
+ var B=BKX[BKS.b],c=BKS.c,n=B.k.length,R=rfRoom(B.r);
+ h+='<button class="rhlnk" data-bk="zu">‹ Zurück zur Kiste</button><div class="bkhead" style="--bc:'+B.c+'"><span class="bkcov2"><b>'+esc(B.t)+'</b></span><span><b>'+esc(B.t)+'</b><small>'+esc(B.u)+'</small><small>'+esc(B.a)+' · '+esc(B.j)+'</small></span></div>';
+ if(c<n){h+='<div class="bkkarte"><p class="bkn">'+(c+1)+' von '+n+'</p><p class="bkk">'+esc(B.k[c])+'</p></div><div class="bknav"><button class="rhlnk" data-bk="c:'+(c-1)+'"'+(c?'':' disabled')+'>‹ Zurück</button><button class="rhgo bkwei" data-bk="c:'+(c+1)+'">Weiter ›</button></div><p class="rhsrc">Sinngemäß wiedergegeben, nicht im Wortlaut.</p>';}
+ else{var m=BKS["m"+BKS.b];h+='<div class="bkkarte"><p class="bkn">Und du?</p><p class="bkk">'+esc(B.f)+'</p></div>';
+  if(!m)h+='<div class="bkmein"><button data-bk="m:ja">Stimme zu</button><button data-bk="m:teils">Teils</button><button data-bk="m:nein">Sehe ich anders</button></div>';
+  else h+='<p class="bkfx">🦊 '+({ja:"Dann sind wir schon zwei. Welches Beispiel fällt dir dazu ein?",teils:"„Teils“ ist oft die ehrlichste Antwort. Wo genau würdest du die Grenze ziehen?",nein:"Gut, dass du widersprichst. Genau so fängt eine Debatte an."})[m]+'</p>'+(R?'<button class="rhgo" '+R.go+'>Weiter im Raum „'+esc(R.n)+'“</button>':'')+'<button class="rhlnk" data-bk="wf:'+BKS.b+'">Wortfuchs zu diesem Buch</button><button class="rhlnk" data-bk="c:0">Noch einmal lesen</button>';}
+ return h+'</div>';};
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-bk],[data-wf]");if(!t)return;
+ var k=t.getAttribute("data-bk"),w=t.getAttribute("data-wf");e.preventDefault();e.stopImmediatePropagation();
+ if(k==="kiste"){BKS.auf=!BKS.auf;}else if(k==="zu"){BKS.b=-1;BKS.auf=1;}
+ else if(k&&k.indexOf("b:")===0){BKS.b=+k.slice(2);BKS.c=0;}
+ else if(k&&k.indexOf("c:")===0){BKS.c=Math.max(0,+k.slice(2));}
+ else if(k&&k.indexOf("m:")===0){BKS["m"+BKS.b]=k.slice(2);try{addPts&&addPts("buch",2);}catch(x){}}
+ else if(k&&k.indexOf("wf:")===0){bkWfNeu(+k.slice(3));BKS.b=-1;BKS.auf=1;}
+ else if(w==="neu"){bkWfNeu();}
+ else if(w&&w.indexOf("k:")===0){var ch=w.slice(2);if(BKS.wf&&BKS.wf.g.indexOf(ch)<0)BKS.wf.g.push(ch);
+  render();var x=document.querySelector(".wf");if(x)x.scrollIntoView({block:"center"});return;}
+ render();if(k==="kiste"&&BKS.auf){setTimeout(function(){var r=document.querySelector(".bkregal");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});},250);}else if(k!=="kiste")window.scrollTo(0,0);},true);
 
 
 </script></body></html>
