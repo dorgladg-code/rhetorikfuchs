@@ -8633,6 +8633,7 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .ufthemen button.on{background:#e07b39;color:#fff;border-color:#e07b39}.ufthz{display:block;color:#8a7a60;font-size:.82rem;margin-top:2px}.ufthh{font-size:.85rem;color:#8a7a60;margin:4px 2px 0}
 .ufkbtn{display:block;width:100%;text-align:left;background:#1F5A9A;color:#fff;border:0;border-radius:14px;padding:12px 14px;margin:0 0 14px;font:inherit;cursor:pointer}.ufkbtn small{display:block;opacity:.85;font-size:.85rem}
 .ufkq{border-color:#1F5A9A}
+.ufwelt-sofort{margin:10px 0}.ufquiz{font-size:.85rem;color:#8a7a60;margin:10px 2px 4px}
 </style>
 <script>
 /* =====================================================================
@@ -22034,7 +22035,7 @@ function viewUf(){var h='<div class="view uf"><button class="back" data-go="zita
 viewInfo=(function(old){return function(){if(ST.tab==="uefalle")return viewUf();return old.apply(this,arguments);};})(viewInfo);
 document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="uefalle"]');if(g){e.preventDefault();e.stopImmediatePropagation();ST.tab="uefalle";render();window.scrollTo(0,0);return;}
  var b=e.target.closest&&e.target.closest("[data-uf]");if(!b||ST.tab!=="uefalle")return;e.preventDefault();e.stopImmediatePropagation();var k=b.dataset.uf,y=window.scrollY;
- if(k==="neu")UFS={i:0,a:{}};else if(k==="weiter"){UFS.i++;y=0;}else{UFS.a[UFS.i]=+k;try{addPts("zit",UF[UFS.i].r===+k?1:0);}catch(x){}}
+ if(k==="neu")UFS={i:0,a:{}};else if(k==="weiter"){UFS.i++;y=0;UFS.zeig=-1;}else{UFS.a[UFS.i]=+k;try{addPts("zit",UF[UFS.i].r===+k?1:0);}catch(x){}}
  render();window.scrollTo(0,y);},true);
 try{RFR.push({id:"uefalle",ic:"🐒",n:"I hold it in the head not out! Fallen und Brücken",reg:"D",d:1,go:'data-go="uefalle"',tab:"uefalle",e:"Redensarten wörtlich übersetzen? Lieber nicht. Was sagen Engländer, Franzosen und Spanier wirklich?",t:"Redensarten in anderen Sprachen kennen: Fallen vermeiden, Brücken entdecken.",w:"Wenn du Spaß an Sprachen hast."});}catch(e){}
 try{EG_R.uefalle="zitat";}catch(e){}
@@ -22045,7 +22046,7 @@ function ufTreffer(q){q=ufNorm(q).trim();if(q.length<2)return [];var w=q.split("
 function ufListe(q){var r=ufTreffer(q);if(ufNorm(q).trim().length<2)return "";if(!r.length)return '<p class="ufsnone">Dazu hat der Fuchs noch nichts. Versuch ein anderes Stichwort.</p>';return r.slice(0,8).map(function(x){var u=UF[x.i];return '<button class="ufshit" data-ufgo="'+x.i+'">'+(u.br?'<span class="ufbr">Brücke</span> ':'')+'„'+esc(u.de)+'“</button>';}).join("");}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="uefalle"&&!document.querySelector(".ufsuche")){var l=document.querySelector(".view.uf .lead");if(l){var d=document.createElement("div");d.className="ufsuche";d.innerHTML='<input type="search" placeholder="Stichwort suchen, z. B. Kopf, Katze, Afrika" aria-label="Redensart suchen" value="'+esc(UFS.q||"")+'"><div class="ufsres">'+ufListe(UFS.q||"")+'</div>';l.parentNode.insertBefore(d,l.nextSibling);}}}catch(e){}return r;};})(render);
 document.addEventListener("input",function(e){if(!e.target.closest||!e.target.closest(".ufsuche"))return;UFS.q=e.target.value;var res=document.querySelector(".ufsres");if(res)res.innerHTML=ufListe(UFS.q);},true);
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ufgo]");if(!b||ST.tab!=="uefalle")return;e.preventDefault();e.stopImmediatePropagation();UFS.i=+b.dataset.ufgo;UFS.q="";UFS.th="";render();var k=document.querySelector(".ufkarte");if(k)window.scrollTo(0,k.getBoundingClientRect().top+window.scrollY-70);},true);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ufgo]");if(!b||ST.tab!=="uefalle")return;e.preventDefault();e.stopImmediatePropagation();UFS.i=+b.dataset.ufgo;UFS.zeig=UFS.i;UFS.q="";UFS.th="";render();var k=document.querySelector(".ufkarte");if(k)window.scrollTo(0,k.getBoundingClientRect().top+window.scrollY-70);},true);
 /* Themen: Tiere, Körper, Dinge, Natur */
 var UF_TH={
 "Da steppt der Bär.":{t:["tier"],z:"Bär nur bei uns"},
@@ -22112,6 +22113,10 @@ UF_TH["Du hast ja wohl einen Vogel!"]={t:["tier","staunen"],z:"Vogel (DE), Kucku
 UF_TH["Das hat Hand und Fuß."]={t:["koerper"],z:"Hand und Fuß (DE), Füße und Kopf (ES), Füße (IT), Wasser (EN)"};
 UF_TH["Zwei Fliegen mit einer Klappe schlagen."]={t:["tier"],z:"Fliegen (DE, Norden), Vögel (EN, ES), Hasen (RU), Tauben mit Bohne (IT)"};
 UF_KQ.splice(5,0,{q:"Wer ist bei zwei Fliegen mit einer Klappe am friedlichsten?",o:["Die Italiener: Sie fangen zwei Tauben mit einer Bohne","Die Spanier: Sie töten zwei Vögel mit einem Schuss","Die Russen: Sie erlegen zwei Hasen"],r:0,e:"Wie viel Gewalt steckt in einer Redensart? Engländer und Spanier töten Vögel, wir schlagen Fliegen, die Italiener locken nur. Und die Franzosen lassen die Tiere ganz weg."});
+/* Aus Suche oder Thema: Sprachen sofort nebeneinander zeigen */
+function ufWeltHtml(U){return '<div class="ufwelt ufwelt-sofort"><p class="ufwh">So sagt man es in der Welt</p>'+U.welt.map(function(w){var k=/Swahili|Ägypten|Afrika/.test(w[0])?'Afrika':/Japan|Chines|Asien/.test(w[0])?'Asien':'';return '<p>'+(k?'<span class="ufkont">'+k+'</span> ':'')+'<b>'+esc(w[0])+':</b> „'+esc(w[1])+'“ <small>'+esc(w[2])+'</small></p>';}).join("")+'</div>';}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ufgo]");if(b&&ST.tab==="uefalle")UFS.zeig=+b.dataset.ufgo;},true);
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="uefalle"&&!UFK.on&&UFS.zeig===UFS.i&&UFS.a[UFS.i]===undefined){var k=document.querySelector(".view.uf .ufkarte");if(k&&!k.querySelector(".ufwelt")){var U=UF[UFS.i],d=document.createElement("div");d.innerHTML=ufWeltHtml(U);var de=k.querySelector(".uffalle")||k.querySelector(".ufde");while(d.lastChild)de.parentNode.insertBefore(d.lastChild,de.nextSibling);}}}catch(e){}return r;};})(render);
 
 
 </script></body></html>
