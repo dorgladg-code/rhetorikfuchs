@@ -8566,6 +8566,15 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .opdthema{background:#F7F2E8;border-radius:12px;padding:10px 12px}.opdbank{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.opdreg,.opdopp{border-radius:12px;padding:10px;font-size:.92rem}.opdreg{background:#E6F0FA}.opdopp{background:#FDECEC}
 .opdrede li{margin:8px 0}.opdende{display:flex;gap:10px;align-items:center;background:#E2F6E9;border-radius:14px;padding:10px;margin-top:10px}
 .dwziel{background:#FFF6F6;border:2px solid #A3172A;border-radius:16px;padding:12px;margin:12px 0}.dwziel b{font-size:1.08rem}.dwziel p{margin:6px 0}.dwzst{display:inline-block;background:#F6C453;color:#5a3a00;font-weight:800;font-size:.82rem;border-radius:999px;padding:3px 10px;margin:4px 8px 4px 0}
+.ahkarte{background:#FBF8F1;border:1px solid #E6DED2;border-left:6px solid #1F5A9A;border-radius:12px;padding:12px 14px;margin:8px 0 14px;font-family:Georgia,serif}
+.ahkopf{font-family:Nunito,sans-serif;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#1F5A9A;font-weight:800}
+.ahkarte b{display:block;font-size:1.15rem;margin:4px 0}.ahkarte p{margin:2px 0;color:#444}.ahkarte small{display:block;color:#777;margin-top:6px;font-family:Nunito,sans-serif}
+.ahh{font-size:1.05rem;margin:16px 0 6px}.ahsatz{font-family:Georgia,serif;font-size:1.02rem}.ahsatz small{font-family:Nunito,sans-serif;color:#888;font-size:.75rem}
+.ahopt{grid-template-columns:1fr 1fr 1fr}.ahopt button{text-align:center;font-weight:700}
+.ahgegen{background:#FDECEC;border-radius:12px;padding:10px 12px;margin:6px 0}.ahcard .ahmed{font-size:.72rem;color:#1F5A9A;font-weight:800;text-transform:uppercase}
+.nsbox{background:#F3E8FF;border:2px solid #6B3FA0;border-radius:16px;padding:12px 14px;margin:10px 0 14px}.nsbox b{font-size:1.08rem}
+.nsbar{height:8px;background:#E2D4F2;border-radius:9px;overflow:hidden;margin-bottom:6px}.nsbar i{display:block;height:100%;background:#6B3FA0;transition:width 1s linear}
+.nssatz{font-family:Georgia,serif;font-size:1.06rem;margin:10px 0}.nsbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nsbtn button{border:0;border-radius:12px;padding:14px 8px;font:inherit;font-weight:800;color:#fff;background:#6B3FA0}.nsbtn button+button{background:#C8642A}
 </style>
 <script>
 /* =====================================================================
@@ -21692,6 +21701,72 @@ try{EG_R.opd="pult";}catch(e){}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="fwelt"&&ST.welt==="streit"&&!document.querySelector(".dwziel")){var m=document.querySelector("main");var p=m&&(m.querySelector(".wziel")||m.querySelector(".whero"));if(p){var S=dwStand(),n=S.filter(function(x){return x.l>=3;}).length,reif=n===3;
  p.insertAdjacentHTML("afterend",'<div class="dwziel">'+lsBruecke("Arena","echte Bühne","#A3172A")+'<b>'+(reif?"Bühnenreif! Die echte Bühne wartet auf dich.":"Lust auf eine echte Bühne?")+'</b><p>'+(reif?"Jugend debattiert, die Streitkultur Berlin und mehr.":"Kein Muss, nur eine Einladung: Wer Reden, Streiten und Kontern meistert, bekommt das Abzeichen „Bühnenreif“. Dann zeigt dir der Fuchs, wo in Berlin wirklich debattiert wird.")+'</p><span class="dwzst">'+n+' von 3 Meisterstufen</span><button class="dwauf" data-dwziel="1">Zeig mir den Weg ›</button></div>');}}}catch(e){}return r;};})(render);
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-dwziel]");if(!t)return;e.preventDefault();e.stopPropagation();sv("dwoffen",1);var z=t.closest(".dwziel"),d=document.createElement("div");d.innerHTML=dwCard();z.parentNode.replaceChild(d.firstChild,z);},true);
+
+/* Stimmen von heute im Autorenduell: dieselbe Spurensuche wie bei Kant, aber mit Zeitungskarte statt Porträt.
+   Lebende Autoren werden nicht gezeichnet und bekommen keine erfundenen Sätze: alles sinngemäß, mit Quelle und Link zum Originaltext. */
+var AH={id:null,f:{},t:{},pos:null};
+function ahList(){return (typeof NEWS!=="undefined"?NEWS:[]).filter(function(n){return n.fakten&&n.fakten.length>=3&&n.tricks&&n.tricks.length>=2&&n.url;});}
+function ahN(){var L=ahList();for(var i=0;i<L.length;i++)if(L[i].id===AH.id)return L[i];return null;}
+function ahTyp(t){t=(t||"").toLowerCase();return t.indexOf("unterstell")>=0?"un":t.indexOf("faktenbehauptung")===0||t.indexOf("fakt")===0?"fa":"we";}
+var AH_TN={fa:"Fakt",we:"Wertung",un:"Unterstellung"};
+function ahKarte(n){return '<div class="ahkarte"><div class="ahkopf">'+esc(n.medium||"")+' · '+esc(n.datum||"")+'</div><b>'+esc(n.titel)+'</b><p>'+esc(n.art||"")+' von '+esc(n.autor)+(n.rolle?', '+esc(n.rolle):'')+'</p><small>Alles hier ist sinngemäß wiedergegeben. Den Originaltext findest du am Ende.</small></div>';}
+function ahView(){var n=ahN();if(!n){AH.id=null;return asHub();}
+ var h='<div class="as"><button class="lnk" data-ah="hub">‹ Alle Gegner</button><p class="ask">Spurensuche · Stimme von heute</p>'+ahKarte(n);
+ var F=n.fakten.slice(0,4),done=0;
+ h+='<h2 class="ahh">1 · Spuren lesen: Fakt, Wertung oder Unterstellung?</h2>';
+ F.forEach(function(f,i){var A=AH.f[i],r=ahTyp(f.t);h+='<div class="gtstep ahspur'+(A?" fertig":"")+'"><p class="ahsatz">„'+esc(f.a)+'“ <small>sinngemäß</small></p>';
+  if(!A)h+='<div class="opdopt ahopt">'+["fa","we","un"].map(function(k){return '<button data-ah="f:'+i+':'+k+'">'+AH_TN[k]+'</button>';}).join("")+'</div>';
+  else{done++;h+='<p class="opdfb">'+(A===r?"Richtig: ":"Eher: ")+'<b>'+esc(f.t)+'</b>. '+esc(f.p)+'</p>';}
+  h+='</div>';});
+ if(done<F.length)return h+'</div>';
+ var T=n.tricks.slice(0,2);h+='<h2 class="ahh">2 · Welcher Trick steckt dahinter?</h2>';var td=0;
+ T.forEach(function(t,i){var A=AH.t[i],opts=n.tricks.map(function(x){return x[0];}).slice(0,4);h+='<div class="gtstep"><p>'+esc(t[1])+'</p>';
+  if(A===undefined)h+='<div class="opdopt">'+opts.map(function(o,j){return '<button data-ah="t:'+i+':'+j+'">'+esc(o)+'</button>';}).join("")+'</div>';
+  else{td++;h+='<p class="opdfb">'+(opts[A]===t[0]?"Treffer! ":"Knapp daneben. Gemeint ist: ")+'<b>'+esc(t[0])+'</b></p>';}
+  h+='</div>';});
+ if(td<T.length)return h+'</div>';
+ var G=(n.gegenseite&&n.gegenseite[0])||null;
+ h+='<h2 class="ahh">3 · Und du?</h2>'+(G?'<div class="ahgegen"><b>Die Gegenseite</b><p>'+esc(G[0])+'</p></div>':'')
+  +'<div class="opdopt">'+[["ja","Ich stimme zu"],["teils","Teilweise"],["nein","Ich halte dagegen"]].map(function(x){return '<button class="'+(AH.pos===x[0]?"ok":"")+'" data-ah="pos:'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';
+ if(AH.pos){h+=asFx(AH.pos==="ja"?"Dann sag in einem Satz, welcher Grund dich überzeugt. Laut, das Mikrofon nimmt nur bei dir auf.":AH.pos==="nein"?"Dann such dir eine Spur aus, die wackelt, und kontere genau dort. Laut sagen!":"Gut abgewogen. Sag, was du übernimmst und wo du widersprichst.","melden")+'<button class="btn" data-rfmic="1">Laut sprechen</button>';
+  h+='<div class="lscard">'+lsBruecke("Spiel","Original")+'<p class="mdk">Jetzt im Original</p><p>Jetzt weißt du, worauf du achten musst. Lies den ganzen Text und prüf, ob du die Spuren wiederfindest.</p><a class="lnk" href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.art||"Text")+' bei '+esc(n.medium||"der Quelle")+' lesen</a></div>';}
+ return h+'</div>';}
+asHub=(function(old){return function(){var h=old.apply(this,arguments),L=ahList();if(!L.length)return h;
+ var g='<h2 class="ahh">Stimmen von heute</h2><p class="rhsub">Kommentare und Essays aus der Zeitung. Keine Porträts, keine erfundenen Sätze: Du liest die Thesen sinngemäß und gehst danach zum Original.</p><div class="gtgrid">'+L.map(function(n){return '<button class="gtcard ahcard" data-ah="go:'+n.id+'"><span class="ahmed">'+esc(n.medium||"")+'</span><b>'+esc(n.autor)+'</b><small>'+esc(n.titel)+'</small></button>';}).join("")+'</div>';
+ h=h.replace(/<div class="gtcard asbald">[\s\S]*?<\/div>/,"");
+ return h.replace('<p class="gtalt">',g+'<p class="gtalt">').replace("Für den Unterricht: alle Gegner im ausführlichen Duell ›","Ausführliche Version ›");};})(asHub);
+viewDuel=(function(old){return function(){try{if(!ST.duel&&!AS.alt&&AH.id)return ahView();}catch(e){}return old.apply(this,arguments);};})(viewDuel);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ah]");if(!b)return;e.preventDefault();e.stopPropagation();var p=b.getAttribute("data-ah").split(":"),y=window.scrollY,top=false;
+ if(p[0]==="hub"){AH.id=null;top=true;}else if(p[0]==="go"){AH={id:p[1],f:{},t:{},pos:null};AS.id=null;top=true;}
+ else if(p[0]==="f"){AH.f[+p[1]]=p[2];var n=ahN();try{addPts("duel",ahTyp(n.fakten[+p[1]].t)===p[2]?1:0);}catch(x){}}
+ else if(p[0]==="t")AH.t[+p[1]]=+p[2];else if(p[0]==="pos")AH.pos=p[1];
+ render();if(top)window.scrollTo(0,0);else window.scrollTo(0,y);},true);
+
+/* Schnellspiel im Autorenduell: Nacherzählt oder Standort? Zehn Sätze aus Schüleranalysen, gegen die Uhr. */
+var NS_S=[["Kant sagt, Aufklärung sei der Ausgang des Menschen aus der Unmündigkeit.","n","„sagt“ gibt nur wieder."],
+ ["Kant fordert seine Leser auf, selbst zu denken, und wirft ihnen Bequemlichkeit vor.","s","„fordert“ und „wirft vor“ zeigen, was er will."],
+ ["Im zweiten Absatz nennt Kant Faulheit und Feigheit.","n","„nennt“ zählt nur auf."],
+ ["Kant kritisiert die Vormünder, die die Menschen klein halten, und will sie zum Widerstand ermutigen.","s","„kritisiert“ und „will ermutigen“: Standort."],
+ ["Herrmann zählt Bargeld, Überweisung, Karte und PayPal auf.","n","Aufzählen ist Wiedergabe."],
+ ["Herrmann lehnt den digitalen Euro ab und unterstellt der EZB, vor allem Werbung zu machen.","s","„lehnt ab“ und „unterstellt“: Haltung und Strategie."],
+ ["Die Autorin schreibt, dass der Ausschuss abgestimmt hat.","n","„schreibt, dass“ ist die klassische Nacherzählung."],
+ ["Die Autorin will die Leser überzeugen, dass der digitale Euro überflüssig ist, und spitzt dafür schon die Überschrift zu.","s","Ziel und Mittel benannt: so sieht Standort aus."],
+ ["Zuerst geht es um die Geschichte, danach um die Gegenwart.","n","Reihenfolge beschreiben ist noch keine Deutung."],
+ ["Der Autor warnt vor der Einstimmigkeit in der EU und hält sie für eine Selbstblockade.","s","„warnt“ und „hält für“ zeigen seine Position."],
+ ["Laut dem Autor gibt es in der EU 27 Mitgliedstaaten.","n","„Laut dem Autor“ leitet eine Wiedergabe ein."],
+ ["Der Autor appelliert an die Regierungen, das Vetorecht abzuschaffen, und begründet das mit der Handlungsfähigkeit.","s","„appelliert“ und „begründet“: Standort und Argumentation."]];
+var NS={on:0,i:0,L:[],ok:0,t:0,fb:"",tm:null};
+function nsStart(){var a=NS_S.slice();a.sort(function(){return Math.random()-.5;});NS={on:1,i:0,L:a.slice(0,10),ok:0,t:0,fb:"",tm:null};nsTick();}
+function nsTick(){clearInterval(NS.tm);NS.t=7;NS.tm=setInterval(function(){NS.t--;var e=document.getElementById("nst");if(e)e.style.width=(NS.t/7*100)+"%";if(NS.t<=0){nsAnswer(null);}},1000);nsDraw();}
+function nsAnswer(a){clearInterval(NS.tm);var S=NS.L[NS.i];if(!S)return;var ok=a===S[1];if(ok)NS.ok++;NS.fb=(a===null?"Zu langsam! ":ok?"Richtig! ":"Daneben. ")+(S[1]==="n"?"Nacherzählt: ":"Standort: ")+S[2];NS.i++;
+ if(NS.i>=NS.L.length){NS.on=2;var b=ld("nsbest",0);if(NS.ok>b)sv("nsbest",NS.ok);try{addPts("duel",Math.round(NS.ok/3));}catch(e){}nsDraw();return;}
+ nsDraw();setTimeout(nsTick,1400);}
+function nsHTML(){if(!NS.on)return '<div class="nsbox"><b>Schnellspiel: Nacherzählt oder Standort?</b><p>Zehn Sätze aus Analysen. Du hast jeweils sieben Sekunden. Gibt der Satz nur wieder, oder zeigt er, wo der Autor steht?</p>'+(ld("nsbest",0)?'<small>Dein Rekord: '+ld("nsbest",0)+' von 10</small>':'')+'<button class="opdgo" data-ns="start">Los ›</button></div>';
+ if(NS.on===2){var k=NS.ok;return '<div class="nsbox"><b>'+k+' von 10</b>'+asFx(k>=9?"Stark! Du erkennst Standort-Sätze im Schlaf. Genau so schreibst du in der Klausur.":k>=6?"Gut! Merk dir die Signalwörter: fordert, kritisiert, lehnt ab, will überzeugen.":"Noch einmal! Achte auf die Verben: sagt und schreibt geben wieder, fordert und kritisiert zeigen den Standort.",k>=9?"sieg":"denk")+'<button class="opdgo" data-ns="start">Nochmal ›</button></div>';}
+ var S=NS.L[NS.i];return '<div class="nsbox"><div class="nsbar"><i id="nst" style="width:'+(NS.t/7*100)+'%"></i></div><small>Satz '+(NS.i+1)+' von 10 · '+NS.ok+' richtig</small><p class="nssatz">„'+esc(S[0])+'“</p><div class="nsbtn"><button data-ns="n">Nacherzählt</button><button data-ns="s">Standort</button></div>'+(NS.fb?'<p class="opdfb">'+esc(NS.fb)+'</p>':'')+'</div>';}
+function nsDraw(){var e=document.querySelector(".nswrap");if(e)e.innerHTML=nsHTML();}
+asHub=(function(old){return function(){var h=old.apply(this,arguments);return h.replace('<div class="gtgrid">','<div class="nswrap">'+nsHTML()+'</div><div class="gtgrid">');};})(asHub);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ns]");if(!b)return;e.preventDefault();e.stopPropagation();var k=b.dataset.ns;if(k==="start")nsStart();else if(NS.on===1&&NS.t>0&&NS.L[NS.i])nsAnswer(k);},true);
 
 
 </script></body></html>
