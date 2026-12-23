@@ -7428,6 +7428,7 @@ html body .rfgef[data-kuhome] b::before{content:"📘 "}
 .fklinks{margin:16px 0;padding:12px;border:1px solid #eadfc9;border-radius:14px;background:#fffdf8}.fklh{font-weight:700;margin:0 0 8px}
 .fklink{display:block;text-decoration:none;color:inherit;border:1.5px solid #E07B39;border-radius:12px;padding:8px 12px;margin:6px 0;background:#fff}.fklink b{color:#b4561c}.fklink small{display:block;color:#6b5d48}
 .fklnote{font-size:.78rem;color:#8a7a60;margin:6px 2px 0}
+.fkecht{margin:16px 0;padding:12px;border:1.5px dashed #E07B39;border-radius:14px;background:#fff8f1}.fkkm{font-size:.85rem;color:#8a7a60;margin:-4px 0 6px}.fksub{font-weight:700;font-size:.85rem;color:#6b5d48;margin:10px 0 2px}
 .mbentry{display:flex;flex-direction:column;gap:6px;background:#fff8ef;border:1px solid #efd9bd;border-left:4px solid #e07a2e;border-radius:12px;padding:12px 14px;margin:12px 0}
 .mbentry span{font-size:.92em;line-height:1.45}.mbentry .btn{align-self:flex-start}.mbentry small{color:#4c7a3f}
 .mbchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.mbchips .grtile{flex:1 1 45%}
@@ -16131,6 +16132,14 @@ var FK_LINKS=[
 function fkLinksHtml(){return '<div class="fklinks"><p class="fklh">🌉 Raus aus dem Fuchsbau: Hier arbeiten echte Faktenchecker</p>'+FK_LINKS.map(function(l){return '<a class="fklink" href="'+l[2]+'" target="_blank" rel="noopener"><b>'+esc(l[0])+' ›</b><small>'+esc(l[1])+'</small></a>';}).join("")+'<p class="fklnote">Die Links öffnen fremde Seiten. Dort gelten deren Regeln zum Datenschutz.</p></div>';}
 fkEnde=(function(old){return function(){old();try{var b=document.querySelector(".fkov .grbody");if(b&&!b.querySelector(".fklinks"))b.insertAdjacentHTML("beforeend",fkLinksHtml());}catch(x){}};})(fkEnde);
 viewFakt=(function(old){return function(){return old()+fkLinksHtml();};})(viewFakt);
+/* Tür „Jetzt in echt“: selbst mitmachen und Profis in die Klasse holen */
+function fkEchtHtml(){function a(t,d,u){return '<a class="fklink" href="'+u+'" target="_blank" rel="noopener"><b>'+t+' ›</b><small>'+d+'</small></a>';}
+ return '<div class="fkecht"><p class="fklh">🚪 Jetzt in echt: Lust, selbst Fakes zu jagen?</p><p class="fkkm">Kein Muss, nur eine Einladung.</p>'
+ +'<p class="fksub">Für dich</p>'+a("CORRECTIV.Faktenforum","Eine Faktencheck-Community für alle: Hier prüfen ganz normale Leute mit, angeleitet von Profis. Ab welchem Alter man mitmachen darf, fragst du am besten dort nach.","https://www.faktenforum.org")
+ +'<p class="fksub">Für eure Lehrkraft</p>'+a("Lie Detectors","Journalistinnen und Journalisten kommen kostenlos für 90 Minuten in die Klasse und zeigen, wie man Fakes entlarvt. Gedacht vor allem für 10- bis 15-Jährige.","https://lie-detectors.org/de/")
+ +a("Journalismus macht Schule","Werkstattgespräche mit Profis über Desinformation, auch für die Oberstufe. In Berlin vermittelt die Medienanstalt Berlin-Brandenburg.","https://journalismus-macht-schule.org/")+'</div>';}
+fkEnde=(function(old){return function(){old();try{var b=document.querySelector(".fkov .grbody");if(b&&!b.querySelector(".fkecht")){var l=b.querySelector(".fklinks");var d=document.createElement("div");d.innerHTML=fkEchtHtml();if(l)b.insertBefore(d.firstChild,l);else b.appendChild(d.firstChild);}}catch(x){}};})(fkEnde);
+viewFakt=(function(old){return function(){return old()+fkEchtHtml();};})(viewFakt);
 
 /* WIE STARK IST EIN BILD? Abwertung durch Metapher (12.12.2026), in Schopenhauers Konterarena.
    Anlass: SZ-Kommentar zur Wahl in Sachsen-Anhalt: „das BSW, in Magdeburg der Blinddarm der AfD“.
