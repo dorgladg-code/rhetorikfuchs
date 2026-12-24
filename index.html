@@ -8709,6 +8709,8 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 .tgturmbox{display:flex;flex-direction:column;align-items:center;margin:8px 0;position:relative;z-index:1}.tgturmbox svg{max-width:100%;height:auto}.tgturm g{transition:transform .6s}
 .tgkraft{display:flex;align-items:center;gap:8px;width:100%;max-width:320px;font-size:13px;color:#4a3f35}.tgkraft div{flex:1;height:10px;background:#eee3d4;border-radius:6px;overflow:hidden}.tgkraft i{display:block;height:100%;background:#A3172A}
 .view.tg .tghit{display:inline-block;margin-left:8px;background:#A3172A;color:#fff!important;font-style:normal;font-weight:800;font-size:12px;border-radius:999px;padding:2px 9px;animation:tghit .5s ease-out}@keyframes tghit{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.tgwarm{margin:18px 0 8px;border:1px solid #eadfce;border-radius:14px;padding:6px 12px;background:#fffaf3}.tgwarm>summary{cursor:pointer;font-weight:800;padding:6px 0}
+.tgtuer .opdgo{font-size:17px}
 .hmbtn{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin-right:6px;padding:0 9px;border:0;border-radius:12px;background:rgba(255,255,255,.55);cursor:pointer;flex:0 0 auto}
 .hmbtn i{display:block;height:3px;border-radius:2px;background:#2B2A4C;transition:transform .2s,opacity .2s}
 .hmbtn.auf i:nth-child(1){transform:translateY(8px) rotate(45deg)}.hmbtn.auf i:nth-child(2){opacity:0}.hmbtn.auf i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
@@ -22582,7 +22584,7 @@ function tgEnde(){var L=tgStill(),h='<h2>Der Autor schweigt an '+L.length+(L.len
   h+='<div class="tgso tgtipp"><b>🚪 Jetzt in echt?</b><p>Viele Zeitungen lassen unter ihren Artikeln Kommentare zu, andere drucken Leserbriefe. Kein Muss, nur eine Einladung. Drei Fuchs-Tipps: Bleib sachlich und gib den Autor fair wieder. Nimm lieber einen Spitznamen als deinen echten Namen. Und lies vorher die Regeln der Seite (Netiquette), manchmal braucht man ein Konto.</p></div>';}
  return h+'<button class="opdgo" data-tg="neu">Nochmal von vorn</button>';}
 function tgRender(){var v=document.querySelector("main > .view")||document.querySelector("#app .view");if(!v)return;var d=document.createElement("div");d.innerHTML=tgView();v.parentNode.replaceChild(d.firstChild,v);}
-render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="tgespr")tgRender();else if(ST.tab==="duel"){var v=document.querySelector("main > .view")||document.querySelector("#app .view");if(v&&!v.querySelector(".tgtuer")){var x=document.createElement("div");x.innerHTML='<div class="tgtuer">'+tgFig("sok","Neu: Stell einem Text Fragen. Er muss dir antworten, mit seinen eigenen Sätzen.")+'<button class="opdgo" data-tg="start">Gespräch mit dem Text ›</button></div>';var a=v.querySelector("h1");if(a)a.parentNode.insertBefore(x.firstChild,a.nextSibling);else v.insertBefore(x.firstChild,v.firstChild);}}}catch(e){}return r;};})(render);
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="tgespr")tgRender();else if(ST.tab==="duel"){var v=document.querySelector("main > .view")||document.querySelector("#app .view");if(v&&!v.querySelector(".tgtuer")){var x=document.createElement("div");x.innerHTML='<div class="tgtuer">'+tgFig("sok","Willkommen im Autorenraum! Stell einem Text Fragen. Er muss dir antworten, mit seinen eigenen Sätzen. Fang hier an.")+'<button class="opdgo" data-tg="start">Gespräch mit dem Text ›</button></div>';var a=v.querySelector("h1");if(a)a.parentNode.insertBefore(x.firstChild,a.nextSibling);else v.insertBefore(x.firstChild,v.firstChild);}}}catch(e){}return r;};})(render);
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-tg]");if(!t)return;e.preventDefault();e.stopPropagation();var a=t.getAttribute("data-tg"),k="s"+TG.i,top=0;
  if(a==="start"){TG={i:0,ph:-1,q:{},self:{},lk:"",txt:""};ST.tab="tgespr";top=1;}
  else if(a==="los"){TG.ph=0;top=1;}
@@ -22608,6 +22610,17 @@ tgView=(function(old){return function(){var h=old.apply(this,arguments);if(TG.ph
 tgEnde=(function(old){return function(){var h=old.apply(this,arguments),f=tgStill().length,M=tgStillMax(),kipp=f>=Math.ceil(M*.6);
  var fx=kipp?'Der Turm wackelt, das Fazit kippt! Der Autor stellt Behauptungen auf, die er nirgends belegt, und baut daraus sein Fazit. Ein Fazit, das jeglicher Belege entbehrt. Damit hast du eine hohe Schlagkraft gegen ihn.':(f?'Ein paar Risse hast du gefunden, aber der Turm steht noch. Frag beim nächsten Mal mutiger nach: Woher weißt du das? Gilt das immer?':'');
  if(kipp)h=h.replace(/<h2>[^<]*<\/h2>/,'<h2>Herausgefordert! Der Autor schweigt an '+f+' Stellen</h2>');return h.replace(/(<h2>[^<]*<\/h2>)/,'$1'+tgTurm(1)+(fx?'<div class="tgfx">🦊 '+fx+'</div>':''));};})(tgEnde);
+/* 24.12. Autorenraum aufräumen, Schritt 1: ein Eingang (Sokrates, Gespräch mit dem Text), darunter das Regal mit den Texten, Aufwärmspiele zugeklappt, Rotstift-Klausur entfernt. */
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab!=="duel")return r;var v=document.querySelector("main > .view .as");if(!v||v.getAttribute("data-tgord"))return r;v.setAttribute("data-tgord","1");
+ var q=function(s){return v.querySelector(s);},h1=q("h1"),tuer=q(".tgtuer"),sub=v.querySelector(":scope > p.rhsub"),ns=q(".nswrap"),rs=q(".rswrap"),ei=q(".eiwrap"),grids=v.querySelectorAll(":scope > .gtgrid"),ahh=q("h2.ahh");
+ if(h1)h1.textContent="Autorenraum";
+ if(rs)rs.parentNode.removeChild(rs);
+ if(sub&&sub!==v.querySelector("h2.ahh + p.rhsub"))sub.textContent="Hier fragst du Texte aus. Wähl einen Text, und los geht’s.";
+ var shelf=document.createElement("h2");shelf.className="ahh tgregal";shelf.textContent="Das Regal: Klassiker";var g0=grids[0];if(g0)g0.parentNode.insertBefore(shelf,g0);
+ if(ahh)ahh.textContent="Das Regal: Stimmen von heute";
+ if(ns||ei){var d=document.createElement("details");d.className="tgwarm";d.innerHTML='<summary>🔥 Zum Aufwärmen: kleine Spiele (freiwillig)</summary>';if(ns)d.appendChild(ns);if(ei)d.appendChild(ei);v.appendChild(d);}
+ var kb=document.querySelector(".kapbar .kapb.on");if(kb)kb.textContent="Autorenraum";
+}catch(e){}return r;};})(render);
 
 /* 24.12. (Doreen): Menü oben links mit drei Strichen, wie auf Nachrichtenseiten. Klappt herunter: Hauptbereiche, alle Welten, Werkzeuge, Infos. Am PC (linke Leiste) ausgeblendet. */
 var HM={auf:0};
