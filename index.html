@@ -7809,6 +7809,18 @@ body.onstart #subtn{display:none!important}
 .kbwrap h2{font-size:19px}.kbwrap .hint{margin:0 0 8px;padding:4px 10px}
 .kbopts{gap:7px}.kbopt{font-size:15px;line-height:1.3;padding:9px 12px;min-height:44px}
 .kbopts.chips{grid-template-columns:1fr 1fr}.kbopts.chips .kbopt{padding:8px 10px;text-align:center}}
+/* 24.12. lebendiger Fuchs und Ball */
+@media(max-width:700px){#kbhall{max-height:none}}
+#kbfox{transform-box:fill-box;transform-origin:50% 100%}
+.kbwurf{animation:kbwurf .55s ease-in-out}@keyframes kbwurf{0%{transform:none}45%{transform:rotate(-12deg) translateX(-6px)}70%{transform:rotate(10deg) translateX(8px)}100%{transform:none}}
+.kbwackel{animation:kbwackel .9s ease-in-out}@keyframes kbwackel{15%{transform:rotate(-10deg)}35%{transform:rotate(9deg)}55%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}100%{transform:none}}
+.kbhuepf{animation:kbhuepf .7s ease-out}@keyframes kbhuepf{30%{transform:translateY(-16px)}55%{transform:none}75%{transform:translateY(-6px)}100%{transform:none}}
+.kbautsch{animation:kbautsch .6s}@keyframes kbautsch{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.kbpop{animation:kbpop 1.5s ease-out forwards}@keyframes kbpop{0%{opacity:0;transform-box:fill-box}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
+.kbpop text,.kbpop path{animation:kbpopin .35s cubic-bezier(.3,1.6,.5,1)}@keyframes kbpopin{from{transform:scale(.2)}to{transform:scale(1)}}
+.kbstars{animation:kbstars 1.4s ease-out forwards}@keyframes kbstars{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-14px)}}
+#kbhall.kbglow{animation:kbglow .8s}@keyframes kbglow{30%{box-shadow:0 0 0 5px #8ee6b0}100%{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.kbwurf,.kbwackel,.kbhuepf,.kbautsch,.kbpop,.kbstars,#kbhall.kbglow{animation:none}}
 .rkt{font-size:18px;line-height:1.55;font-style:italic}
 .rkantw{background:#F6EADB}
 .rktime{font-family:Fredoka,Nunito,sans-serif;font-size:44px;color:#C4561D;text-align:center;margin:4px 0}
@@ -8188,6 +8200,7 @@ header.top .bub{display:none!important}header.top .in{cursor:pointer}
 .sterfhier{display:inline-block;background:#c8642a;color:#fff;border-radius:8px;font:700 12px Nunito,sans-serif;padding:2px 8px;margin:0 0 4px}
 .pcsb.pcsnv span{display:flex;align-items:center;justify-content:center}.pcsb.pcsnv span svg{width:24px;height:24px}
 .bksq{margin:16px 0;padding:14px;border:1px solid #eadfce;border-radius:16px;background:#fffaf3}.bksq .bkmein button.on{border-color:#8E2F2B;background:#F7E6E3;font-weight:700}.bksq .bkmein button.ok{border-color:#3f9a5a;background:#e8f5ea}.bksq .bkmein button.no{border-color:#c9a3a3;background:#f9eded}.bksq .fksub{margin-top:14px;font-weight:800}.bkds{display:block;color:#7a6c60;margin-top:8px}
+.bksq .bkkarte p.bkk{font:400 15.5px/1.5 Nunito,sans-serif!important;color:#2B2A4C;margin:6px 0}.bksq .bkkarte p.bkk b{font-weight:800}
 .rh{margin:4px 0 10px;color:#2B2A4C}
 .rhgo{display:block;width:100%;background:#2B2A4C;color:#fff;border:0;border-radius:999px;padding:14px 18px;font:700 17px Nunito,sans-serif;cursor:pointer;margin:6px 0 14px}
 .rhtabs{display:flex;gap:26px;border-bottom:1px solid #e6dccf;margin:4px 0 6px}
@@ -18245,6 +18258,33 @@ document.addEventListener("click",function(e){var bt=e.target.closest&&e.target.
 try{RFR.push({id:"konter",ic:"🏐",n:"Konterraum: Fangen, Drehen, Werfen",reg:"D",d:2,go:'data-go="konter"',tab:"konter",e:"Der Fuchs wirft dir Behauptungen zu wie einen Ball. Du fängst den Kern, findest die Schwachstelle und wirfst einen Konter zurück, der trifft, vorbeigeht oder ein Foul ist.",t:"Verstehen, nachfragen, kontern: erst den anderen wirklich erfassen, dann treffen.",w:"Allein als Spiel oder in der Gruppe mit echtem Ball."});}catch(e){}
 try{RFG.forEach(function(g){if(g.id==="sch"){g.n="Kontern";g.m=["konter","sch"];g.kn={konter:"Konterraum mit Ball",sch:"Schopenhauers Tricks"};}});}catch(e){}
 try{SU_KW.konter="konter kontern konterraum ball fangen drehen werfen schwachstelle nachfragen kern wiedergeben schlagfertig debatte argument widerlegen foul echo";}catch(e){}
+/* 24.12. (Doreen): Der Fuchs spielt richtig mit dem Ball. Ausholen und Werfen, Ball dreht sich, Schatten auf dem Boden, deutliche Treffer-, Vorbei- und Foul-Effekte, Ball kommt im Bogen zurück. */
+kbHall=(function(old){return function(){var s=old.apply(this,arguments),b=KB.ball;
+ s=s.replace('<g id="kbball"','<ellipse id="kbshadow" cx="'+b[0]+'" cy="200" rx="14" ry="4" fill="#2B1D12" opacity=".25"/><g id="kbball"');
+ s=s.replace('<circle r="13" fill="#FFD23F"','<g id="kbspin"><circle r="16" fill="#FFD23F"').replace('stroke-width="1.6"/></g>','stroke-width="1.8" transform="scale(1.25)"/></g></g>');
+ var i=s.lastIndexOf('</svg>');return s.slice(0,i)+'<g id="kbfx" pointer-events="none"></g>'+s.slice(i);};})(kbHall);
+function kbPop(x,y,txt,col,big){var g=document.getElementById("kbfx");if(!g)return;var n=document.createElementNS("http://www.w3.org/2000/svg","g");n.setAttribute("class","kbpop");n.setAttribute("transform","translate("+x+" "+y+")");
+ n.innerHTML=(big?'<path d="M0-34L9-12 32-16 15 2 26 24 0 12-26 24-15 2-32-16-9-12Z" fill="#FFD23F" stroke="#2B1D12" stroke-width="2"/>':'')+'<text y="'+(big?44:0)+'" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="'+(big?24:20)+'" fill="'+col+'" stroke="#fff" stroke-width="5" paint-order="stroke">'+txt+'</text>';g.appendChild(n);setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n);},1600);}
+function kbFoxAnim(c){var f=document.getElementById("kbfox");if(!f)return;f.classList.remove("kbwurf","kbwackel","kbhuepf","kbautsch");void f.getBoundingClientRect();f.classList.add(c);}
+function kbStars(){var g=document.getElementById("kbfx");if(!g)return;var n=document.createElementNS("http://www.w3.org/2000/svg","g");n.setAttribute("class","kbstars");n.innerHTML='<g transform="translate(60 86)"><text x="-26" y="0" font-size="16">⭐</text><text x="6" y="-10" font-size="14">✨</text><text x="22" y="6" font-size="15">⭐</text></g>';g.appendChild(n);setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n);},1500);}
+kbFly=function(){var A=KB.anim;KB.anim=null;if(!A)return;var el=document.getElementById("kbball"),sp=document.getElementById("kbspin"),sh=document.getElementById("kbshadow");if(!el)return;
+ var a=KB.ball,b=A.to,still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,head=(KB.say&&KB.say.head)||"";
+ var throwFromFox=a[0]===KB_PAW[0]&&a[1]===KB_PAW[1];
+ var setPos=function(x,y,rot,hgt){el.setAttribute("transform","translate("+x+" "+y+")");if(sp)sp.setAttribute("transform","rotate("+rot+")");if(sh){sh.setAttribute("cx",x);var s=Math.max(.45,1-hgt/140);sh.setAttribute("rx",14*s);sh.setAttribute("opacity",.25*s);}};
+ var fin=function(){KB.ball=b;setPos(b[0],b[1],0,0);
+  if(A.pose){KB.pose=A.pose;var f=document.getElementById("kbfox");if(f)f.innerHTML=kbFox(A.pose);}
+  if(A.hit){var t=document.getElementById("kbtarget");if(t){t.classList.remove("kbhit");void t.getBoundingClientRect();t.classList.add("kbhit");}kbPop(170,70,"Treffer!","#0d6b61",1);kbFoxAnim("kbwackel");kbStars();}
+  else if(/Vorbei/.test(head)){kbPop(150,40,"Vorbei!","#a8323f");kbFoxAnim("kbhuepf");}
+  else if(/Foul/.test(head)){kbPop(74,74,"Foul!","#C0392B",0);kbFoxAnim("kbautsch");}
+  else if(/Fallen|Abgeprallt/.test(head)){kbPop(b[0],b[1]-30,head.indexOf("Fallen")>=0?"Plopp!":"Abgeprallt!","#a8323f");}
+  else if(b[0]===KB_HAND[0]&&throwFromFox){kbPop(342,128,"Fang!","#2B2A4C");}
+  if(A.back){setTimeout(function(){var start=b.slice(),dest=KB_HAND,t1=null,ms2=still?1:650;
+    var st=function(t){if(t1===null)t1=t;var k=Math.min(1,(t-t1)/ms2),hh=70*4*k*(1-k);setPos(start[0]+(dest[0]-start[0])*k,start[1]+(dest[1]-start[1])*k-hh,k*540,hh);if(k<1)requestAnimationFrame(st);else{KB.ball=KB_HAND;}};requestAnimationFrame(st);},still?0:700);}};
+ if(still){fin();return;}
+ var go=function(){var t0=null,ms=A.ms||700,h=A.h||40,dir=b[0]>=a[0]?1:-1;
+  var step=function(t){if(t0===null)t0=t;var k=Math.min(1,Math.max(0,(t-t0)/ms)),hh=h*4*k*(1-k);setPos(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k-hh,dir*k*720,hh);if(k<1)requestAnimationFrame(step);else fin();};requestAnimationFrame(step);};
+ if(throwFromFox){kbFoxAnim("kbwurf");setTimeout(go,380);}else go();};
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="konter"&&KB.say&&/gefangen/i.test(KB.say.head||"")&&KB._fx!==KB.n+"|"+KB.say.head){KB._fx=KB.n+"|"+KB.say.head;setTimeout(function(){kbPop(342,128,"Gefangen!","#0d6b61");var h=document.querySelector("#kbhall");if(h){h.classList.remove("kbglow");void h.getBoundingClientRect();h.classList.add("kbglow");}},30);}}catch(e){}return r;};})(render);
 
 /* 💬 RÜCKMELDUNG GEBEN (17.12.2026): ersetzt den alten Pitchraum.
    Vier erfundene Kurzauftritte. Die Rückmeldung in drei Schritten: Stärke mit den Worten des anderen, eine kleine Übung, ein Mut-Satz.
@@ -20857,15 +20897,14 @@ function stDip(){var n=0;try{var A=zlAbz();n=Object.keys(A).filter(function(k){r
 function stRaeume(){var T=[];try{T=favTop()||[];}catch(e){}
  var h='<div class="straeume"><p class="stlab">⭐ Deine Räume</p>';
  h+=T.length?'<div class="stchips">'+T.slice(0,6).map(function(r){return '<button class="stchip" '+r.go+'><span>'+r.ic+'</span>'+esc(r.n.replace(/:.*$/,""))+'</button>';}).join("")+'</div>':'<p class="stleer">Sobald du Räume besuchst, findest du sie hier wieder.</p>';
- return h+'<button class="stalle" data-znbau="1">Alle Räume im Fuchsbau ›</button></div>';}
+ return h+'<button class="stalle" data-znbau="1">Alle Räume ›</button></div>';}
 function stTop(){var w=stWeiter(),C=null;try{C=zlCur();}catch(e){}
  var fx=(typeof foxSVG==="function")?foxSVG("winken"):"";
  var h='<div class="sttop">'+w+'<div class="stfox"><div class="stfoxi">'+fx+'</div><div class="stfoxb">Hallo! Schön, dass du da bist. <b>Wohin geht’s heute?</b></div></div>';
  var E=+ld("erfahrung",0);h+='<h2 class="stsec">Lernen</h2><p class="stsecs">Der Fuchs führt dich Schritt für Schritt. Wie viel Erfahrung hast du schon?</p><div class="sterf">'+[[1,"🌱","Ich fange an"],[3,"🌿","Ich kenne mich aus"],[5,"🌳","Fordere mich"]].map(function(x){return '<button class="'+(E===x[0]?'on':'')+'" data-sterf="'+x[0]+'">'+x[1]+' '+x[2]+'</button>';}).join("")+'</div><div class="sttuer">';
  ST_TUER.forEach(function(t){h+='<button class="sttur'+(C&&C.id===t[0]?' on':'')+'" data-zl="'+t[0]+'"><span>'+t[1]+'</span><b>'+t[2]+'</b><i>›</i></button>';});
- h+='</div><h2 class="stsec">Frei entdecken</h2><p class="stsecs">Du gehst, wohin du willst.</p><div class="stwelten">';
- try{RFWO.forEach(function(k){var W=RFW[k];if(!W)return;h+='<button class="stwelt" data-fwelt="'+k+'" style="--wc:'+W.c+';--wb:'+W.bg+'"><span>'+W.ic+'</span><b>'+esc(W.n.replace(/^(Die|Das|Der) /,""))+'</b></button>';});}catch(e){}
- h+='</div><div class="sttuer stzwei"><button class="sttur" data-stb="1"><span>🗞️</span><b>Mitreden, was gerade passiert</b><i>›</i></button><button class="sttur" data-stbk="1"><span>📚</span><b>Bücherkiste</b><i>›</i></button><button class="sttur" data-stb="3"><span>🎲</span><b>Spiel und Spaß</b><i>›</i></button></div>';
+ h+='</div><h2 class="stsec">Heute beim Fuchs</h2><p class="stsecs">Was gerade passiert, und etwas zum Spielen. Alle Welten findest du unter Entdecken und im Menü.</p>';
+ h+='<div class="sttuer stzwei"><button class="sttur" data-stb="1"><span>🗞️</span><b>Mitreden, was gerade passiert</b><i>›</i></button><button class="sttur" data-stbk="1"><span>📚</span><b>Bücherkiste</b><i>›</i></button><button class="sttur" data-stb="3"><span>🎲</span><b>Spiel und Spaß</b><i>›</i></button></div>';
  var q=window.ST_Q||"";h+='<input class="stsuche" type="search" placeholder="Raum oder Thema suchen …" autocomplete="off" aria-label="Suchen" value="'+esc(q)+'"><div class="stres">'+(q&&typeof favRes==="function"?favRes(q):"")+'</div>';
  return h+stRaeume()+stDip()+'</div>';}
 viewStart=(function(old){return function(){var h=old.apply(this,arguments);return stTop()+'<details class="stmehr"><summary><span><b>Mehr vom Fuchs</b><small>Bücherfuchs, Fuchspost, Zitat der Woche, Aufreger und mehr</small></span><i>⌄</i></summary>'+h+'</details>';};})(viewStart);
@@ -22230,7 +22269,7 @@ viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try
  if(m!==undefined&&A[+m])h=h.replace(/<p class="bkfx">[\s\S]*?<\/p>/,'<p class="bkfx">🦊 '+esc(A[+m][1])+'</p>');}}catch(e){}return h;};})(viewBuecher);
 /* 23.12. (Doreen liest SPQR): Station „Wie nennst du es?“ – Catilina, Cicero und die Macht der Wörter; dazu Türen nach draußen */
 var BK_SPQR={w:[["Revolution","So klingt es, wenn man auf seiner Seite steht: Ein Aufbruch gegen eine reiche Oberschicht, die die Armen nicht hört."],["Direkte Aktion","Das klingt nüchterner, fast neutral. Wer so spricht, will sich nicht festlegen."],["Terrorismus","So sah es Cicero: eine Verschwörung, die Rom bedroht. Und er glaubte, selbst auf der Liste zu stehen."]],
- links:[["Was ist Parteienfinanzierung?","Einfach erklärt im Jungen Politik-Lexikon der bpb.","https://www.bpb.de/kurz-knapp/lexika/das-junge-politik-lexikon/320912/parteienfinanzierung/"],["Spenden: Regeln in Zahlen","Die Tägliche Dosis Politik der bpb: keine Obergrenze, aber Gegenleistungen sind verboten.","https://www.bpb.de/kurz-knapp/taegliche-dosis-politik/558780/parteienfinanzierung/"],["Wer spendet wem?","Der Bundestag veröffentlicht große Parteispenden. Das gab es in Rom nicht.","https://www.bundestag.de/parteispenden"],["Selbst nachfragen: abgeordnetenwatch.de","Hier kann jede und jeder Abgeordneten öffentlich Fragen stellen, im Bundestag und in den Landtagen, auch in Berlin.","https://www.abgeordnetenwatch.de/"],["Ciceros Reden gegen Catilina","Das Original von 63 v. Chr., frei bei Project Gutenberg (Latein mit englischen Anmerkungen).","https://www.gutenberg.org/ebooks/39355"]]};
+ links:[["Was ist Parteienfinanzierung?","Einfach erklärt im Jungen Politik-Lexikon der bpb.","https://www.bpb.de/kurz-knapp/lexika/das-junge-politik-lexikon/320912/parteienfinanzierung/"],["Spenden: Regeln in Zahlen","Die Tägliche Dosis Politik der bpb: keine Obergrenze, aber Gegenleistungen sind verboten.","https://www.bpb.de/kurz-knapp/taegliche-dosis-politik/558780/parteienfinanzierung/"],["Wer spendet wem?","Der Bundestag veröffentlicht große Parteispenden. Das gab es in Rom nicht.","https://www.bundestag.de/parteispenden"],["Geld im US-Wahlkampf","Erklärt von der bpb: Super PACs, Spendenregeln und Schlupflöcher.","https://www.bpb.de/themen/nordamerika/usa/311280/die-rolle-von-geld-im-us-wahlkampf/"],["Selbst nachfragen: abgeordnetenwatch.de","Hier kann jede und jeder Abgeordneten öffentlich Fragen stellen, im Bundestag und in den Landtagen, auch in Berlin.","https://www.abgeordnetenwatch.de/"],["Ciceros Reden gegen Catilina","Das Original von 63 v. Chr., frei bei Project Gutenberg (Latein mit englischen Anmerkungen).","https://www.gutenberg.org/ebooks/39355"]]};
 function bkSpqr(){var S=BKS.spqr||{},h='<div class="bksq"><p class="bkn">Wie nennst du es?</p>'
  +'<p>Rom, 63 v. Chr.: Catilina hat zweimal die Wahl zum Konsul verloren und steckt tief in Schulden. Er sucht Unterstützung bei den Armen der Stadt, verspricht einen Schuldenerlass und sammelt draußen vor Rom Bewaffnete. Für die Grundbesitzer ist schon der Schuldenerlass radikal.</p><p><b>Welches Wort passt für dich?</b></p><div class="bkmein">'
  +BK_SPQR.w.map(function(x,i){return '<button class="'+(S.w===i?"on":"")+'" data-bksq="w:'+i+'">'+esc(x[0])+'</button>';}).join("")+'</div>';
@@ -22240,8 +22279,11 @@ function bkSpqr(){var S=BKS.spqr||{},h='<div class="bksq"><p class="bkn">Wie nen
  if(S.q===undefined)return h+'</div>';
  h+='<p class="bkfx">🦊 '+(S.q===1?"Genau. Mary Beard zeigt: Fast alles kennen wir aus Ciceros Reden, und Cicero fühlte sich selbst bedroht. Catilinas eigene Stimme fehlt. Darum ist schon das Wort, das du liest, eine Entscheidung. Frag immer: Wer hat es ausgesucht?":"Nicht ganz. Zeitungen gab es nicht, und Catilinas eigene Worte sind kaum erhalten. Fast alles stammt von Cicero, seinem Gegner.")+'</p>';
  if(S.q!==1)return h+'</div>';
- h+='<div class="bkkarte"><p class="bkn">Und heute?</p><p class="bkk">Wahlkampf in Rom war teuer, und die Grenze zwischen Großzügigkeit und Bestechung war schwer zu ziehen. Heute gibt es dafür Regeln, und große Spenden müssen öffentlich gemacht werden.</p></div>'
- +'<p class="fksub">🚪 Raus aus dem Fuchsbau: nachlesen und mitmischen</p>'
+ h+='<div class="bkkarte"><p class="bkn">Und heute? Ganz so anders ist es nicht</p><p class="bkk">Wahlkampf in Rom war teuer, und die Grenze zwischen Großzügigkeit und Bestechung war schwer zu ziehen. Heute kommt es sehr auf das Land an.</p>'
+ +'<p class="bkk"><b>🇩🇪 Deutschland:</b> Parteien bekommen Geld vom Staat, je nach Wahlergebnis. Für Spenden gibt es keine Obergrenze, aber Gegenleistungen sind verboten, und große Spenden über 35.000 Euro werden mit Namen veröffentlicht.</p>'
+ +'<p class="bkk"><b>🇺🇸 USA:</b> Wer einem Kandidaten direkt spendet, darf pro Wahl höchstens 3.500 Dollar geben (Stand 2025/26). Seit einem Urteil des Obersten Gerichts von 2010 („Citizens United“) dürfen sogenannte Super PACs aber unbegrenzt Geld annehmen, auch von Unternehmen. Sie dürfen sich offiziell nicht mit den Kampagnen absprechen. 2024 sammelten sie zusammen gut fünf Milliarden Dollar. Das Gericht sah darin freie Meinungsäußerung, Kritiker sehen zu viel Einfluss für sehr Reiche.</p>'
+ +'<p class="bkk">🦊 <b>Fuchsfrage:</b> Wo verläuft für dich heute die Grenze zwischen Unterstützung und gekaufter Politik? Und wäre Catilina in den USA oder in Deutschland weiter gekommen?</p></div>'
+ +'<p class="fksub">🚪 Raus in die Welt: nachlesen und mitmischen</p>'
  +BK_SPQR.links.map(function(l){return '<a class="fklink" href="'+l[2]+'" target="_blank" rel="noopener"><b>'+esc(l[0])+' ›</b><small>'+esc(l[1])+'</small></a>';}).join("")
  +'<small class="bkds">Die Links öffnen fremde Seiten. Erst wenn du tippst, verlässt du den Rhetorikfuchs.</small>';
  return h+'</div>';}
@@ -22537,7 +22579,8 @@ tgEnde=(function(old){return function(){var h=old.apply(this,arguments),f=tgStil
 /* 24.12. (Doreen): Menü oben links mit drei Strichen, wie auf Nachrichtenseiten. Klappt herunter: Hauptbereiche, alle Welten, Werkzeuge, Infos. Am PC (linke Leiste) ausgeblendet. */
 var HM={auf:0};
 function hmItems(){var h='<div class="hmsec"><button class="hmb" data-suopen="1"><span>🔍</span>Raum oder Thema suchen</button></div>';
- try{var G={};RFG.forEach(function(g){G[g.id]=g;});h+='<div class="hmsec"><p>Alle Räume, nach Welten</p>'+RFWO.map(function(k){var W=RFW[k];if(!W)return "";var seen={},rows="";
+ try{var G={};RFG.forEach(function(g){G[g.id]=g;});h+='<div class="hmsec"><p>💬 Mitreden, was gerade passiert</p>'+[["🏃","Tagesquiz: Schneller als der Fuchs?",'data-go="voraus"'],["🗣️","Aktuelle Runde: das Wochenthema",'data-go="akt"'],["🗞️","Zeitungskiosk",'data-go="kiosk"'],["📰","Fuchspost: die Meldungen der Woche",'data-go="zeitung"'],["🔍","Fakt oder Fake?",'data-go="fakt"'],["☎️","Aufreger: sachlich bleiben",'data-rfgo="aufreger"'],["🏛️","Debattenraum",'data-go="deb"'],["🧑‍⚖️","Parlamentarische Debatte",'data-go="opd"']].map(function(x){return '<button class="hmb hmr hmmit" '+x[2]+'><span>'+x[0]+'</span>'+x[1]+'</button>';}).join("")+'<button class="hmb hmwall" data-stb="2"><span>›</span>Alles zu Mitreden</button></div>';
+ h+='<div class="hmsec"><p>Alle Räume, nach Welten</p>'+RFWO.map(function(k){var W=RFW[k];if(!W)return "";var seen={},rows="";
    (W.r||[]).forEach(function(gid){var g=G[gid];if(!g)return;(g.m||[]).forEach(function(m){if(seen[m])return;seen[m]=1;var R=null;try{R=rfRoom(m);}catch(e){}if(!R||!R.go)return;rows+='<button class="hmb hmr" '+R.go+'><span>'+(R.ic||"•")+'</span>'+esc((g.kn&&g.kn[m])||R.n)+'</button>';});});
    return '<details class="hmwelt" style="--wc:'+W.c+';--wb:'+W.bg+'"><summary><span>'+W.ic+'</span><b>'+esc(W.n.replace(/^(Die|Das|Der) /,""))+'</b><small>'+esc(W.kurz||"")+'</small></summary><button class="hmb hmr hmwall" data-fwelt="'+k+'"><span>›</span>Zur ganzen Welt</button>'+rows+'</details>';}).join("")+'</div>';}catch(e){}
  var RW=[["Faktencheck",[["CORRECTIV.Faktenforum: selbst mitprüfen","https://www.faktenforum.org"],["BR24 #Faktenfuchs","https://www.br.de/nachrichten/faktenfuchs-faktencheck,QzSIzl3"]]],
