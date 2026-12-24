@@ -8701,6 +8701,10 @@ main .swst{border:1px solid #E3DCCD!important;box-shadow:none!important;backgrou
 body.hmon{overflow:hidden}
 body.pcs .hmbtn{display:none}
 @media(max-width:400px){.hmbtn{width:38px;height:38px;padding:0 8px;margin-right:2px}html body header.top svg.hlogo{display:none!important}}
+.hmwelt{border-radius:12px;margin:6px 0;background:var(--wb)}.hmwelt>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;color:var(--wc)}.hmwelt>summary::-webkit-details-marker{display:none}
+.hmwelt>summary span{font-size:20px}.hmwelt>summary b{font-size:16px}.hmwelt>summary small{margin-left:auto;font-size:12px;color:#6b5e52;text-align:right;max-width:48%}
+.hmwelt[open]{padding-bottom:6px}.hmwelt .hmr{font-size:15px;font-weight:600;padding:8px 12px;background:rgba(255,255,255,.6);margin:2px 8px;width:calc(100% - 16px);border-radius:8px}.hmwelt .hmwall{color:var(--wc);font-weight:800}
+.hmhin{display:block;color:#7a6c60;font-size:12.5px;margin:0 0 6px}.hmrw{margin:10px 0 2px!important;font-size:13px!important;letter-spacing:0!important;text-transform:none!important;color:#A3172A!important}.hmext{font-size:15px;font-weight:600}.hmext span{color:#A3172A}
 </style>
 <script>
 /* =====================================================================
@@ -22532,9 +22536,14 @@ tgEnde=(function(old){return function(){var h=old.apply(this,arguments),f=tgStil
 
 /* 24.12. (Doreen): Menü oben links mit drei Strichen, wie auf Nachrichtenseiten. Klappt herunter: Hauptbereiche, alle Welten, Werkzeuge, Infos. Am PC (linke Leiste) ausgeblendet. */
 var HM={auf:0};
-function hmItems(){var h='<div class="hmsec"><p>Hauptbereiche</p>'+[["start","🏠","Start",'data-go="start"'],["spur","🐾","Lernen",'data-vzgo="1"'],["mit","💬","Mitreden",'data-stb="2"'],["bau","🧭","Entdecken",'data-znbau="1"'],["buch","📚","Bücherkiste",'data-stbk="1"'],["ich","👤","Ich: Heft, Profil, Diplom",'data-stich="1"']].map(function(x){return '<button class="hmb" '+x[3]+'><span>'+x[1]+'</span>'+x[2]+'</button>';}).join("")+'</div>';
- try{if(typeof RFWO!=="undefined"){h+='<div class="hmsec"><p>Alle Welten</p><div class="hmgrid">'+RFWO.map(function(k){var W=RFW[k];return W?'<button class="hmb hmw" data-fwelt="'+k+'" style="--wc:'+W.c+';--wb:'+W.bg+'"><span>'+W.ic+'</span>'+esc(W.n.replace(/^(Die|Das|Der) /,""))+'</button>':'';}).join("")+'</div></div>';}}catch(e){}
- h+='<div class="hmsec"><p>Werkzeuge</p><button class="hmb" data-suopen="1"><span>🔍</span>Raum oder Thema suchen</button><button class="hmb" data-hfopen="1"><span>📓</span>Mein Heft</button></div>';
+function hmItems(){var h='<div class="hmsec"><button class="hmb" data-suopen="1"><span>🔍</span>Raum oder Thema suchen</button></div>';
+ try{var G={};RFG.forEach(function(g){G[g.id]=g;});h+='<div class="hmsec"><p>Alle Räume, nach Welten</p>'+RFWO.map(function(k){var W=RFW[k];if(!W)return "";var seen={},rows="";
+   (W.r||[]).forEach(function(gid){var g=G[gid];if(!g)return;(g.m||[]).forEach(function(m){if(seen[m])return;seen[m]=1;var R=null;try{R=rfRoom(m);}catch(e){}if(!R||!R.go)return;rows+='<button class="hmb hmr" '+R.go+'><span>'+(R.ic||"•")+'</span>'+esc((g.kn&&g.kn[m])||R.n)+'</button>';});});
+   return '<details class="hmwelt" style="--wc:'+W.c+';--wb:'+W.bg+'"><summary><span>'+W.ic+'</span><b>'+esc(W.n.replace(/^(Die|Das|Der) /,""))+'</b><small>'+esc(W.kurz||"")+'</small></summary><button class="hmb hmr hmwall" data-fwelt="'+k+'"><span>›</span>Zur ganzen Welt</button>'+rows+'</details>';}).join("")+'</div>';}catch(e){}
+ var RW=[["Faktencheck",[["CORRECTIV.Faktenforum: selbst mitprüfen","https://www.faktenforum.org"],["BR24 #Faktenfuchs","https://www.br.de/nachrichten/faktenfuchs-faktencheck,QzSIzl3"]]],
+  ["Debattieren",[["Streitkultur Berlin: offene Debatten","https://streitkultur-berlin.net/category/thema-der-woche/"],["Landesfinale im Abgeordnetenhaus","https://parlament-berlin.de/deinagh/fuer-paedagogen/jugend-debattiert"]]],
+  ["Mitmischen",[["abgeordnetenwatch.de: Abgeordnete fragen","https://www.abgeordnetenwatch.de/"],["Landeszentrale für politische Bildung: Programm","https://www.berlin.de/politische-bildung/veranstaltungen/veranstaltungen-der-berliner-landeszentrale/"]]]];
+ h+='<div class="hmsec"><p>🚪 Raus in die Welt</p><small class="hmhin">Alle Türen nach draußen auf einen Blick. Kein Muss, nur eine Einladung. Erst wenn du tippst, verlässt du den Fuchs.</small>'+RW.map(function(g){return '<p class="hmrw">'+esc(g[0])+'</p>'+g[1].map(function(l){return '<a class="hmb hmext" href="'+l[1]+'" target="_blank" rel="noopener"><span>↗</span>'+esc(l[0])+'</a>';}).join("");}).join("")+'</div>';
  h+='<div class="hmsec"><p>Über den Fuchs</p><button class="hmb" data-go="info"><span>ℹ️</span>Über diese App · Impressum · Datenschutz</button><a class="hmb" href="mailto:rhetorikfuchs@outlook.de?subject=Nachricht%20an%20den%20Rhetorikfuchs"><span>✉️</span>Dem Fuchs schreiben</a></div>';
  return h;}
 function hmEnsure(){var hd=document.querySelector("header.top .in");if(!hd)return;if(!hd.querySelector(".hmbtn")){var b=document.createElement("button");b.className="hmbtn";b.setAttribute("aria-label","Menü öffnen");b.setAttribute("aria-expanded","false");b.innerHTML='<i></i><i></i><i></i>';hd.insertBefore(b,hd.firstChild);}}
@@ -22544,7 +22553,7 @@ function hmOpen(on){HM.auf=on;var p=document.querySelector(".hmpanel"),b=documen
 render=(function(old){return function(){var r=old.apply(this,arguments);try{hmEnsure();if(HM.auf)hmOpen(0);}catch(e){}return r;};})(render);
 setTimeout(function(){try{hmEnsure();}catch(e){}},60);
 window.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var b=t.closest(".hmbtn");if(b){e.preventDefault();e.stopImmediatePropagation();hmOpen(!HM.auf);return;}
- if(!HM.auf)return;var p=t.closest(".hmpanel");if(!p){hmOpen(0);return;}if(t.closest(".hmb"))setTimeout(function(){if(HM.auf)hmOpen(0);},0);},true);
+ if(!HM.auf)return;var p=t.closest(".hmpanel");if(!p){hmOpen(0);return;}if(t.closest(".hmb")&&!t.closest("summary"))setTimeout(function(){if(HM.auf)hmOpen(0);},0);},true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&HM.auf)hmOpen(0);});
 
 
