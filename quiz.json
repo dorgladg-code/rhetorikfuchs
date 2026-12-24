@@ -1,35 +1,35 @@
 {
- "stand": "2026-12-23",
+ "stand": "2026-12-24",
  "fragen": [
   {
-   "q": "Wie viel Geld werden die 90 Unternehmen in Dax und MDax laut einer Schätzung der Dekabank für das Geschäftsjahr 2026 an ihre Aktionäre ausschütten?",
-   "a": ["Rund 66,8 Milliarden Euro", "Rund 6,7 Milliarden Euro", "Rund 668 Milliarden Euro"],
-   "e": "Das wären knapp 2 Milliarden Euro oder 3 Prozent mehr als im Vorjahr. Allein für die Dax-Firmen erwartet die Dekabank einen Rekord von 58,4 Milliarden Euro.",
-   "src": "ZDFheute, 23.12.2026"
+   "q": "Wen hat US-Präsident Donald Trump (Stand: 23.12.2026) zu seinem ersten persönlichen Treffen in Mar-a-Lago in Florida empfangen?",
+   "a": ["Israels neuen Ministerpräsidenten Gadi Eisenkot", "Den Präsidenten des Iran", "Den NATO-Generalsekretär Mark Rutte"],
+   "e": "Trump traf Israels neuen Regierungschef Gadi Eisenkot. Danach sagte er, es gebe keinen konkreten Plan für neue Angriffe auf den Iran.",
+   "src": "news.de (dpa), 23.12.2026"
   },
   {
-   "q": "Wie viele Erwachsene befürworten in einer Umfrage für das Institut der deutschen Wirtschaft ein Social-Media-Verbot für Kinder unter 13 Jahren?",
-   "a": ["81 Prozent", "18 Prozent", "45 Prozent"],
-   "e": "Befragt wurden mehr als 5.400 Erwachsene. Für 13- bis 17-Jährige befürworten zwei Drittel eine begrenzte Nutzung unter Aufsicht.",
-   "src": "ZDFheute, 23.12.2026"
+   "q": "Wie schätzt Außenminister Johann Wadephul (CDU, Stand: 23.12.2026) die Lage nach der befristeten Waffenruhe über die Feiertage zwischen Russland und der Ukraine ein?",
+   "a": ["Er rechnet nicht kurzfristig mit ernsthaften Verhandlungen", "Er erwartet einen Friedensvertrag noch im Januar", "Er hält den Krieg für beendet"],
+   "e": "Wadephul bezweifelt, dass Moskau wirklich verhandeln will. Er befürchtet, dass Russland die Pause nutzt, um Gesprächsbereitschaft nur vorzutäuschen.",
+   "src": "news.de (dpa), 23.12.2026"
   },
   {
-   "q": "Was ändert sich laut Bundesinnenministerium ab 1. Januar bei den deutschen Grenzkontrollen?",
-   "a": ["Weniger feste, dafür mehr mobile Kontrollen", "Die Kontrollen werden ganz abgeschafft", "Nur noch Flughäfen werden kontrolliert"],
-   "e": "Die Kontrollen sollen flexibler werden, rund 12.000 Bundespolizisten bleiben im Einsatz. Zurückweisungen an der Grenze gibt es weiterhin.",
-   "src": "ZDFheute, 22.12.2026"
+   "q": "Wozu ruft NATO-Generalsekretär Mark Rutte (Stand: 23.12.2026) die Bündnisstaaten auf?",
+   "a": ["Die Ukraine stärker zu unterstützen", "Ihre Truppen aus Osteuropa abzuziehen", "Die Ukraine-Hilfe vorerst zu stoppen"],
+   "e": "Rutte reagiert auf Sabotage und Anschlagsversuche in NATO-Staaten, die Russland zugeschrieben werden. Er meint, Russland wolle westliche Gesellschaften spalten, damit sie die Ukraine nicht mehr unterstützen.",
+   "src": "news.de (dpa), 23.12.2026"
   },
   {
-   "q": "Was gelang SpaceX beim jüngsten Starship-Testflug zum ersten Mal?",
-   "a": ["Beide Raketenstufen wurden aufgefangen", "Eine Landung auf dem Mond", "Ein Flug mit Touristen an Bord"],
-   "e": "Die untere Stufe fingen Greifarme am Startturm in Texas. Die obere Stufe umrundete rund 24 Stunden die Erde und wurde danach ebenfalls aufgefangen.",
-   "src": "ZDFheute, 22.12.2026"
+   "q": "Welches Angebot will Bundesumweltminister Carsten Schneider (SPD, Stand: 23.12.2026) deutlich ausbauen?",
+   "a": ["Den Stromsparcheck für Haushalte mit wenig Einkommen", "Kostenlose E-Autos für alle Familien", "Die Abschaffung des CO2-Preises"],
+   "e": "Der Stromsparcheck berät Menschen mit niedrigem Einkommen beim Energiesparen. Schneider begründet den Ausbau mit steigenden CO2-Kosten, die gerade diese Haushalte belasten.",
+   "src": "news.de (dpa), 23.12.2026"
   },
   {
-   "q": "Worauf hofft Bundeswirtschaftsministerin Katherina Reiche (CDU, Stand 22.12.2026) bei der Atomkraft?",
-   "a": ["Auf eine Umkehr, also eine Rückkehr zur Atomkraft", "Auf den Abriss aller Windräder", "Auf ein weltweites Verbot von Atomkraft"],
-   "e": "Das sagte sie dem Sender Euronews. Deutschland hat seine letzten Atomkraftwerke im Frühjahr 2023 abgeschaltet, ein Endlager für hochradioaktiven Müll gibt es bislang nicht.",
-   "src": "ZDFheute, 22.12.2026"
+   "q": "Was ist das Besondere am Vollmond in der Nacht vor Heiligabend 2026?",
+   "a": ["Er ist der Erde näher als jeder andere Vollmond dieses Jahres", "Es ist eine totale Mondfinsternis", "Der Mond ist in dieser Nacht unsichtbar"],
+   "e": "Es ist ein sogenannter Supermond: Der Mond steht der Erde so nah wie bei keinem anderen Vollmond des Jahres und wirkt dadurch etwas größer und heller.",
+   "src": "news.de (dpa), 23.12.2026"
   }
  ]
 }
