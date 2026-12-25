@@ -8871,6 +8871,23 @@ details.kibriefd{border-color:#3E6FB0}
 h1.kistreit{font-size:1.45rem;line-height:1.25;margin:.15em 0 .3em}
 .kinext{text-align:center;font-weight:700;color:#1F5A9A;margin:12px 0 4px}
 .kikarte .klwarum{margin:10px 0 0}
+.lkwrap .zlgrid{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
+.lkwrap .zlcard{position:relative;display:grid!important;grid-template-columns:48px 1fr 18px;grid-template-rows:auto auto auto auto;column-gap:12px;row-gap:2px;align-items:center;width:100%;text-align:left;background:#fff!important;border:2px solid #EADCCB!important;border-left:8px solid var(--lk)!important;border-radius:16px!important;padding:12px 12px 12px 12px!important;margin:0!important;box-shadow:0 2px 0 rgba(0,0,0,.04)}
+.lkwrap .zlcard.on{background:#FFF8EF!important;border-color:var(--lk)!important}
+.lkwrap .zlcard .zlic{grid-row:1/5;grid-column:1;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px!important;background:color-mix(in srgb,var(--lk) 14%,#fff)}
+.lkwrap .zlcard b{grid-column:2;font:800 1.05rem/1.25 Nunito,system-ui,sans-serif!important;color:#2B2540}
+.lkwrap .zlcard small{grid-column:2;font-size:.88rem!important;color:#6b6688}
+.lkwrap .zlcard .lkbar{grid-column:2;display:flex;gap:4px;margin-top:6px}
+.lkwrap .zlcard .lkbar i{flex:1;height:7px;border-radius:4px;background:#EEE5D8;display:block}
+.lkwrap .zlcard .lkbar i.an{background:var(--lk)}
+.lkwrap .zlcard em{grid-column:2;font-style:normal!important;font-size:.8rem!important;font-weight:800;color:var(--lk)!important}
+.lkwrap .zlcard .lkpf{grid-column:3;grid-row:1/5;font-size:1.6rem;color:var(--lk)}
+.lkwrap .zlcard .dhbadge,.lkwrap .zlcard [class*="herz"]{position:absolute;top:-9px;right:12px;font-size:.72rem!important}
+.lkwrap .lkhin{font-size:.92rem;color:#6b6688;margin:16px 0}
+.lkwrap .lkhin .rhlnk{font-weight:800}
+.lkwrap details.lkdip>.zldipbox{margin:0;border:0;border-top:1px solid #EFE3D4;border-radius:0;background:#fff}
+.lkwrap .zlabz{border:2px solid #EADCCB!important;border-style:solid!important;background:#FBF7F1!important}
+.lkwrap .zlabz.on{border-color:#c8642a!important;background:#fff!important}
 /* Eine Schrift, klare Größen, überall gleich */
 .view,.view *:not(svg):not(svg *){font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif}
 .view button,.view input,.view textarea,.view select{font-family:inherit}
@@ -23347,6 +23364,30 @@ kiKarte=function(){var k=KS.sel;if(!k)return '<div class="rdhint">'+(typeof foxS
  h+='<details class="klwarum"><summary>🎙️ Dein Konter, laut gesprochen (freiwillig)</summary>'+(typeof rfMic==="function"?rfMic("ki_"+k,"Aufnehmen und anhören"):'')+'</details>';
  return h+mehr+'<p class="kinext">Jetzt die nächste Zeitung aus dem Ständer ziehen ↑</p></div>';};
 try{document.addEventListener("toggle",function(){},true);}catch(e){}
+
+/* 26.12.2026 (Doreen, Sprachnachricht): „Was willst du lernen?“ wirkte wie eine Liste mit Platzhaltern, nicht einladend.
+   Jetzt: fünf klare, farbige Ziel-Karten (anders als die Welten: Farbstreifen statt Bild), Fortschritt als 6 Felder.
+   Diplom eingeklappt darunter, ohne gestrichelte Kästchen. Mitreden und Spiel und Spaß wohnen in ihren eigenen Bereichen. */
+var LK_C={deb:"#C8202F",rede:"#E0742A",struktur:"#2F5A93",schlag:"#6B4E9B",urteil:"#2E7D4F"};
+function lkLernen(){var w=document.querySelector("#app .view .zlwrap");if(!w||w.getAttribute("data-lk")||w.classList.contains("stfok"))return;w.setAttribute("data-lk","1");w.classList.add("lkwrap");
+ var lead=w.querySelector(":scope > .lead");if(lead)lead.textContent="Wähl ein Ziel. Der Fuchs führt dich in 6 Leveln vom Leichten zum Schweren.";
+ [].forEach.call(w.querySelectorAll(".zlcard"),function(c){var id=c.getAttribute("data-zl"),col=LK_C[id]||"#E0742A";c.style.setProperty("--lk",col);
+  var em=c.querySelector("em"),n=0;if(em){var m=/(\d)\s*von\s*6/.exec(em.textContent);n=m?+m[1]:0;var bar=document.createElement("span");bar.className="lkbar";bar.setAttribute("aria-label","Level "+n+" von 6");
+   for(var i=0;i<6;i++){var s=document.createElement("i");if(i<n)s.className="an";bar.appendChild(s);}em.textContent=n?("Level "+n+" von 6"):"Los geht’s";em.parentNode.insertBefore(bar,em);}
+  if(!c.querySelector(".lkpf")){var pf=document.createElement("span");pf.className="lkpf";pf.textContent="›";c.appendChild(pf);}});
+ [].forEach.call(w.querySelectorAll(".zlart"),function(a){a.parentNode.removeChild(a);});
+ var grid=w.querySelector(".zlgrid"),anchor=w.querySelector(".zlpath")||w.querySelector(":scope > p.muted")||grid;
+ var hin=document.createElement("p");hin.className="lkhin";hin.innerHTML='Lieber mitreden oder spielen? Das findest du unter <button class="rhlnk" data-stb="2">🗞️ Mitreden</button> und <button class="rhlnk" data-znbau="1">🗺️ Entdecken</button>.';
+ var box=w.querySelector(".zldipbox"),old=w.querySelector("details.zldip");if(old)old.parentNode.removeChild(old);
+ var after=anchor?anchor:grid;
+ if(box){var t=box.textContent.match(/(\d)\s*von\s*3/);var d=document.createElement("details");d.className="klauf lkdip";var key="lkdip";if(typeof KLOPEN!=="undefined"&&KLOPEN[key])d.open=true;d.setAttribute("data-klkey",key);d.classList.add("kldeep0");
+  d.innerHTML='<summary><i class="klic">🎓</i><span class="klt"><b>Dein Rhetorik-Diplom</b><small>'+(t?t[1]:"0")+' von 3 Abzeichen · so kommst du hin</small></span></summary>';
+  var tl=box.querySelector(":scope > b");if(tl)tl.parentNode.removeChild(tl);d.appendChild(box);after.parentNode.insertBefore(d,after.nextSibling);after=d;}
+ after.parentNode.insertBefore(hin,after.nextSibling);}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{lkLernen();}catch(e){}return r;};})(render);
+document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.classList&&d.classList.contains("lkdip")&&typeof KLOPEN!=="undefined")KLOPEN.lkdip=d.open;},true);
+document.addEventListener("click",function(){setTimeout(function(){try{lkLernen();}catch(e){}},0);},true);
+try{lkLernen();}catch(e){}
 
 /* 25.12.2026 (Doreen): Eine Optik für alle Räume. Eine Schrift (Nunito) für alles, Fredoka nur im Logo, Serife nur für echte Zitate aus Texten.
    Klarheit: Lange Absätze zeigen erst drei Zeilen, „weiterlesen“ klappt sie auf. Nichts wird gelöscht; Links zu Originaltexten und Brücken bleiben sichtbar. */
