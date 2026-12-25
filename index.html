@@ -8746,6 +8746,16 @@ html body.onstart header.top svg.hlogo{display:block!important}
 .aufscard b{display:block;font-size:1.15em;line-height:1.3}
 .aufscard small{display:block;opacity:.75;margin-top:4px}
 .aufscard .aufsgo{display:inline-block;margin-top:10px;background:#D9531E;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:.9em}
+#rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
+#rfsplash.spout{opacity:0;pointer-events:none}
+#rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
+#rfsplash .spfox{width:170px;height:170px;display:block;margin:0 auto 10px;animation:spwipp 1.4s ease-in-out infinite}
+#rfsplash .spname{font-family:"Fredoka","Nunito",sans-serif;font-weight:700;font-size:2.4rem;color:#2B2A4C;letter-spacing:.01em}
+#rfsplash .spname span{color:#E07B2E}
+#rfsplash .sptag{margin-top:6px;font-size:1rem;color:#5a4a3c}
+@keyframes spauf{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@keyframes spwipp{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){#rfsplash .spin,#rfsplash .spfox{animation:none}}
 </style>
 <script>
 /* =====================================================================
@@ -22885,6 +22895,21 @@ render=(function(old){return function(){var r=old.apply(this,arguments);try{
  if(ST.tab==="sthub"&&ST.sthub===2&&!document.querySelector("#app .aufscard")){var l=document.querySelector("#app .mrwrap .lead");if(l){var e=document.createElement("div");e.innerHTML=aufsCard();if(e.firstChild)l.parentNode.insertBefore(e.firstChild,l.nextSibling);}}
 }catch(x){}return r;};})(render);
 try{render();}catch(e){}
+
+/* 25.12.2026: Begrüßungsbild beim ersten Öffnen am Tag: großer Fuchs mit Mikrofon und Name, ca. 1,8 Sekunden, Antippen überspringt. Rein lokal. */
+(function(){try{
+ if(location.hash&&location.hash.length>1)return;
+ var t=new Date(),d=t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate();
+ var last="";try{last=localStorage.getItem("rf_splash")||"";}catch(e){}
+ if(last===d)return;try{localStorage.setItem("rf_splash",d);}catch(e){}
+ var lg=document.querySelector("header.top svg.hlogo");
+ var svg=lg?lg.outerHTML.replace(/class="[^"]*"/,'class="spfox"'):(typeof foxSVG==="function"?foxSVG("winken"):"");
+ var s=document.createElement("div");s.id="rfsplash";s.setAttribute("role","button");s.setAttribute("aria-label","Begrüßung überspringen");
+ s.innerHTML='<div class="spin">'+svg+'<div class="spname">Rhetorik<span>fuchs</span></div><div class="sptag">Rhetorik, Politik und Debatte üben</div></div>';
+ document.body.appendChild(s);
+ var gone=false;function weg(){if(gone)return;gone=true;s.classList.add("spout");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},450);}
+ s.addEventListener("click",weg);setTimeout(weg,1800);
+}catch(e){}})();
 
 
 </script></body></html>
