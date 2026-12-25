@@ -8781,6 +8781,12 @@ html body .hmbrb .hmbrt b{font-size:1em}
 .ermmuster{background:#FFF1E3;border:2px dashed #E07B2E;border-radius:12px;padding:8px 10px}
 .ermfragen li{margin:.35em 0}
 .ermtip{display:block;width:100%;text-align:left;margin:14px 0;padding:10px 12px;border-radius:12px;border:2px dashed #9C7B52;background:#FBF4EA;font:inherit;font-weight:700;cursor:pointer}
+.fxs{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin:4px 0 0 6px;border:2px solid #E07B2E;border-radius:50%;background:#fff;font-size:16px;line-height:1;cursor:pointer;vertical-align:middle;flex:none}
+.fxs.an{background:#E07B2E;animation:fxspuls 1s ease-in-out infinite}
+@keyframes fxspuls{50%{transform:scale(1.12)}}
+.ufwelt .fxs{width:28px;height:28px;font-size:13px;margin:0 4px}
+.fxsno{display:inline-block;font-size:.8em;color:#B3361A;margin-left:6px}
+@media (prefers-reduced-motion:reduce){.fxs.an{animation:none}}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -23024,6 +23030,27 @@ document.addEventListener("click",function(e){var g=e.target.closest&&e.target.c
  if(p[0]==="z"&&ERS.z<0){ERS.z=+p[1];try{addPts&&addPts("mitreden",2);}catch(x){}}
  sv("ermittl",ERS);var y=window.scrollY;render();window.scrollTo(0,y);},true);
 try{MR_R.splice(6,0,["ermittl","🔍","Fuchs ermittelt","Erst sehen, dann deuten"]);MR_ST[2][2].unshift(["ermittl","Fuchs ermittelt","Erst sehen, dann deuten: Indizien wie ein Detektiv"]);}catch(e){}
+
+/* 25.12.2026 (Idee von Doreens Schwester): Der Fuchs spricht, aber nur auf Antippen. Stimme des eigenen Geräts (speechSynthesis), keine Anfrage nach außen. Bei den Übersetzungsfallen spricht er in der jeweiligen Sprache, wenn das Gerät dafür eine Stimme hat. */
+var FXS_T=[],FXS_ON=null;
+var FXS_L={"Englisch":"en-GB","Britisch":"en-GB","Englisch (britisch)":"en-GB","Englisch (USA)":"en-US","Französisch":"fr-FR","Italienisch":"it-IT","Spanisch":"es-ES","Schwedisch":"sv-SE","Dänisch":"da-DK","Dänemark":"da-DK","Norwegisch":"nb-NO","Niederländisch":"nl-NL","Finnisch":"fi-FI","Portugiesisch":"pt-PT"};
+function fxsOk(){return typeof window.speechSynthesis!=="undefined"&&typeof window.SpeechSynthesisUtterance!=="undefined";}
+function fxsVoice(lang){try{var V=speechSynthesis.getVoices(),p=lang.slice(0,2).toLowerCase(),A=V.filter(function(v){return (v.lang||"").replace("_","-").toLowerCase()===lang.toLowerCase();});if(!A.length)A=V.filter(function(v){return (v.lang||"").toLowerCase().indexOf(p)===0;});var L=A.filter(function(v){return v.localService;});return (L.length?L:A)[0]||null;}catch(e){return null;}}
+function fxsBtn(text,lang,label){var i=FXS_T.push([text,lang||"de-DE"])-1;return '<button class="fxs" data-fxs="'+i+'" aria-label="'+(label||"Vorlesen")+'" title="'+(label||"Vorlesen")+'">🔊</button>';}
+function fxsSpeak(i,b){var t=FXS_T[i];if(!t)return;try{if(FXS_ON===b&&speechSynthesis.speaking){speechSynthesis.cancel();b.classList.remove("an");FXS_ON=null;return;}speechSynthesis.cancel();document.querySelectorAll(".fxs.an").forEach(function(x){x.classList.remove("an");});
+ var v=fxsVoice(t[1]);if(!v&&t[1].indexOf("de")!==0){var n=document.createElement("span");n.className="fxsno";n.textContent="Für diese Sprache hat dein Gerät keine Stimme.";b.parentNode.insertBefore(n,b.nextSibling);setTimeout(function(){n.remove();},3000);return;}
+ var u=new SpeechSynthesisUtterance(t[0]);u.lang=t[1];if(v)u.voice=v;u.rate=t[1].indexOf("de")===0?0.98:0.9;u.pitch=1.05;u.onend=u.onerror=function(){b.classList.remove("an");if(FXS_ON===b)FXS_ON=null;};b.classList.add("an");FXS_ON=b;speechSynthesis.speak(u);}catch(e){}}
+function fxsText(el){var c=el.cloneNode(true);Array.prototype.forEach.call(c.querySelectorAll(".fxs,cite,.fxsno,svg"),function(x){x.remove();});return c.textContent.replace(/\s+/g," ").trim();}
+function fxsAdd(sel,lang){Array.prototype.forEach.call(document.querySelectorAll(sel),function(el){if(el.querySelector(".fxs"))return;var t=fxsText(el);if(t.length<3)return;el.insertAdjacentHTML("beforeend",fxsBtn(t,lang,"Der Fuchs liest vor"));});}
+render=(function(old){return function(){var r=old.apply(this,arguments);if(!fxsOk())return r;try{
+ FXS_T.length=0;
+ if(ST.tab==="start")fxsAdd(".stfoxb","de-DE");
+ if(ST.tab==="ermittl")fxsAdd(".ermbub","de-DE");
+ if(ST.tab==="redew"){var q=document.querySelector(".rwzit");if(q&&!q.querySelector(".fxs")){var t=fxsText(q);q.insertAdjacentHTML("beforeend",fxsBtn(t.replace(/^„|“$/g,""),"de-DE","Das Zitat anhören"));}}
+ if(ST.tab==="uefalle")Array.prototype.forEach.call(document.querySelectorAll(".ufwelt p"),function(p){if(p.querySelector(".fxs"))return;var b=p.querySelector("b");if(!b)return;var name=b.textContent.replace(/:$/,"").trim(),lang=FXS_L[name];if(!lang)return;var m=p.textContent.match(/„([^“]+)“/);if(!m)return;var s=p.querySelector("small");var h=fxsBtn(m[1],lang,"Auf "+name+" anhören");if(s)s.insertAdjacentHTML("beforebegin",h);else p.insertAdjacentHTML("beforeend",h);});
+}catch(e){}return r;};})(render);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fxs]");if(!b)return;e.preventDefault();e.stopPropagation();fxsSpeak(+b.getAttribute("data-fxs"),b);},true);
+try{if(fxsOk()&&speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=function(){};}catch(e){}
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
