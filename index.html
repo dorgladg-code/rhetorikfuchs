@@ -8735,6 +8735,9 @@ body.pcs .hmbtn{display:none}
 .hmwelt[open]{padding-bottom:6px}.hmwelt .hmr{font-size:15px;font-weight:600;padding:8px 12px;background:rgba(255,255,255,.6);margin:2px 8px;width:calc(100% - 16px);border-radius:8px}.hmwelt .hmwall{color:var(--wc);font-weight:800}
 .hmhin{display:block;color:#7a6c60;font-size:12.5px;margin:0 0 6px}.hmrw{margin:10px 0 2px!important;font-size:13px!important;letter-spacing:0!important;text-transform:none!important;color:#A3172A!important}.hmext{font-size:15px;font-weight:600}.hmext span{color:#A3172A}
 html body.onstart header.top svg.hlogo{display:block!important}
+/* 25.12.2026: Der Fuchs bleibt ganz links als Maskottchen, das Menüzeichen wandert nach rechts. */
+header.top .in>.hmbtn{order:99;margin:0 0 0 4px!important}
+@media (max-width:400px){html body header.top svg.hlogo{width:42px!important;height:42px!important;flex:0 0 42px!important}}
 .wncard{background:linear-gradient(180deg,#FFF4E8,#fff);border:2px solid #E7B66A;border-radius:18px;padding:14px 16px;margin:12px 0 16px}
 .wncard .wnk{margin:0;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#A3172A}.wncard h2{margin:4px 0 8px}
 .wnzahl{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0;text-align:center}.wnzahl span{background:#fff;border:1.5px solid #eadfce;border-radius:12px;padding:8px 12px}.wnzahl b{display:block;font-size:20px;color:#2E7D4F}.wnzahl small{color:#7a6c60}.wnzahl i{font-style:normal;font-size:22px;color:#A3172A}
@@ -8746,6 +8749,20 @@ html body.onstart header.top svg.hlogo{display:block!important}
 .aufscard b{display:block;font-size:1.15em;line-height:1.3}
 .aufscard small{display:block;opacity:.75;margin-top:4px}
 .aufscard .aufsgo{display:inline-block;margin-top:10px;background:#D9531E;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:.9em}
+.rwwrap h1{margin-bottom:.2em}
+.rwkarte{background:#fff;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 2px 0 #eadbc8}
+.rwkopf b{display:block;font-size:1.15em}.rwkopf span{display:block;opacity:.8}.rwkopf small{display:block;margin-top:4px;color:#B3361A;font-weight:700}
+.rwzit{margin:14px 0;padding:10px 14px;border-left:4px solid #E07B2E;background:#FFF7EA;border-radius:8px;font-size:1.1em;font-style:italic}
+.rwzit cite{display:block;font-size:.75em;font-style:normal;opacity:.7;margin-top:6px}
+.rwlink{display:block;margin-top:10px;padding:10px 12px;border-radius:12px;background:#2B2A4C;color:#fff;text-decoration:none}.rwlink small{display:block;opacity:.8}
+.rwq{font-weight:800;display:flex;gap:8px;align-items:flex-start}.rwq span{flex:0 0 26px;height:26px;border-radius:50%;background:#E07B2E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85em}
+.rwchips{flex-direction:column}.rwchips button{text-align:left;border-radius:12px!important}
+.rwchips button.ok{background:#E3F4E6;border-color:#3BB273}.rwchips button.no{background:#FCE4E1;border-color:#D9534F}
+.rwfb{background:#F6F1EA;border-radius:10px;padding:8px 10px}
+.rwbruecke{margin:22px 0;padding:16px;border-radius:18px;background:linear-gradient(135deg,#E8F1FB,#F3F8FD);border:2px solid #3E6FB0}
+.rwbruecke h2{margin-top:0}
+.rwort{background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0}.rwort p{margin:.4em 0}
+.rwort a{display:block;margin-top:6px;font-weight:700;color:#2F5A93}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -8756,6 +8773,9 @@ html body.onstart header.top svg.hlogo{display:block!important}
 @keyframes spauf{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 @keyframes spwipp{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
 @media (prefers-reduced-motion:reduce){#rfsplash .spin,#rfsplash .spfox{animation:none}}
+#rfsplash .spbuehne{width:min(560px,100%);padding:0 10px;box-sizing:border-box}
+#rfsplash .spbuehne section.stage{margin:0 auto 14px;pointer-events:none}
+#rfsplash .spbuehne .stagebtns,#rfsplash .spbuehne .fxtip,#rfsplash .spbuehne .foxsay{display:none!important}
 </style>
 <script>
 /* =====================================================================
@@ -22765,7 +22785,7 @@ render=(function(old){return function(){var r=old.apply(this,arguments);try{if(S
 /* 24.12. (Doreen): Menü oben links mit drei Strichen, wie auf Nachrichtenseiten. Klappt herunter: Hauptbereiche, alle Welten, Werkzeuge, Infos. Am PC (linke Leiste) ausgeblendet. */
 var HM={auf:0};
 function hmItems(){var h='<div class="hmsec"><button class="hmb" data-suopen="1"><span>🔍</span>Raum oder Thema suchen</button><button class="hmb" data-hfopen="1"><span>📓</span>Mein Heft: deine Notizen</button></div>';
- try{var G={};RFG.forEach(function(g){G[g.id]=g;});h+='<div class="hmsec"><p>💬 Mitreden, was gerade passiert</p>'+[["🏃","Tagesquiz: Schneller als der Fuchs?",'data-go="voraus"'],["🗣️","Aktuelle Runde: das Wochenthema",'data-go="akt"'],["🗞️","Zeitungskiosk",'data-go="kiosk"'],["📰","Fuchspost: die Meldungen der Woche",'data-go="zeitung"'],["🔍","Fakt oder Fake?",'data-go="fakt"'],["☎️","Aufreger: sachlich bleiben",'data-rfgo="aufreger"'],["🏛️","Debattenraum",'data-go="deb"'],["🧑‍⚖️","Parlamentarische Debatte",'data-go="opd"']].map(function(x){return '<button class="hmb hmr hmmit" '+x[2]+'><span>'+x[0]+'</span>'+x[1]+'</button>';}).join("")+'<button class="hmb hmwall" data-stb="2"><span>›</span>Alles zu Mitreden</button></div>';
+ try{var G={};RFG.forEach(function(g){G[g.id]=g;});h+='<div class="hmsec"><p>💬 Mitreden, was gerade passiert</p>'+[["🏃","Tagesquiz: Schneller als der Fuchs?",'data-go="voraus"'],["🗣️","Aktuelle Runde: das Wochenthema",'data-go="akt"'],["🎙️","Rede der Woche",'data-go="redew"'],["🗞️","Zeitungskiosk",'data-go="kiosk"'],["📰","Fuchspost: die Meldungen der Woche",'data-go="zeitung"'],["🔍","Fakt oder Fake?",'data-go="fakt"'],["☎️","Aufreger: sachlich bleiben",'data-rfgo="aufreger"'],["🏛️","Debattenraum",'data-go="deb"'],["🧑‍⚖️","Parlamentarische Debatte",'data-go="opd"']].map(function(x){return '<button class="hmb hmr hmmit" '+x[2]+'><span>'+x[0]+'</span>'+x[1]+'</button>';}).join("")+'<button class="hmb hmwall" data-stb="2"><span>›</span>Alles zu Mitreden</button></div>';
  h+='<div class="hmsec"><p>Alle Räume, nach Welten</p>'+RFWO.map(function(k){var W=RFW[k];if(!W)return "";var seen={},rows="";
    (W.r||[]).forEach(function(gid){var g=G[gid];if(!g)return;(g.m||[]).forEach(function(m){if(seen[m])return;seen[m]=1;var R=null;try{R=rfRoom(m);}catch(e){}if(!R||!R.go)return;rows+='<button class="hmb hmr" '+R.go+'><span>'+(R.ic||"•")+'</span>'+esc((g.kn&&g.kn[m])||R.n)+'</button>';});});
    return '<details class="hmwelt" style="--wc:'+W.c+';--wb:'+W.bg+'"><summary><span>'+W.ic+'</span><b>'+esc(W.n.replace(/^(Die|Das|Der) /,""))+'</b><small>'+esc(W.kurz||"")+'</small></summary><button class="hmb hmr hmwall" data-fwelt="'+k+'"><span>›</span>Zur ganzen Welt</button>'+rows+'</details>';}).join("")+'</div>';}catch(e){}
@@ -22910,19 +22930,47 @@ function saisonExtra(){document.querySelectorAll("header.top svg.fox, .lectern s
 render=(function(old){return function(){var r=old.apply(this,arguments);try{saisonExtra();}catch(e){}return r;};})(render);
 setTimeout(saisonExtra,60);
 
-/* 25.12.2026: Begrüßungsbild beim ersten Öffnen am Tag: großer Fuchs mit Mikrofon und Name, ca. 1,8 Sekunden, Antippen überspringt. Rein lokal. */
+/* 25.12.2026 (Doreen): Rede der Woche. Eine Rede mit viel Aufmerksamkeit, drei Tipp-Schritte (Wer spricht? Stilmomente, Kernbotschaft), dann die Brücke: Reden live erleben, zuerst im Abgeordnetenhaus. Zitat kurz, mit Quelle. */
+var REDEW={id:"stm26",wer:"Frank-Walter Steinmeier",rolle:"Bundespräsident",was:"Weihnachtsansprache",wann:"25. Dezember 2026",
+ neu:"Es ist seine letzte Weihnachtsansprache im Amt.",
+ zit:"Sie ist stark, weil so viele sie tragen. Vielfalt ist keine Last, sie ist unsere Stärke.",
+ zq:"Weihnachtsansprache, 25.12.2026, laut dts Nachrichtenagentur",
+ kurz:"Steinmeier dankt allen, die sich engagieren, oft ohne dass jemand danach fragt. Er wirbt für die Zusammenarbeit mit den europäischen Nachbarn. Und er sagt: Unsere Demokratie ist stärker, als manche glauben.",
+ links:[["Die Rede beim Bundespräsidenten","Text und Video im Original","https://www.bundespraesident.de"]],
+ s:[{q:"Wer spricht hier zu wem?",o:[["Das Staatsoberhaupt zu allen Menschen im Land",1],["Ein Parteipolitiker zu seinen Wählern",0],["Der Kanzler zum Bundestag",0]],e:"Der Bundespräsident steht über den Parteien. Darum spricht er alle an, egal wen sie gewählt haben. Das prägt die ganze Rede: viel Dank, viel Wir, kaum Streit."},
+  {q:"🎨 Stilmoment 1: „Vielfalt ist keine Last, sie ist unsere Stärke.“ Was steckt darin?",o:[["Antithese",1],["Alliteration",0],["Rhetorische Frage",0]],e:"Eine Antithese: Zwei Gegensätze stehen direkt nebeneinander, Last gegen Stärke. So bleibt der Satz im Ohr."},
+  {q:"🎨 Stilmoment 2: „Sie ist stark, weil so viele sie tragen.“ Welches Bild steckt darin?",o:[["Metapher: Die Demokratie als etwas, das man gemeinsam trägt",1],["Ironie: Er meint eigentlich das Gegenteil",0],["Übertreibung: Er bauscht etwas auf",0]],e:"Genau, eine Metapher. Und fällt dir was auf? „Last“ und „tragen“: Beide Sätze benutzen dasselbe Bild. Wer etwas trägt, hält es gemeinsam hoch."},
+  {q:"Was ist die Kernbotschaft in einem Satz?",o:[["Die Demokratie lebt von denen, die mitmachen.",1],["Weihnachten ist das wichtigste Fest im Jahr.",0],["Der Staat löst alle Probleme für uns.",0]],e:"Ja. Alles in der Rede läuft darauf zu: Die Demokratie gehört nicht denen da oben, sie wird von vielen getragen."}],
+ krit:"Nicht alle mögen solche Reden. Die Berliner Zeitung fand schon die Ansprache von 2025 sinngemäß zu sanft und zu weit weg von den Sorgen der Leute. Was meinst du: Muss eine Rede an alle so allgemein sein, oder darf sie mehr wagen?"};
+var RW=ld("redew")||{};
+function viewRedew(){var R=REDEW,st=RW[R.id]||{},h='<button class="back" data-go="sthub">‹ Mitreden</button><div class="rwwrap"><h1>🎙️ Rede der Woche</h1><p class="rhsub">Eine Rede, die gerade viele gehört haben. Hör hin, entdecke die Stilmomente, und dann geh selbst dorthin, wo Reden gehalten werden.</p>';
+ h+='<div class="rwkarte"><div class="rwkopf"><b>'+esc(R.wer)+'</b><span>'+esc(R.rolle)+' · '+esc(R.was)+' · '+esc(R.wann)+'</span><small>'+esc(R.neu)+'</small></div><blockquote class="rwzit">„'+esc(R.zit)+'“<cite>'+esc(R.zq)+'</cite></blockquote><p>'+esc(R.kurz)+'</p>'+R.links.map(function(l){return '<a class="rwlink" href="'+l[2]+'" target="_blank" rel="noopener"><b>▶ '+esc(l[0])+'</b><small>'+esc(l[1])+'</small></a>';}).join("")+'</div>';
+ R.s.forEach(function(x,i){var a=st[i];h+='<div class="panel rwstep"><p class="rwq"><span>'+(i+1)+'</span>'+esc(x.q)+'</p><div class="klchips rwchips">'+x.o.map(function(o,j){var c=a===undefined?'':(o[1]?'ok':(a===j?'no':''));return '<button class="'+c+'" data-rw="'+i+':'+j+'">'+esc(o[0])+'</button>';}).join("")+'</div>'+(a!==undefined?'<p class="rwfb">'+(x.o[a][1]?'✅ ':'🦊 Nicht ganz. ')+esc(x.e)+'</p>':'')+'</div>';});
+ var fertig=R.s.every(function(x,i){return st[i]!==undefined;});
+ if(fertig)h+='<div class="panel rwkrit"><p>🦊 <b>Und jetzt du:</b> '+esc(R.krit)+'</p></div>';
+ if(typeof viewErm==="function")h+='<button class="ermtip" data-go="ermittl">🔍 Tipp: Erst hören, dann deuten. Übe den Detektivblick ›</button>';
+ h+='<div class="rwbruecke"><h2>🚪 Raus in die Welt: Reden live erleben</h2><p class="small">Kein Muss, nur eine Einladung. Hier hörst du Reden nicht im Fernsehen, sondern im Saal.</p>'
+  +'<div class="rwort"><b>🐻 Abgeordnetenhaus von Berlin</b><p>Der niedrigste Einstieg: ein offenes Haus, montags bis freitags von 9 bis 18 Uhr. Für eine Plenarsitzung reservierst du deinen Platz online, bis zum Abend vorher. In der Wandelhalle gibt es oft wechselnde Ausstellungen, der Eintritt ist frei. Ausweis mitnehmen!</p><a href="https://www.parlament-berlin.de/Service/Besucherdienst/Platzreservierung-Plenum" target="_blank" rel="noopener">Platz für eine Plenarsitzung reservieren ›</a><a href="https://parlament-berlin.de/das-haus/ausstellungen-im-parlament" target="_blank" rel="noopener">Ausstellungen im Abgeordnetenhaus ›</a></div>'
+  +'<div class="rwort"><b>🏛️ Bundestag</b><p>Von der Tribüne eine Debatte erleben, etwa eine Stunde lang. Das geht in Sitzungswochen mittwochs ab 14 Uhr und donnerstags ab 9 Uhr. Kostenlos, aber am besten einige Wochen vorher anmelden.</p><a href="https://www.bundestag.de/besuche/besucheinerplenarsitzung" target="_blank" rel="noopener">Besuch einer Plenarsitzung ›</a><a href="https://www.bundestag.de/mediathek" target="_blank" rel="noopener">Alle Reden in der Mediathek ›</a></div>'
+  +'<div class="rwort"><b>🗺️ Bundesrat</b><p>Hier sprechen die Länder. Sitzungen gibt es alle drei bis vier Wochen, ab 14 Jahren. Oft gibt es eine Warteliste von mehreren Monaten, also früh anfragen.</p><a href="https://www.bundesrat.de" target="_blank" rel="noopener">Zum Bundesrat ›</a></div>'
+  +'<p class="small">Nicht in Berlin? Jeder Landtag hat einen Besucherdienst. Frag einfach dort nach.</p></div></div>';
+ return h;}
+viewInfo=(function(old){return function(){if(ST.tab==="redew")return viewRedew();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="redew"]');if(g){e.preventDefault();e.stopImmediatePropagation();ST.tab="redew";render();window.scrollTo(0,0);return;}
+ var b=e.target.closest&&e.target.closest("[data-rw]");if(!b)return;e.preventDefault();e.stopPropagation();var p=b.getAttribute("data-rw").split(":");var st=RW[REDEW.id]=RW[REDEW.id]||{};if(st[p[0]]===undefined){st[p[0]]=+p[1];try{addPts&&addPts("mitreden",1);}catch(x){}}sv("redew",RW);var y=window.scrollY;render();window.scrollTo(0,y);},true);
+try{MR_R.splice(4,0,["redew","🎙️","Rede der Woche","Stilmomente, und dann live erleben"]);MR_ST[1][2].splice(1,0,["redew","Rede der Woche","Eine Rede, ihre Stilmomente, und dann live erleben"]);}catch(e){}
+
+/* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
  if(location.hash&&location.hash.length>1)return;
- var t=new Date(),d=t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate();
- var last="";try{last=localStorage.getItem("rf_splash")||"";}catch(e){}
- if(last===d)return;try{localStorage.setItem("rf_splash",d);}catch(e){}
  var lg=document.querySelector("header.top svg.hlogo");
  var svg=lg?lg.outerHTML.replace(/class="[^"]*"/,'class="spfox"'):(typeof foxSVG==="function"?foxSVG("winken"):"");
  var s=document.createElement("div");s.id="rfsplash";s.setAttribute("role","button");s.setAttribute("aria-label","Begrüßung überspringen");
- s.innerHTML='<div class="spin">'+svg+'<div class="spname">Rhetorik<span>fuchs</span></div><div class="sptag">Rhetorik, Politik und Debatte üben</div></div>';
- document.body.appendChild(s);
+ var buehne="";try{if(typeof stageHero==="function")buehne=stageHero();}catch(e){}
+ s.innerHTML=buehne?'<div class="spin spbuehne">'+buehne+'<div class="spname">Rhetorik<span>fuchs</span></div><div class="sptag">Rhetorik, Politik und Debatte üben</div></div>':'<div class="spin">'+svg+'<div class="spname">Rhetorik<span>fuchs</span></div><div class="sptag">Rhetorik, Politik und Debatte üben</div></div>';
+ document.body.appendChild(s);try{saisonMuetze();}catch(e){}try{saisonExtra();}catch(e){}try{lichterAn();}catch(e){}try{saisonDeko();}catch(e){}
  var gone=false;function weg(){if(gone)return;gone=true;s.classList.add("spout");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},450);}
- s.addEventListener("click",weg);setTimeout(weg,1800);
+ s.addEventListener("click",weg);setTimeout(weg,2600);
 }catch(e){}})();
 
 
