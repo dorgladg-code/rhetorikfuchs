@@ -8871,6 +8871,25 @@ details.kibriefd{border-color:#3E6FB0}
 h1.kistreit{font-size:1.45rem;line-height:1.25;margin:.15em 0 .3em}
 .kinext{text-align:center;font-weight:700;color:#1F5A9A;margin:12px 0 4px}
 .kikarte .klwarum{margin:10px 0 0}
+/* Eine Schrift, klare Größen, überall gleich */
+.view,.view *:not(svg):not(svg *){font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif}
+.view button,.view input,.view textarea,.view select{font-family:inherit}
+.view h1{font-size:1.45rem!important;line-height:1.25!important;font-weight:800!important;letter-spacing:0!important;font-style:normal!important}
+.view h2{font-size:1.18rem!important;line-height:1.3!important;font-weight:800!important;letter-spacing:0!important;font-style:normal!important}
+.view h3{font-size:1.04rem!important;line-height:1.35!important;font-weight:800!important;font-style:normal!important}
+.view p,.view li{line-height:1.5}
+/* Echte Zitate aus Texten: einheitlich kursive Serife */
+.view blockquote,.view blockquote *,.view .asq,.view .asq *{font-family:Georgia,"Times New Roman",serif!important;font-style:italic}
+.view blockquote cite,.view .asq cite{font-family:Nunito,system-ui,sans-serif!important;font-style:normal}
+/* Lange Absätze: erst drei Zeilen */
+.view p.klz{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.view .klmehr{display:inline-block;margin:-.3em 0 .8em;padding:2px 0;border:0;background:none;color:#6B4E9B;font-weight:800;font-size:.92rem;cursor:pointer}
+.view details.kldeep{margin:.4em 0 .2em}
+.view details.kldeep>summary{cursor:pointer;color:#6B4E9B;font-weight:800;font-size:.95rem;padding:4px 0;list-style:none}
+.view details.kldeep>summary::-webkit-details-marker{display:none}
+.view details.kldeep[open]>summary{margin-bottom:.4em}
+.view details.kldeep2>summary{font-size:.88rem}
+.view .fbcard details.kldeep>summary{font-size:1rem}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -23328,6 +23347,32 @@ kiKarte=function(){var k=KS.sel;if(!k)return '<div class="rdhint">'+(typeof foxS
  h+='<details class="klwarum"><summary>🎙️ Dein Konter, laut gesprochen (freiwillig)</summary>'+(typeof rfMic==="function"?rfMic("ki_"+k,"Aufnehmen und anhören"):'')+'</details>';
  return h+mehr+'<p class="kinext">Jetzt die nächste Zeitung aus dem Ständer ziehen ↑</p></div>';};
 try{document.addEventListener("toggle",function(){},true);}catch(e){}
+
+/* 25.12.2026 (Doreen): Eine Optik für alle Räume. Eine Schrift (Nunito) für alles, Fredoka nur im Logo, Serife nur für echte Zitate aus Texten.
+   Klarheit: Lange Absätze zeigen erst drei Zeilen, „weiterlesen“ klappt sie auf. Nichts wird gelöscht; Links zu Originaltexten und Brücken bleiben sichtbar. */
+var KLOFF={};
+function klHash(t){var h=0;for(var i=0;i<t.length;i+=3)h=(h*31+t.charCodeAt(i))|0;return "k"+h;}
+function klKuerzen(){if(ST.tab==="info")return;var v=document.querySelector("#app .view")||document.querySelector(".view");if(!v)return;
+ [].forEach.call(v.querySelectorAll("p"),function(p){if(p.classList.contains("klz")||p.getAttribute("data-kl"))return;
+  if(p.closest("button,blockquote,.asq,details,footer,.ukc,.dipl,.gtopts,.astipp,textarea,.rdhint,.gtfx,.stfoxb,.ermbub,.rdbub,.trbub,.hmenu,.klwarum"))return;
+  if(p.querySelector("a,button,input"))return;var t=(p.textContent||"").trim();if(t.length<280)return;var k=klHash(t);if(KLOFF[k])return;
+  p.classList.add("klz");p.setAttribute("data-kl",k);var b=document.createElement("button");b.className="klmehr";b.type="button";b.setAttribute("data-klmehr",k);b.textContent="weiterlesen ›";p.parentNode.insertBefore(b,p.nextSibling);});}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{klKuerzen();}catch(e){}return r;};})(render);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-klmehr]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var k=b.getAttribute("data-klmehr");KLOFF[k]=1;var p=document.querySelector('[data-kl="'+k+'"]');if(p)p.classList.remove("klz");b.parentNode.removeChild(b);},true);
+try{klKuerzen();}catch(e){}
+/* Gestaltungsprinzip (Doreen, 25.12.2026): Tiefe durch Entdecken, nicht durch Textmenge. Der Fuchs öffnet die Tür, weckt Neugier, stellt eine kluge Frage. Wer mehr will, klappt auf, liest das Original oder geht raus. */
+var KLOPEN={};
+function klFalte(el,keep,label,key){if(!el||el.getAttribute("data-klf"))return;var K=[].slice.call(el.children);if(K.length<=keep+1)return;el.setAttribute("data-klf","1");
+ var d=document.createElement("details");d.className="kldeep";d.setAttribute("data-klkey",key);if(KLOPEN[key])d.open=true;var s=document.createElement("summary");s.textContent=label;d.appendChild(s);
+ K.slice(keep).forEach(function(c){d.appendChild(c);});el.appendChild(d);}
+document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.classList&&d.classList.contains("kldeep"))KLOPEN[d.getAttribute("data-klkey")]=d.open;},true);
+function klRaeume(){var v=document.querySelector("#app .view");if(!v)return;
+ if(ST.tab==="start"){var w=v.querySelector(".wncard");if(w){var p=w.querySelector(".fpbq");var i=[].indexOf.call(w.children,w.querySelector("h2"));klFalte(w,i+1,"Die Geschichte lesen ›","wn");}
+  var f=v.querySelector(".fbcard");if(f&&!f.getAttribute("data-klf")){var h=f.querySelector(".fbhead");klFalte(f,1,"✉️ Dem Fuchs schreiben: Wünsche und Ideen ›","fb");}}
+ [].forEach.call(v.querySelectorAll(".rwort"),function(r,n){var ps=r.querySelectorAll(":scope > p");if(!ps.length||r.getAttribute("data-klf"))return;r.setAttribute("data-klf","1");var d=document.createElement("details");d.className="kldeep kldeep2";var key="rw"+ST.tab+n;d.setAttribute("data-klkey",key);if(KLOPEN[key])d.open=true;var s=document.createElement("summary");s.textContent="Was erwartet mich?";d.appendChild(s);ps[0].parentNode.insertBefore(d,ps[0]);[].forEach.call(ps,function(p){d.appendChild(p);});});}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{klRaeume();}catch(e){}return r;};})(render);
+try{klRaeume();}catch(e){}
+document.addEventListener("click",function(){setTimeout(function(){try{klKuerzen();klRaeume();}catch(e){}},0);},true);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
