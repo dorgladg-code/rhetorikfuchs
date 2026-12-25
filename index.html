@@ -8742,6 +8742,8 @@ header.top .in>.hmbtn{order:99;margin:0 0 0 4px!important}
 .hmbrb{align-items:flex-start}.hmbrt{display:flex;flex-direction:column;text-align:left}.hmbrt small{font-weight:600;opacity:.75;font-size:.8em;margin-top:2px}
 html body .hmbrb .hmbrt{width:auto!important;flex:1 1 auto!important;min-width:0;display:flex!important;flex-direction:column;align-items:flex-start;font-size:1em!important;background:none!important;height:auto!important}
 html body .hmbrb .hmbrt b{font-size:1em}
+.hmbrleg{margin:4px 6px 6px!important;font-size:.8em!important;font-weight:700;letter-spacing:0!important;text-transform:none!important;color:#2F5A93!important}
+.hmbrt small{text-align:left}
 .wncard{background:linear-gradient(180deg,#FFF4E8,#fff);border:2px solid #E7B66A;border-radius:18px;padding:14px 16px;margin:12px 0 16px}
 .wncard .wnk{margin:0;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#A3172A}.wncard h2{margin:4px 0 8px}
 .wnzahl{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0;text-align:center}.wnzahl span{background:#fff;border:1.5px solid #eadfce;border-radius:12px;padding:8px 12px}.wnzahl b{display:block;font-size:20px;color:#2E7D4F}.wnzahl small{color:#7a6c60}.wnzahl i{font-style:normal;font-size:22px;color:#A3172A}
@@ -8798,6 +8800,7 @@ html body .hmbrb .hmbrt b{font-size:1em}
 .ufwelt .fxs{width:28px;height:28px;font-size:13px;margin:0 4px}
 .fxsno{display:inline-block;font-size:.8em;color:#B3361A;margin-left:6px}
 @media (prefers-reduced-motion:reduce){.fxs.an{animation:none}}
+.brbox{background:linear-gradient(135deg,#E8F1FB,#F3F8FD);border:2px solid #3E6FB0;border-radius:18px;padding:14px 16px;margin:14px 0}.brbox h2{margin-top:0}.brbox ul{padding-left:1.1em}.brbox li{margin:.35em 0;list-style:none;margin-left:-1.1em}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -22833,8 +22836,8 @@ function hmItems(){var h='<div class="hmsec"><button class="hmb" data-suopen="1"
  var RW=[["Faktencheck",[["CORRECTIV.Faktenforum: selbst mitprüfen","https://www.faktenforum.org"],["BR24 #Faktenfuchs","https://www.br.de/nachrichten/faktenfuchs-faktencheck,QzSIzl3"]]],
   ["Debattieren",[["Streitkultur Berlin: offene Debatten","https://streitkultur-berlin.net/category/thema-der-woche/"],["Landesfinale im Abgeordnetenhaus","https://parlament-berlin.de/deinagh/fuer-paedagogen/jugend-debattiert"]]],
   ["Mitmischen",[["abgeordnetenwatch.de: Abgeordnete fragen","https://www.abgeordnetenwatch.de/"],["Landeszentrale für politische Bildung: Programm","https://www.berlin.de/politische-bildung/veranstaltungen/veranstaltungen-der-berliner-landeszentrale/"]]]];
- var BR=[["🎙️","Rede der Woche","redew","Abgeordnetenhaus, Bundestag, Bundesrat"],["🔍","Fuchs ermittelt","ermittl","Mit dem Lupenblick ins Museum"],["🏛️","Debattenraum","deb","Echte Debatten und Wettbewerbe"],["🔎","Fakt oder Fake?","fakt","Faktenforum und Faktencheck-Gruppen vor Ort"],["☎️","Aufreger","aufreger","Politiker fragen, Gäste einladen"],["📚","Bücherkiste: SPQR","buecher","Parteispenden heute, Cicero im Original"]];
- h+='<div class="hmsec hmbr"><p>🌉 Alle Brücken</p><small class="hmhin">Im Fuchs übst du, draußen wendest du es an. Diese Räume haben eine Brücke in die echte Welt.</small>'+BR.map(function(b){return '<button class="hmb hmbrb" data-go="'+b[2]+'"><span>'+b[0]+'</span><span class="hmbrt"><b>'+esc(b[1])+'</b><small>🌉 '+esc(b[3])+'</small></span></button>';}).join("")+'</div>';
+ var BR=[["🎙️","Rede der Woche","redew","Abgeordnetenhaus, Bundestag, Bundesrat","🚪"],["🔍","Fuchs ermittelt","ermittl","Mit dem Lupenblick ins Museum","🚪"],["🏛️","Debattenraum","deb","Echte Debatten und Wettbewerbe","🚪"],["🔎","Fakt oder Fake?","fakt","Faktenforum und Faktencheck-Gruppen vor Ort","🚪 💬"],["☎️","Aufreger","aufreger","Politiker fragen, Gäste einladen","💬 🤝"],["📚","Bücherkiste: SPQR","buecher","Parteispenden heute, Cicero im Original","🚪 💬"]];
+ h+='<div class="hmsec hmbr"><p>🌉 Alle Brücken</p><small class="hmhin">Der Fuchs ist der Brückenbauer: Im Fuchs übst du, draußen wendest du es an.</small><p class="hmbrleg">💬 ins Gespräch kommen · 🚪 rausgehen · 🤝 jemanden einladen</p>'+BR.map(function(b){return '<button class="hmb hmbrb" data-go="'+b[2]+'"><span>'+b[0]+'</span><span class="hmbrt"><b>'+esc(b[1])+'</b><small>'+b[4]+' '+esc(b[3])+'</small></span></button>';}).join("")+'</div>';
  h+='<div class="hmsec"><p>🚪 Direkt nach draußen</p><small class="hmhin">Alle Links nach draußen auf einen Blick. Kein Muss, nur eine Einladung. Erst wenn du tippst, verlässt du den Fuchs.</small>'+RW.map(function(g){return '<p class="hmrw">'+esc(g[0])+'</p>'+g[1].map(function(l){return '<a class="hmb hmext" href="'+l[1]+'" target="_blank" rel="noopener"><span>↗</span>'+esc(l[0])+'</a>';}).join("");}).join("")+'</div>';
  h+='<div class="hmsec"><p>Über den Fuchs</p><button class="hmb" data-go="info"><span>ℹ️</span>Über diese App · Impressum · Datenschutz</button><a class="hmb" href="mailto:rhetorikfuchs@outlook.de?subject=Nachricht%20an%20den%20Rhetorikfuchs"><span>✉️</span>Dem Fuchs schreiben</a></div>';
  return h;}
@@ -22977,9 +22980,9 @@ setTimeout(saisonExtra,60);
 var REDEW={id:"stm26",wer:"Frank-Walter Steinmeier",rolle:"Bundespräsident",was:"Weihnachtsansprache",wann:"25. Dezember 2026",
  neu:"Es ist seine letzte Weihnachtsansprache im Amt.",
  zit:"Sie ist stark, weil so viele sie tragen. Vielfalt ist keine Last, sie ist unsere Stärke.",
- zq:"Weihnachtsansprache, 25.12.2026, laut dts Nachrichtenagentur",
+ zq:"Weihnachtsansprache, 25.12.2026, bundespraesident.de",
  kurz:"Steinmeier dankt allen, die sich engagieren, oft ohne dass jemand danach fragt. Er wirbt für die Zusammenarbeit mit den europäischen Nachbarn. Und er sagt: Unsere Demokratie ist stärker, als manche glauben.",
- links:[["Die Rede beim Bundespräsidenten","Text und Video im Original","https://www.bundespraesident.de"]],
+ links:[["Die ganze Rede beim Bundespräsidenten","Originaltext, als PDF und auch in Leichter Sprache","https://www.bundespraesident.de/SharedDocs/Reden/DE/Frank-Walter-Steinmeier/Reden/2026/12/261225-Weihnachtsansprache.html"]],
  s:[{q:"Wer spricht hier zu wem?",o:[["Das Staatsoberhaupt zu allen Menschen im Land",1],["Ein Parteipolitiker zu seinen Wählern",0],["Der Kanzler zum Bundestag",0]],e:"Der Bundespräsident steht über den Parteien. Darum spricht er alle an, egal wen sie gewählt haben. Das prägt die ganze Rede: viel Dank, viel Wir, kaum Streit."},
   {q:"🎨 Stilmoment 1: „Vielfalt ist keine Last, sie ist unsere Stärke.“ Was steckt darin?",o:[["Antithese",1],["Alliteration",0],["Rhetorische Frage",0]],e:"Eine Antithese: Zwei Gegensätze stehen direkt nebeneinander, Last gegen Stärke. So bleibt der Satz im Ohr."},
   {q:"🎨 Stilmoment 2: „Sie ist stark, weil so viele sie tragen.“ Welches Bild steckt darin?",o:[["Metapher: Die Demokratie als etwas, das man gemeinsam trägt",1],["Ironie: Er meint eigentlich das Gegenteil",0],["Übertreibung: Er bauscht etwas auf",0]],e:"Genau, eine Metapher. Und fällt dir was auf? „Last“ und „tragen“: Beide Sätze benutzen dasselbe Bild. Wer etwas trägt, hält es gemeinsam hoch."},
@@ -23082,6 +23085,15 @@ render=(function(old){return function(){var r=old.apply(this,arguments);if(!fxsO
 }catch(e){}return r;};})(render);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fxs]");if(!b)return;e.preventDefault();e.stopPropagation();fxsSpeak(+b.getAttribute("data-fxs"),b);},true);
 try{if(fxsOk()&&speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=function(){};}catch(e){}
+
+/* 25.12.2026 (Doreen): Leitsatz des Fuchses auf „Über diese App“: Der Fuchs ist der Brückenbauer. */
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);if(ST.tab!=="info")return h;var box='<div class="brbox"><h2>🌉 Der Fuchs ist der Brückenbauer</h2><p><b>Die App macht dich fit für draußen.</b> Im Fuchs übst du: zuhören, beobachten, fragen, argumentieren. Und dann kommt immer eine Brücke in die echte Welt.</p><ul><li>💬 <b>Ins Gespräch kommen</b>: mit Familie, Freunden oder Politikerinnen und Politikern.</li><li>🚪 <b>Rausgehen</b>: ins Museum, ins Parlament, zu einer echten Debatte oder zum Originaltext.</li><li>🤝 <b>Jemanden einladen</b>: Gäste in den Jugendclub, in den Verein oder in die Aula eurer Schule holen.</li></ul><p class="small">Kein Muss, nur eine Einladung. Der Fuchs will dich nicht festhalten, er will dich losschicken.</p><button class="btn" data-hmopen="1">Alle Brücken ansehen ›</button></div>';var i=h.indexOf('</h1>');return i>0?h.slice(0,i+5)+box+h.slice(i+5):box+h;};})(viewInfo);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-hmopen]");if(!b)return;e.preventDefault();e.stopPropagation();try{hmOpen(true);setTimeout(function(){var x=document.querySelector(".hmbr");if(x)x.scrollIntoView({block:"start"});},80);}catch(x){}},true);
+
+/* 25.12.2026: Alte Bereichsnamen angleichen. Fuchsbau heißt jetzt Entdecken, die Fuchsspur liegt im Bereich Lernen. */
+var BEG2=[["Der Fuchsbau: Wähle deine Welt","Entdecken: Wähle deine Welt"],["zeigt dir die Fuchsspur","zeigt dir der Bereich Lernen"],["‹ Fuchsbau","‹ Entdecken"],["Raus aus dem Fuchsbau","Raus in die Welt"],["in den Welten des Fuchsbaus","in den Welten unter Entdecken"]];
+render=(function(old){return function(){var r=old.apply(this,arguments);try{var m=document.querySelector("main");if(m){var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var v=n.nodeValue;if(v.indexOf("Fuchsbau")<0&&v.indexOf("Fuchsspur")<0)continue;BEG2.forEach(function(b){if(v.indexOf(b[0])>=0)v=v.split(b[0]).join(b[1]);});if(v!==n.nodeValue)n.nodeValue=v;}
+ var h=m.querySelector("h1");if(h&&/Entdecken: Wähle/.test(h.textContent)&&ST.tab==="fwelten"){h.innerHTML=h.innerHTML.replace("🚪","🗺️");}}}catch(e){}return r;};})(render);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
