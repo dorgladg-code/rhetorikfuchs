@@ -1,35 +1,55 @@
 {
- "stand": "2026-12-24",
+ "stand": "2026-12-25",
  "fragen": [
   {
-   "q": "Wen hat US-Präsident Donald Trump (Stand: 23.12.2026) zu seinem ersten persönlichen Treffen in Mar-a-Lago in Florida empfangen?",
-   "a": ["Israels neuen Ministerpräsidenten Gadi Eisenkot", "Den Präsidenten des Iran", "Den NATO-Generalsekretär Mark Rutte"],
-   "e": "Trump traf Israels neuen Regierungschef Gadi Eisenkot. Danach sagte er, es gebe keinen konkreten Plan für neue Angriffe auf den Iran.",
-   "src": "news.de (dpa), 23.12.2026"
+   "q": "Wie lange dauert die erste der drei Waffenruhen zwischen Russland und der Ukraine, die an Heiligabend begonnen hat (Stand: 23.12.2026)?",
+   "a": [
+    "48 Stunden",
+    "Zwei Wochen",
+    "Unbefristet"
+   ],
+   "e": "Die von den USA vermittelte Feuerpause gilt genau zwei Tage. Zwei weitere kurze Waffenruhen sind für Neujahr und das orthodoxe Weihnachtsfest Anfang Januar geplant.",
+   "src": "Volksstimme (dpa), 23.12.2026"
   },
   {
-   "q": "Wie schätzt Außenminister Johann Wadephul (CDU, Stand: 23.12.2026) die Lage nach der befristeten Waffenruhe über die Feiertage zwischen Russland und der Ukraine ein?",
-   "a": ["Er rechnet nicht kurzfristig mit ernsthaften Verhandlungen", "Er erwartet einen Friedensvertrag noch im Januar", "Er hält den Krieg für beendet"],
-   "e": "Wadephul bezweifelt, dass Moskau wirklich verhandeln will. Er befürchtet, dass Russland die Pause nutzt, um Gesprächsbereitschaft nur vorzutäuschen.",
-   "src": "news.de (dpa), 23.12.2026"
+   "q": "Was ist das Besondere an der Weihnachtsansprache von Bundespräsident Frank-Walter Steinmeier in diesem Jahr (Stand: 24.12.2026)?",
+   "a": [
+    "Es ist seine letzte Weihnachtsansprache im Amt",
+    "Er hielt sie zum ersten Mal",
+    "Sie wurde nur im Radio gesendet"
+   ],
+   "e": "Steinmeier hielt seine letzte Weihnachtsansprache als Bundespräsident. Darin warb er für gute Nachbarschaft in Europa und nannte Vielfalt eine Stärke statt einer Last.",
+   "src": "dts Nachrichtenagentur (finanznachrichten.de), 24.12.2026"
   },
   {
-   "q": "Wozu ruft NATO-Generalsekretär Mark Rutte (Stand: 23.12.2026) die Bündnisstaaten auf?",
-   "a": ["Die Ukraine stärker zu unterstützen", "Ihre Truppen aus Osteuropa abzuziehen", "Die Ukraine-Hilfe vorerst zu stoppen"],
-   "e": "Rutte reagiert auf Sabotage und Anschlagsversuche in NATO-Staaten, die Russland zugeschrieben werden. Er meint, Russland wolle westliche Gesellschaften spalten, damit sie die Ukraine nicht mehr unterstützen.",
-   "src": "news.de (dpa), 23.12.2026"
+   "q": "Wer leitet ab Januar 2027 vorübergehend die Vereinten Nationen (Stand: 24.12.2026)?",
+   "a": [
+    "Catherine Pollard aus Guyana, als erste Frau",
+    "Der bisherige Generalsekretär António Guterres",
+    "Ein Rat aus den fünf Vetomächten"
+   ],
+   "e": "Die UN-Generalversammlung hat Pollard per Akklamation für zwei Monate als Übergangs-Generalsekretärin bestätigt. Damit führt erstmals eine Frau die UN, wenn auch nur kommissarisch.",
+   "src": "Volksstimme (dpa), 24.12.2026"
   },
   {
-   "q": "Welches Angebot will Bundesumweltminister Carsten Schneider (SPD, Stand: 23.12.2026) deutlich ausbauen?",
-   "a": ["Den Stromsparcheck für Haushalte mit wenig Einkommen", "Kostenlose E-Autos für alle Familien", "Die Abschaffung des CO2-Preises"],
-   "e": "Der Stromsparcheck berät Menschen mit niedrigem Einkommen beim Energiesparen. Schneider begründet den Ausbau mit steigenden CO2-Kosten, die gerade diese Haushalte belasten.",
-   "src": "news.de (dpa), 23.12.2026"
+   "q": "Was braucht eine Kandidatin oder ein Kandidat im UN-Sicherheitsrat, um als neue UN-Spitze vorgeschlagen zu werden?",
+   "a": [
+    "Mindestens 9 von 15 Stimmen und kein Veto einer Vetomacht",
+    "Eine einfache Mehrheit aller 193 UN-Staaten",
+    "Die Zustimmung des Gastlandes USA"
+   ],
+   "e": "Weil sich die fünf ständigen Mitglieder mit Vetorecht nicht einigen konnten, gibt es noch keine dauerhafte Nachfolge für Guterres. Deshalb kommt zunächst eine Übergangslösung.",
+   "src": "Volksstimme (dpa), 24.12.2026"
   },
   {
-   "q": "Was ist das Besondere am Vollmond in der Nacht vor Heiligabend 2026?",
-   "a": ["Er ist der Erde näher als jeder andere Vollmond dieses Jahres", "Es ist eine totale Mondfinsternis", "Der Mond ist in dieser Nacht unsichtbar"],
-   "e": "Es ist ein sogenannter Supermond: Der Mond steht der Erde so nah wie bei keinem anderen Vollmond des Jahres und wirkt dadurch etwas größer und heller.",
-   "src": "news.de (dpa), 23.12.2026"
+   "q": "Wo fand das Konzert für die Sendung „Weihnachten mit dem Bundespräsidenten“ 2026 statt, die an Heiligabend im ZDF lief?",
+   "a": [
+    "In der Marienkirche in Wolfenbüttel",
+    "Im Schloss Bellevue in Berlin",
+    "Im Kölner Dom"
+   ],
+   "e": "Die Sendung lief zum 32. Mal. Sie geht auf eine Idee von Bundespräsident Roman Herzog aus dem Jahr 1995 zurück und würdigt Menschen, die an den Feiertagen arbeiten.",
+   "src": "bundespraesident.de, 24.12.2026"
   }
  ]
 }

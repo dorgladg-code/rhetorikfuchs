@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24",
+ "stand": "2026-12-25",
  "h": [
   {
    "ic": "🤖",
@@ -66,55 +66,6 @@
    "a": "Dieses Haus glaubt, dass Maschinen kreativ sein können."
   },
   {
-   "ic": "🇪🇺",
-   "t": "Ungarn gibt Veto auf: Ukraine und Moldau rücken näher an die EU",
-   "x": "Beim EU-Gipfel hat Ungarns Regierungschef Péter Magyar seine Blockade aufgegeben. Damit können bis Jahresende die letzten Verhandlungsbereiche geöffnet werden, darunter die Landwirtschaft.",
-   "f": "Ein einziges Land konnte das lange blockieren. Sollte die EU solche Entscheidungen mit Mehrheit treffen dürfen?",
-   "go": "akt",
-   "gl": "Zur Aktuellen Runde",
-   "src": "Euronews, 17.12.2026",
-   "ty": [
-    {
-     "kw": [
-      "einstimmig\\w*",
-      "veto",
-      "blockier\\w*",
-      "mehrheit"
-     ],
-     "say": "{w}: Genau darum geht es. Bei Beitritten muss bisher jedes Land zustimmen. Das schützt kleine Länder, macht die EU aber langsam.",
-     "r": "Was wäre dir wichtiger: Schutz für jedes Land oder Tempo?"
-    },
-    {
-     "kw": [
-      "landwirt\\w*",
-      "bauer\\w*",
-      "agrar\\w*"
-     ],
-     "say": "{w}: Gute Stelle. Die Landwirtschaft war der heikelste Teil, weil die Ukraine ein sehr großer Agrarproduzent ist.",
-     "r": "Wer hätte Grund, sich Sorgen zu machen, und wer Grund zur Freude?"
-    },
-    {
-     "kw": [
-      "krieg\\w*",
-      "russland",
-      "sicherheit"
-     ],
-     "say": "{w}: Der Krieg spielt mit. Für die einen ist der Beitritt ein Signal der Solidarität, für andere ein Risiko.",
-     "r": "Sollte ein Land im Krieg schneller in die EU dürfen?"
-    }
-   ],
-   "o": [
-    "Ja, mit Mehrheit",
-    "Teils",
-    "Nein, Veto behalten"
-   ],
-   "g": [
-    "Mit Mehrheitsentscheidungen könnten kleine Länder einfach überstimmt werden. Das Veto schützt sie davor, dass die Großen über ihren Kopf hinweg entscheiden.",
-    "Wenn ein einziges Land alles blockieren kann, ist die EU in Krisen handlungsunfähig. Dann warten 26 Länder auf eines."
-   ],
-   "a": "Dieses Haus würde das Vetorecht in der EU-Außenpolitik abschaffen."
-  },
-  {
    "ic": "🏛️",
    "t": "Bundesrat lässt ein mögliches AfD-Verbotsverfahren prüfen",
    "x": "Der Bundesrat will eine Bund-Länder-Arbeitsgruppe Belege sammeln lassen. Bundesinnenminister Dobrindt (CSU) lehnt das ab und schlägt stattdessen ein Expertengremium vor. Einen Verbotsantrag stellen könnten nur Bundestag, Bundesrat oder Bundesregierung.",
@@ -176,56 +127,42 @@
    "a": "Dieses Haus glaubt, dass man Parteien politisch statt juristisch stellen sollte."
   },
   {
-   "ic": "📱",
-   "t": "EU bestraft TikTok mit 1,91 Milliarden Euro",
-   "x": "Die EU-Kommission wirft der App ein süchtig machendes Design vor. Erlaubt wären bis zu 6 Prozent des weltweiten Jahresumsatzes.",
-   "f": "1,91 Milliarden. Ist das viel? Verglichen womit?",
-   "go": "mathe",
-   "gl": "Zum Zahlenfuchs",
-   "src": "ZDFheute, 17.12.2026",
-   "ty": [
-    {
-     "kw": [
-      "sücht\\w*",
-      "sucht\\w*",
-      "abhängig\\w*",
-      "scroll\\w*"
-     ],
-     "say": "{w}: Genau darum geht es der Kommission, ums Design, das einen weiterscrollen lässt.",
-     "r": "Wer trägt mehr Verantwortung: die App oder wir?"
-    },
-    {
-     "kw": [
-      "zu wenig",
-      "peanuts",
-      "lächerlich",
-      "umsatz",
-      "milliard\\w*"
-     ],
-     "say": "{w}: Du rechnest mit. Erlaubt wären bis zu 6 Prozent des weltweiten Jahresumsatzes.",
-     "r": "Was müsste passieren, damit sich wirklich etwas ändert?"
-    },
-    {
-     "kw": [
-      "freiheit",
-      "selbst schuld",
-      "eigenverantwort\\w*",
-      "bevormund\\w*"
-     ],
-     "say": "{w}: Das ist das stärkste Gegenargument. Darf der Staat entscheiden, was zu viel ist?",
-     "r": "Wo ist für dich die Grenze zwischen Schutz und Bevormundung?"
-    }
-   ],
+   "ic": "🇺🇳",
+   "t": "Erstmals eine Frau an der UN-Spitze, aber nur für zwei Monate",
+   "x": "Die UN-Generalversammlung hat Catherine Pollard aus Guyana als Übergangs-Generalsekretärin bestätigt. Der Sicherheitsrat konnte sich nicht auf eine dauerhafte Nachfolge für António Guterres einigen, vor allem wegen unterschiedlicher Interessen der fünf Vetomächte.",
+   "f": "Fünf Länder können jede Wahl blockieren. Sollte es das Vetorecht im Sicherheitsrat weiter geben?",
+   "go": "deb",
+   "gl": "Zum Debattenraum",
+   "src": "ZDFheute, 21.12.2026; Volksstimme (dpa), 24.12.2026",
    "o": [
-    "Viel",
-    "Kommt drauf an",
-    "Wenig"
+    "Ja, Veto behalten",
+    "Teils",
+    "Nein, abschaffen"
    ],
    "g": [
-    "Für einen Konzern, der Milliarden umsetzt, ist so eine Strafe vielleicht eher ein Preisschild als eine Strafe.",
-    "Es geht nicht nur ums Geld. Die Strafe zeigt allen Plattformen, dass die Regeln der EU auch für sie gelten."
+    "Wenn fünf Länder jede Entscheidung stoppen können, bleibt die UN gerade dann gelähmt, wenn sie handeln müsste. Das zeigt sich schon bei der Suche nach einer neuen Spitze.",
+    "Ohne Veto könnten mächtige Staaten überstimmt werden und sich dann ganz von der UN abwenden. Das Veto hält sie am Tisch."
    ],
-   "a": "Dieses Haus würde soziale Netzwerke für Jugendliche strenger regeln."
+   "a": "Dieses Haus würde das Vetorecht im UN-Sicherheitsrat abschaffen."
+  },
+  {
+   "ic": "🛍️",
+   "t": "Händler enttäuscht vom Weihnachtsgeschäft",
+   "x": "Laut einer Umfrage des Handelsverbands HDE unter rund 300 Händlern sind 71 Prozent mit dem bisherigen Weihnachtsgeschäft unzufrieden. Der Verband rechnet trotzdem mit 129,2 Milliarden Euro Umsatz im November und Dezember, nominal 2 Prozent mehr als 2025.",
+   "f": "Weniger zufrieden, aber mehr Umsatz? Wie passt das zusammen?",
+   "go": "wirt",
+   "gl": "Zum Wirtschaftsraum",
+   "src": "Münster Aktuell (HDE-Umfrage), 20.12.2026",
+   "o": [
+    "Passt zusammen",
+    "Teils",
+    "Passt nicht"
+   ],
+   "g": [
+    "Ein Plus von 2 Prozent klingt gut, aber Preissteigerungen sind darin nicht herausgerechnet. Vielleicht verkaufen die Läden in Wahrheit gar nicht mehr.",
+    "Die Umfrage misst Stimmung, die Prognose misst Geld. Wenn 76 Prozent weniger Besucher melden, ist die Unzufriedenheit nicht nur ein Gefühl."
+   ],
+   "a": "Dieses Haus würde lieber online als im Laden einkaufen."
   }
  ]
 }
