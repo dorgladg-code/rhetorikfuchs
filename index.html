@@ -8825,6 +8825,18 @@ html body .hmbrb .hmbrt b{font-size:1em}
 .fxsno{display:inline-block;font-size:.8em;color:#B3361A;margin-left:6px}
 @media (prefers-reduced-motion:reduce){.fxs.an{animation:none}}
 .brbox{background:linear-gradient(135deg,#E8F1FB,#F3F8FD);border:2px solid #3E6FB0;border-radius:18px;padding:14px 16px;margin:14px 0}.brbox h2{margin-top:0}.brbox ul{padding-left:1.1em}.brbox li{margin:.35em 0;list-style:none;margin-left:-1.1em}
+.tbkarten{display:grid;gap:8px}
+.tbkarte{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid #ccc;border-radius:14px;padding:10px;font:inherit;cursor:pointer}
+.tbic{flex:0 0 44px}
+.tbkt b{display:block;font-size:1.05em}.tbkt small{opacity:.75}
+.tbdet{border:2px solid #ccc;border-top:0;border-radius:0 0 14px 14px;margin:-10px 0 4px;padding:14px 12px 10px;background:#FFFCF7}
+.tbdet blockquote{margin:8px 0;padding:8px 12px;border-left:4px solid #ccc;background:#F6F1EA;border-radius:8px;font-style:italic}.tbdet cite{display:block;font-size:.75em;font-style:normal;opacity:.7;margin-top:4px}
+.tbsk{display:grid;gap:4px;margin:6px 0}.tbskz{display:flex;justify-content:space-between;align-items:center;font-size:.9em}.tbskz b{display:flex;gap:4px}.tbskz i{width:16px;height:16px;border-radius:4px;background:#e6dccd;display:block}
+.tbmj{margin:0;font-size:.8em;font-weight:800;color:#7A5C38;text-transform:uppercase;letter-spacing:.04em}
+.tbwahl{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tbwahl button{border:2px solid #e6d3bf;background:#fff;border-radius:12px;padding:8px;font:inherit;font-weight:800;cursor:pointer}
+.tbwahl button.ok{background:#E3F4E6;border-color:#2E8B57}.tbwahl button.no{background:#FCE4E1;border-color:#D9534F}
+.tbreak{display:grid;gap:6px;margin:8px 0}.tbr{border-left:5px solid #ccc;background:#FAF7F2;border-radius:10px;padding:6px 10px}.tbr p{margin:.2em 0}
+.tbvorl{margin:8px 0;padding:10px 12px;background:#fff;border-radius:10px;border-left:4px solid #3E6FB0;font-style:italic}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -22853,14 +22865,14 @@ render=(function(old){return function(){var r=old.apply(this,arguments);try{if(S
 /* 24.12. (Doreen): Menü oben links mit drei Strichen, wie auf Nachrichtenseiten. Klappt herunter: Hauptbereiche, alle Welten, Werkzeuge, Infos. Am PC (linke Leiste) ausgeblendet. */
 var HM={auf:0};
 function hmItems(){var h='<div class="hmsec"><button class="hmb" data-suopen="1"><span>🔍</span>Raum oder Thema suchen</button><button class="hmb" data-hfopen="1"><span>📓</span>Mein Heft: deine Notizen</button></div>';
- try{var G={};RFG.forEach(function(g){G[g.id]=g;});h+='<div class="hmsec"><p>💬 Mitreden, was gerade passiert</p>'+[["🏃","Tagesquiz: Schneller als der Fuchs?",'data-go="voraus"'],["🗣️","Aktuelle Runde: das Wochenthema",'data-go="akt"'],["🎙️","Rede der Woche",'data-go="redew"'],["🔍","Fuchs ermittelt: erst sehen, dann deuten",'data-go="ermittl"'],["🗞️","Zeitungskiosk",'data-go="kiosk"'],["📰","Fuchspost: die Meldungen der Woche",'data-go="zeitung"'],["🔍","Fakt oder Fake?",'data-go="fakt"'],["☎️","Aufreger: sachlich bleiben",'data-rfgo="aufreger"'],["🏛️","Debattenraum",'data-go="deb"'],["🧑‍⚖️","Parlamentarische Debatte",'data-go="opd"']].map(function(x){return '<button class="hmb hmr hmmit" '+x[2]+'><span>'+x[0]+'</span>'+x[1]+'</button>';}).join("")+'<button class="hmb hmwall" data-stb="2"><span>›</span>Alles zum Mitreden</button></div>';
+ try{var G={};RFG.forEach(function(g){G[g.id]=g;});h+='<div class="hmsec"><p>💬 Mitreden, was gerade passiert</p>'+[["🏃","Tagesquiz: Schneller als der Fuchs?",'data-go="voraus"'],["🗣️","Aktuelle Runde: das Wochenthema",'data-go="akt"'],["🎙️","Rede der Woche",'data-go="redew"'],["🔍","Fuchs ermittelt: erst sehen, dann deuten",'data-go="ermittl"'],["🕶️","Die Theorie-Brille: Hobbes, Locke & Co.",'data-go="theorie"'],["🗞️","Zeitungskiosk",'data-go="kiosk"'],["📰","Fuchspost: die Meldungen der Woche",'data-go="zeitung"'],["🔍","Fakt oder Fake?",'data-go="fakt"'],["☎️","Aufreger: sachlich bleiben",'data-rfgo="aufreger"'],["🏛️","Debattenraum",'data-go="deb"'],["🧑‍⚖️","Parlamentarische Debatte",'data-go="opd"']].map(function(x){return '<button class="hmb hmr hmmit" '+x[2]+'><span>'+x[0]+'</span>'+x[1]+'</button>';}).join("")+'<button class="hmb hmwall" data-stb="2"><span>›</span>Alles zum Mitreden</button></div>';
  h+='<div class="hmsec"><p>Alle Räume, nach Welten</p>'+RFWO.map(function(k){var W=RFW[k];if(!W)return "";var seen={},rows="";
    (W.r||[]).forEach(function(gid){var g=G[gid];if(!g)return;(g.m||[]).forEach(function(m){if(seen[m])return;seen[m]=1;var R=null;try{R=rfRoom(m);}catch(e){}if(!R||!R.go)return;rows+='<button class="hmb hmr" '+R.go+'><span>'+(R.ic||"•")+'</span>'+esc((g.kn&&g.kn[m])||R.n)+'</button>';});});
    return '<details class="hmwelt" style="--wc:'+W.c+';--wb:'+W.bg+'"><summary><span>'+W.ic+'</span><b>'+esc(W.n.replace(/^(Die|Das|Der) /,""))+'</b><small>'+esc(W.kurz||"")+'</small></summary><button class="hmb hmr hmwall" data-fwelt="'+k+'"><span>›</span>Zur ganzen Welt</button>'+rows+'</details>';}).join("")+'</div>';}catch(e){}
  var RW=[["Faktencheck",[["CORRECTIV.Faktenforum: selbst mitprüfen","https://www.faktenforum.org"],["BR24 #Faktenfuchs","https://www.br.de/nachrichten/faktenfuchs-faktencheck,QzSIzl3"]]],
   ["Debattieren",[["Streitkultur Berlin: offene Debatten","https://streitkultur-berlin.net/category/thema-der-woche/"],["Landesfinale im Abgeordnetenhaus","https://parlament-berlin.de/deinagh/fuer-paedagogen/jugend-debattiert"]]],
   ["Mitmischen",[["abgeordnetenwatch.de: Abgeordnete fragen","https://www.abgeordnetenwatch.de/"],["Landeszentrale für politische Bildung: Programm","https://www.berlin.de/politische-bildung/veranstaltungen/veranstaltungen-der-berliner-landeszentrale/"]]]];
- var BR=[["🎙️","Rede der Woche","redew","Abgeordnetenhaus, Bundestag, Bundesrat","🚪"],["🔍","Fuchs ermittelt","ermittl","Mit dem Lupenblick ins Museum","🚪"],["🏛️","Debattenraum","deb","Echte Debatten und Wettbewerbe","🚪"],["🔎","Fakt oder Fake?","fakt","Faktenforum und Faktencheck-Gruppen vor Ort","🚪 💬"],["☎️","Aufreger","aufreger","Politiker fragen, Gäste einladen","💬 🤝"],["📚","Bücherkiste: SPQR","buecher","Parteispenden heute, Cicero im Original","🚪 💬"]];
+ var BR=[["🎙️","Rede der Woche","redew","Abgeordnetenhaus, Bundestag, Bundesrat","🚪"],["🔍","Fuchs ermittelt","ermittl","Mit dem Lupenblick ins Museum","🚪"],["🏛️","Debattenraum","deb","Echte Debatten und Wettbewerbe","🚪"],["🔎","Fakt oder Fake?","fakt","Faktenforum und Faktencheck-Gruppen vor Ort","🚪 💬"],["☎️","Aufreger","aufreger","Politiker fragen, Gäste einladen","💬 🤝"],["📚","Bücherkiste: SPQR","buecher","Parteispenden heute, Cicero im Original","🚪 💬"],["🕶️","Theorie-Brille","theorie","Abgeordnete mit Theorie befragen","💬 🤝"]];
  h+='<div class="hmsec hmbr"><p>🌉 Alle Brücken</p><small class="hmhin">Der Fuchs ist der Brückenbauer: Im Fuchs übst du, draußen wendest du es an.</small><p class="hmbrleg">💬 ins Gespräch kommen · 🚪 rausgehen · 🤝 jemanden einladen</p>'+BR.map(function(b){return '<button class="hmb hmbrb" data-go="'+b[2]+'"><span>'+b[0]+'</span><span class="hmbrt"><b>'+esc(b[1])+'</b><small>'+b[4]+' '+esc(b[3])+'</small></span></button>';}).join("")+'</div>';
  h+='<div class="hmsec"><p>🚪 Direkt nach draußen</p><small class="hmhin">Alle Links nach draußen auf einen Blick. Kein Muss, nur eine Einladung. Erst wenn du tippst, verlässt du den Fuchs.</small>'+RW.map(function(g){return '<p class="hmrw">'+esc(g[0])+'</p>'+g[1].map(function(l){return '<a class="hmb hmext" href="'+l[1]+'" target="_blank" rel="noopener"><span>↗</span>'+esc(l[0])+'</a>';}).join("");}).join("")+'</div>';
  h+='<div class="hmsec"><p>Über den Fuchs</p><button class="hmb" data-go="info"><span>ℹ️</span>Über diese App · Impressum · Datenschutz</button><a class="hmb" href="mailto:rhetorikfuchs@outlook.de?subject=Nachricht%20an%20den%20Rhetorikfuchs"><span>✉️</span>Dem Fuchs schreiben</a></div>';
@@ -23167,6 +23179,63 @@ var BEG2=[["Der Fuchsbau: Wähle deine Welt","Entdecken: Wähle deine Welt"],["z
 render=(function(old){return function(){var r=old.apply(this,arguments);try{var m=document.querySelector("main");if(m){var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var v=n.nodeValue;if(v.indexOf("Fuchsbau")<0&&v.indexOf("Fuchsspur")<0)continue;BEG2.forEach(function(b){if(v.indexOf(b[0])>=0)v=v.split(b[0]).join(b[1]);});if(v!==n.nodeValue)n.nodeValue=v;}
  var h=m.querySelector("h1");if(h&&/Entdecken: Wähle/.test(h.textContent)&&ST.tab==="fwelten"){h.innerHTML=h.innerHTML.replace("🚪","🗺️");}}}catch(e){}return r;};})(render);
 
+/* 25.12.2026 (Doreen): „Die Theorie-Brille“. Demokratietheorien (Gerüst: Manfred G. Schmidt, Demokratietheorien) auf echte Maßnahmen anwenden. Nie Länder oder Parteien abstempeln: jede Maßnahme zeigt mehrere Theorien. Zitate aus gemeinfreien Werken, eigene Übersetzung. Fakten: BVerfG 19.11.2021 (Bundesnotbremse), Volksentscheid Berlin 26.9.2021, Bundestag Bürgerrat Ernährung 2023/24. */
+var TB_D=[
+ {k:"hob",n:"Thomas Hobbes",j:"1588–1679",w:"Leviathan (1651)",ic:"👑",c:"#6B4E9B",
+  mb:"Ohne Staat herrscht Krieg aller gegen alle. Jeder fürchtet jeden.",
+  zit:"„Das Leben des Menschen ist einsam, armselig, ekelhaft, tierisch und kurz.“",zq:"Leviathan, Kapitel 13, über den Zustand ohne Staat. Eigene Übersetzung.",
+  st:"Alle übertragen ihre Macht an einen starken Herrscher, den Leviathan. Er sorgt für Frieden. Dafür gibt man viel Freiheit ab.",
+  w4:[3,1,0,0]},
+ {k:"loc",n:"John Locke",j:"1632–1704",w:"Zwei Abhandlungen über die Regierung (1689)",ic:"📜",c:"#2E7D4F",
+  mb:"Menschen sind von Natur aus frei und gleich. Sie haben Rechte, die ihnen niemand nehmen darf.",
+  zit:"Der Staat soll schützen, was jedem gehört: „Leben, Freiheit und Besitz“.",zq:"Zweite Abhandlung, § 123. Eigene Übersetzung.",
+  st:"Die Regierung ist nur Treuhänder des Volkes. Bricht sie die Rechte der Menschen, dürfen diese sich wehren und eine neue wählen.",
+  w4:[2,3,2,2]},
+ {k:"rou",n:"Jean-Jacques Rousseau",j:"1712–1778",w:"Vom Gesellschaftsvertrag (1762)",ic:"🌳",c:"#C25E14",
+  mb:"Der Mensch ist von Natur aus gut. Erst Eigentum und Ungleichheit machen ihn unfrei.",
+  zit:"„Der Mensch ist frei geboren, und überall liegt er in Ketten.“",zq:"Vom Gesellschaftsvertrag, erster Satz von Kapitel 1. Eigene Übersetzung.",
+  st:"Das Volk macht seine Gesetze selbst. Es zählt der Gemeinwille, also das, was allen dient, nicht der Vorteil Einzelner.",
+  w4:[1,2,3,1]},
+ {k:"mon",n:"Montesquieu",j:"1689–1755",w:"Vom Geist der Gesetze (1748)",ic:"⚖️",c:"#2F5A93",
+  mb:"Wer Macht hat, neigt dazu, sie zu missbrauchen.",
+  zit:"Damit niemand Macht missbrauchen kann, muss „Macht die Macht bremsen“.",zq:"Vom Geist der Gesetze, Buch XI, Kapitel 4. Sinngemäß übersetzt.",
+  st:"Die Macht wird geteilt: Parlament macht Gesetze, Regierung führt sie aus, Gerichte kontrollieren. Keiner hat alles.",
+  w4:[2,2,1,3]}];
+var TB_W=["Sicherheit","Freiheit","Mitbestimmung","Kontrolle der Macht"];
+var TB_M=[
+ {k:"not",t:"Die Bundesnotbremse in der Corona-Zeit",j:"April bis Juni 2021",
+  x:"Bei hohen Infektionszahlen galten nächtliche Ausgangsbeschränkungen und Kontaktbeschränkungen, per Bundesgesetz. Das Bundesverfassungsgericht entschied am 19. November 2021: In einer äußersten Gefahrenlage war das mit dem Grundgesetz vereinbar.",
+  q:"Wer würde sich am meisten freuen?",top:"hob",
+  r:{hob:["😊","Der Staat schützt Leben, auch gegen den Willen Einzelner. Genau dafür gibt es den Leviathan."],loc:["🤨","Freiheit eingeschränkt, das ist heikel. Immerhin: Es war ein Gesetz des Parlaments, und es war befristet."],rou:["🤔","War das der Gemeinwille? Entschieden haben Parlament und Regierung, nicht das Volk selbst."],mon:["🙂","Gut so: Ein Gericht hat die Maßnahme geprüft. Macht wurde von Macht kontrolliert."]}},
+ {k:"enteig",t:"Der Berliner Volksentscheid zur Vergesellschaftung großer Wohnungsunternehmen",j:"26. September 2021",
+  x:"Rund 59 Prozent der gültigen Stimmen waren dafür, Wohnungsunternehmen mit mehr als 3.000 Wohnungen in Gemeineigentum zu überführen. Der Volksentscheid war für die Politik rechtlich nicht bindend. Bis heute wird darüber gestritten, auch über einen zweiten, diesmal verbindlichen Volksentscheid.",
+  q:"Wer würde sich am meisten freuen?",top:"rou",
+  r:{rou:["😊","Gleich doppelt Rousseau: Das Volk entscheidet selbst, und es geht gegen Ungleichheit durch Eigentum."],loc:["😠","Eigentum zu schützen ist die Hauptaufgabe des Staates. Dass der Staat es wegnimmt, geht für Locke gar nicht. Entschädigung hin oder her."],mon:["🤔","Wer prüft, ob das rechtens ist? Am Ende entscheiden Parlament und Gerichte, nicht die Abstimmung allein."],hob:["🤷","Hauptsache Ruhe und Ordnung. Ob Wohnungen privat oder öffentlich sind, entscheidet der Herrscher."]}},
+ {k:"brat",t:"Der erste Bürgerrat des Bundestages: „Ernährung im Wandel“",j:"September 2023 bis Februar 2024",
+  x:"Ausgeloste Bürgerinnen und Bürger berieten über Ernährungspolitik und übergaben dem Bundestag am 20. Februar 2024 neun Empfehlungen. Entscheiden durfte der Bürgerrat nichts, das bleibt Sache des Parlaments.",
+  q:"Wer würde sich am meisten freuen?",top:"rou",
+  r:{rou:["🙂","Endlich reden die Bürger selbst mit! Aber nur Empfehlungen? Rousseau hätte gern, dass das Volk selbst entscheidet."],loc:["🙂","Gut: Die gewählten Vertreter behalten das letzte Wort. Und die Bürger werden gehört."],hob:["😒","Zu viel Gerede. Ein Staat braucht klare Entscheidungen von oben."],mon:["🤔","Eine neue Stimme neben den drei Gewalten, aber ohne Macht. Interessant."]},
+  extra:"Dazu passt eine heutige Theorie: Für den Philosophen Jürgen Habermas zählt in der Demokratie der „zwanglose Zwang des besseren Arguments“. Genau so soll ein Bürgerrat arbeiten."}];
+var TBS=ld("theobr")||{d:null,m:{}};
+function tbSkizze(D){return '<div class="tbsk">'+TB_W.map(function(w,i){var v=D.w4[i];return '<div class="tbskz"><span>'+w+'</span><svg width="60" height="16" viewBox="0 0 60 16" aria-label="'+v+' von 3">'+[0,1,2].map(function(j){return '<rect x="'+(j*21)+'" y="1" width="16" height="14" rx="4" fill="'+(j<v?D.c:'#e6dccd')+'"/>';}).join("")+'</svg></div>';}).join("")+'</div>';}
+function tbKarte(D,offen){return '<button class="tbkarte'+(offen?' auf':'')+'" data-tb="d:'+D.k+'" style="border-color:'+D.c+'"><svg class="tbic" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="'+D.c+'"/><text x="22" y="29" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Fredoka,Nunito,sans-serif">'+D.n.split(" ").pop().charAt(0)+'</text></svg><span class="tbkt"><b>'+esc(D.n)+'</b><small>'+esc(D.j)+' · '+esc(D.w)+'</small></span></button>'
+ +(offen?'<div class="tbdet" style="border-color:'+D.c+'"><p><b>Menschenbild:</b> '+esc(D.mb)+'</p><blockquote>'+esc(D.zit)+'<cite>'+esc(D.zq)+'</cite></blockquote><p><b>Staatsmodell:</b> '+esc(D.st)+'</p><p class="small"><b>Die Bauskizze:</b> So viel bekommst du in diesem Staat.</p>'+tbSkizze(D)+'</div>':'');}
+function viewTB(){var h='<button class="back" data-go="sthub">‹ Mitreden</button><div class="tbwrap"><h1>🕶️ Die Theorie-Brille</h1><p class="rhsub">Große Denker haben sich ausgedacht, wie ein Staat sein sollte. Setz ihre Brille auf und schau damit auf echte Politik. Du wirst sehen: Fast jede Maßnahme steckt voller Theorie.</p>';
+ h+='<h2>1. Die Denker</h2><p class="small">Tipp einen an.</p><div class="tbkarten">'+TB_D.map(function(D){return tbKarte(D,TBS.d===D.k);}).join("")+'</div>';
+ h+='<h2>2. Die Maßnahmen-Wand</h2><p class="small">Echte Entscheidungen aus Deutschland. Was würden die Denker dazu sagen?</p>';
+ TB_M.forEach(function(M){var a=TBS.m[M.k];h+='<div class="panel tbm"><p class="tbmj">'+esc(M.j)+'</p><h3>'+esc(M.t)+'</h3><p>'+esc(M.x)+'</p><p class="gtq">'+esc(M.q)+'</p><div class="tbwahl">'+TB_D.map(function(D){var c=a===undefined?'':(D.k===M.top?'ok':(a===D.k?'no':''));return '<button class="'+c+'" data-tb="m:'+M.k+':'+D.k+'">'+esc(D.n.split(" ").pop())+'</button>';}).join("")+'</div>';
+  if(a!==undefined){h+='<p class="ermfb">'+(a===M.top?'✅ Richtig getippt! ':'🦊 Gute Idee, aber am meisten freut sich jemand anderes. ')+'Schau, was alle vier sagen würden:</p><div class="tbreak">'+TB_D.map(function(D){var r=M.r[D.k];return '<div class="tbr" style="border-left-color:'+D.c+'"><b>'+r[0]+' '+esc(D.n)+'</b><p>'+esc(r[1])+'</p></div>';}).join("")+'</div>'+(M.extra?'<p class="small">'+esc(M.extra)+'</p>':'')+'<p class="ermmuster">🦊 Siehst du? Keine Maßnahme ist nur Hobbes oder nur Rousseau. Darin steckt immer eine Mischung.</p>';}
+  h+='</div>';});
+ h+='<div class="rwbruecke"><h2>🚪 Raus in die Welt: Mit der Brille nachfragen</h2><p>Kein Muss, nur eine Einladung. Wenn du die Theorien kennst, kannst du mitreden. Frag eine Abgeordnete oder einen Abgeordneten, zum Beispiel so:</p><blockquote class="tbvorl">„In Ihrem Wahlprogramm steht … Locke würde sagen, der Staat soll vor allem Freiheit und Eigentum schützen. Rousseau würde sagen, das Volk soll mehr selbst entscheiden. Wo sehen Sie sich, und warum?“</blockquote><div class="rwort"><b>💬 abgeordnetenwatch.de</b><p>Dort kannst du Abgeordneten öffentlich Fragen stellen.</p><a href="https://www.abgeordnetenwatch.de" target="_blank" rel="noopener">Frage stellen ›</a></div><div class="rwort"><b>🤝 Einladen</b><p>Oder ladet eine Politikerin oder einen Politiker ein, in den Jugendclub, in den Verein oder in die Aula eurer Schule. Mit verschiedenen Parteien wird es eine echte Debatte.</p></div><p class="small">Zum Weiterlesen: Manfred G. Schmidt, „Demokratietheorien. Eine Einführung“.</p></div></div>';
+ return h;}
+viewInfo=(function(old){return function(){if(ST.tab==="theorie")return viewTB();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="theorie"]');if(g){e.preventDefault();e.stopImmediatePropagation();ST.tab="theorie";render();window.scrollTo(0,0);return;}
+ var b=e.target.closest&&e.target.closest("[data-tb]");if(!b)return;e.preventDefault();e.stopPropagation();var p=b.getAttribute("data-tb").split(":");
+ if(p[0]==="d")TBS.d=TBS.d===p[1]?null:p[1];
+ if(p[0]==="m"&&TBS.m[p[1]]===undefined){TBS.m[p[1]]=p[2];try{addPts&&addPts("mitreden",1);}catch(x){}}
+ sv("theobr",TBS);var y=window.scrollY;render();window.scrollTo(0,y);},true);
+try{MR_R.splice(7,0,["theorie","🕶️","Theorie-Brille","Hobbes, Locke & Co. auf echte Politik"]);MR_ST[2][2].splice(1,0,["theorie","Die Theorie-Brille","Demokratietheorien auf echte Politik anwenden"]);}catch(e){}
+
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
  if(location.hash&&location.hash.length>1)return;
@@ -23174,11 +23243,13 @@ render=(function(old){return function(){var r=old.apply(this,arguments);try{var 
  var svg=lg?lg.outerHTML.replace(/class="[^"]*"/,'class="spfox"'):(typeof foxSVG==="function"?foxSVG("winken"):"");
  var s=document.createElement("div");s.id="rfsplash";s.setAttribute("role","button");s.setAttribute("aria-label","Begrüßung überspringen");
  var buehne="";try{if(typeof stageHero==="function")buehne=stageHero();}catch(e){}
- s.innerHTML=buehne?'<div class="spin spbuehne">'+buehne+'<div class="spname">Rhetorik<span>fuchs</span></div><div class="sptag">Rhetorik, Politik und Debatte üben</div></div>':'<div class="spin">'+svg+'<div class="spname">Rhetorik<span>fuchs</span></div><div class="sptag">Rhetorik, Politik und Debatte üben</div></div>';
+ s.innerHTML=buehne?'<div class="spin spbuehne">'+buehne+'<div class="spname">Rhetorik<span>fuchs</span></div><div class="sptag">Mitdenken, mitreden, mitmischen</div></div>':'<div class="spin">'+svg+'<div class="spname">Rhetorik<span>fuchs</span></div><div class="sptag">Mitdenken, mitreden, mitmischen</div></div>';
  s.insertAdjacentHTML('beforeend','<div class="spvh l"></div><div class="spvh r"></div>');document.body.appendChild(s);setTimeout(function(){s.classList.add('spauf');},60);try{saisonMuetze();}catch(e){}try{saisonExtra();}catch(e){}try{lichterAn();}catch(e){}try{saisonDeko();}catch(e){}
  var gone=false;function weg(){if(gone)return;gone=true;s.classList.add("spout");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},450);}
  s.addEventListener("click",weg);setTimeout(weg,3000);
 }catch(e){}})();
+/* 25.12.2026 (Doreen): neuer Claim „Mitdenken, mitreden, mitmischen“ im Kopf */
+(function(){var s=document.querySelector("header.top .in small");if(s&&/Rhetorik, Politik/.test(s.textContent))s.textContent="Mitdenken, mitreden, mitmischen";})();
 
 
 </script></body></html>
