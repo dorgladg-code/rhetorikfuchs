@@ -8951,6 +8951,17 @@ h1.kistreit{font-size:1.45rem;line-height:1.25;margin:.15em 0 .3em}
 .view details.kldeep[open]>summary{margin-bottom:.4em}
 .view details.kldeep2>summary{font-size:.88rem}
 .view .fbcard details.kldeep>summary{font-size:1rem}
+/* 26.12.2026: Kopfleiste bleibt stehen, Menüknopf dunkel, ohne Beschriftung */
+header.top{position:sticky!important;top:0;z-index:60;box-shadow:0 2px 10px rgba(80,40,10,.08)}
+.hmbtn.mslbl{background:#2B2540!important}
+.hmbtn.mslbl>i{background:#fff!important}
+/* Untere Leiste: dunklere Schrift, mehr Luft, klare Markierung des aktiven Bereichs (keine Rahmen, keine Leuchtfarben) */
+nav.bar[data-nv]{gap:6px;padding-left:10px!important;padding-right:10px!important}
+nav.bar[data-nv] button{position:relative;color:#3A3550!important;padding:9px 2px 6px!important}
+nav.bar[data-nv] button b{font-weight:700}
+nav.bar[data-nv] button[aria-current="page"]{color:#A8461A!important}
+nav.bar[data-nv] button[aria-current="page"] b{font-weight:800}
+nav.bar[data-nv] button[aria-current="page"]::before{content:"";position:absolute;top:0;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:0 0 3px 3px;background:#A8461A}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -21296,7 +21307,7 @@ function nvBuild(){var n=document.querySelector("nav.bar");if(!n)return;
   +'<button data-znbau="1" data-nvk="bau">'+nvSvg("bau")+'<b>Entdecken</b></button>'
   +'<button data-stbk="1" data-nvk="buch">'+nvSvg("buch")+'<b>Bücherkiste</b></button>'
   +'<button data-stich="1" data-hfnav="1" data-nvk="ich">'+nvSvg("ich")+'<b>Ich</b></button>';}
- var t=ST.tab,k=t==="spur"?"spur":(t==="sthub"&&ST.sthub===2)||/^(zeitung|kiosk|akt|aufreger|redew|theorie|zitate|news)$/.test(t)?"mit":/^(fwelten|fwelt)$/.test(t)||(t==="sthub"&&ST.sthub===3)?"bau":t==="buecher"?"buch":(t==="profil"||(t==="sthub"&&ST.sthub===4))?"ich":t==="start"?"":(ST.nvlast||"");
+ var t=ST.tab,k=t==="spur"?"spur":(t==="sthub"&&ST.sthub===2)||/^(zeitung|kiosk|akt|aufreger|redew|theorie|zitate|news)$/.test(t)?"mit":/^(fwelten|fwelt|orte)$/.test(t)||(t==="sthub"&&ST.sthub===3)?"bau":t==="buecher"?"buch":(t==="profil"||(t==="sthub"&&ST.sthub===4))?"ich":t==="start"?"":(ST.nvlast||"");
  if(k&&t!=="start")ST.nvlast=k;if(t==="start")ST.nvlast="";
  Array.prototype.forEach.call(n.querySelectorAll("[data-nvk]"),function(b){if(b.getAttribute("data-nvk")===k)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
  Array.prototype.forEach.call(n.children,function(c){if(!c.hasAttribute("data-nvk"))c.parentNode.removeChild(c);});}
@@ -21340,7 +21351,7 @@ function stErfMark(){var E=+ld("erfahrung",0);if(!E)return;var L=document.queryS
  if(E>1&&ST.zlfok)setTimeout(function(){el.scrollIntoView({block:"center",behavior:"smooth"});},300);}
 render=(function(old){return function(){var r=old.apply(this,arguments);if(ST.tab==="spur")setTimeout(stErfMark,60);return r;};})(render);
 /* 23.12.: PC-Leiste links wie die untere Handy-Leiste: Start · Lernen · Mitreden · Entdecken · Bücherkiste · Ich (keine alten Namen Fuchsbau/Fuchsspur mehr) */
-if(typeof pcsNav==="function")pcsNav=function(){var t=ST.tab||"start",k=t==="start"?"start":t==="spur"?"spur":(t==="sthub"&&ST.sthub===2)||t==="zeitung"?"mit":/^(fwelten|fwelt)$/.test(t)||(t==="sthub"&&ST.sthub===3)?"bau":t==="buecher"?"buch":(t==="profil"||(t==="sthub"&&ST.sthub===4))?"ich":(ST.nvlast||"");
+if(typeof pcsNav==="function")pcsNav=function(){var t=ST.tab||"start",k=t==="start"?"start":t==="spur"?"spur":(t==="sthub"&&ST.sthub===2)||t==="zeitung"?"mit":/^(fwelten|fwelt|orte)$/.test(t)||(t==="sthub"&&ST.sthub===3)?"bau":t==="buecher"?"buch":(t==="profil"||(t==="sthub"&&ST.sthub===4))?"ich":(ST.nvlast||"");
  var it=[["start","start","Start",'data-go="start"'],["spur","spur","Lernen",'data-vzgo="1"'],["mit","mit","Mitreden",'data-stb="2"'],["bau","bau","Entdecken",'data-znbau="1"'],["buch","buch","Bücherkiste",'data-stbk="1"'],["ich","ich","Ich",'data-stich="1"']];
  return it.map(function(x){return '<button class="pcsb pcsnv'+(x[0]===k?' on':'')+'" '+x[3]+'><span>'+nvSvg(x[1])+'</span>'+x[2]+'</button>';}).join("");};
 
@@ -23589,6 +23600,11 @@ function klRaeume(){var v=document.querySelector("#app .view");if(!v)return;
 render=(function(old){return function(){var r=old.apply(this,arguments);try{klRaeume();}catch(e){}return r;};})(render);
 try{klRaeume();}catch(e){}
 document.addEventListener("click",function(){setTimeout(function(){try{klKuerzen();klRaeume();}catch(e){}},0);},true);
+
+/* 26.12.2026 (Doreen): „Die Menüleiste geht unter.“ Kopf bleibt beim Scrollen sichtbar, der Menüknopf ist dunkel (ohne Wort „Menü“, Doreen). */
+function msLbl(){try{var b=document.querySelector("header.top .hmbtn");if(b&&!b.classList.contains("mslbl")){b.classList.add("mslbl");}}catch(e){}}
+render=(function(old){return function(){var r=old.apply(this,arguments);msLbl();return r;};})(render);
+msLbl();
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
