@@ -23576,6 +23576,28 @@ viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try
    +'<div class="wbk wbo"><p class="wbh">🌉 Jetzt im Original</p><p>Auch Heinrich Heine reiste durch Deutschland, im Herbst 1843, und schrieb darüber: „Deutschland. Ein Wintermärchen“, erschienen 1844. Frei lesbar.</p><a class="rhlnk" href="https://www.gutenberg.org/ebooks/6079" target="_blank" rel="noopener">Heine lesen ›</a></div></div>';
   var p=h.lastIndexOf('</div>');h=h.slice(0,p)+x+h.slice(p);}}catch(e){}return h;};})(viewBuecher);
 
+/* 26.12.2026 abends (Doreen): zwei Bücher von Götz Aly in die Bücherkiste: „Das Prachtboot“ (S. Fischer 2021) und „Wie konnte das geschehen? Deutschland 1933 bis 1945“ (S. Fischer 2025).
+   Lebender Autor: nur in eigenen Worten, kein Cover, keine Zitate. Ausgewogen mit Gegenstimmen. Brücken: Humboldt Forum, bpb-Schriftenreihe, Ruin und Rausch. */
+try{BKX.push({t:"Das Prachtboot",u:"Wie Deutsche die Kunstschätze der Südsee raubten",a:"Götz Aly",j:"S. Fischer 2021",c:"#2F5D62",g:"sach",r:"urteil",pb:1,
+ k:["Im Humboldt Forum steht ein prächtiges Auslegerboot von der Insel Luf, heute Papua-Neuguinea, rund 15 Meter lang. Besucher bewundern es. Aber wie kam es eigentlich nach Berlin?",
+  "Lange hieß es, das Boot sei 1903 rechtmäßig gekauft worden. Aly erzählt eine andere Geschichte: von einer deutschen Strafexpedition auf Luf, von Gewalt und von Händlern, die Kunstschätze an Museen weitergaben. Wer erzählt die Geschichte eines Objekts, und wer hat lange geschwiegen?",
+  "Das Buch hat die Debatte neu entfacht. Es gab viel Zustimmung, aber auch Widerspruch, etwa aus der Ethnologie, die sich zu pauschal dargestellt sah. Und es gibt Stimmen von Luf selbst: Nachfahren der Bootsbauer wünschen sich vor allem ihr Wissen zurück und würden gern nach Berlin kommen, um ein neues Boot zu bauen. Muss Gerechtigkeit immer Rückgabe heißen?"],
+ f:"Soll das Luf-Boot in Berlin bleiben, zurückgegeben werden, oder gibt es einen dritten Weg?",w:["PROVENIENZ","Woher ein Objekt kommt und wie es ins Museum kam"]});}catch(e){}
+try{BKX.push({t:"Wie konnte das geschehen?",u:"Deutschland 1933 bis 1945",a:"Götz Aly",j:"S. Fischer 2025",c:"#5A3A3A",g:"sach",r:"urteil",pb:2,
+ k:["Eine Frage, die schon Kinder stellen, und die schwerste von allen: Wie konnte es sein, dass so viele Menschen in Deutschland mitgemacht haben? Was glaubst du, warum?",
+  "Aly schaut nicht nur auf die Täter an der Spitze, sondern auf die vielen gewöhnlichen Leute. Was hat sie gelockt? Aufstieg, Vorteile, das Gefühl dazuzugehören. Er meint: Die Menschen damals waren nicht dümmer oder böser als wir heute. Macht dir dieser Gedanke Angst, oder macht er dich wachsamer?",
+  "Das Buch ist ein Bestseller und wird viel gelobt. Manche Rezensenten finden aber, dass Aly einzelne Punkte zu wenig beachtet. Und Aly selbst warnt davor, die Vergangenheit vorschnell mit der Gegenwart gleichzusetzen. Wie zieht man Lehren aus der Geschichte, ohne sie zu verbiegen?"],
+ f:"Was hätte die vielen Mitläufer aufhalten können, und was hält uns heute auf?",w:["MITLÄUFER","Wer nicht selbst antreibt, aber mitgeht"]});}catch(e){}
+function pbIdx(n){for(var i=0;i<BKX.length;i++)if(BKX[i].pb===n)return i;return -1;}
+viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try{
+ [1,2].forEach(function(n){var i=pbIdx(n),B=BKX[i];if(!(i>=0&&BKS.b===i&&BKS.c>=B.k.length&&BKS["m"+i]))return;var x;
+  if(n===1)x='<div class="wbx"><div class="wbk"><p class="wbh">📍 Wo du es siehst</p><p>Das Boot steht im Humboldt Forum in Berlin-Mitte. Schau es dir an und frag dich: Was erzählt das Schild daneben, und was nicht?</p><a class="rhlnk" href="https://www.humboldtforum.org/" target="_blank" rel="noopener">Zum Humboldt Forum ›</a></div>'
+   +'<div class="wbk"><p class="wbh">⚖️ Alle Sichtweisen</p><p>Das Museum verweist auf seine Provenienzforschung und auf Gespräche mit Papua-Neuguinea. Kritiker wie Aly sagen: Das kam viel zu spät. Fachleute aus der Ethnologie halten Alys Bild ihres Fachs für zu einseitig. Prüf selbst, welche Belege jede Seite hat.</p></div>'
+   +'<div class="wbk wbo"><p class="wbh">📗 Günstig lesen</p><p>Das Buch gibt es auch in der Schriftenreihe der Bundeszentrale für politische Bildung.</p><a class="rhlnk" href="https://www.bpb.de/shop/buecher/schriftenreihe/508636/das-prachtboot/" target="_blank" rel="noopener">Bei der bpb ›</a></div></div>';
+  else x='<div class="wbx"><div class="wbk"><p class="wbh">🖼️ Die Vorgeschichte im Museum</p><p>Wie es zu 1933 kam, zeigt der Rundgang durch „Ruin und Rausch“: Glanz, Not und Wolken über Potsdam.</p><button class="rhlnk" data-go="bdeut">Zum Museumsrundgang ›</button></div>'
+   +'<div class="wbk wbo"><p class="wbh">📗 Günstig lesen</p><p>Auch dieses Buch gibt es in der Schriftenreihe der Bundeszentrale für politische Bildung.</p><a class="rhlnk" href="https://www.bpb.de/shop/buecher/schriftenreihe/578514/wie-konnte-das-geschehen/" target="_blank" rel="noopener">Bei der bpb ›</a></div></div>';
+  var p=h.lastIndexOf('</div>');h=h.slice(0,p)+x+h.slice(p);});}catch(e){}return h;};})(viewBuecher);
+
 /* 26.12.2026 (Doreen): „Wege nach draußen“ deutlicher und weiter oben im Menü, mit Kategorien.
    Ersetzt den Abschnitt „Direkt nach draußen“. Orte und Links kommen aus einer Liste, die Orte-Einträge aus ORTE (orte.js). */
 var WG_KAT=[
