@@ -8893,6 +8893,20 @@ html body .hmbrb .hmbrt b{font-size:1em}
 .wbk p{margin:0 0 8px;line-height:1.45}.wbh{font-weight:800;font-size:1.05em}
 .wbo{background:#FFF6EC;border-color:#FFC48A}
 .bk2 button.rhlnk+button.rhlnk{margin-left:16px}
+.hmwg{background:#EEF6F0;border-radius:14px;padding:10px 10px 6px!important;margin:6px 0}
+.hmwg>p{color:#1F5E3A!important}
+.hmwgorte{display:flex!important;align-items:center;gap:10px;background:#fff!important;border-radius:12px;margin:6px 0 4px;width:100%}
+.hmwgorte .hmbrt{flex:1;min-width:0}
+.hmwgorte .hmbrt{display:flex;flex-direction:column;text-align:left}.hmwgorte .hmbrt small{font-weight:600;color:#5A4A3C}
+details.hmwgk{border-top:1px solid #D5E7DB}
+details.hmwgk>summary{display:flex;align-items:center;gap:10px;padding:10px 6px;cursor:pointer;list-style:none}
+details.hmwgk>summary::-webkit-details-marker{display:none}
+details.hmwgk>summary b{font-weight:800;color:#2B2540}
+details.hmwgk>summary .hmwgt{display:flex;flex-direction:column;flex:1;min-width:0}
+details.hmwgk>summary small{font-size:.84em;color:#5A6A5E;font-weight:600}
+details.hmwgk>summary i{font-style:normal;color:#1F5E3A;font-weight:800;transition:transform .2s}
+details.hmwgk[open]>summary i{transform:rotate(90deg)}
+details.hmwgk[open]>summary b{color:#1F5E3A}
 .bkwk{padding:4px 14px 12px}.bkwkd{border-color:#A3172A!important}
 .bkwk .gtopt.ok,.bkwk .bkmein .ok{background:#E3F4E6;border-color:#2E8B57}.bkwk .gtopt.no{background:#FCE4E1;border-color:#D9534F}
 .bkwk .bkmein{display:grid!important;grid-template-columns:1fr!important;gap:8px}
@@ -23493,6 +23507,24 @@ viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try
    +'<div class="wbk"><p class="wbh">📍 Wo die Autorin liest</p><p>Die Autorin liest auch persönlich: in der Librería La Escalera, einem kleinen Antiquariat in der Kopenhagener Straße 73, Prenzlauer Berg.</p><button class="rhlnk" data-go="orte">Orte zum Mitdenken ›</button></div>'
    +'<div class="wbk wbo"><p class="wbh">🌉 Jetzt im Original</p><p>Auch Heinrich Heine reiste durch Deutschland, im Herbst 1843, und schrieb darüber: „Deutschland. Ein Wintermärchen“, erschienen 1844. Frei lesbar.</p><a class="rhlnk" href="https://www.gutenberg.org/ebooks/6079" target="_blank" rel="noopener">Heine lesen ›</a></div></div>';
   var p=h.lastIndexOf('</div>');h=h.slice(0,p)+x+h.slice(p);}}catch(e){}return h;};})(viewBuecher);
+
+/* 26.12.2026 (Doreen): „Wege nach draußen“ deutlicher und weiter oben im Menü, mit Kategorien.
+   Ersetzt den Abschnitt „Direkt nach draußen“. Orte und Links kommen aus einer Liste, die Orte-Einträge aus ORTE (orte.js). */
+var WG_KAT=[
+ ["📚","Literarisch","Lesen, stöbern, Quellen finden",[["ORTE",0],["ORTE",3],["https://www.projekt-gutenberg.org","Projekt Gutenberg-DE: deutsche Klassiker"]]],
+ ["🏛️","Politisch","Politik live erleben und mitmischen",[["ORTE",1],["https://www.abgeordnetenwatch.de/","abgeordnetenwatch.de: Abgeordnete fragen"],["https://www.berlin.de/politische-bildung/veranstaltungen/veranstaltungen-der-berliner-landeszentrale/","Landeszentrale für politische Bildung: Programm"]]],
+ ["🖼️","Kulturell","Schauen und deuten",[["ORTE",2]]],
+ ["🔎","Fakten prüfen","Selbst nachprüfen, mit Profis",[["https://www.faktenforum.org","CORRECTIV.Faktenforum: selbst mitprüfen"],["https://www.br.de/nachrichten/faktenfuchs-faktencheck,QzSIzl3","BR24 #Faktenfuchs"]]],
+ ["⚔️","Debattieren","Mitstreiten, fair und vor Publikum",[["https://streitkultur-berlin.net/category/thema-der-woche/","Streitkultur Berlin: offene Debatten"],["https://parlament-berlin.de/deinagh/fuer-paedagogen/jugend-debattiert","Landesfinale im Abgeordnetenhaus"]]]];
+function wgLinks(L){var out=[];L.forEach(function(x){if(x[0]==="ORTE"){try{var g=ORTE[x[1]];if(g)g[2].forEach(function(o){out.push([o[2],o[0]]);});}catch(e){}}else out.push(x);});return out;}
+function wgSec(){return '<div class="hmsec hmwg"><p>🌍 Wege nach draußen</p><small class="hmhin">Echte Orte und Angebote zum Mitdenken, Mitreden und Mitmischen. Erst wenn du tippst, verlässt du den Fuchs.</small>'
+ +'<button class="hmb hmwgorte" data-go="orte"><span>📍</span><span class="hmbrt"><b>Orte zum Mitdenken</b><small>Bibliotheken, Buchläden, Parlamente, Museen, mit Fotos</small></span></button>'
+ +WG_KAT.map(function(k){var L=wgLinks(k[3]);return '<details class="hmwgk"><summary><span>'+k[0]+'</span><span class="hmwgt"><b>'+esc(k[1])+'</b><small>'+esc(k[2])+'</small></span><i>›</i></summary>'+L.map(function(l){return '<a class="hmb hmext" href="'+l[0]+'" target="_blank" rel="noopener"><span>↗</span>'+esc(l[1])+'</a>';}).join("")+'</details>';}).join("")+'</div>';}
+hmItems=(function(old){return function(){var h=old.apply(this,arguments);try{
+ var a=h.indexOf('<div class="hmsec"><p>🚪 Direkt nach draußen</p>'),b=h.indexOf('<div class="hmsec"><p>Über den Fuchs</p>');
+ if(a>=0&&b>a)h=h.slice(0,a)+h.slice(b);
+ var w=h.indexOf('<div class="hmsec"><p>Alle Räume, nach Welten</p>');
+ h=w>=0?h.slice(0,w)+wgSec()+h.slice(w):h+wgSec();}catch(e){}return h;};})(hmItems);
 
 /* 26.12.2026 (Doreen liest SPQR, Beard über den 8. Nov. 63 v. Chr.): „Ciceros Werkzeugkasten“ + Catilinas Konter + Tür zur Theorie-Brille.
    Beard nur sinngemäß (lebende Autorin). Cicero im Original gemeinfrei: In Catilinam I, 1. Eigene Übersetzung. */
