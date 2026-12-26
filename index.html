@@ -8848,6 +8848,11 @@ html body .hmbrb .hmbrt b{font-size:1em}
 .tbari h3{margin:16px 0 4px}.tbari .tbr{margin:8px 0}.tbfragen li{margin:.35em 0}
 .tbari .tbwahl button[disabled]{opacity:1;color:#2B2540}
 .tbfall .tbwahl{margin-top:6px}
+.view a.abgw{display:flex;align-items:center;gap:12px;margin:14px 0;padding:12px 14px;border:2px solid #2E7D4F;border-radius:16px;background:#EEF7F0;text-decoration:none;color:#2B2540}
+.view a.abgw .abgwic{font-size:1.6rem;flex:0 0 auto}
+.view a.abgw b{display:block;font-size:1.02rem;color:#1F5E3A}
+.view a.abgw small{display:block;font-size:.86rem;line-height:1.4;color:#4a4560;margin-top:2px}
+.view a.abgw .abgwpf{margin-left:auto;font-size:1.6rem;color:#2E7D4F}
 .bkwk{padding:4px 14px 12px}.bkwkd{border-color:#A3172A!important}
 .bkwk .gtopt.ok,.bkwk .bkmein .ok{background:#E3F4E6;border-color:#2E8B57}.bkwk .gtopt.no{background:#FCE4E1;border-color:#D9534F}
 .bkwk .bkmein{display:grid!important;grid-template-columns:1fr!important;gap:8px}
@@ -23340,6 +23345,26 @@ function tbAri(){var A=TBS.ar||{},h='<details class="klauf tbarid"'+(A.o?' open'
 viewTB=(function(old){return function(){var h=old.apply(this,arguments);return h.replace('<h2>1. Die Denker</h2>',tbAri()+'<h2>1. Die Denker</h2>');};})(viewTB);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-tba]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var p=b.getAttribute("data-tba").split(":");TBS.ar=TBS.ar||{};TBS.ar.o=1;if(TBS.ar[p[0]]===undefined)TBS.ar[p[0]]=+p[1];sv("theobr",TBS);var y=window.scrollY;render();window.scrollTo(0,y);},true);
 document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.classList&&d.classList.contains("tbarid")){TBS.ar=TBS.ar||{};TBS.ar.o=d.open?1:0;}},true);
+
+/* 26.12.2026 (Doreen): „Frag deine Abgeordneten“ (abgeordnetenwatch.de) soll überall bei Mitreden auftauchen, nicht nur bei Aristoteles.
+   Eine Karte, gleich aussehend, mit einer passenden Beispielfrage. Nur wenn der Raum den Link nicht schon hat. */
+var ABGW_TABS={kiosk:1,akt:1,aufreger:1,redew:1,zitate:1,news:1,zeitung:1};
+function abgwFrage(t){try{
+ if(t==="kiosk"&&typeof KI!=="undefined"&&KI.lf)return KI.lf+" Wie stehen Sie dazu, und warum?";
+ if(t==="akt"&&typeof AKTFRAGE!=="undefined"){var f=typeof AKTFRAGE==="object"?(AKTFRAGE.afd||AKTFRAGE[Object.keys(AKTFRAGE)[0]]):AKTFRAGE;if(f)return String(f).replace(/<[^>]+>/g,"")+" Wie begründen Sie Ihre Position?";}
+ if(t==="redew")return "Welche Botschaft aus der Weihnachtsansprache des Bundespräsidenten nehmen Sie mit in Ihre Arbeit?";
+if(t==="sthub")return "";}catch(e){}return "Was ist Ihre Position zu dieser Frage, und mit welchen Argumenten?";}
+function abgwKarte(t){return '<a class="abgw" data-abgw="1" href="https://www.abgeordnetenwatch.de" target="_blank" rel="noopener"><span class="abgwic">💬</span><span><b>Frag deine Abgeordneten</b><small>Auf abgeordnetenwatch.de stellst du Abgeordneten aller Fraktionen eine Frage, und sie antworten öffentlich. '+(abgwFrage(t)?'Zum Beispiel: „'+esc(abgwFrage(t))+'“':'Zum Beispiel zum Aufreger der Woche oder zur Streitfrage im Kiosk.')+'</small></span><span class="abgwpf">›</span></a>';}
+function abgwEin(){var v=document.querySelector("#app .view");if(!v||v.querySelector("[data-abgw]"))return;var t=ST.tab;
+ var hub=(t==="sthub"&&ST.sthub===2);if(!hub&&!ABGW_TABS[t])return;
+ if(!hub&&v.querySelector('a[href*="abgeordnetenwatch"]'))return;
+ var d=document.createElement("div");d.innerHTML=abgwKarte(t);var k=d.firstChild;
+ if(hub){var kc=v.querySelector(".kioscard");if(kc&&kc.parentNode){kc.parentNode.insertBefore(k,kc.nextSibling);return;}var l=v.querySelector(".lead");if(l&&l.parentNode){l.parentNode.insertBefore(k,l.nextSibling);return;}}
+ var br=v.querySelector(".rwbruecke");if(br){br.appendChild(k);return;}
+ var w=v.querySelector(".zf")||v;w.appendChild(k);}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{abgwEin();}catch(e){}return r;};})(render);
+document.addEventListener("click",function(){setTimeout(function(){try{abgwEin();}catch(e){}},0);},true);
+try{abgwEin();}catch(e){}
 
 /* 26.12.2026 (Doreen liest SPQR, Beard über den 8. Nov. 63 v. Chr.): „Ciceros Werkzeugkasten“ + Catilinas Konter + Tür zur Theorie-Brille.
    Beard nur sinngemäß (lebende Autorin). Cicero im Original gemeinfrei: In Catilinam I, 1. Eigene Übersetzung. */
