@@ -23410,7 +23410,7 @@ var IMG_T_ZAUN="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHB
 function fotoKacheln(){if(ST.tab!=="start")return;var v=document.querySelector("#app .view");if(!v||v.querySelector(".ukach"))return;
  var K=[[IMG_T_BT,"Am Bundestag","data-go=\"redew\""],[IMG_T_BODE,"Im Museum","data-go=\"ermittl\""],[IMG_T_ZAUN,"Im Kiez","data-hmopen=\"1\""]];
  var d=document.createElement("div");d.className="ukach";
- d.innerHTML='<p class="ukt">📍 Unterwegs mit dem Fuchs</p><div class="ukrow">'+K.map(function(k){return '<button class="ukk" '+k[2]+'><img src="'+k[0]+'" alt=""><span>'+k[1]+'</span></button>';}).join("")+'</div><small class="ukcap">Echte Orte in Berlin · Fotos: privat</small>';
+ d.innerHTML='<p class="ukt">📍 Unterwegs mit dem Fuchs</p><div class="ukrow">'+K.map(function(k){return '<button class="ukk" '+k[2]+'><img src="'+k[0]+'" alt=""><span>'+k[1]+'</span></button>';}).join("")+'</div><small class="ukcap">Echte Orte zum Mitdenken · Fotos: privat</small>';
  var a=v.querySelector(".kioscard")||v.querySelector(".aufscard")||v.querySelector(".wncard");if(a&&a.parentNode)a.parentNode.insertBefore(d,a.nextSibling);}
 /* Fuchs ermittelt: Foto in der Brücke ins Museum */
 function fotoErm(){if(ST.tab!=="ermittl")return;var r=document.querySelector("#app .view .rwbruecke");if(!r||r.querySelector(".rwfoto"))return;var h=r.querySelector("h2");var f=document.createElement("figure");f.className="rwfoto";
