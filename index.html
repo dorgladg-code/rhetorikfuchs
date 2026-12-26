@@ -12445,7 +12445,7 @@ var KW=[
 function kwHTML(open){var st=KW.map(function(s){return s.ok();}),n=st.filter(Boolean).length,next=st.indexOf(false);
   var h='<details class="kwcard"'+(open?' open':'')+'><summary><span class="kwhd"><b>🧭 Mein Kursweg</b><small>'+(next<0?'Alle Stationen entdeckt! Jetzt heißt es: weiterüben und Abzeichen sammeln 🦊':'Nächste Station: '+(next+1)+' · '+KW[next].ic+' '+esc(KW[next].n))+'</small></span><span class="kwdots">'+st.map(function(o,i){return '<i class="'+(o?'ok':i===next?'nx':'')+'"></i>';}).join("")+'</span></summary>';
   h+='<ol class="kwlist">'+KW.map(function(s,i){var o=st[i],cur=i===next;return '<li class="'+(o?'ok':cur?'nx':'')+'"><span class="kwnr">'+(o?'🌱':i+1)+'</span><span class="kwtx"><b>'+s.ic+' '+esc(s.n)+'</b><small>'+esc(s.t)+'</small></span><span class="kwgo"><button '+s.go+'>'+(o?'Weiterüben ›':cur?'Los ›':'Öffnen')+'</button>'+(s.go2?'<button '+s.go2+'>🍺</button>':'')+'</span></li>';}).join("")+'</ol>';
-  return h+'<p class="muted small">'+n+' von 7 Stationen entdeckt. Fertig ist man hier nie: Die Räume wachsen mit neuen Themen und Übungen, also komm immer wieder vorbei. Du kannst jederzeit überall hin, der Kursweg ist nur ein Vorschlag.</p></details>';}
+  return h+'<p class="muted small">'+n+' von '+KW.length+' Stationen entdeckt. Fertig ist man hier nie: Die Räume wachsen mit neuen Themen und Übungen, also komm immer wieder vorbei. Du kannst jederzeit überall hin, der Kursweg ist nur ein Vorschlag.</p></details>';}
 viewStart=(function(old){return function(){var h=old.apply(this,arguments),i=h.indexOf('<div class="zdwcard"');return i>=0?h.slice(0,i)+kwHTML(false)+h.slice(i):h+kwHTML(false);};})(viewStart);
 viewKarte=(function(old){return function(){var h=old.apply(this,arguments),i=h.indexOf('</h1>');return i>=0?h.slice(0,i+5)+kwHTML(true)+h.slice(i+5):kwHTML(true)+h;};})(viewKarte);
 try{render();}catch(e){}
@@ -20434,7 +20434,7 @@ function zlList(a){return '<div class="wgml">'+a.filter(function(id){return rfRo
 function zlDone(id){if(!id)return false;if(id==="gedanken"){try{return GL_ST.filter(glDone).length>=2;}catch(e){return false;}}try{return ukDone(id);}catch(e){return false;}}
 function zlCnt(Z){return Z.lv.filter(function(l){return zlDone(l[0]);}).length;}
 function zlCur(){var z=ld("ziel","");return ZIELE.filter(function(x){return x.id===z;})[0]||null;}
-function zlPath(Z){var n=zlCnt(Z),h='<div class="zlhead"><span>'+Z.ic+'</span><div><b>'+esc(Z.n)+'</b><small>'+esc(Z.kurz)+'</small></div></div><p class="zlleben">💼 <b>Wofür du das brauchst:</b> '+esc(Z.leben)+'</p><p class="wgst"><b>Level '+n+' von 6</b></p><div class="wgbar"><i style="width:'+Math.round(100*n/6)+'%"></i></div><ol class="wgpath">';
+function zlPath(Z){var n=zlCnt(Z),h='<div class="zlhead"><span>'+Z.ic+'</span><div><b>'+esc(Z.n)+'</b><small>'+esc(Z.kurz)+'</small></div></div><p class="zlleben">💼 <b>Wofür du das brauchst:</b> '+esc(Z.leben)+'</p><p class="wgst"><b>Level '+n+' von '+Z.lv.length+'</b></p><div class="wgbar"><i style="width:'+Math.round(100*n/Z.lv.length)+'%"></i></div><ol class="wgpath">';
  var nx=-1;Z.lv.forEach(function(l,i){if(nx<0&&l[0]&&!zlDone(l[0]))nx=i;});
  Z.lv.forEach(function(l,i){var r=l[0]?rfRoom(l[0]):null,d=zlDone(l[0]),boss=i===5;
   h+='<li class="wglv'+(d?' ok':i===nx?' auf':'')+(boss?' boss':'')+(!l[0]?' zu':'')+'"><span class="wgnr">'+(d?'✓':boss?'👑':(i+1))+'</span><div class="wglt"><b>Level '+(i+1)+(r?': '+esc(r.n.split(":")[0]):'')+'</b><small class="zlkann">'+(d?'✅ ':'🎯 ')+esc(l[1])+'</small>';
@@ -20444,7 +20444,7 @@ function zlPath(Z){var n=zlCnt(Z),h='<div class="zlhead"><span>'+Z.ic+'</span><d
  if(n>=5)h+='<div class="glend"><b>🌱 Das kannst du jetzt</b><ul>'+Z.lv.filter(function(l){return zlDone(l[0]);}).map(function(l){return '<li>'+esc(l[1])+'</li>';}).join("")+'</ul></div>';
  return h;}
 function viewZiele(){var C=zlCur(),h='<div class="zlwrap"><h1>🎯 Was willst du lernen?</h1><p class="lead">Wähl dein Ziel. Dann zeigt dir der Fuchs deinen Weg in 6 Leveln, vom Leichten zum Schweren, und bei jedem Level, was du danach kannst.</p><div class="zlgrid">';
- ZIELE.forEach(function(Z){var n=zlCnt(Z),on=C&&C.id===Z.id;h+='<button class="zlcard'+(on?' on':'')+'" data-zl="'+Z.id+'"><span class="zlic">'+Z.ic+'</span><b>'+esc(Z.n)+'</b><small>'+esc(Z.kurz)+'</small><em>Level '+n+' von 6</em></button>';});
+ ZIELE.forEach(function(Z){var n=zlCnt(Z),on=C&&C.id===Z.id;h+='<button class="zlcard'+(on?' on':'')+'" data-zl="'+Z.id+'"><span class="zlic">'+Z.ic+'</span><b>'+esc(Z.n)+'</b><small>'+esc(Z.kurz)+'</small><em>Level '+n+' von '+Z.lv.length+'</em></button>';});
  h+='</div>';if(C)h+='<div class="zlpath">'+zlPath(C)+'</div>';else h+='<p class="muted">Tipp auf ein Ziel, um deinen Weg zu sehen.</p>';
  h+='<div class="zlart"><b>🗞️ Mitreden</b><small>Nicht zum Lernen, sondern um bei dem mitzureden, was gerade passiert.</small>'+zlList(ZL_MIT)+'</div>';
  h+='<div class="zlart"><b>🎲 Spiel und Spaß</b><small>Einfach so, weil es Freude macht.</small>'+zlList(ZL_SPASS)+'</div>';
@@ -20455,7 +20455,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 /* Startseite: Dein Ziel statt Etappe */
 if(typeof etKurz==="function")etKurz=(function(old){return function(){var C=zlCur();if(!C)return '<button class="dwkurz" data-dwgo="1"><span>🎯</span><span><small>Dein Weg</small><b>Was willst du lernen?</b><em>Redeprofi, Debattieren, Argumente durchschauen, Schlagfertig, Gut urteilen</em></span><span class="tqgo">›</span></button>';
  var n=zlCnt(C),nx=null;C.lv.forEach(function(l){if(!nx&&l[0]&&!zlDone(l[0]))nx=l;});
- return '<button class="dwkurz" data-dwgo="1"><span>'+C.ic+'</span><span><small>Dein Ziel · Level '+n+' von 6</small><b>'+esc(C.n)+'</b><em>'+(nx?'Als Nächstes: '+esc(nx[1]):'Alle Level geschafft!')+'</em></span><span class="tqgo">›</span></button>';};})(etKurz);
+ return '<button class="dwkurz" data-dwgo="1"><span>'+C.ic+'</span><span><small>Dein Ziel · Level '+n+' von '+C.lv.length+'</small><b>'+esc(C.n)+'</b><em>'+(nx?'Als Nächstes: '+esc(nx[1]):'Alle Level geschafft!')+'</em></span><span class="tqgo">›</span></button>';};})(etKurz);
 /* In jedem Raum oben: Warum bin ich hier? */
 function zlBanner(){var R=null;try{R=rfCurRoom();}catch(e){}if(!R||!R.t)return;var v=document.querySelector("#app > .view, main > .view");if(!v||v.querySelector(".zlban"))return;
  var C=zlCur(),lv=-1;if(C)C.lv.forEach(function(l,i){if(l[0]===R.id)lv=i;});
@@ -23656,8 +23656,11 @@ document.addEventListener("click",function(e){var g=e.target.closest&&e.target.c
    Angeregt durch „Argumentieren lernen“ (A I.1), aber eigene Übungen und Beispiele (Grundsatz: nichts übernehmen).
    Drei Stufen (Einstieg/Aufbau/Profi) mit Kurzcheck; Merksatz von Doreen: Eine Schwalbe macht noch keinen Sommer, ein Signalwort macht noch keinen Grund. Ablauf: Vermuten → Werkzeug → Übung 1 (echter Grund / versteckter Zirkelschluss / Ablenkung) → Aha → Übung 2 (selbst begründen, Rückmeldung) → Transfer. */
 try{RFR.push({id:"begr",ic:"🔗",n:"Nicht jedes Weil ist ein Grund",reg:"W",d:1,go:'data-go="begr"',tab:"begr",e:"Behauptung und Grund unterscheiden. Nicht jedes „weil“ ist schon eine Begründung.",t:"Echte Gründe erkennen und selbst begründen.",w:"Wenn du lernen willst, warum manche Sätze überzeugen und andere nur so klingen."});}catch(e){}
-try{RFG.forEach(function(g){if(g.id==="duel"&&g.m.indexOf("begr")<0){g.m.unshift("begr");if(g.kn)g.kn.begr="Nicht jedes Weil ist ein Grund";}});}catch(e){}
+/* 26.12. abends (Doreen): gehört an den Anfang des Kurswegs, nicht zum Autorenduell. */
+try{if(typeof KW!=="undefined"&&!KW.some(function(k){return k.go==='data-go="begr"';}))KW.unshift({ic:"🔗",n:"Nicht jedes Weil ist ein Grund",t:"Echte Gründe von Schein-Gründen unterscheiden",go:'data-go="begr"',ok:function(){var s=ld("begr",null);return !!(s&&s.f);}});}catch(e){}
 try{ZIELE.forEach(function(z){if(z.id==="struktur"&&z.lv[0]&&z.lv[0][0]!=="begr"){var L=z.lv.filter(function(l){return l[0];});L.unshift(["begr","Du unterscheidest einen echten Grund von einer bloßen Wiederholung."]);z.lv=L.slice(0,6);while(z.lv.length<6)z.lv.push(["",""]);}});}catch(e){}
+/* 26.12. abends (Doreen, Wahl B): auch Level 1 bei „Debattieren lernen“ – wer debattiert, braucht zuerst echte Gründe. */
+try{ZIELE.forEach(function(z){if(z.id==="deb"&&!z.lv.some(function(l){return l[0]==="begr";}))z.lv.unshift(["begr","Du unterscheidest echte Gründe von Schein-Gründen."]);});}catch(e){}
 var BG_V=[["Wann fängt die Schule an?",0,"Eine Frage. Sie kann weder wahr noch falsch sein, also kann man sie nicht begründen."],["Fang endlich an!",0,"Eine Aufforderung. Auch sie ist weder wahr noch falsch."],["Die Schule fängt zu früh an.",1,"Genau: Nur eine Aussage kann wahr oder falsch sein. Deshalb kann man nur sie begründen."]];
 var BG_U=[
  {b:"Die Schule sollte erst um neun beginnen.",o:[["… weil acht Uhr einfach zu früh ist.","z","Das sagt dasselbe, nur andersrum: „zu früh“ heißt schon „sollte später sein“. Ein versteckter Zirkelschluss."],["… weil Jugendliche morgens oft noch nicht richtig wach sind.","g","Genau. Der Grund fügt etwas Neues hinzu und stützt die Forderung."],["… weil es in der Mensa Pizza gibt.","a","Ein „weil“, aber ohne Bezug zum Thema. Eine Ablenkung."]]},
@@ -23872,10 +23875,10 @@ try{document.addEventListener("toggle",function(){},true);}catch(e){}
    Diplom eingeklappt darunter, ohne gestrichelte Kästchen. Mitreden und Spiel und Spaß wohnen in ihren eigenen Bereichen. */
 var LK_C={deb:"#C8202F",rede:"#E0742A",struktur:"#2F5A93",schlag:"#6B4E9B",urteil:"#2E7D4F"};
 function lkLernen(){var w=document.querySelector("#app .view .zlwrap");if(!w||w.getAttribute("data-lk")||w.classList.contains("stfok"))return;w.setAttribute("data-lk","1");w.classList.add("lkwrap");
- var lead=w.querySelector(":scope > .lead");if(lead)lead.textContent="Wähl ein Ziel. Der Fuchs führt dich in 6 Leveln vom Leichten zum Schweren.";
+ var lead=w.querySelector(":scope > .lead");if(lead)lead.textContent="Wähl ein Ziel. Der Fuchs führt dich Level für Level vom Leichten zum Schweren.";
  [].forEach.call(w.querySelectorAll(".zlcard"),function(c){var id=c.getAttribute("data-zl"),col=LK_C[id]||"#E0742A";c.style.setProperty("--lk",col);
-  var em=c.querySelector("em"),n=0;if(em){var m=/(\d)\s*von\s*6/.exec(em.textContent);n=m?+m[1]:0;var bar=document.createElement("span");bar.className="lkbar";bar.setAttribute("aria-label","Level "+n+" von 6");
-   for(var i=0;i<6;i++){var s=document.createElement("i");if(i<n)s.className="an";bar.appendChild(s);}em.textContent=n?("Level "+n+" von 6"):"Los geht’s";em.parentNode.insertBefore(bar,em);}
+  var em=c.querySelector("em"),n=0;if(em){var m=/(\d)\s*von\s*(\d)/.exec(em.textContent);n=m?+m[1]:0;var N=m?+m[2]:6;var bar=document.createElement("span");bar.className="lkbar";bar.setAttribute("aria-label","Level "+n+" von "+N);
+   for(var i=0;i<N;i++){var s=document.createElement("i");if(i<n)s.className="an";bar.appendChild(s);}em.textContent=n?("Level "+n+" von "+N):"Los geht’s";em.parentNode.insertBefore(bar,em);}
   if(!c.querySelector(".lkpf")){var pf=document.createElement("span");pf.className="lkpf";pf.textContent="›";c.appendChild(pf);}});
  [].forEach.call(w.querySelectorAll(".zlart"),function(a){a.parentNode.removeChild(a);});
  var grid=w.querySelector(".zlgrid"),anchor=w.querySelector(".zlpath")||w.querySelector(":scope > p.muted")||grid;
