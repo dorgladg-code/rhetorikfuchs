@@ -6830,23 +6830,8 @@ main>.view>.rfsc,main>.view>.uknext{display:none!important}
 .anahd{display:flex;gap:10px;align-items:center;margin-bottom:8px}.anaph{width:52px;flex:none}.anaph svg{width:100%;height:auto}.anahd small{display:block;color:#8a7a6a;font-size:.75rem}
 .anarow{border-radius:12px;padding:8px 10px;margin:6px 0}.anarow span{display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.anarow p{margin:2px 0 0;font-size:.93rem}
 .anarow.good{background:#E6F5E3}.anarow.good span{color:#2E7D32}.anarow.key{background:#FDEBDD}.anarow.key span{color:#B5561A}.anarow.next{background:#F3ECFB}.anarow.next span{color:#6B3FA0}
-.kileit2{margin:.2em 0 .6em;font-size:1.02rem;line-height:1.45}
-.klwarum{margin:0 0 12px}.klwarum summary{cursor:pointer;color:#6B4E9B;font-weight:700;font-size:.92rem}.klwarum p{font-size:.92rem;margin:.4em 0 0;padding:8px 12px;background:#FFF7EE;border-radius:10px}
-details.klauf{margin:12px 0;border:2px solid #E6D3BF;border-radius:14px;background:#fff;overflow:hidden}
-details.klauf>summary{list-style:none;display:flex!important;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
-details.klauf>summary::-webkit-details-marker{display:none}
-details.klauf .klic{font-style:normal;font-size:1.4rem;flex:0 0 auto}
-details.klauf .klt{flex:1;display:block}
-details.klauf .klt b{display:block;font-size:1rem}
-details.klauf .klt small{display:block;opacity:.75;font-size:.85rem;font-weight:400}
-details.klauf>summary::after{content:"›";flex:0 0 auto;font-size:1.5rem;color:#E0742A;transition:transform .2s}
-details.klauf[open]>summary::after{transform:rotate(90deg)}
-details.klauf>.kiregal,details.klauf>.kibrief{margin:0;border:0;border-radius:0;border-top:1px solid #EFE3D4}
-details.kibriefd{border-color:#3E6FB0}
-.kikick{margin:.2em 0 0;font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#1F5A9A}
-h1.kistreit{font-size:1.45rem;line-height:1.25;margin:.15em 0 .3em}
-.kinext{text-align:center;font-weight:700;color:#1F5A9A;margin:12px 0 4px}
-.kikarte .klwarum{margin:10px 0 0}
+body.onstart .rfleit,body.onstart .stage .foxsay,body.onstart .stage .oppsay{display:none!important}
+body.onstart header #rlbtn{display:none!important}
 .dbprog{margin:6px 0 10px}.dbprow{display:flex;align-items:center;gap:10px}.dbpback{width:32px;height:32px;border-radius:50%;border:2px solid #E3D9CC;background:#fff;font-size:1.3rem;line-height:1;cursor:pointer;color:#A3172A;flex:none}
 span.dbpback{border:0;background:none}.dbpbar{flex:1;height:14px;border-radius:9px;background:#EDE3D7;overflow:hidden}.dbpbar i{display:block;height:100%;background:#A3172A;border-radius:9px;transition:width .4s}
 .dbprow b{color:#A3172A;font-size:.95rem}.dbplab{margin:6px 0 0 42px;font-size:.78rem;font-weight:800;color:#A3172A;text-transform:uppercase;letter-spacing:.05em}
@@ -8871,6 +8856,7 @@ details.kibriefd{border-color:#3E6FB0}
 h1.kistreit{font-size:1.45rem;line-height:1.25;margin:.15em 0 .3em}
 .kinext{text-align:center;font-weight:700;color:#1F5A9A;margin:12px 0 4px}
 .kikarte .klwarum{margin:10px 0 0}
+.kiorig{margin:.2em 0 .8em;font-weight:800}.kiorig a{color:#1F5A9A}
 .lkwrap .zlgrid{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
 .lkwrap .zlcard{position:relative;display:grid!important;grid-template-columns:48px 1fr 18px;grid-template-rows:auto auto auto auto;column-gap:12px;row-gap:2px;align-items:center;width:100%;text-align:left;background:#fff!important;border:2px solid #EADCCB!important;border-left:8px solid var(--lk)!important;border-radius:16px!important;padding:12px 12px 12px 12px!important;margin:0!important;box-shadow:0 2px 0 rgba(0,0,0,.04)}
 .lkwrap .zlcard.on{background:#FFF8EF!important;border-color:var(--lk)!important}
@@ -13727,37 +13713,15 @@ if(typeof KPV!=="undefined"){
  KPV.juc={good:"Beim {k} trittst du schon sicher auf. So erobert man ein Rednerpult.",up:"Beim {k} bist du seit dem {d} mutiger geworden. Jede Rede macht die nächste leichter.",low:"Beim {k} stehst du noch am Anfang. Fang an: ein Satz, laut gesagt, vor einem Menschen."};}
 try{render();}catch(e){}
 
-/* 25.12.2026 (Doreen): Mehr Klarheit, weniger Text auf einmal. Regel: Der erste Bildschirm zeigt Überschrift, einen Fuchs-Satz und den ersten Tipp-Schritt. Alles Weitere klappt erst auf, wenn man es braucht. Start: Zeitungskiosk. */
-function kiGelesen(){try{return KI.z.filter(function(z){return kiDone(z.k);}).length;}catch(e){return 0;}}
-kiMeBox=(function(old){return function(){var M=(typeof KIME!=="undefined"&&KIME[kiMeKey()])||{};if(!kiGelesen()&&!M.t)return "";return old.apply(this,arguments);};})(kiMeBox);
-kiBrief=(function(old){return function(){if(!kiGelesen())return "";var h=old.apply(this,arguments);return '<details class="klauf kibriefd"><summary><i class="klic">✍️</i><span class="klt"><b>Raus in die Welt: Schreib einen Leserbrief</b><small>Tipps und Adressen der Zeitungen</small></span></summary>'+h.replace('<h2>✍️ Raus in die Welt: Schreib selbst</h2>','')+'</details>';};})(kiBrief);
-/* Kiosk-Aufbau nach Doreen: 1. Streitfrage als Überschrift, 2. der Kiosk als Mittelpunkt, 3. Antippen: Kernaussage und „Wie versucht sie dich zu überzeugen?“, 4. danach vergleichen. Tiefe klappt beim Entdecken auf. */
-viewKiosk=(function(old){return function(){var h=old.apply(this,arguments);
- var reg="";h=h.replace(/<div class="kiregal">[\s\S]*?<\/div><\/div>/,function(m){reg=m;return "";});
- var a=h.indexOf('<div class="zf">'),b=h.indexOf('<svg class="kibild"');
- if(a>=0&&b>a){var n=(typeof KI_LIST!=="undefined")?KI_LIST.length:0;
-  var top='<div class="zf"><p class="kikick">🗞️ Zeitungskiosk · '+esc(KI.th)+'</p><h1 class="kistreit">'+esc(KI.lf)+'</h1><div class="kimoodnow">'+kiMood(KI)+'</div>'
-   +'<details class="klwarum"><summary>Worum geht es?</summary>'+(KI.vor?'<p>'+KI.vor+'</p>':'')+'<p>Vier Zeitungen, von links bis rechts, als Bericht oder Kommentar. In einer Demokratie gibt es nicht die eine Zeitung mit der einen Wahrheit: Artikel 5 des Grundgesetzes schützt die Pressefreiheit. Wer mehrere Perspektiven kennt, kann sich selbst ein Urteil bilden.</p></details>';
-  h=h.slice(0,a)+top+h.slice(b);}
- h=h.replace(/<div class="kimoodnow">[\s\S]*?<\/div>(?=[\s\S]*<div class="kimoodnow">)/,"");
- if(reg)h+='<details class="klauf kiregald"'+(KIQ?' open':'')+'><summary><i class="klic">🗂️</i><span class="klt"><b>Andere Streitfragen im Kiosk</b><small>'+((typeof KI_LIST!=="undefined")?KI_LIST.length:"")+' Themen, mit Suche</small></span></summary>'+reg+'</details>';
- return h;};})(viewKiosk);
-/* Zeitungskarte: erst Kernaussage und die Überzeugungsfrage, dann Textsorte, Behauptung, Standort */
-kiKarte=function(){var k=KS.sel;if(!k)return '<div class="rdhint">'+(typeof foxSVG==="function"?'<span class="rdfox">'+foxSVG("melden","")+'</span>':'')+'<p>Zieh eine Zeitung aus dem Ständer: Tipp sie an.</p></div>';
- var z=kiZ(k),s=KS.st[k]||{},h='<div class="kikarte" style="border-top-color:'+z.c+'"><p class="kikopf" style="color:'+z.c+'">'+esc(z.n)+' · '+esc(z.d)+'</p><blockquote class="asq">„'+esc(z.q)+'“</blockquote>';
- var mehr='<details class="klwarum"><summary>Mehr zum Artikel</summary><p>'+esc(z.x)+'</p><p class="fpsrc">'+esc(z.au)+' · <a href="'+z.u+'" target="_blank" rel="noopener">Originalartikel ›</a>'+(/tagesspiegel\.de|berliner-zeitung\.de|cicero\.de/.test(z.u)?' <span class="kiabo">🔒 mit Abo</span>':'')+'</p></details>';
- var step=function(t,key,L,lab,ok,fx){h+='<div class="kistep"><p class="gtq">'+t+'</p><div class="gtopts">'+L.map(function(o,i){var v=lab?o:i;return '<button class="gtopt'+(s[key]===v?' on':'')+'" data-ki="'+key+':'+v+'"'+(s[key]!==undefined?' disabled':'')+'>'+esc(lab?lab[o]:o[0])+'</button>';}).join("")+'</div>';
-  if(s[key]===undefined){h+='</div>';return false;}var good=ok(s[key]);h+=asFx((good?'Genau. ':'Nicht ganz. ')+fx(good),good?'sieg':'denk')+'</div>';return true;};
- var BE=KI.be||KI_BE;
- if(!step("Wie versucht sie dich zu überzeugen?","be",Object.keys(BE),BE,function(v){return v===z.be;},function(){return z.bx;}))return h+mehr+'</div>';
- if(!step("Bericht oder Meinung? Was ist das für ein Text?","ts",Object.keys(KI_TS),KI_TS,function(v){return v===z.ts;},function(g){return g?'':'Das ist '+KI_TS[z.ts]+'.';}))return h+mehr+'</div>';
- var bord=[0,1,2].map(function(i){return z.b[(i+k.length)%3];});
- if(!step("Was ist die Kernbehauptung?","bh",bord,null,function(v){return bord[v][1]===1;},function(g){return g?'Das ist die Behauptung.':'Die Behauptung lautet: '+z.b[0][0];}))return h+mehr+'</div>';
- h+='<div class="kistep"><p class="gtq">Wo steht sie bei der Streitfrage?</p><div class="astipp">'+[0,.25,.5,.75,1].map(function(v,i){return '<button class="'+(s.p===v?'on':'')+'" data-ki="p:'+v+'"'+(s.p!==undefined?' disabled':'')+'>'+esc((KI.pl||["kaum","eher kaum","teils","eher ja","ja"])[i])+'</button>';}).join("")+'</div>';
- if(s.p===undefined)return h+'</div>'+mehr+'</div>';var nah=Math.abs(s.p-z.p)<=.25;h+=asFx((nah?'Gut eingeschätzt. ':'Ich sehe sie woanders. ')+'Hier steht der Text:','denk')+kiLinie(k)+'</div>';
- h+='<details class="klwarum"><summary>🎙️ Dein Konter, laut gesprochen (freiwillig)</summary>'+(typeof rfMic==="function"?rfMic("ki_"+k,"Aufnehmen und anhören"):'')+'</details>';
- return h+mehr+'<p class="kinext">Jetzt die nächste Zeitung aus dem Ständer ziehen ↑</p></div>';};
-try{document.addEventListener("toggle",function(){},true);}catch(e){}
+/* KLARHEIT STARTSEITE (9.12.2026): ein Slogan, kein doppeltes „Räume“, „Mitreden“ statt Aufreger + Aktuelle Runde, „Warum?“ im Lernbegleiter */
+render=(function(old){return function(){var r=old.apply(this,arguments);try{
+  document.body.classList.toggle("onstart",ST.tab==="start");
+  var n=document.querySelector("nav.bar");if(n){var au=n.querySelector(".navauf");if(au)au.style.display="none";var ak=n.querySelector('[data-go="akt"]');if(ak&&ak.getAttribute("data-mr")!=="1"){ak.innerHTML="<span>💬</span>Mitreden";ak.setAttribute("data-mr","1");}
+    if(ak)ak.toggleAttribute&&ak.toggleAttribute("aria-current",/^(akt|aufreger|news)$/.test(ST.tab));}
+}catch(e){}return r;};})(render);
+spAnswer=(function(old){return function(a){if(a==="warum")return {t:"Warum Rhetorik? Wer gut argumentiert, lässt sich nicht so leicht reinlegen, kann bei wichtigen Fragen mitreden und andere fair überzeugen. Genau das üben wir hier zusammen, und dann bringst du es ins echte Gespräch."};return old.apply(this,arguments);};})(spAnswer);
+spChips=(function(old){return function(){var h=old.apply(this,arguments);return ST.tab==="start"||ST.tab==="spur"?h.replace(/<\/div>$/,'<button data-sp="warum">Warum Rhetorik?</button></div>'):h;};})(spChips);
+try{render();}catch(e){}
 
 /* DEBATTENRAUM KLAR (9.12.2026): ein Schritt pro Bildschirm. Oben Fortschritt, alles Doppelte ausgeblendet. */
 var DBSEQ=["wissen","start","pick","konter","tech","rede","check","fair","frei","schluss"];
@@ -23350,8 +23314,8 @@ viewKiosk=(function(old){return function(){var h=old.apply(this,arguments);
  return h;};})(viewKiosk);
 /* Zeitungskarte: erst Kernaussage und die Überzeugungsfrage, dann Textsorte, Behauptung, Standort */
 kiKarte=function(){var k=KS.sel;if(!k)return '<div class="rdhint">'+(typeof foxSVG==="function"?'<span class="rdfox">'+foxSVG("melden","")+'</span>':'')+'<p>Zieh eine Zeitung aus dem Ständer: Tipp sie an.</p></div>';
- var z=kiZ(k),s=KS.st[k]||{},h='<div class="kikarte" style="border-top-color:'+z.c+'"><p class="kikopf" style="color:'+z.c+'">'+esc(z.n)+' · '+esc(z.d)+'</p><blockquote class="asq">„'+esc(z.q)+'“</blockquote>';
- var mehr='<details class="klwarum"><summary>Mehr zum Artikel</summary><p>'+esc(z.x)+'</p><p class="fpsrc">'+esc(z.au)+' · <a href="'+z.u+'" target="_blank" rel="noopener">Originalartikel ›</a>'+(/tagesspiegel\.de|berliner-zeitung\.de|cicero\.de/.test(z.u)?' <span class="kiabo">🔒 mit Abo</span>':'')+'</p></details>';
+ var z=kiZ(k),s=KS.st[k]||{},h='<div class="kikarte" style="border-top-color:'+z.c+'"><p class="kikopf" style="color:'+z.c+'">'+esc(z.n)+' · '+esc(z.d)+'</p><blockquote class="asq">„'+esc(z.q)+'“</blockquote><p class="kiorig"><a href="'+z.u+'" target="_blank" rel="noopener">📄 Originalartikel lesen ›</a>'+(/tagesspiegel\.de|berliner-zeitung\.de|cicero\.de/.test(z.u)?' <span class="kiabo">🔒 mit Abo</span>':'')+'</p>';
+ var mehr='<details class="klwarum"><summary>Mehr zum Artikel</summary><p>'+esc(z.x)+'</p><p class="fpsrc">'+esc(z.au)+'</p></details>';
  var step=function(t,key,L,lab,ok,fx){h+='<div class="kistep"><p class="gtq">'+t+'</p><div class="gtopts">'+L.map(function(o,i){var v=lab?o:i;return '<button class="gtopt'+(s[key]===v?' on':'')+'" data-ki="'+key+':'+v+'"'+(s[key]!==undefined?' disabled':'')+'>'+esc(lab?lab[o]:o[0])+'</button>';}).join("")+'</div>';
   if(s[key]===undefined){h+='</div>';return false;}var good=ok(s[key]);h+=asFx((good?'Genau. ':'Nicht ganz. ')+fx(good),good?'sieg':'denk')+'</div>';return true;};
  var BE=KI.be||KI_BE;
