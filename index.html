@@ -8870,6 +8870,23 @@ html body .hmbrb .hmbrt b{font-size:1em}
 .ukk img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
 .ukk span{display:block;padding:6px 8px;font-size:.82rem;font-weight:800;color:#2B2540}
 .ukcap{display:block;margin-top:4px;font-size:.72rem;color:#6b6688}
+.ukqu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ukqu a{display:block;padding:9px 10px;border:1.5px solid #EADCCB;border-radius:12px;background:#fff;text-decoration:none;color:#2B2540}
+.ukqu b{display:block;font-size:.88rem}.ukqu small{display:block;font-size:.76rem;color:#6b6688;line-height:1.3;margin-top:2px}
+.ortew .orth{margin:22px 0 8px}
+.ortl{display:grid;gap:10px}
+.ortk{display:flex;gap:12px;align-items:stretch;background:#fff;border:2px solid #EADCCB;border-radius:16px;padding:12px 14px;text-decoration:none;color:#2B2540}
+.ortk.mitb{padding:0;overflow:hidden}.ortk.mitb .ortt{padding:12px 14px 12px 0}
+.ortk img{width:96px;flex:none;object-fit:cover}
+.ortt b{display:block;font-size:1.02rem}.ortt small{display:block;font-size:.88rem;line-height:1.4;color:#4a4560;margin-top:2px}.ortt em{display:block;font-style:normal;font-weight:800;font-size:.85rem;color:#1F5A9A;margin-top:6px}
+.ortkiez{background:#FFF6EC;border:2px dashed #E0742A;border-radius:16px;padding:14px 16px}.ortkiez p{margin:.2em 0 .5em}
+.ortkiez .btn{display:inline-block;margin-top:4px;text-decoration:none}
+.ortq{margin-top:18px}
+
+.ortkat{margin:22px 0 4px;padding:12px 14px;border-radius:14px;background:#FFF1E2;border-left:6px solid #E0742A}
+.ortkat b{display:block;font-size:1.12em}.ortkat small{display:block;margin-top:3px;color:#5A4A3C;line-height:1.4}
+.ortkat.ortverb{background:#EAF5EE;border-left-color:#2E7D4F;margin-top:28px}
+.orttermin{display:block;margin-top:5px;font-style:normal;font-weight:800;font-size:.86em;color:#2E7D4F}
 .bkwk{padding:4px 14px 12px}.bkwkd{border-color:#A3172A!important}
 .bkwk .gtopt.ok,.bkwk .bkmein .ok{background:#E3F4E6;border-color:#2E8B57}.bkwk .gtopt.no{background:#FCE4E1;border-color:#D9534F}
 .bkwk .bkmein{display:grid!important;grid-template-columns:1fr!important;gap:8px}
@@ -22963,7 +22980,7 @@ function hmItems(){var h='<div class="hmsec"><button class="hmb" data-suopen="1"
  h+='<div class="hmsec"><p>Alle Räume, nach Welten</p>'+RFWO.map(function(k){var W=RFW[k];if(!W)return "";var seen={},rows="";
    (W.r||[]).forEach(function(gid){var g=G[gid];if(!g)return;(g.m||[]).forEach(function(m){if(seen[m])return;seen[m]=1;var R=null;try{R=rfRoom(m);}catch(e){}if(!R||!R.go)return;rows+='<button class="hmb hmr" '+R.go+'><span>'+(R.ic||"•")+'</span>'+esc((g.kn&&g.kn[m])||R.n)+'</button>';});});
    return '<details class="hmwelt" style="--wc:'+W.c+';--wb:'+W.bg+'"><summary><span>'+W.ic+'</span><b>'+esc(W.n.replace(/^(Die|Das|Der) /,""))+'</b><small>'+esc(W.kurz||"")+'</small></summary><button class="hmb hmr hmwall" data-fwelt="'+k+'"><span>›</span>Zur ganzen Welt</button>'+rows+'</details>';}).join("")+'</div>';}catch(e){}
- var RW=[["Faktencheck",[["CORRECTIV.Faktenforum: selbst mitprüfen","https://www.faktenforum.org"],["BR24 #Faktenfuchs","https://www.br.de/nachrichten/faktenfuchs-faktencheck,QzSIzl3"]]],
+ var RW=[["Lesen und Quellen finden",[["Öffentliche Bibliotheken Berlin (VÖBB): Ausweis unter 18 kostenlos","https://www.voebb.de"],["Project Gutenberg: freie Originaltexte","https://www.gutenberg.org"],["Projekt Gutenberg-DE: deutsche Klassiker","https://www.projekt-gutenberg.org"]]],["Faktencheck",[["CORRECTIV.Faktenforum: selbst mitprüfen","https://www.faktenforum.org"],["BR24 #Faktenfuchs","https://www.br.de/nachrichten/faktenfuchs-faktencheck,QzSIzl3"]]],
   ["Debattieren",[["Streitkultur Berlin: offene Debatten","https://streitkultur-berlin.net/category/thema-der-woche/"],["Landesfinale im Abgeordnetenhaus","https://parlament-berlin.de/deinagh/fuer-paedagogen/jugend-debattiert"]]],
   ["Mitmischen",[["abgeordnetenwatch.de: Abgeordnete fragen","https://www.abgeordnetenwatch.de/"],["Landeszentrale für politische Bildung: Programm","https://www.berlin.de/politische-bildung/veranstaltungen/veranstaltungen-der-berliner-landeszentrale/"]]]];
  var BR=[["🎙️","Rede der Woche","redew","Abgeordnetenhaus, Bundestag, Bundesrat","🚪"],["🔍","Fuchs ermittelt","ermittl","Mit dem Lupenblick ins Museum","🚪"],["🏛️","Debattenraum","deb","Echte Debatten und Wettbewerbe","🚪"],["🔎","Fakt oder Fake?","fakt","Faktenforum und Faktencheck-Gruppen vor Ort","🚪 💬"],["☎️","Aufreger","aufreger","Politiker fragen, Gäste einladen","💬 🤝"],["🗞️","Zeitungskiosk","kiosk","Leserbrief an die Zeitung schreiben","💬"],["📚","Bücherkiste: SPQR","buecher","Parteispenden heute, Cicero im Original","🚪 💬"],["🕶️","Theorie-Brille","theorie","Abgeordnete mit Theorie befragen","💬 🤝"]];
@@ -23408,15 +23425,40 @@ var IMG_T_ZAUN="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHB
 
 /* Startseite: kleine Kacheln „Unterwegs mit dem Fuchs“ (Doreen: etwas Realistisches, aber nicht dominant, Vielfalt statt einer Institution) */
 function fotoKacheln(){if(ST.tab!=="start")return;var v=document.querySelector("#app .view");if(!v||v.querySelector(".ukach"))return;
- var K=[[IMG_T_BT,"Am Bundestag","data-go=\"redew\""],[IMG_T_BODE,"Im Museum","data-go=\"ermittl\""],[IMG_T_ZAUN,"Im Kiez","data-hmopen=\"1\""]];
+ var K=[[IMG_T_BT,"Am Bundestag","data-go=\"redew\""],[IMG_T_BODE,"Im Museum","data-go=\"ermittl\""],[IMG_T_ZAUN,"Im Kiez","data-go=\"orte\""]];
  var d=document.createElement("div");d.className="ukach";
- d.innerHTML='<p class="ukt">📍 Unterwegs mit dem Fuchs</p><div class="ukrow">'+K.map(function(k){return '<button class="ukk" '+k[2]+'><img src="'+k[0]+'" alt=""><span>'+k[1]+'</span></button>';}).join("")+'</div><small class="ukcap">Echte Orte zum Mitdenken · Fotos: privat</small>';
+ d.innerHTML='<p class="ukt">📍 Unterwegs mit dem Fuchs</p><div class="ukrow">'+K.map(function(k){return '<button class="ukk" '+k[2]+'><img src="'+k[0]+'" alt=""><span>'+k[1]+'</span></button>';}).join("")+'</div><small class="ukcap">Echte Orte zum Mitdenken · Fotos: privat · <button class="rhlnk" data-go="orte">Alle Orte ›</button></small><div class="ukqu"><a href="https://www.voebb.de" target="_blank" rel="noopener"><b>📚 Bibliotheken</b><small>Ausweis unter 18 und für Schüler kostenlos</small></a><a href="https://www.gutenberg.org" target="_blank" rel="noopener"><b>📖 gutenberg.org</b><small>Zehntausende freie Originaltexte</small></a></div>';
  var a=v.querySelector(".kioscard")||v.querySelector(".aufscard")||v.querySelector(".wncard");if(a&&a.parentNode)a.parentNode.insertBefore(d,a.nextSibling);}
 /* Fuchs ermittelt: Foto in der Brücke ins Museum */
 function fotoErm(){if(ST.tab!=="ermittl")return;var r=document.querySelector("#app .view .rwbruecke");if(!r||r.querySelector(".rwfoto"))return;var h=r.querySelector("h2");var f=document.createElement("figure");f.className="rwfoto";
  f.innerHTML='<img src="'+IMG_BODE_L+'" alt="Das Bode-Museum mit seiner großen Kuppel an der Spree"><figcaption>Bode-Museum auf der Museumsinsel · Foto: privat</figcaption>';if(h)h.parentNode.insertBefore(f,h.nextSibling);else r.insertBefore(f,r.firstChild);}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{fotoKacheln();fotoErm();}catch(e){}return r;};})(render);
 try{fotoKacheln();fotoErm();}catch(e){}
+
+/* 26.12.2026 (Doreen): Raum „Orte zum Mitdenken: Tipps vom Fuchs“. Kein Status, keine Bedingungen: der Fuchs empfiehlt, wie ein Stadtführer.
+   Zwei Kategorien: „Vom Fuchs entdeckt“ (Empfehlung, ohne Partnerschaft) und „Mit dem Fuchs verbunden“ (Orte, die ausdrücklich mitmachen). */
+var ORTE=[
+ ["📚","Lesen und Quellen finden",[
+  ["Öffentliche Bibliotheken Berlins","In Ruhe lesen, lernen, Bücher ausleihen. Der Ausweis ist unter 18 und für Schülerinnen und Schüler kostenlos, und vor Ort bleiben kann man auch ohne Ausweis.","https://www.voebb.de","voebb.de"],
+  ["gutenberg.org","Ein digitaler Ort: zehntausende freie Originaltexte, von Aristoteles bis Sherlock Holmes.","https://www.gutenberg.org","gutenberg.org"]]],
+ ["🏛️","Politik live erleben",[
+  ["Abgeordnetenhaus von Berlin","Werktags offen, mit Ausweis. Plenarsitzungen von der Tribüne verfolgen, Ausstellungen in der Wandelhalle kostenlos ansehen.","https://parlament-berlin.de/das-haus/ausstellungen-im-parlament","parlament-berlin.de"],
+  ["Deutscher Bundestag","Eine Debatte von der Tribüne erleben, kostenlos, am besten einige Wochen vorher anmelden.","https://www.bundestag.de/besuche/besucheinerplenarsitzung","bundestag.de",'IMG_T_BT']]],
+ ["🖼️","Schauen und deuten",[
+  ["Staatliche Museen zu Berlin","Erst sehen, dann deuten: Nationalgalerie, Hamburger Bahnhof, Bode-Museum und viele mehr. Bis 18 ist der Eintritt frei.","https://www.smb.museum/ausstellungen/aktuell/","smb.museum",'IMG_T_BODE']]],
+ ["🏘️","Im Kiez",[
+  ["Buchkantine, Moabit","Buchhandlung und Lesecafé an der Spree, Dortmunder Straße 1. Stöbern, lesen, ins Gespräch kommen, ab und zu mit Lesungen.","https://www.buchkantine.de","buchkantine.de",null,["2027-01-12","Lesung: Di 12.1.2027, 19 Uhr, Eintritt frei"]]]]];
+function viewOrte(){var mail=(typeof FB_MAIL!=="undefined")?FB_MAIL:"";
+ var h='<button class="back" data-go="start">‹ Start</button><div class="ortew"><h1>📍 Orte zum Mitdenken</h1><p class="lead">Tipps vom Fuchs: Orte, an denen man in Ruhe liest, schaut, nachdenkt und miteinander redet.</p>';
+ h+='<div class="ortkat"><b>🔍 Vom Fuchs entdeckt</b><small>Empfehlungen des Fuchses, unabhängig ausgewählt. Keine Partnerschaft, keine Werbung.</small></div>';
+ ORTE.forEach(function(g){h+='<h2 class="orth">'+g[0]+' '+esc(g[1])+'</h2><div class="ortl">'+g[2].map(function(o){var img=o[4]&&window[o[4]]?'<img src="'+window[o[4]]+'" alt="">':'';
+  var ev=o[5]&&new Date().toISOString().slice(0,10)<=o[5][0]?'<i class="orttermin">📅 '+esc(o[5][1])+'</i>':'';
+  return '<a class="ortk'+(img?' mitb':'')+'" href="'+o[2]+'" target="_blank" rel="noopener">'+img+'<span class="ortt"><b>'+esc(o[0])+'</b><small>'+esc(o[1])+'</small>'+ev+'<em>'+esc(o[3])+' ›</em></span></a>';}).join("")+'</div>';});
+ h+='<div class="ortkat ortverb"><b>🤝 Mit dem Fuchs verbunden</b><small>Orte, die ausdrücklich mitmachen: die Fuchsfrage aushängen, Flyer auslegen, zu Gesprächsabenden einladen. Bald hier.</small></div><div class="ortkiez"><p>Kennst du einen Ort zum Mitdenken, oder möchte dein Ort mitmachen?</p>'+(mail?'<a class="btn" href="mailto:'+mail+'?subject='+encodeURIComponent('Ein Ort zum Mitdenken')+'">✉️ Dem Fuchs schreiben</a>':'')+'</div>';
+ h+='<p class="small ortq">Alle Angaben ohne Gewähr, Stand Dezember 2026. Fotos: privat.</p></div>';return h;}
+viewInfo=(function(old){return function(){if(ST.tab==="orte")return viewOrte();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="orte"]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="orte";render();window.scrollTo(0,0);},true);
+try{BR.splice(0,0,["📍","Orte zum Mitdenken","orte","Bibliotheken, Parlamente, Museen, Kiez: Tipps vom Fuchs","🚪"]);}catch(e){}
 
 /* 26.12.2026 (Doreen liest SPQR, Beard über den 8. Nov. 63 v. Chr.): „Ciceros Werkzeugkasten“ + Catilinas Konter + Tür zur Theorie-Brille.
    Beard nur sinngemäß (lebende Autorin). Cicero im Original gemeinfrei: In Catilinam I, 1. Eigene Übersetzung. */
