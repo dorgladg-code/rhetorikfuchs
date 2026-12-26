@@ -8839,6 +8839,10 @@ html body .hmbrb .hmbrt b{font-size:1em}
 .tbvorl{margin:8px 0;padding:10px 12px;background:#fff;border-radius:10px;border-left:4px solid #3E6FB0;font-style:italic}
 .tbtuer{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:10px 0;padding:12px 14px;border:2px solid #6B4E9B;border-radius:14px;background:#F3ECFA;font:inherit;cursor:pointer}
 .tbtuer>span:first-child{font-size:1.5rem}.tbtuer b{display:block}.tbtuer small{display:block;opacity:.8;font-size:.85rem}.tbtuer>span:last-child{margin-left:auto;font-size:1.5rem;color:#6B4E9B}
+.bkwk{padding:4px 14px 12px}.bkwkd{border-color:#A3172A!important}
+.bkwk .gtopt.ok,.bkwk .bkmein .ok{background:#E3F4E6;border-color:#2E8B57}.bkwk .gtopt.no{background:#FCE4E1;border-color:#D9534F}
+.bkwk .bkmein{display:grid!important;grid-template-columns:1fr!important;gap:8px}
+.bkwk .bkmein button{border-radius:12px!important;text-align:left;padding:10px 12px!important;min-height:0!important;height:auto!important;width:100%!important}
 .kileit2{margin:.2em 0 .6em;font-size:1.02rem;line-height:1.45}
 .klwarum{margin:0 0 12px}.klwarum summary{cursor:pointer;color:#6B4E9B;font-weight:700;font-size:.92rem}.klwarum p{font-size:.92rem;margin:.4em 0 0;padding:8px 12px;background:#FFF7EE;border-radius:10px}
 details.klauf{margin:12px 0;border:2px solid #E6D3BF;border-radius:14px;background:#fff;overflow:hidden}
@@ -23296,6 +23300,31 @@ try{MR_R.splice(7,0,["theorie","🕶️","Theorie-Brille","Hobbes, Locke & Co. a
 function tbBuchIdx(){for(var i=0;i<BKX.length;i++)if(BKX[i].t==="Demokratietheorien")return i;return -1;}
 viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try{if(BKS.b===tbBuchIdx()){h=h.replace(/(<div class="bkhead"[\s\S]*?<\/span><\/div>)/,'$1<button class="tbtuer" data-go="theorie"><span>🕶️</span><span><b>Vom Buch zum Denken: die Theorie-Brille</b><small>Hobbes, Locke, Rousseau und Montesquieu auf echte Politik anwenden</small></span><span>›</span></button>');}}catch(e){}return h;};})(viewBuecher);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-tbbuch]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var i=tbBuchIdx();if(i>=0){BKS.b=i;BKS.c=0;}ST.tab="buecher";render();window.scrollTo(0,0);},true);
+
+/* 26.12.2026 (Doreen liest SPQR, Beard über den 8. Nov. 63 v. Chr.): „Ciceros Werkzeugkasten“ + Catilinas Konter + Tür zur Theorie-Brille.
+   Beard nur sinngemäß (lebende Autorin). Cicero im Original gemeinfrei: In Catilinam I, 1. Eigene Übersetzung. */
+var BKWK_T=["Rhetorische Frage","Den Ruf ankratzen","Gespielte Selbstkritik","Viele genaue Details"];
+var BKWK=[["Er beginnt: „Wie lange noch, Catilina, willst du unsere Geduld missbrauchen?“ Eine Antwort erwartet er nicht.",0,"Die Frage ist keine Frage, sondern ein Vorwurf. Alle im Saal sollen die Empörung spüren."],
+ ["Er erinnert die Senatoren an Catilinas berüchtigte Vergangenheit.",1,"Wer schon einen schlechten Ruf hat, dem traut man Neues leichter zu. Ein Beweis ist das aber nicht."],
+ ["Er bedauert, dass er selbst nicht schnell genug auf die Gefahr reagiert habe.",2,"Das wirkt bescheiden und ehrlich. Laut Beard war das Bedauern aber nur vorgetäuscht: Es macht die Gefahr größer und Cicero sympathischer."],
+ ["Er zählt auf, wer sich an welchen Tagen in wessen Haus getroffen hat und was geplant war.",3,"Genaue Details wirken wie harte Fakten. Beard schreibt bewusst: scheinbar harte Fakten. Prüfen konnten die Senatoren sie nicht."]];
+function bkWk(){var S=BKS.spqr||{},A=S.wk||[],h='<details class="klauf bkwkd"'+(S.wko?' open':'')+'><summary><i class="klic">🧰</i><span class="klt"><b>Ciceros Werkzeugkasten</b><small>8. November 63 v. Chr.: Wie Cicero den Senat überzeugt</small></span></summary><div class="bkwk">';
+ h+='<p class="bkk">Catilina sitzt im Senat, als Cicero gegen ihn spricht. So beginnt die Rede im Original:</p><blockquote class="asq">„Quo usque tandem abutere, Catilina, patientia nostra?“<cite>Cicero, Erste Rede gegen Catilina, 1. Eigene Übersetzung: „Wie lange noch, Catilina, willst du unsere Geduld missbrauchen?“</cite></blockquote>';
+ h+='<p class="gtq">Welches Werkzeug benutzt Cicero hier?</p>';
+ for(var i=0;i<BKWK.length;i++){var W=BKWK[i],a=A[i];h+='<div class="kistep"><p class="bkk"><b>'+(i+1)+'.</b> '+esc(W[0])+'</p><div class="gtopts">'+BKWK_T.map(function(t,j){return '<button class="gtopt'+(a===undefined?'':(j===W[1]?' ok':(a===j?' no':'')))+'" data-bkwk="'+i+':'+j+'"'+(a!==undefined?' disabled':'')+'>'+esc(t)+'</button>';}).join("")+'</div>';
+  if(a===undefined){h+='</div>';break;}h+=asFx((a===W[1]?'Genau. ':'Hier ist es eher: '+BKWK_T[W[1]]+'. ')+W[2],a===W[1]?'sieg':'denk')+'</div>';}
+ if(A.length>=BKWK.length){
+  h+='<p class="bkfx">🦊 Mary Beard beschreibt die Rede sinngemäß als Mischung aus Zorn, Empörung, Selbstkritik und scheinbar harten Fakten. Alles zusammen wirkt stark. Merk dir das Wort „scheinbar“.</p>';
+  var K=S.wkk,o=[["Ja, wer von unten kommt, versteht nichts von Politik.",0],["Nein, er greift die Person an statt die Vorwürfe.",1],["Ja, Herkunft ist ein guter Beleg.",0]];
+  h+='<p class="bkk"><b>Catilinas Konter:</b> Er sagt den Senatoren, sie sollen nicht alles glauben, was man ihnen erzählt. Und er spottet über Ciceros einfache Herkunft.</p><p class="gtq">Ist der Spott über die Herkunft ein gutes Gegenargument?</p><div class="bkmein">'+o.map(function(x,i){return '<button class="'+(K===undefined?'':(x[1]?'ok':(K===i?'no':'')))+'" data-bkwk="k:'+i+'">'+esc(x[0])+'</button>';}).join("")+'</div>';
+  if(K!==undefined)h+=asFx((o[K][1]?'Richtig. ':'Nein. ')+'Das ist ein Angriff auf die Person, kein Argument zur Sache. Sein erster Satz war dagegen berechtigt: Prüfen, bevor man glaubt. Nur hatte er keine Gegenbelege. Noch in derselben Nacht verließ er die Stadt.','denk');
+  if(K!==undefined)h+='<p class="bkk"><b>Und heute?</b> Schon vor der Rede hatte der Senat die Konsuln beauftragt, darauf zu achten, dass der Staat keinen Schaden nimmt. Ein Notstandsbeschluss, schon damals umstritten. Wie viel Macht darf ein Staat in der Gefahr bekommen? Das fragt man bis heute.</p><button class="tbtuer" data-go="theorie"><span>🕶️</span><span><b>Weiter zur Theorie-Brille</b><small>Hobbes, Locke und die Bundesnotbremse 2021</small></span><span>›</span></button>';
+ }
+ h+='<a class="fklink" href="https://www.thelatinlibrary.com/cicero/cat1.shtml" target="_blank" rel="noopener"><b>Ciceros Rede im lateinischen Original ›</b><small>The Latin Library</small></a></div></details>';return h;}
+bkSpqr=(function(old){return function(){var h=old.apply(this,arguments);var i=h.indexOf('<div class="bkkarte bkwaff">');if(i<0)return h;return h.slice(0,i)+bkWk()+h.slice(i);};})(bkSpqr);
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-bkwk]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();var p=t.getAttribute("data-bkwk").split(":");BKS.spqr=BKS.spqr||{};BKS.spqr.wko=1;
+ if(p[0]==="k"){if(BKS.spqr.wkk===undefined)BKS.spqr.wkk=+p[1];}else{var A=BKS.spqr.wk=BKS.spqr.wk||[];if(A[+p[0]]===undefined)A[+p[0]]=+p[1];}var y=window.scrollY;render();window.scrollTo(0,y);},true);
+document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.classList&&d.classList.contains("bkwkd")){BKS.spqr=BKS.spqr||{};BKS.spqr.wko=d.open?1:0;}},true);
 
 /* 25.12.2026 (Doreen): Mehr Klarheit, weniger Text auf einmal. Regel: Der erste Bildschirm zeigt Überschrift, einen Fuchs-Satz und den ersten Tipp-Schritt. Alles Weitere klappt erst auf, wenn man es braucht. Start: Zeitungskiosk. */
 function kiGelesen(){try{return KI.z.filter(function(z){return kiDone(z.k);}).length;}catch(e){return 0;}}
