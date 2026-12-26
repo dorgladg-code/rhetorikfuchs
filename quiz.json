@@ -1,55 +1,55 @@
 {
- "stand": "2026-12-25",
+ "stand": "2026-12-26",
  "fragen": [
   {
-   "q": "Wie lange dauert die erste der drei Waffenruhen zwischen Russland und der Ukraine, die an Heiligabend begonnen hat (Stand: 23.12.2026)?",
+   "q": "Welche Feuerpausen zwischen Russland und der Ukraine sollen nach der beendeten Weihnachts-Waffenruhe folgen (Stand: 26.12.2026)?",
    "a": [
-    "48 Stunden",
-    "Zwei Wochen",
-    "Unbefristet"
+    "Zum Jahreswechsel und zum orthodoxen Weihnachtsfest",
+    "Eine dauerhafte, unbefristete Waffenruhe",
+    "Keine weiteren Feuerpausen"
    ],
-   "e": "Die von den USA vermittelte Feuerpause gilt genau zwei Tage. Zwei weitere kurze Waffenruhen sind für Neujahr und das orthodoxe Weihnachtsfest Anfang Januar geplant.",
-   "src": "Volksstimme (dpa), 23.12.2026"
+   "e": "Die zweitägige, von den USA vermittelte Weihnachts-Waffenruhe endete am späten 25. Dezember. Weitere Feuerpausen sind über Neujahr und das russisch-orthodoxe Weihnachtsfest Anfang Januar angekündigt; eine durchgehende Waffenruhe, wie Kiew sie vorgeschlagen hatte, lehnte Moskau ab.",
+   "src": "ZDFheute, 26.12.2026"
   },
   {
-   "q": "Was ist das Besondere an der Weihnachtsansprache von Bundespräsident Frank-Walter Steinmeier in diesem Jahr (Stand: 24.12.2026)?",
+   "q": "Wie viele der 50 Sitze hat die Partei CTP bei der Wahl in Nordzypern gewonnen (Stand: 25.12.2026)?",
    "a": [
-    "Es ist seine letzte Weihnachtsansprache im Amt",
-    "Er hielt sie zum ersten Mal",
-    "Sie wurde nur im Radio gesendet"
+    "25 Sitze, einen zu wenig für die absolute Mehrheit",
+    "Alle 50 Sitze",
+    "10 Sitze"
    ],
-   "e": "Steinmeier hielt seine letzte Weihnachtsansprache als Bundespräsident. Darin warb er für gute Nachbarschaft in Europa und nannte Vielfalt eine Stärke statt einer Last.",
-   "src": "dts Nachrichtenagentur (finanznachrichten.de), 24.12.2026"
+   "e": "Die CTP verfehlte die absolute Mehrheit um einen Sitz. Sie bildet deshalb eine Regierung zusammen mit den drei Abgeordneten der sozialdemokratischen TDP.",
+   "src": "ZDFheute, 25.12.2026"
   },
   {
-   "q": "Wer leitet ab Januar 2027 vorübergehend die Vereinten Nationen (Stand: 24.12.2026)?",
+   "q": "Wen will Israels neuer Ministerpräsident Eisenkot regelmäßig zu Informationstreffen einladen (Stand: 25.12.2026)?",
    "a": [
-    "Catherine Pollard aus Guyana, als erste Frau",
-    "Der bisherige Generalsekretär António Guterres",
-    "Ein Rat aus den fünf Vetomächten"
+    "Den Oppositionsführer Netanjahu",
+    "Den US-Präsidenten",
+    "Die Bürgermeister aller Großstädte"
    ],
-   "e": "Die UN-Generalversammlung hat Pollard per Akklamation für zwei Monate als Übergangs-Generalsekretärin bestätigt. Damit führt erstmals eine Frau die UN, wenn auch nur kommissarisch.",
-   "src": "Volksstimme (dpa), 24.12.2026"
+   "e": "Ein Gesetz schreibt vor, dass der Oppositionsführer mindestens einmal im Monat informiert wird. Netanjahu ist inzwischen Oppositionsführer und erkennt die neue Regierung nicht an.",
+   "src": "ZDFheute, 25.12.2026"
   },
   {
-   "q": "Was braucht eine Kandidatin oder ein Kandidat im UN-Sicherheitsrat, um als neue UN-Spitze vorgeschlagen zu werden?",
+   "q": "Welches Land hat am 25. Dezember 2026 einen mutmaßlich russischen Marschflugkörper abgeschossen?",
    "a": [
-    "Mindestens 9 von 15 Stimmen und kein Veto einer Vetomacht",
-    "Eine einfache Mehrheit aller 193 UN-Staaten",
-    "Die Zustimmung des Gastlandes USA"
+    "Finnland",
+    "Spanien",
+    "Irland"
    ],
-   "e": "Weil sich die fünf ständigen Mitglieder mit Vetorecht nicht einigen konnten, gibt es noch keine dauerhafte Nachfolge für Guterres. Deshalb kommt zunächst eine Übergangslösung.",
-   "src": "Volksstimme (dpa), 24.12.2026"
+   "e": "Finnland meldete den Abschuss eines mutmaßlich russischen Marschflugkörpers. Bundesaußenminister Johann Wadephul (CDU) lobte die Reaktion.",
+   "src": "ZDFheute, 25.12.2026"
   },
   {
-   "q": "Wo fand das Konzert für die Sendung „Weihnachten mit dem Bundespräsidenten“ 2026 statt, die an Heiligabend im ZDF lief?",
+   "q": "Welcher Fluss hat in Asunción, der Hauptstadt Paraguays, einen neuen Rekordpegel erreicht?",
    "a": [
-    "In der Marienkirche in Wolfenbüttel",
-    "Im Schloss Bellevue in Berlin",
-    "Im Kölner Dom"
+    "Der Fluss Paraguay",
+    "Der Amazonas",
+    "Der Mississippi"
    ],
-   "e": "Die Sendung lief zum 32. Mal. Sie geht auf eine Idee von Bundespräsident Roman Herzog aus dem Jahr 1995 zurück und würdigt Menschen, die an den Feiertagen arbeiten.",
-   "src": "bundespraesident.de, 24.12.2026"
+   "e": "Der Paraguay-Fluss stieg auf 9,02 Meter und übertraf damit knapp den bisherigen Rekord von 9,01 Metern aus dem Mai 1983. Das Land hat den Katastrophenfall ausgerufen.",
+   "src": "ZDFheute, 25.12.2026"
   }
  ]
 }
