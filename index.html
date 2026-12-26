@@ -8887,6 +8887,7 @@ html body .hmbrb .hmbrt b{font-size:1em}
 .ortkat b{display:block;font-size:1.12em}.ortkat small{display:block;margin-top:3px;color:#5A4A3C;line-height:1.4}
 .ortkat.ortverb{background:#EAF5EE;border-left-color:#2E7D4F;margin-top:28px}
 .orttermin{display:block;margin-top:5px;font-style:normal;font-weight:800;font-size:.86em;color:#2E7D4F}
+#ort_kiez{scroll-margin-top:90px}
 .wbx{display:flex;flex-direction:column;gap:12px;margin-top:16px}
 .wbk{background:#fff;border:2px solid #EADCCB;border-radius:16px;padding:14px 16px}
 .wbk p{margin:0 0 8px;line-height:1.45}.wbh{font-weight:800;font-size:1.05em}
@@ -23430,7 +23431,7 @@ var IMG_T_ZAUN="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHB
 
 /* Startseite: kleine Kacheln „Unterwegs mit dem Fuchs“ (Doreen: etwas Realistisches, aber nicht dominant, Vielfalt statt einer Institution) */
 function fotoKacheln(){if(ST.tab!=="start")return;var v=document.querySelector("#app .view");if(!v||v.querySelector(".ukach"))return;
- var K=[[IMG_T_BT,"Am Bundestag","data-go=\"redew\""],[IMG_T_BODE,"Im Museum","data-go=\"ermittl\""],[IMG_T_ZAUN,"Im Kiez","data-go=\"orte\""]];
+ var K=[[IMG_T_BT,"Am Bundestag","data-go=\"redew\""],[IMG_T_BODE,"Im Museum","data-go=\"ermittl\""],[IMG_T_ZAUN,"Im Kiez","data-go=\"orte\" data-ortziel=\"kiez\""]];
  var d=document.createElement("div");d.className="ukach";
  d.innerHTML='<p class="ukt">📍 Unterwegs mit dem Fuchs</p><div class="ukrow">'+K.map(function(k){return '<button class="ukk" '+k[2]+'><img src="'+k[0]+'" alt=""><span>'+k[1]+'</span></button>';}).join("")+'</div><small class="ukcap">Echte Orte zum Mitdenken · Fotos: privat · <button class="rhlnk" data-go="orte">Alle Orte ›</button></small><div class="ukqu"><a href="https://www.voebb.de" target="_blank" rel="noopener"><b>📚 Bibliotheken</b><small>Ausweis unter 18 und für Schüler kostenlos</small></a><a href="https://www.gutenberg.org" target="_blank" rel="noopener"><b>📖 gutenberg.org</b><small>Zehntausende freie Originaltexte</small></a></div>';
  var a=v.querySelector(".kioscard")||v.querySelector(".aufscard")||v.querySelector(".wncard");if(a&&a.parentNode)a.parentNode.insertBefore(d,a.nextSibling);}
@@ -23457,13 +23458,13 @@ var ORTE=[
 function viewOrte(){var mail=(typeof FB_MAIL!=="undefined")?FB_MAIL:"";
  var h='<button class="back" data-go="start">‹ Start</button><div class="ortew"><h1>📍 Orte zum Mitdenken</h1><p class="lead">Tipps vom Fuchs: Orte, an denen man in Ruhe liest, schaut, nachdenkt und miteinander redet.</p>';
  h+='<div class="ortkat"><b>🔍 Vom Fuchs entdeckt</b><small>Empfehlungen des Fuchses, unabhängig ausgewählt. Keine Partnerschaft, keine Werbung.</small></div>';
- ORTE.forEach(function(g){h+='<h2 class="orth">'+g[0]+' '+esc(g[1])+'</h2><div class="ortl">'+g[2].map(function(o){var img=o[4]&&window[o[4]]?'<img src="'+window[o[4]]+'" alt="">':'';
+ ORTE.forEach(function(g){h+='<h2 class="orth"'+(g[1]==="Im Kiez"?' id="ort_kiez"':'')+'>'+g[0]+' '+esc(g[1])+'</h2><div class="ortl">'+g[2].map(function(o){var img=o[4]&&window[o[4]]?'<img src="'+window[o[4]]+'" alt="">':'';
   var ev=o[5]&&new Date().toISOString().slice(0,10)<=o[5][0]?'<i class="orttermin">📅 '+esc(o[5][1])+'</i>':'';
   return '<a class="ortk'+(img?' mitb':'')+'" href="'+o[2]+'" target="_blank" rel="noopener">'+img+'<span class="ortt"><b>'+esc(o[0])+'</b><small>'+esc(o[1])+'</small>'+ev+'<em>'+esc(o[3])+' ›</em></span></a>';}).join("")+'</div>';});
  h+='<div class="ortkat ortverb"><b>🤝 Mit dem Fuchs verbunden</b><small>Orte, die ausdrücklich mitmachen: die Fuchsfrage aushängen, Flyer auslegen, zu Gesprächsabenden einladen. Bald hier.</small></div><div class="ortkiez"><p>Kennst du einen Ort zum Mitdenken, oder möchte dein Ort mitmachen?</p>'+(mail?'<a class="btn" href="mailto:'+mail+'?subject='+encodeURIComponent('Ein Ort zum Mitdenken')+'">✉️ Dem Fuchs schreiben</a>':'')+'</div>';
  h+='<p class="small ortq">Alle Angaben ohne Gewähr, Stand Dezember 2026. Fotos: privat.</p></div>';return h;}
 viewInfo=(function(old){return function(){if(ST.tab==="orte")return viewOrte();return old.apply(this,arguments);};})(viewInfo);
-document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="orte"]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="orte";render();window.scrollTo(0,0);},true);
+document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="orte"]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="orte";render();window.scrollTo(0,0);var z=g.getAttribute("data-ortziel");if(z){var t=document.getElementById("ort_"+z);if(t)setTimeout(function(){t.scrollIntoView({behavior:"smooth",block:"start"});},60);}},true);
 try{BR.splice(0,0,["📍","Orte zum Mitdenken","orte","Bibliotheken, Parlamente, Museen, Kiez: Tipps vom Fuchs","🚪"]);}catch(e){}
 
 /* 26.12.2026 (Doreen): „Welt aus der Bahn. Ein deutscher Sommer“ von Sabine Restrepo Lucena in der Bücherkiste.
@@ -23479,7 +23480,7 @@ viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try
  if(i>=0&&BKS.b===i&&BKS.c>=B.k.length&&BKS["m"+i]){
   var x='<div class="wbx"><div class="wbk"><p class="wbh">🎤 Rhetorik im Titel</p><p>Die Gedanken geraten <b>aus der Bahn</b>, und die <b>Bahn</b> holt sie zurück. Ein Wort, zwei Bedeutungen: Das Stilmittel heißt <b>Antanaklasis</b>. Bau selbst eins, zum Beispiel mit „Zug“ oder „Weg“.</p></div>'
    +'<div class="wbk"><p class="wbh">📍 Wo die Autorin liest</p><p>Die Autorin liest auch persönlich: in der Librería La Escalera, einem kleinen Antiquariat in der Kopenhagener Straße 73, Prenzlauer Berg.</p><button class="rhlnk" data-go="orte">Orte zum Mitdenken ›</button></div>'
-   +'<div class="wbk wbo"><p class="wbh">🌉 Jetzt im Original</p><p>Auch Heinrich Heine reiste 1844 durch Deutschland und schrieb darüber: „Deutschland. Ein Wintermärchen“. Frei lesbar.</p><a class="rhlnk" href="https://www.gutenberg.org/ebooks/6079" target="_blank" rel="noopener">Heine lesen ›</a></div></div>';
+   +'<div class="wbk wbo"><p class="wbh">🌉 Jetzt im Original</p><p>Auch Heinrich Heine reiste durch Deutschland, im Herbst 1843, und schrieb darüber: „Deutschland. Ein Wintermärchen“, erschienen 1844. Frei lesbar.</p><a class="rhlnk" href="https://www.gutenberg.org/ebooks/6079" target="_blank" rel="noopener">Heine lesen ›</a></div></div>';
   var p=h.lastIndexOf('</div>');h=h.slice(0,p)+x+h.slice(p);}}catch(e){}return h;};})(viewBuecher);
 
 /* 26.12.2026 (Doreen liest SPQR, Beard über den 8. Nov. 63 v. Chr.): „Ciceros Werkzeugkasten“ + Catilinas Konter + Tür zur Theorie-Brille.
