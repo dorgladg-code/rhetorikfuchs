@@ -8887,6 +8887,11 @@ html body .hmbrb .hmbrt b{font-size:1em}
 .ortkat b{display:block;font-size:1.12em}.ortkat small{display:block;margin-top:3px;color:#5A4A3C;line-height:1.4}
 .ortkat.ortverb{background:#EAF5EE;border-left-color:#2E7D4F;margin-top:28px}
 .orttermin{display:block;margin-top:5px;font-style:normal;font-weight:800;font-size:.86em;color:#2E7D4F}
+.wbx{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.wbk{background:#fff;border:2px solid #EADCCB;border-radius:16px;padding:14px 16px}
+.wbk p{margin:0 0 8px;line-height:1.45}.wbh{font-weight:800;font-size:1.05em}
+.wbo{background:#FFF6EC;border-color:#FFC48A}
+.bk2 button.rhlnk+button.rhlnk{margin-left:16px}
 .bkwk{padding:4px 14px 12px}.bkwkd{border-color:#A3172A!important}
 .bkwk .gtopt.ok,.bkwk .bkmein .ok{background:#E3F4E6;border-color:#2E8B57}.bkwk .gtopt.no{background:#FCE4E1;border-color:#D9534F}
 .bkwk .bkmein{display:grid!important;grid-template-columns:1fr!important;gap:8px}
@@ -23459,6 +23464,22 @@ function viewOrte(){var mail=(typeof FB_MAIL!=="undefined")?FB_MAIL:"";
 viewInfo=(function(old){return function(){if(ST.tab==="orte")return viewOrte();return old.apply(this,arguments);};})(viewInfo);
 document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="orte"]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="orte";render();window.scrollTo(0,0);},true);
 try{BR.splice(0,0,["📍","Orte zum Mitdenken","orte","Bibliotheken, Parlamente, Museen, Kiez: Tipps vom Fuchs","🚪"]);}catch(e){}
+
+/* 26.12.2026 (Doreen): „Welt aus der Bahn. Ein deutscher Sommer“ von Sabine Restrepo Lucena in der Bücherkiste.
+   Alles in eigenen Worten (Grundlage: Doreens eigene Rezension, ohne Namensnennung gewünscht). Kein Cover, kein Shop-Link.
+   Brücken: Heine, „Deutschland. Ein Wintermärchen“ (1844, gemeinfrei, gutenberg.org/ebooks/6079), Debattenraum, Fakt oder Fake? */
+try{BKX.push({t:"Welt aus der Bahn",u:"Ein deutscher Sommer",a:"Sabine Restrepo Lucena",j:"Berlin",c:"#B0477A",g:"roman",r:"deb",
+ k:["Im Sommer des Neun-Euro-Tickets fährt die Erzählerin quer durch Deutschland: volle Abteile, Gesprächsfetzen, kleine Streitereien und plötzliche Verbündete.",
+  "Ein Geruch, eine Häuserzeile, ein Satz im Zug: Aus dem, was sie sieht, werden Erinnerungen und Geschichten. Die Gedanken fahren wie auf einem zweiten Schienennetz mit.",
+  "Städte verändern sich, vertraute Orte verschwinden. Das Buch fragt, wann aus Geschichtswissen echte Erinnerung wird.",
+  "Oft ist es der Blick eines anderen, der den eigenen zurechtrückt. Erkenntnis entsteht hier aus Reibung, nicht aus Bestätigung."],
+ f:"Reicht eine Gedenktafel, wenn die Menschen dahinter unsichtbar bleiben?",w:["SCHIENEN","Auf ihnen fährt die Bahn, und im Buch auch die Gedanken"],wb:1});}catch(e){}
+function wbIdx(){for(var i=0;i<BKX.length;i++)if(BKX[i].wb)return i;return -1;}
+viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try{var i=wbIdx(),B=BKX[i];
+ if(i>=0&&BKS.b===i&&BKS.c>=B.k.length&&BKS["m"+i]){
+  var x='<div class="wbx"><div class="wbk"><p class="wbh">🚆 Für draußen</p><p>Beobachte auf deiner nächsten Fahrt eine kleine Szene. Schreib getrennt auf: <b>Was sehe ich?</b> Und: <b>Was denke ich darüber?</b> Wo hört das Sehen auf, wo fängt das Deuten an?</p><button class="rhlnk" data-go="fakt">Wahrnehmen oder deuten? Weiter in „Fakt oder Fake?“ ›</button></div>'
+   +'<div class="wbk wbo"><p class="wbh">🌉 Jetzt im Original</p><p>Schon 1844 reiste ein Dichter durch Deutschland und schrieb darüber: Heinrich Heine, „Deutschland. Ein Wintermärchen“, von Paris nach Hamburg. Spöttisch, politisch, frei lesbar.</p><a class="rhlnk" href="https://www.gutenberg.org/ebooks/6079" target="_blank" rel="noopener">Heine lesen auf gutenberg.org ›</a></div></div>';
+  var p=h.lastIndexOf('</div>');h=h.slice(0,p)+x+h.slice(p);}}catch(e){}return h;};})(viewBuecher);
 
 /* 26.12.2026 (Doreen liest SPQR, Beard über den 8. Nov. 63 v. Chr.): „Ciceros Werkzeugkasten“ + Catilinas Konter + Tür zur Theorie-Brille.
    Beard nur sinngemäß (lebende Autorin). Cicero im Original gemeinfrei: In Catilinam I, 1. Eigene Übersetzung. */
