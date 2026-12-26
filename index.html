@@ -8907,6 +8907,29 @@ details.hmwgk>summary small{font-size:.84em;color:#5A6A5E;font-weight:600}
 details.hmwgk>summary i{font-style:normal;color:#1F5E3A;font-weight:800;transition:transform .2s}
 details.hmwgk[open]>summary i{transform:rotate(90deg)}
 details.hmwgk[open]>summary b{color:#1F5E3A}
+.tgw .tgkick{font-size:.8em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#A8461A;margin:14px 0 4px}
+.tgauf{margin:8px 0 12px}
+.tgturm{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:10px auto 14px;max-width:460px}
+.tgdach{background:#2B2540;color:#fff;font-weight:800;text-align:center;padding:14px 16px;border-radius:14px 14px 6px 6px;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
+.tgst{position:relative;text-align:left;font:inherit;font-size:.95em;line-height:1.35;padding:11px 14px;border:0;border-radius:6px;background:#E9C9A3;color:#3A2410;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);cursor:pointer;transition:transform .35s,opacity .35s}
+.tgst:nth-child(odd){background:#E2BB90}
+.tgst.verm{outline:3px dashed #2B2540;outline-offset:2px}
+.tgst i{font-style:normal;margin-right:6px}
+.tgst.raus{opacity:.35;transform:translateX(38px);text-decoration:line-through}
+.tgst.raus.wack{animation:tgwack .6s ease 1}
+.tgturm.sturz .tgst:not(.raus),.tgturm.sturz .tgdach{animation:tgfall .9s ease-in forwards}
+.tgturm.sturz .tgst:nth-child(2){animation-delay:.05s}.tgturm.sturz .tgst:nth-child(3){animation-delay:.12s}.tgturm.sturz .tgst:nth-child(4){animation-delay:.18s}.tgturm.sturz .tgst:nth-child(5){animation-delay:.24s}
+@keyframes tgfall{0%{transform:none}30%{transform:rotate(-3deg)}100%{transform:translateY(22px) rotate(7deg);opacity:.45}}
+@keyframes tgwack{0%,100%{transform:translateX(38px)}25%{transform:translateX(30px) rotate(-2deg)}75%{transform:translateX(46px) rotate(2deg)}}
+.tgfb{background:#fff;border-left:5px solid #C9B49C;border-radius:10px;padding:10px 12px;margin:8px 0}
+.tgfb.w{border-left-color:#D9A030}.tgfb.ok{border-left-color:#2E7D4F}
+.tgaha{background:#FFF1E2;border-radius:16px;padding:14px 16px;margin:12px 0}
+.tgaha.big{background:#EEF6F0}
+.tgah{font-weight:800;font-size:1.05em;margin-bottom:6px}
+.tgk{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.tgko{text-align:left;font:inherit;padding:11px 14px;border-radius:12px;border:2px solid #EADCCB;background:#fff;cursor:pointer}
+.tgko.ok{border-color:#2E7D4F;background:#EEF6F0}.tgko.no{border-color:#C9B49C;background:#FAF5EF}
+.tgweiter{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:10px}
 .bkwk{padding:4px 14px 12px}.bkwkd{border-color:#A3172A!important}
 .bkwk .gtopt.ok,.bkwk .bkmein .ok{background:#E3F4E6;border-color:#2E8B57}.bkwk .gtopt.no{background:#FCE4E1;border-color:#D9534F}
 .bkwk .bkmein{display:grid!important;grid-template-columns:1fr!important;gap:8px}
@@ -23525,6 +23548,67 @@ hmItems=(function(old){return function(){var h=old.apply(this,arguments);try{
  if(a>=0&&b>a)h=h.slice(0,a)+h.slice(b);
  var w=h.indexOf('<div class="hmsec"><p>Alle Räume, nach Welten</p>');
  h=w>=0?h.slice(0,w)+wgSec()+h.slice(w):h+wgSec();}catch(e){}return h;};})(hmItems);
+
+/* 26.12.2026 (Doreen): Neues Konzept statt „Sätze etikettieren“: Der tragende Satz.
+   Ein Argument ist ein Turm. Erst vermuten, dann Steine herausziehen: Manche halten, einer bringt alles zum Einsturz.
+   Zwei Seiten (für und gegen Handyverbot), Aha am Ende: Beide ruhen auf einer Annahme über den Zweck von Schule. Eigene Beispieltexte, keine fremden Zitate. */
+try{RFR.push({id:"trag",ic:"🧱",n:"Der tragende Satz",reg:"W",d:1,go:'data-go="trag"',tab:"trag",e:"Ein Argument ist ein Turm aus Sätzen. Zieh Steine heraus und finde den einen, an dem alles hängt.",t:"Die tragende Annahme eines Arguments finden.",w:"Wenn du wissen willst, wo man bei einem Argument wirklich ansetzen muss."});}catch(e){}
+try{RFG.forEach(function(g){if(g.id==="duel"&&g.m.indexOf("trag")<0){g.m.unshift("trag");if(g.kn)g.kn.trag="Der tragende Satz";}});}catch(e){}
+try{ZIELE.forEach(function(z){if(z.id==="struktur"&&z.lv[0]&&z.lv[0][0]==="sprech")z.lv[0]=["trag","Du findest den Satz, an dem ein ganzes Argument hängt."];});}catch(e){}
+var TG_C=[
+ {t:"Für ein Handyverbot",top:"Handys sollten im Unterricht in der Tasche bleiben.",
+  b:[["In meiner Klasse lagen in einer Stunde elf Handys auf den Tischen.","h","Der Turm steht. Ein Beispiel macht es anschaulich, beweist aber wenig: Elf Handys in einer Klasse sind noch keine Regel."],
+   ["Jede Benachrichtigung reißt einen aus dem Gedanken.","w","Der Turm wackelt, aber er steht. Dieser Satz stützt nur den Stein, auf dem alles ruht."],
+   ["Wer lernen will, braucht Aufmerksamkeit, die nicht ständig unterbrochen wird.","s","Der Turm stürzt ein. Alles hing an dieser Annahme: Das Handy stört die Aufmerksamkeit. Wer widersprechen will, setzt genau hier an."],
+   ["Konzentration ist wie ein Muskel, der Ruhe braucht.","h","Der Turm steht. Das Bild vom Muskel ist Schmuck: schön, aber kein Grund."],
+   ["Natürlich kann man mit dem Handy auch etwas nachschlagen.","h","Der Turm steht. Ohne diesen Satz wirkt der Text aber einseitiger. Eine Einräumung macht glaubwürdig, tragen tut sie nichts."]],
+  k:[["Stört das Handy wirklich, oder nur die Benachrichtigungen? Lautlos und umgedreht ginge auch.",1,"Genau: Du greifst den tragenden Satz an. Jetzt muss die Gegenseite nachlegen."],
+   ["In meiner Klasse lagen gar keine elf Handys auf dem Tisch.",0,"Du greifst das Beispiel an. Selbst wenn du recht hast, steht der Turm noch."],
+   ["Muskeln brauchen auch Training, nicht nur Ruhe.",0,"Witzig, aber du kämpfst gegen ein Bild, nicht gegen den Grund."]]},
+ {t:"Gegen ein Handyverbot",top:"Ein Handyverbot an Schulen ist der falsche Weg.",
+  b:[["Verbote machen Dinge nur noch interessanter.","h","Der Turm steht. Ein Pauschalsatz ohne Beleg: Er klingt stark, trägt aber nichts."],
+   ["Zugegeben: Manche lassen sich vom Handy ständig ablenken.","h","Der Turm steht. Die Einräumung zeigt Fairness, aber sie trägt nichts."],
+   ["Schule soll auf das Leben vorbereiten, und zum Leben gehört das Handy.","s","Der Turm stürzt ein. Alles hing an dieser Annahme: Schule soll den Umgang mit dem Handy üben. Wer sie bestreitet, bringt das ganze Argument zu Fall."],
+   ["Bei unserer Projektwoche haben wir mit dem Handy Messdaten gesammelt.","h","Der Turm steht. Ein schönes Beispiel, aber ein Beispiel ist noch kein Grund."],
+   ["Wer den richtigen Umgang nie üben darf, lernt ihn auch nicht.","w","Der Turm wackelt, aber er steht. Dieser Satz baut auf dem tragenden Stein auf und führt ihn weiter."]],
+  k:[["Muss Schule wirklich alles üben, was zum Leben gehört? Manches lernt man besser woanders.",1,"Genau: Du stellst die tragende Annahme infrage. Jetzt wird es eine echte Debatte."],
+   ["Bei uns hat das mit den Messdaten nicht geklappt.",0,"Du greifst das Beispiel an. Der Turm steht trotzdem."],
+   ["Verbote machen Dinge nicht immer interessanter.",0,"Du widerlegst einen Pauschalsatz. Gut, aber getragen hat er nichts."]]}];
+function tgS(){var s=ld("trag",null);if(!s||typeof s!=="object")s={c:0,r:[{},{}]};s.r=s.r||[{},{}];return s;}
+function tgSv(s){sv("trag",s);}
+function viewTrag(){var S=tgS(),ci=S.c||0;if(ci>=TG_C.length)return tgEnde(S);var C=TG_C[ci],R=S.r[ci]||(S.r[ci]={p:{}});R.p=R.p||{};
+ var sturz=C.b.some(function(b,i){return b[1]==="s"&&R.p[i];});
+ var h='<div class="tgw"><button class="back" data-go="start">‹ Start</button><h1>🧱 Der tragende Satz</h1>';
+ if(ci===0&&R.g==null)h+='<p class="lead">Ein Argument ist wie ein Turm aus Sätzen. Oben steht die Behauptung. Darunter liegen Steine: Gründe, Beispiele, Bilder. Nur einer trägt das Ganze.</p>';
+ h+='<p class="tgkick">'+(ci+1)+' von 2 · '+esc(C.t)+'</p>';
+ if(R.g==null)h+='<p class="tgauf"><b>Was glaubst du?</b> Tipp auf den Satz, an dem alles hängt.</p>';
+ else if(!sturz)h+='<p class="tgauf"><b>Jetzt prüf es.</b> Tipp auf einen Stein, um ihn herauszuziehen. Was passiert?</p>';
+ h+='<div class="tgturm'+(sturz?' sturz':'')+'"><div class="tgdach">'+esc(C.top)+'</div>';
+ C.b.forEach(function(b,i){var cls="tgst";if(R.p[i])cls+=" raus "+(b[1]==="w"?"wack":b[1]==="s"?"trag":"halt");if(R.g===i)cls+=" verm";
+  h+='<button class="'+cls+'" data-tg="'+i+'"'+(R.p[i]||sturz?' disabled':'')+'>'+(R.g===i?'<i>🤔</i>':'')+esc(b[0])+'</button>';});
+ h+='</div>';
+ var last=R.l!=null?C.b[R.l]:null;
+ if(last&&!sturz)h+='<p class="tgfb '+(last[1]==="w"?"w":"h")+'">'+esc(last[2])+'</p>';
+ if(sturz){var ti=0;C.b.forEach(function(b,i){if(b[1]==="s")ti=i;});
+  h+='<div class="tgaha"><p class="tgah">💥 '+esc(C.b[ti][2])+'</p><p>'+(R.g===ti?'🎯 Deine Vermutung war richtig.':'Du hattest auf einen anderen Satz getippt. Spannend, oder? Der lauteste Satz ist selten der tragende.')+'</p></div>';
+  h+='<p class="tgauf"><b>Wo würdest du widersprechen?</b></p><div class="tgk">';
+  C.k.forEach(function(k,j){var on=R.k===j;h+='<button class="tgko'+(on?(k[1]?' ok':' no'):'')+'" data-tgk="'+j+'">'+esc(k[0])+'</button>'+(on?'<p class="tgfb '+(k[1]?'ok':'h')+'">'+esc(k[2])+'</p>':'');});
+  h+='</div>';
+  if(R.k!=null&&C.k[R.k][1])h+='<button class="btn" data-tgw="1">'+(ci===0?'Jetzt die Gegenseite ›':'Zum Aha ›')+'</button>';}
+ return h+'</div>';}
+function tgEnde(S){return '<div class="tgw"><button class="back" data-go="start">‹ Start</button><h1>🧱 Der tragende Satz</h1>'
+ +'<div class="tgaha big"><p class="tgah">💡 Siehst du es?</p><p>Beide Seiten ruhen auf einer Annahme über den <b>Zweck von Schule</b>. Die einen sagen: Schule soll Ruhe zum Lernen schaffen. Die anderen: Schule soll aufs Leben vorbereiten.</p><p>Darüber lohnt sich der Streit, nicht über Beispiele und Bilder. Wer den tragenden Satz findet, streitet über das, worum es wirklich geht.</p></div>'
+ +'<p class="tgauf"><b>Und du?</b> Was soll Schule eher: Ruhe zum Lernen schaffen oder den Umgang mit dem Handy üben?</p>'
+ +'<div class="tgweiter"><button class="rhgo" data-go="lw_m8">Die Handy-Debatte führen ›</button><button class="rhlnk" data-go="kiosk">An einem echten Kommentar ausprobieren ›</button><button class="rhlnk" data-raum="sch">Kontern üben in der Konterarena ›</button><button class="rhlnk" data-tgneu="1">Noch einmal von vorn</button></div></div>';}
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-tg],[data-tgk],[data-tgw],[data-tgneu]");if(!t||ST.tab!=="trag")return;e.preventDefault();e.stopImmediatePropagation();
+ var S=tgS(),ci=S.c||0,R=S.r[ci]||(S.r[ci]={p:{}});R.p=R.p||{};
+ if(t.hasAttribute("data-tgneu")){S={c:0,r:[{},{}]};}
+ else if(t.hasAttribute("data-tgw")){S.c=ci+1;try{addPts&&addPts("trag:"+ci,3);}catch(x){}try{ukMark&&ukMark("trag"+ci);}catch(x){}}
+ else if(t.hasAttribute("data-tgk")){R.k=+t.getAttribute("data-tgk");}
+ else{var i=+t.getAttribute("data-tg");if(R.g==null)R.g=i;else{R.p[i]=1;R.l=i;}}
+ tgSv(S);render();if(t.hasAttribute("data-tgw")||t.hasAttribute("data-tgneu"))window.scrollTo(0,0);},true);
+viewInfo=(function(old){return function(){if(ST.tab==="trag")return viewTrag();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="trag"]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="trag";render();window.scrollTo(0,0);},true);
 
 /* 26.12.2026 (Doreen liest SPQR, Beard über den 8. Nov. 63 v. Chr.): „Ciceros Werkzeugkasten“ + Catilinas Konter + Tür zur Theorie-Brille.
    Beard nur sinngemäß (lebende Autorin). Cicero im Original gemeinfrei: In Catilinam I, 1. Eigene Übersetzung. */
