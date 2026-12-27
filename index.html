@@ -9381,6 +9381,10 @@ nav.bar button.on b{color:#C8642A}
 .fhwend{background:#F7F2FB;border-radius:10px;padding:8px 10px}
 .fhq{font-weight:700;color:#2B2540}
 .fhliste{margin:6px 0 10px 18px}
+#fhdraussen{scroll-margin-top:90px}
+.fhsatz{background:#fff;border-radius:12px;margin:8px 0;border:1px solid #F0E2D2;overflow:hidden}
+.fhskopf{display:flex;gap:10px;justify-content:space-between;width:100%;text-align:left;background:none;border:0;padding:12px 14px;font:inherit;font-style:italic;color:#2B2540;cursor:pointer;line-height:1.45}
+.fhskopf i{font-style:normal;color:#E0742A;font-weight:900}
 .hmb > span.mem{display:inline-block!important;width:1.6em!important;margin-right:6px;text-align:center;font-size:1rem;background:none!important;border:0!important}
 .drmsec summary .memh{margin-right:8px}
 .drmsec summary{justify-content:flex-start!important}
@@ -25048,7 +25052,7 @@ function drMischen(){var d=drTmp(),h='<div class="drw">'+drKopf("drmischen");/* 
  h+=drList(L);
  /* 27.12. (Doreen): Nur was wirklich mehrere Leute braucht, steht unter „Zu mehreren“. */
  h+='<h2 class="drsec">Zu mehreren</h2><p class="drsub">Geht nur mit anderen, am besten auf einem großen Bildschirm.</p>'+drList([['data-sp="tduell"',"","Team-Duell","Wortspiele, Teams gegeneinander"]])+drRoomList([["ehrlich","Eine Person entscheidet verdeckt, die anderen schätzen ein, dann wird verteidigt"]]).replace('<div class="drlist">','<div class="drlist" style="margin-top:10px">');
- h+='<h2 class="drsec">Draußen</h2>'+drList([['data-go="redew"',"","Am Bundestag","Reden, wo Politik gemacht wird"],['data-go="bdeut"',"","Im Museum","Bilder lesen und deuten"],['data-go="orte" data-ortziel="kiez"',"","Im Kiez","Mitreden, wo du wohnst"],['data-go="orte"',"","Alle Orte","Echte Orte zum Mitdenken"]]);
+ h+='<h2 class="drsec">Draußen</h2>'+drList([['data-go="redew"',"","Am Bundestag","Reden, wo Politik gemacht wird"],['data-go="bdeut"',"","Im Museum","Bilder lesen und deuten"],['data-go="freiheit"',"","Freiheit in deiner Stadt","Ein Freiheitsdenkmal finden und befragen"],['data-go="orte" data-ortziel="kiez"',"","Im Kiez","Mitreden, wo du wohnst"],['data-go="orte"',"","Alle Orte","Echte Orte zum Mitdenken"]]);
  h+='<h2 class="drsec">Mit dem Fuchs</h2>'+drList([['data-hfopen="1"',"📓","Mein Heft","Deine Notizen"]]);
  try{h+='<a class="drli" href="mailto:'+FB_MAIL+'?subject='+encodeURIComponent('Nachricht an den Rhetorikfuchs')+'"><b>Dem Fuchs schreiben<small>Wünsche, Ideen, Verbesserungen</small></b><i>›</i></a>';}catch(e){}
  return h+'</div>';}
@@ -25084,7 +25088,7 @@ hmItems=(function(old){
  try{Z=ZIELE.map(function(z){return drMB('data-zl="'+z.id+'"',esc(z.n));});}catch(e){}
  var reden=[drMB('data-go="aufreger"',"Debatte der Woche"),drMB('data-go="kiosk"',"Zeitungskiosk"),drMB('data-drei="drparl"',"Aus dem Bundestag")].concat(pick(R,/MITREDEN/).filter(function(h){return !/Tagesquiz/.test(h)&&!/data-go="aufreger"/.test(h)&&!/data-go="kiosk"/.test(h);}));
  var sub=function(t){return '<p class="drmsub">'+t+'</p>';};
- var mischen=[sub("Spielen"),drMB('data-go="voraus"',"Tagesquiz: Schneller als der Fuchs?"),drMB('data-sp="uez"',"Überzeug die anderen")].concat(pick(R,/SPIELE/),[sub("Zu mehreren"),drMB('data-go="ehrlich"',"Heikle Momente")],[sub("Draußen")],pick(R,/DRAUSSEN|DRAUEN/));
+ var mischen=[sub("Spielen"),drMB('data-go="voraus"',"Tagesquiz: Schneller als der Fuchs?"),drMB('data-sp="uez"',"Überzeug die anderen")].concat(pick(R,/SPIELE/),[sub("Zu mehreren"),drMB('data-go="ehrlich"',"Heikle Momente")],[sub("Draußen"),drMB('data-go="freiheit"',"Freiheit in deiner Stadt")],pick(R,/DRAUSSEN|DRAUEN/));
  var seen={};function uniq(L){return L.filter(function(h){if(/class="drmsub"/.test(h))return true;var k=h.replace(/<[^>]+>/g,"").trim();if(!k||seen[k])return false;seen[k]=1;return true;});}
  return '<div class="hmsec"><button class="hmb" data-suopen="1"><span></span>Raum oder Thema suchen</button><button class="hmb" data-hfopen="1"><span></span>Mein Heft</button><button class="hmb" data-drei="start"><span></span>Start</button></div>'
  +drMSec("drdenken","Mitdenken: lernen",uniq(Z.concat([drMB('data-drei="drraeume"',"Alle Räume"),drMB('data-go="welten"',"Die Welten"),drMB('data-go="begleiter"',"Deine Trainer"),drMB('data-stbk="1"',"Bücherkiste")])))
@@ -25281,6 +25285,11 @@ var FH_ST=[
  {o:"Budapest",j:"1947",n:"Die Frau mit dem Palmzweig",g:"Hoch über der Stadt steht eine Frauenfigur. Aufgestellt wurde sie 1947 zum Dank an die Sowjetarmee, die Ungarn von der deutschen Besatzung befreit hatte. Davor stand ein sowjetischer Soldat.",w:"Beim Aufstand 1956 rissen Menschen den Soldaten herunter, später kam er zurück. Nach 1989 wurde er in einen Skulpturenpark gebracht, die Inschrift geändert. Heute erinnert dieselbe Figur an alle, die für Ungarns Freiheit gestorben sind.",q:"Ist es noch dasselbe Denkmal, wenn man die Inschrift austauscht?",l:["u","https://www.rferl.org/a/budapest-liberty-monument-75-years-old/31759908.html","RFE/RL: Die Geschichte der Statue (Englisch) ›"]},
  {o:"Riga",j:"1935 und 1987",n:"Das Freiheitsdenkmal",g:"Lettland baute es 1935 für seine Unabhängigkeit. Wenige Jahre später besetzte die Sowjetunion das Land. Das Denkmal blieb stehen.",w:"Am 14. Juni 1987 legten Menschen dort Blumen nieder, zum Gedenken an die Deportationen von 1941. Es war eine der ersten offenen Kundgebungen gegen die Sowjetherrschaft. Ein Denkmal, das jahrzehntelang schwieg, sprach plötzlich wieder.",q:"Wie kann ein Denkmal „wieder sprechen“, ohne dass jemand es verändert?",l:["u","https://okupacijasmuzejs.lv/en/news/Helsinki_86_40","Okkupationsmuseum Lettland (Englisch) ›"]},
  {o:"Peking und Hongkong",j:"1989 und 2021",n:"Die Göttin der Demokratie",g:"Studierende bauten 1989 auf dem Platz des Himmlischen Friedens eine Figur nach dem Vorbild der New Yorker Statue. Wenige Tage später wurde der Protest gewaltsam beendet und die Figur zerstört.",w:"Eine Nachbildung stand jahrelang an einer Universität in Hongkong. Im Dezember 2021 wurde sie über Nacht entfernt. Freiheitssymbole können gefährlich sein, für die, die sie aufstellen.",q:"Warum fürchtet man eine Figur aus Metall?",l:["u","https://hongkongfp.com/2021/12/25/statues-tell-stories-but-so-does-removing-them-hong-kongs-48-hour-campus-crackdown-on-the-memory-of-the-tiananmen-massacre/","Hong Kong Free Press (Englisch) ›"]}];
+var FH_SATZ=[
+ ["„Der Staat soll sich raushalten. Jeder weiß selbst am besten, was gut für ihn ist.“","Freiheit vom Staat: Niemand soll mir vorschreiben, wie ich lebe.","Für alle, die sich selbst helfen können.","Die Freiheit derer, die Schutz oder Hilfe brauchen, wenn niemand eingreift."],
+ ["„Frei ist nur, wer sich Miete, Essen und Bildung leisten kann. Dafür muss der Staat sorgen.“","Freiheit von Not, und zwar durch den Staat.","Für alle, denen sonst das Geld fehlt.","Die Freiheit derer, die dafür mehr abgeben müssen, und manchmal die Freiheit, selbst zu entscheiden."],
+ ["„Man darf ja nichts mehr sagen. Wir wollen frei reden, ohne gleich verurteilt zu werden.“","Freiheit von Bevormundung: sagen dürfen, was man denkt.","Für alle, die sich ausgegrenzt fühlen.","Die Freiheit derer, die durch Worte verletzt werden. Offen bleibt: Wo endet Widerspruch, und wo beginnt Bevormundung?"],
+ ["„Frei sind wir erst, wenn auch unsere Enkel noch frei leben können. Dafür müssen wir heute Grenzen setzen.“","Freiheit für die Zukunft: Lebensgrundlagen erhalten.","Für Menschen, die noch gar nicht geboren sind.","Die Freiheit der Menschen heute, zum Beispiel beim Fliegen, Fahren oder Kaufen."]];
 function fhS(){var s=ld("freiheit",null);if(!s||typeof s!=="object")s={};if(!s.o)s.o={};return s;}
 function fhSv(s){sv("freiheit",s);}
 function viewFreiheit(){var S=fhS(),h='<div class="bgw fhw"><button class="back" data-go="start">‹ Start</button><h1>🗽 Wem gehört die Freiheit?</h1><p class="bglern"><b>Hier lernst du,</b> Freiheitsfiguren zu lesen: Wer hat sie aufgestellt, wer wird befreit, und wen vergisst man dabei?</p>';
@@ -25298,25 +25307,31 @@ function viewFreiheit(){var S=fhS(),h='<div class="bgw fhw"><button class="back"
    h+='</div>';});
   h+='</div>';
   if(n>=3){
+   h+='<div class="bgsec fhdeut"><p class="bgk">Wer bestimmt, was Freiheit heißt?</p><p>Nach dem Sieg über Napoleon 1813 stritt man in Deutschland über einen Namen. Die einen sagten „Befreiungskriege“: Das Land war von Napoleon befreit, danach regierten wieder die Fürsten. Die anderen sagten „Freiheitskriege“: Jetzt sollten auch die Bürger frei sein, mit Verfassung und Mitsprache. Wer das Wort bestimmt, bestimmt die Geschichte.</p><p>Bis heute berufen sich Menschen aller politischen Richtungen auf die Freiheit. Tipp die vier Sätze an. Sie stammen von niemand Bestimmtem.</p>';
+   FH_SATZ.forEach(function(x,i){var op=S["z"+i];h+='<div class="fhsatz'+(op?' auf':'')+'"><button class="fhskopf" data-fhz="'+i+'">'+esc(x[0])+'<i>'+(op?'⌃':'⌄')+'</i></button>';if(op)h+='<div class="fhin"><p><b>Freiheit wovon?</b> '+esc(x[1])+'</p><p><b>Für wen?</b> '+esc(x[2])+'</p><p><b>Wessen Freiheit wird kleiner?</b> '+esc(x[3])+'</p></div>';h+='</div>';});
+   h+=rdFig("fox","Jeder dieser Sätze hat einen wahren Kern. Keiner ist die ganze Freiheit. Der Philosoph Isaiah Berlin unterschied sinngemäß zwei Arten: frei sein von etwas, weil mich niemand hindert, und frei sein zu etwas, weil ich es wirklich kann. Wenn also jemand „Freiheit!“ ruft, frag zurück: Welche Freiheit meinst du, und wessen?");
+   h+='<textarea id="fhfr" class="bgta" rows="2" placeholder="Für mich heißt Freiheit vor allem … und dafür würde ich in Kauf nehmen, dass …">'+esc(S.fr||"")+'</textarea></div>';
    h+='<div class="bgsec"><p class="bgk">Dein Urteil</p><p>Welche Station zeigt dir am deutlichsten, dass Freiheitsfiguren nicht neutral sind?</p><div class="fhwahl">'+FH_ST.map(function(s,i){return '<button class="bgo'+(S.u===i?' on':'')+'" data-fhu="'+i+'">'+esc(s.o)+'</button>';}).join("")+'</div>';
    if(S.u!==undefined){h+='<textarea id="fhta" class="bgta" rows="3" placeholder="Bei '+esc(FH_ST[S.u].o)+' sieht man, dass …">'+esc(S.t||"")+'</textarea>';
     h+=rdFig("fox","Und jetzt die Gegenprobe: Muss ein Denkmal überhaupt neutral sein? Vielleicht darf es Partei ergreifen, für die Freiheit. Die Frage ist nur: Wer entscheidet, welche Freiheit gemeint ist?");}
    h+='</div>';
-   h+='<div class="bgsec fhdraussen"><p class="bgk">Draußen: Freiheit in deiner Stadt</p><p>Such eine Figur, ein Denkmal, eine Straße oder einen Platz mit „Freiheit“ im Namen. In Berlin zum Beispiel die Freiheitsglocke im Rathaus Schöneberg oder das Freiheits- und Einheitsdenkmal vor dem Humboldt Forum. Mach ein Foto und beantworte drei Fragen:</p><ul class="fhliste"><li>Wer hat es aufgestellt, und wann?</li><li>Freiheit wovon, und für wen?</li><li>Wen oder was vergisst es?</li></ul><textarea id="fhdr" class="bgta" rows="3" placeholder="Ich war bei … Aufgestellt hat es …">'+esc(S.d||"")+'</textarea></div>';
+
    h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du liest Freiheitsfiguren wie einen Text: Du fragst, wer spricht, wer gemeint ist und wer fehlt. Und du weißt, dass Symbole ihre Bedeutung wechseln können, ohne dass man sie anfasst.</p><div class="bgweiter"><button class="rhlnk" data-go="begriff">Weiter: Begriffslabor, Wörter mit Geschichte ›</button></div></div>';
   }else h+='<p class="small muted fhnoch">Sieh dir mindestens drei Stationen an, dann kommt dein Urteil.</p>';
  }
+ h+='<div class="bgsec fhdraussen" id="fhdraussen"><p class="bgk">Draußen: Freiheit in deiner Stadt</p><p>Such eine Figur, ein Denkmal, eine Straße oder einen Platz mit „Freiheit“ im Namen. In Berlin zum Beispiel die Freiheitsglocke im Rathaus Schöneberg oder das Freiheits- und Einheitsdenkmal vor dem Humboldt Forum. Mach ein Foto und beantworte drei Fragen:</p><ul class="fhliste"><li>Wer hat es aufgestellt, und wann?</li><li>Freiheit wovon, und für wen?</li><li>Wen oder was vergisst es?</li></ul><textarea id="fhdr" class="bgta" rows="3" placeholder="Ich war bei … Aufgestellt hat es …">'+esc(S.d||"")+'</textarea></div>';
  h+='<p class="small bgquelle">Angeregt durch Mary Beard, SPQR. Fakten nach National Park Service, Architect of the Capitol, Bezirksamt Tempelhof-Schöneberg, RFE/RL, Okkupationsmuseum Lettland und Hong Kong Free Press. Texte hier sind eigene.</p>';
  try{if(typeof thBox==="function")h+=thBox(["freiheit","seite","woerter"],"freiheit");}catch(e){}
  return h+'</div>';}
-window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-fhe],[data-fha],[data-fhu]");if(!t||ST.tab!=="freiheit")return;e.preventDefault();e.stopImmediatePropagation();var S=fhS(),y=window.scrollY;
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-fhe],[data-fha],[data-fhu],[data-fhz]");if(!t||ST.tab!=="freiheit")return;e.preventDefault();e.stopImmediatePropagation();var S=fhS(),y=window.scrollY;
  if(t.hasAttribute("data-fhe"))S.e=+t.getAttribute("data-fhe");
  else if(t.hasAttribute("data-fha")){var i=+t.getAttribute("data-fha");S.a=S.a===i?-1:i;if(S.a===i)S.o[i]=1;}
+ else if(t.hasAttribute("data-fhz")){var z="z"+t.getAttribute("data-fhz");S[z]=S[z]?0:1;}
  else if(t.hasAttribute("data-fhu")){S.u=+t.getAttribute("data-fhu");try{addPts&&addPts("freiheit",3);}catch(x){}try{ukMark&&ukMark("freiheit");}catch(x){}}
  fhSv(S);render();window.scrollTo(0,y);},true);
-document.addEventListener("input",function(e){var id=e.target&&e.target.id;if(id!=="fhta"&&id!=="fhdr")return;var S=fhS();if(id==="fhta")S.t=e.target.value;else S.d=e.target.value;fhSv(S);},true);
+document.addEventListener("input",function(e){var id=e.target&&e.target.id;if(id!=="fhta"&&id!=="fhdr"&&id!=="fhfr")return;var S=fhS();if(id==="fhta")S.t=e.target.value;else if(id==="fhfr")S.fr=e.target.value;else S.d=e.target.value;fhSv(S);},true);
 viewInfo=(function(old){return function(){if(ST.tab==="freiheit")return viewFreiheit();return old.apply(this,arguments);};})(viewInfo);
-document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="freiheit"]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="freiheit";render();window.scrollTo(0,0);},true);
+document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="freiheit"]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="freiheit";render();window.scrollTo(0,0);if(/Freiheit in deiner Stadt/.test(g.textContent))setTimeout(function(){var el=document.getElementById("fhdraussen");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},120);},true);
 try{TH_T.freiheit=["Freiheit und ihre Symbole",[["freiheit","Wem gehört die Freiheit?"],["bk:SPQR","Der Tempel auf Ciceros Haus (Bücherkiste, SPQR)"],["begriff","Begriffslabor: Wörter mit Geschichte"],["insel","Die Insel: In welcher Gesellschaft wollen wir leben?"]]];TH_R.begriff=["woerter","seite","freiheit"];TH_R.zeit=["woerter","seite","freiheit"];}catch(e){}
 
 /* 27.12.2026 abends (Doreen): Menü wieder mit ein paar Emojis, aber ruhig. Ein Emoji je Hauptbereich, bei Einträgen dasselbe Zeichen wie im Raum. Unterzeilen bleiben ohne. */
