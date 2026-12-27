@@ -9000,6 +9000,23 @@ details.hmwgk[open]>summary b{color:#1F5E3A}
 .bgbiber .bbcap{margin:6px 8px 0;font-size:14px;color:#2B2540}
 @media (prefers-reduced-motion: reduce){.bbstage *{animation-delay:-11.5s!important;animation-play-state:paused!important}}
 .bgfox{margin:10px 0}
+.wsp h1{margin-bottom:4px}
+.wsleg span{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:5px;font-weight:800;color:#fff;margin:0 3px 0 8px;font-size:12px}
+.wsleg span:first-child{margin-left:0}
+.wsgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;max-width:calc(var(--n)*54px);margin:14px auto}
+.wsc{aspect-ratio:1;border:2px solid #E7DCCB;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;background:#fff;color:#2B2540;text-transform:uppercase}
+.wsc.on{border-color:#9A8F80}
+.wsc.ok,.wsk.ok,.wsleg .ok{background:#2E7D4F;border-color:#2E7D4F;color:#fff}
+.wsc.da,.wsk.da,.wsleg .da{background:#D9A21B;border-color:#D9A21B;color:#fff}
+.wsc.no,.wsk.no,.wsleg .no{background:#8E8A86;border-color:#8E8A86;color:#fff}
+.wskeys{margin:10px auto;max-width:420px}
+.wskeys>div{display:flex;justify-content:center;gap:4px;margin:5px 0}
+.wsk{flex:1;min-width:0;max-width:36px;height:46px;border:0;border-radius:7px;background:#EFE6D8;font-weight:800;font-size:15px;color:#2B2540;padding:0;cursor:pointer}
+.wsk.wide{max-width:64px;flex:1.6;font-size:13px}
+.wsmsg{text-align:center;color:#A8461A;font-weight:700}
+.wsend{margin-top:10px}
+.wsbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.wsmehr{text-align:center;margin-top:18px}
 .bdmus{background:#2B2540;color:#fff;border-radius:16px;overflow:hidden;margin:12px 0}.bdmus img{display:block;width:100%;height:auto}.bdmus p{margin:8px 14px 12px}.bdmus .bdcap{font-size:.75em;opacity:.75;margin:4px 14px 0;text-align:right}
 .bdfig{margin:10px 0}.bdfig img{display:block;width:100%;max-width:420px;height:auto;border-radius:12px;margin:0 auto}.bdfig figcaption{font-size:.8em;color:#5A4A3C;text-align:center;margin-top:4px}
 .bddesc{background:#FFF6EC;border-radius:14px;padding:12px 14px;margin:8px 0}
@@ -23917,6 +23934,72 @@ function bgFox(i,t){if(typeof FF==="undefined"||!FF["begr"+i])return null;var F=
  var r=use[0].T.r;
  if(use.length===2)r="Du nennst zwei Gründe: "+ffQ(use[0].w)+" und "+ffQ(use[1].w)+". "+use[0].T.r+" Und welcher deiner beiden Gründe trägt mehr?";
  return {hit:1,t:txt,r:r};}
+
+/* 🎲 SPIELE (27.12.2026, Doreen: kleine Spiele zwischen den Einheiten, eigene Spalte im Menü)
+   1. Wortspur: Wort erraten in leeren Zeilen, Farbhinweise. Versuche = Wortlänge + 1 (höchstens 7).
+      Wörter aus dem Rhetorikfuchs, nach dem Lösen erklärt der Fuchs das Wort in einem Satz.
+   Menüabschnitt „Spiele“: Wortspur, Wortfuchs (Bücherkiste). Weitere folgen: Buchstabensalat, Buchstabenbiene, Zahlen-Sudoku. */
+var WS_W=[
+ ["GRUND","Ein Grund soll eine Behauptung stützen. Aber nicht jedes Weil ist ein Grund.","begr"],
+ ["THESE","Eine These ist eine Behauptung, die man begründen will.",""],
+ ["LOGOS","Logos heißt: überzeugen durch Argumente. Aristoteles nennt es neben Ethos und Pathos.",""],
+ ["ETHOS","Ethos heißt: überzeugen durch Glaubwürdigkeit. Man glaubt der Person, die spricht.",""],
+ ["PATHOS","Pathos heißt: überzeugen durch Gefühle. Wirksam, aber man sollte es erkennen.",""],
+ ["DEBATTE","Eine Debatte ist ein Streit mit Regeln: Pro und Contra, beide kommen zu Wort.",""],
+ ["KONTER","Ein Konter antwortet auf ein Gegenargument, ohne die Person anzugreifen.","konter"],
+ ["BELEG","Ein Beleg macht einen Grund stark: ein Beispiel, eine Zahl, eine Quelle.",""],
+ ["QUELLE","Bei jeder Behauptung lohnt die Frage: Woher stammt das?",""],
+ ["ZITAT","Ein Zitat gibt fremde Worte genau wieder, immer mit Quelle.",""],
+ ["FRAGE","Eine gute Frage öffnet ein Gespräch, statt es zu beenden.",""],
+ ["FAKT","Ein Fakt lässt sich überprüfen. Eine Meinung lässt sich begründen.",""],
+ ["REDE","Eine gute Rede hat einen klaren Anfang, einen roten Faden und einen Schluss, der hängen bleibt.",""],
+ ["STIMME","Die Stimme trägt eine Rede: Tempo, Pausen, Lautstärke.",""],
+ ["PAUSE","Eine Pause in der Rede gibt den Zuhörenden Zeit zum Denken.",""],
+ ["ZWEIFEL","Zweifel ist der Anfang des Prüfens. Der Fuchs fragt lieber einmal mehr nach.",""],
+ ["MEINUNG","Eine Meinung darf man haben. Überzeugend wird sie erst mit Gründen.",""],
+ ["KOMPROMISS","",""]
+].filter(function(x){return x[1]&&x[0].length<=7;});
+var WS={i:-1,g:[],cur:"",msg:""};
+function wsNeu(){var j=WS.i;if(WS_W.length>1)while(j===WS.i)j=Math.floor(Math.random()*WS_W.length);else j=0;WS={i:j,g:[],cur:"",msg:""};}
+function wsMax(){return Math.min(7,WS_W[WS.i][0].length+1);}
+function wsCol(g,w){var r=[],rest={},i;for(i=0;i<w.length;i++){if(g[i]===w[i])r[i]="ok";else rest[w[i]]=(rest[w[i]]||0)+1;}
+ for(i=0;i<w.length;i++){if(r[i])continue;if(rest[g[i]]){r[i]="da";rest[g[i]]--;}else r[i]="no";}return r;}
+function wsDone(){var w=WS_W[WS.i][0];return WS.g.indexOf(w)>=0?"won":(WS.g.length>=wsMax()?"lost":"");}
+function viewWspur(){if(WS.i<0)wsNeu();var W=WS_W[WS.i],w=W[0],n=w.length,M=wsMax(),st=wsDone(),h='<div class="wsp"><h1>🔤 Wortspur</h1><p class="lead">Der Fuchs denkt an ein Wort aus dem Rhetorikfuchs mit <b>'+n+' Buchstaben</b>. Du hast '+M+' Versuche.</p>';
+ h+='<p class="small wsleg"><span class="ok">A</span> richtig und an der richtigen Stelle <span class="da">A</span> kommt vor, aber woanders <span class="no">A</span> kommt nicht vor</p><div class="wsgrid" style="--n:'+n+'">';
+ for(var r=0;r<M;r++){var g=WS.g[r],c=g?wsCol(g,w):null,row=(!g&&r===WS.g.length&&!st)?WS.cur:"";
+  for(var k=0;k<n;k++)h+='<span class="wsc'+(c?' '+c[k]:(row.charAt(k)?' on':''))+'">'+esc(g?g.charAt(k):row.charAt(k))+'</span>';}
+ h+='</div>';
+ if(WS.msg)h+='<p class="wsmsg">'+esc(WS.msg)+'</p>';
+ if(st){var go="";try{var R=W[2]&&typeof rfRoom==="function"?rfRoom(W[2]):null;if(R)go='<button class="rhlnk" '+R.go+'>Zum Raum: '+esc(R.n||"")+' ›</button>';}catch(e){}
+  h+='<div class="wsend">'+(typeof rdFig==="function"?rdFig("fox",(st==="won"?"Ausgefuchst! ":"Diesmal nicht. Das Wort war "+w+". ")+esc(W[1])):'<p>🦊 '+esc(W[1])+'</p>')+'<div class="wsbtns"><button class="btn" data-ws="neu">Neues Wort</button>'+go+'</div></div>';}
+ else{var used={},RK={no:1,da:2,ok:3};WS.g.forEach(function(g){var c=wsCol(g,w);for(var k=0;k<g.length;k++){var o=used[g[k]];if(!o||RK[c[k]]>RK[o])used[g[k]]=c[k];}});
+  h+='<div class="wskeys">'+["QWERTZUIOP","ASDFGHJKL","YXCVBNM"].map(function(row,ri){return '<div>'+(ri===2?'<button class="wsk wide" data-ws="ok">Prüfen</button>':'')+row.split("").map(function(ch){return '<button class="wsk'+(used[ch]?' '+used[ch]:'')+'" data-ws="k:'+ch+'">'+ch+'</button>';}).join("")+(ri===2?'<button class="wsk wide" data-ws="del" aria-label="Löschen">⌫</button>':'')+'</div>';}).join("")+'</div>';}
+ h+='<p class="small muted wsmehr">🎲 Mehr Spiele findest du im Menü unter „Spiele“.</p>';
+ return h+'</div>';}
+function wsKey(ch){if(wsDone())return;var n=WS_W[WS.i][0].length;WS.msg="";
+ if(ch==="del")WS.cur=WS.cur.slice(0,-1);
+ else if(ch==="ok"){if(WS.cur.length<n){WS.msg="Das Wort hat "+n+" Buchstaben.";}else{WS.g.push(WS.cur);WS.cur="";try{if(wsDone()==="won"&&typeof addPts==="function")addPts("wspur",3);}catch(e){}}}
+ else if(/^[A-ZÄÖÜ]$/.test(ch)&&WS.cur.length<n)WS.cur+=ch;
+ render();var x=document.querySelector(".wsgrid");if(x)x.scrollIntoView({block:"center"});}
+viewInfo=(function(old){return function(){if(ST.tab==="wspur")return viewWspur();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ws],[data-go=\"wspur\"],[data-sp]");if(!t)return;
+ if(t.hasAttribute("data-sp")){e.preventDefault();e.stopImmediatePropagation();var s=t.getAttribute("data-sp");
+  if(s==="wfuchs"){try{if(typeof bkWfNeu==="function")bkWfNeu();BKS.b=-1;BKS.auf=1;}catch(x){}ST.tab="buecher";}
+  else{ST.tab=s;if(s==="wspur"&&WS.i<0)wsNeu();}
+  try{if(typeof hmClose==="function")hmClose();}catch(x){}render();window.scrollTo(0,0);
+  if(s==="wfuchs")setTimeout(function(){var x=document.querySelector(".wf");if(x)x.scrollIntoView({block:"center"});},250);return;}
+ if(t.hasAttribute("data-go")){e.preventDefault();e.stopImmediatePropagation();ST.tab="wspur";if(WS.i<0)wsNeu();render();window.scrollTo(0,0);return;}
+ if(ST.tab!=="wspur")return;e.preventDefault();e.stopImmediatePropagation();var a=t.getAttribute("data-ws");
+ if(a==="neu"){wsNeu();render();window.scrollTo(0,0);}else if(a==="ok"||a==="del")wsKey(a);else if(a.indexOf("k:")===0)wsKey(a.slice(2));},true);
+document.addEventListener("keydown",function(e){if(ST.tab!=="wspur"||e.ctrlKey||e.metaKey||e.altKey)return;var tg=e.target&&e.target.tagName;if(tg==="INPUT"||tg==="TEXTAREA")return;
+ var k=e.key;if(k==="Enter"){e.preventDefault();wsKey("ok");}else if(k==="Backspace"){e.preventDefault();wsKey("del");}else if(k&&k.length===1&&/[a-zA-ZäöüÄÖÜ]/.test(k)){wsKey(k.toUpperCase());}});
+try{RFR.push({id:"wspur",ic:"🔤",n:"Wortspur: Wörter aus dem Fuchs erraten",reg:"P",d:1,go:'data-go="wspur"',tab:"wspur",e:"Kleines Wortspiel zwischendurch: ein Begriff aus dem Rhetorikfuchs, leere Zeilen, Farbhinweise."});}catch(e){}
+/* Menüabschnitt „Spiele“ vor „Alle Räume, nach Welten“ */
+function spSec(){return '<div class="hmsec hmsp"><p>🎲 Spiele</p><small class="hmhin">Kleine Pausen zwischendurch, mit Wörtern aus dem Fuchs.</small>'
+ +'<button class="hmb hmwgorte" data-sp="wspur"><span>🔤</span><span class="hmbrt"><b>Wortspur</b><small>Ein Wort erraten, Zeile für Zeile</small></span></button>'
+ +'<button class="hmb hmwgorte" data-sp="wfuchs"><span>🍂</span><span class="hmbrt"><b>Wortfuchs</b><small>Buchstaben raten, bevor die Blätter fallen</small></span></button></div>';}
+hmItems=(function(old){return function(){var h=old.apply(this,arguments);try{var w=h.indexOf('<div class="hmsec"><p>Alle Räume, nach Welten</p>');h=w>=0?h.slice(0,w)+spSec()+h.slice(w):h+spSec();}catch(e){}return h;};})(hmItems);
 
 /* 26.12.2026 (Doreen, nach ihrem Besuch in „Ruin und Rausch. Berlin 1910–1930“, Neue Nationalgalerie): Lernraum „Bilder deuten“.
    Feste Regel: Titel sagt, was man lernt; oben „Hier lernst du“, unten „Das kannst du jetzt“ + Satz für draußen.
