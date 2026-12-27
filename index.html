@@ -9000,6 +9000,14 @@ details.hmwgk[open]>summary b{color:#1F5E3A}
 .bgbiber .bbcap{margin:6px 8px 0;font-size:14px;color:#2B2540}
 @media (prefers-reduced-motion: reduce){.bbstage *{animation-delay:-11.5s!important;animation-play-state:paused!important}}
 .bgfox{margin:10px 0}
+.wazeile{margin:12px 0 14px}
+.wasag{background:#fff;border-radius:12px;padding:10px 14px;margin:0 0 6px;border-left:5px solid #2B2540;line-height:1.45}
+.wabtns{display:flex;gap:8px}.wabtns .bgo{flex:1;text-align:center;font-weight:700}
+.wadamm{display:flex;align-items:center;gap:6px;margin:10px 0;flex-wrap:wrap}
+.wastamm{width:46px;height:12px;border-radius:6px;background:#EADCCB}
+.wastamm.on{background:#8A5A33}
+.wadamm small{color:#5A4A3C;margin-left:4px}
+#waueb{scroll-margin-top:90px}
 .wsp h1{margin-bottom:4px}
 .wsleg span{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:5px;font-weight:800;color:#fff;margin:0 3px 0 8px;font-size:12px}
 .wsleg span:first-child{margin-left:0}
@@ -9288,6 +9296,9 @@ nav.bar button.on b{color:#C8642A}
 .drlager{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 6px}
 .drlager div{background:#fff;border:1.5px solid #EADCCB;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:.9em}
 .drlager b{font-weight:800}
+
+.drbild{margin:0 0 12px;border-radius:16px;overflow:hidden;background:#EADCCB}.drbild img{display:block;width:100%;height:190px;object-fit:cover}.drbild figcaption{font-size:.75em;color:#5A4A3C;background:#FFF6EC;padding:5px 10px}
+.drbildb{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left;font:inherit}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -23997,7 +24008,7 @@ function viewBegr(){var S=bgS(),h='<div class="bgw"><button class="back" data-go
       if(S.bf&&bw<4)h+='<p class="bgfb">Erklär den Zusammenhang in einem ganzen Satz.</p>';
       h+='</div>';
       if(S.bf&&bw>=4){if(FX)h+='<div class="bgfox">'+(typeof rdFig==="function"?rdFig("fox",FX.hit?"Gut, das nehme ich mit. So wird dein Grund stärker.":"Danke, das merke ich mir. So lerne ich dazu."):'')+'</div>';h+='<div class="bgfrag"><p><b>Und jetzt du selbst:</b> Würde dein Zusammenhang jemanden überzeugen, der anderer Meinung ist?</p><p class="bgx">Zum Vergleich ein möglicher Grund: <i>'+esc(C.x)+'</i></p><p class="small">Der Fuchs erkennt Signalwörter, Wiederholungen und Themenwörter. Ob dein Grund wirklich trägt, kann er nicht sicher sagen. Das entscheidest du, am besten im Gespräch mit jemandem.</p></div>';
-      h+='<div class="bgsec bgtrans"><p class="bgk">🎓 Das kannst du jetzt</p><p>Du erkennst, ob ein Grund eine Behauptung wirklich stützt oder sie nur wiederholt. <b>Draußen:</b> Wenn im nächsten Streit jemand „weil“ sagt, prüf: Kommt etwas Neues, oder nur die Behauptung noch einmal?</p><div class="bgweiter"><button class="rhgo" data-go="trag">Weiter: Der tragende Satz ›</button>'+(function(){try{var r=rfRoom("fehl");return r?'<button class="rhlnk" '+r.go+'>Den Zirkelschluss im Fehlschluss-Labor ›</button>':"";}catch(x){return "";}})()+'</div></div>';}}}}
+      h+='<div class="bgsec bgtrans"><p class="bgk">🎓 Das kannst du jetzt</p><p>Du erkennst, ob ein Grund eine Behauptung wirklich stützt oder sie nur wiederholt. <b>Draußen:</b> Wenn im nächsten Streit jemand „weil“ sagt, prüf: Kommt etwas Neues, oder nur die Behauptung noch einmal?</p><div class="bgweiter"><button class="rhgo" data-go="werarg">Weiter: Wer argumentiert hier eigentlich? ›</button><button class="rhlnk" data-go="trag">Der tragende Satz ›</button>'+(function(){try{var r=rfRoom("fehl");return r?'<button class="rhlnk" '+r.go+'>Den Zirkelschluss im Fehlschluss-Labor ›</button>':"";}catch(x){return "";}})()+'</div></div>';}}}}
    h+='</div>';}}
  h+='<p class="small bgquelle">📚 Angeregt durch: Ulla Franzen, Ronja Burkard, Dorothee Löwenstein (Hg.), <a href="https://www.philovernetzt.de/argumentieren-lernen/" target="_blank" rel="noopener">Argumentieren lernen</a>, philovernetzt, frei verfügbar unter CC BY-NC-SA 4.0. Beispiele und Übungen hier sind eigene.</p>';
  return h+'</div>';}
@@ -24116,6 +24127,74 @@ function bgFox(i,t){if(typeof FF==="undefined"||!FF["begr"+i])return null;var F=
  var r=use[0].T.r;
  if(use.length===2)r="Du nennst zwei Gründe: "+ffQ(use[0].w)+" und "+ffQ(use[1].w)+". "+use[0].T.r+" Und welcher deiner beiden Gründe trägt mehr?";
  return {hit:1,t:txt,r:r};}
+
+/* 27.12.2026 (Doreen, gemeinsam entwickelt): Lernraum „Wer argumentiert hier eigentlich?“, Stufe Einstieg, nach „Nicht jedes Weil ist ein Grund“.
+   Angeregt durch „Argumentieren lernen“ (B.I.1 Argumentierende und andere Aussagen), aber eigenes Gespräch und eigene Übungen (Grundsatz: nichts übernehmen).
+   Kern: Derselbe Satz ist allein ein Bericht und im Gespräch ein Grund. Biber-Bild von Doreen: Der Biber kommt mit seinem Stamm angelatscht und nagt.
+   Wer nur klagt, kann nicht nagen. Ein Stamm allein versumpft, erst im Damm trägt er. */
+try{RFR.push({id:"werarg",ic:"🦫",n:"Wer argumentiert hier eigentlich?",reg:"W",d:1,go:'data-go="werarg"',tab:"werarg",e:"In einem Gespräch erkennen, wer begründet und wer nur meint.",t:"Argumente im Gespräch erkennen.",w:"Wenn du in Diskussionen merken willst, wer wirklich etwas beiträgt."});}catch(e){}
+try{ZIELE.forEach(function(z){if(z.id==="struktur"&&!z.lv.some(function(l){return l[0]==="werarg";})){var i=-1;z.lv.forEach(function(l,k){if(l[0]==="begr")i=k;});var L=z.lv.filter(function(l){return l[0];});L.splice(i+1,0,["werarg","Du erkennst im Gespräch, wer begründet und wer nur meint."]);z.lv=L.slice(0,6);while(z.lv.length<6)z.lv.push(["",""]);}});}catch(e){}
+try{ZIELE.forEach(function(z){if(z.id==="deb"&&!z.lv.some(function(l){return l[0]==="werarg";})){var i=-1;z.lv.forEach(function(l,k){if(l[0]==="begr")i=k;});z.lv.splice(i+1,0,["werarg","Du erkennst im Gespräch, wer begründet und wer nur meint."]);}});}catch(e){}
+var WA_V=[["Ja, das ist ein Argument.",0,"Nicht unbedingt. Für sich allein erzählt der Satz nur, was passiert ist."],["Nein, das ist nur ein Bericht.",0,"Für sich allein stimmt das. Aber warte ab, wo der Satz im Gespräch steht."],["Kommt darauf an.",1,"Genau. Ob ein Satz argumentiert, hängt davon ab, was er stützen soll. Das siehst du gleich im Gespräch."]];
+var WA_G=[
+ ["Mia","Sollen Handys an unserer Schule ganz verboten werden?",0,"Eine Frage. Sie behauptet nichts, also stützt sie auch nichts. Aber sie bringt das Gespräch in Gang."],
+ ["Can","Ja, finde ich.",0,"Eine Meinung ohne Grund."],
+ ["Leyla","Warum denn?",0,"Eine Frage, aber eine wichtige: Sie verlangt einen Grund. Gute Gespräche brauchen solche Fragen."],
+ ["Can","Letzte Woche hat jemand in der Pause ein Video von einem Mitschüler gedreht und rumgeschickt.",1,"Kein „weil“, und trotzdem ein Grund: Can antwortet auf „Warum?“. Der Satz stützt sein Ja."],
+ ["Jonas","Also, ich hab heute Mathe in der dritten Stunde.",0,"Ein „also“, aber nichts wird gestützt. Hier ist „also“ nur ein Füllwort. Ein Signalwort allein macht noch keinen Grund."],
+ ["Leyla","Ich bin dagegen, denn wenn der Bus ausfällt, muss ich meine Eltern erreichen können.",1,"Mit „denn“: Der zweite Teil stützt ihr Nein. Diesmal ein Grund für die andere Seite."],
+ ["Jonas","Mein Handy hat übrigens einen neuen Akku.",0,"Stimmt vielleicht, stützt aber nichts von dem, was gesagt wurde. Eine Ablenkung."],
+ ["Mia","Beides stimmt. Deshalb sollten Handys im Spind bleiben, aber im Notfall darf man raus und telefonieren.",1,"„Deshalb“ zeigt nach vorn: Mia zieht aus den Gründen von Can und Leyla einen Schluss. Sie bringt beide Seiten zusammen."]];
+var WA_S=[
+ {s:"Im Sommer ist das Freibad abends brechend voll.",x:"Das Freibad sollte im Sommer länger geöffnet haben.",k:"freibad bad öffn offen länger abend sommer schwimm zeit"},
+ {s:"In der ersten Stunde schlafen viele fast im Unterricht ein.",x:"Die Schule sollte später anfangen.",k:"schule später früh anfang beginn stunde unterricht morgen"},
+ {s:"Auf dem Schulweg gibt es keinen einzigen Fahrradständer.",x:"Die Schule sollte Fahrradständer aufstellen.",k:"fahrrad rad ständer stellplatz schule aufstell bau parken"}];
+function waS(){var s=ld("werarg",null);if(!s||typeof s!=="object")s={};s.g=s.g||{};if(s.v==null)s.v=null;return s;}
+function waSv(s){sv("werarg",s);}
+function waStaemme(n){var h='<div class="wadamm" aria-label="'+n+' von 3 Stämmen im Damm">';for(var i=0;i<3;i++)h+='<span class="wastamm'+(i<n?' on':'')+'"></span>';return h+'<small>'+n+' von 3 Stämmen im Damm</small></div>';}
+function viewWerarg(){var S=waS(),h='<div class="bgw waw"><button class="back" data-go="start">‹ Start</button><h1>Wer argumentiert hier eigentlich?</h1><p class="bglern"><b>Hier lernst du,</b> in einem Gespräch zu erkennen, wer etwas begründet und wer nur etwas meint.</p>';
+ h+='<div class="bgsec"><p class="bgk">1 · Was glaubst du?</p><p>Can sagt: <b>„Letzte Woche hat jemand in der Pause ein Video von einem Mitschüler gedreht und rumgeschickt.“</b> Ist das ein Argument?</p><div class="bgopts">';
+ WA_V.forEach(function(v,i){var on=S.v===i;h+='<button class="bgo'+(on?(v[1]?' ok':' no'):'')+'" data-wav="'+i+'">'+esc(v[0])+'</button>'+(on?'<p class="bgfb'+(v[1]?' ok':'')+'">'+esc(v[2])+'</p>':'');});
+ h+='</div></div>';
+ if(S.v==null)return h+waQuelle()+'</div>';
+ h+='<div class="bgsec bgtool"><p class="bgk">2 · Das Werkzeug</p><p>Ein Satz argumentiert, wenn er <b>etwas anderes stützt</b>, das gesagt wurde. Die Prüffrage lautet:</p><p class="bgbsp">„Es regnet.“ Allein ist das nur eine Info. Aber: „Nimm einen Schirm mit. <b>Es regnet.</b>“ Jetzt ist derselbe Satz ein Grund.</p><p class="bgbsp"><b>Wofür spricht dieser Satz?</b> Findest du eine Antwort, ist er ein Grund. Findest du keine, steht er nur da.</p><p>Signalwörter wie „weil“, „denn“ oder „deshalb“ helfen beim Finden. Aber sie können fehlen, und manchmal steht eins da, ohne dass etwas begründet wird.</p></div>';
+ var n=0,ok=0,st=0;
+ h+='<div class="bgsec" id="waueb"><p class="bgk">3 · Das Gespräch</p><p>Vier Jugendliche streiten über eine Frage. Entscheide bei jedem Satz: Stützt er etwas, oder steht er nur da?</p>';
+ for(var i=0;i<WA_G.length;i++){var g=WA_G[i],a=S.g[i];
+  h+='<div class="wazeile"><p class="wasag"><b>'+esc(g[0])+':</b> „'+esc(g[1])+'“</p>';
+  if(a==null){h+='<div class="wabtns"><button class="bgo" data-wag="'+i+':1">Stützt etwas</button><button class="bgo" data-wag="'+i+':0">Steht nur da</button></div></div>';break;}
+  var r=(a===g[2]);if(r)ok++;if(g[2]===1)st++;n++;
+  h+='<p class="bgfb'+(r?' ok':'')+'">'+(r?'<b>Richtig.</b> ':'<b>Schau noch mal hin.</b> ')+esc(g[3])+'</p></div>';}
+ h+='</div>';
+ if(n===WA_G.length){
+  h+='<p class="bgfb'+(ok>=6?' ok':'')+'">Du hast '+ok+' von '+WA_G.length+' Sätzen richtig eingeordnet.'+(ok<6?' <button class="rhlnk" data-wareset="1">Gespräch noch mal ›</button>':'')+'</p>';
+  h+='<div class="bgaha"><p class="bgah">Derselbe Satz kann allein ein Bericht sein und im Gespräch ein Grund.</p><p>Erinnerst du dich an Schritt 1? Cans Satz über das Video ist für sich allein nur eine Erzählung. Erst als Antwort auf „Warum denn?“ stützt er sein Ja. Ob ein Satz argumentiert, steht also nicht im Satz selbst. Es kommt darauf an, <b>wofür er steht</b>.</p></div>';
+  if(window.BIBER_SVG)h+='<div class="bgbiber"><div class="bbstage">'+window.BIBER_SVG+'</div><p class="bbcap">Der Biber kommt mit seinem Stamm angelatscht. Liegt der Stamm allein im Sumpf, versinkt er. Erst im Damm, an der richtigen Stelle, trägt er. Wer nur klagt, kann nicht nagen. Also: Gründe auf die Nagenda!</p></div>';
+  h+='<div class="bgsec"><p class="bgk">4 · Jetzt du</p><p>Jetzt drehst du es um. Hier ist ein Satz, der allein nur dasteht. Schreib eine Behauptung, für die er ein Grund wird.</p><div class="bgopts">';
+  WA_S.forEach(function(s,i){h+='<button class="bgo'+(S.s===i?' sel':'')+'" data-was="'+i+'">'+esc(s.s)+'</button>';});
+  h+='</div>';
+  if(S.s!=null){var C=WA_S[S.s];h+='<p class="bgbeh">„'+esc(C.s)+'“</p><p>Deine Behauptung:</p><textarea class="bgta" id="wata" rows="2" placeholder="Zum Beispiel: … sollte …">'+esc(S.t||"")+'</textarea><button class="btn" data-wap="1">Prüfen</button>';
+   if(S.f){var w=((S.t||"").match(/\S+/g)||[]).length;
+    if(w<4)h+='<p class="bgfb">Schreib einen ganzen Satz, mindestens ein paar Wörter.</p>';
+    else{var tl=(S.t||"").toLowerCase(),hit=C.k.split(" ").some(function(k){return k&&tl.indexOf(k)>=0;}),fr=/\?\s*$/.test(S.t.trim());
+     var fx=fr?"Das ist eine Frage. Eine Frage kann man nicht stützen. Mach daraus eine Behauptung.":(hit?"Lies beides zusammen: „"+(S.t||"").trim()+" Denn: "+C.s+"“ Klingt das wie ein Grund? Dann hast du aus einem Bericht ein Argument gemacht.":"Lies beides zusammen. Spricht der Satz wirklich für deine Behauptung? Wenn ja, erklär dir selbst, wie. Wenn nein, versuch eine Behauptung, die näher dran ist.");
+     h+='<div class="bgfox">'+(typeof rdFig==="function"?rdFig("fox",fx):'<p>'+esc(fx)+'</p>')+'</div>';
+     h+='<p class="bgx">Zum Vergleich eine mögliche Behauptung: <i>'+esc(C.x)+'</i></p>';
+     h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du erkennst in einem Gespräch, wer begründet und wer nur meint. Und du weißt: Ob ein Satz ein Grund ist, entscheidet das, wofür er steht. <b>Draußen:</b> Hör beim nächsten Streit in der Gruppe hin. Wer begründet, und wer meint nur?</p><div class="bgweiter"><button class="rhgo" data-go="trag">Weiter: Der tragende Satz ›</button><button class="rhlnk" data-go="begr">Zurück: Nicht jedes Weil ist ein Grund ›</button></div></div>';}}}
+  h+='</div>';}
+ return h+waQuelle()+'</div>';}
+function waQuelle(){return '<p class="small bgquelle">Angeregt durch: Ulla Franzen, Ronja Burkard, Dorothee Löwenstein (Hg.), <a href="https://www.philovernetzt.de/argumentieren-lernen/" target="_blank" rel="noopener">Argumentieren lernen</a>, philovernetzt, frei verfügbar unter CC BY-NC-SA 4.0. Gespräch und Übungen hier sind eigene.</p>';}
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-wav],[data-wag],[data-was],[data-wap],[data-wareset]");if(!t||ST.tab!=="werarg")return;e.preventDefault();e.stopImmediatePropagation();
+ var S=waS(),y=window.scrollY;
+ if(t.hasAttribute("data-wav"))S.v=+t.getAttribute("data-wav");
+ else if(t.hasAttribute("data-wag")){var p=t.getAttribute("data-wag").split(":");S.g[+p[0]]=+p[1];}
+ else if(t.hasAttribute("data-wareset")){S.g={};waSv(S);render();setTimeout(function(){var el=document.getElementById("waueb");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},80);return;}
+ else if(t.hasAttribute("data-was")){if(S.s!==+t.getAttribute("data-was")){S.s=+t.getAttribute("data-was");S.f=0;S.t="";}}
+ else if(t.hasAttribute("data-wap")){var ta=document.getElementById("wata");S.t=ta?ta.value:"";S.f=1;try{addPts&&addPts("werarg",3);}catch(x){}try{ukMark&&ukMark("werarg");}catch(x){}}
+ waSv(S);render();window.scrollTo(0,y);},true);
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="wata"){var S=waS();S.t=e.target.value;waSv(S);}},true);
+viewInfo=(function(old){return function(){if(ST.tab==="werarg")return viewWerarg();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="werarg"]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="werarg";render();window.scrollTo(0,0);},true);
 
 /* 🎲 SPIELE (27.12.2026, Doreen: kleine Spiele zwischen den Einheiten, eigene Spalte im Menü)
    1. Wortspur: Wort erraten in leeren Zeilen, Farbhinweise. Versuche = Wortlänge + 1 (höchstens 7).
@@ -24690,7 +24769,7 @@ function drStart(){var d=drTmp(),h='<div class="drw drstart">';
  var fox=d.querySelector(".stfox");if(fox){var b=fox.querySelector(".stfoxb b");if(b)b.textContent="Was willst du heute?";h+=fox.outerHTML;}
  /* Nach Doreens Vorbild (27.12.): ein Impuls des Tages als einziger großer Einstieg, darunter die drei Wege als ruhige Zeilen. */
  var I=DR_IMP[Math.floor((Date.now()+3600000)/864e5)%DR_IMP.length],r=I&&typeof rfRoom==="function"?rfRoom(I[1]):null,q=I?I[0]:"",go=r?r.go:'data-drei="drdenken"';
-if(q)h+='<div class="drimp"><p class="drimpk">Dein Impuls des Tages</p><p class="drimpq">'+esc(q)+'</p><p class="drimps">Was meinst du, und warum?</p><button class="drimpb" '+go+'>Jetzt durchdenken →</button></div>';
+var B=drBild(I?I[1]:"");if(q)h+='<div class="drimp">'+(B?'<figure class="drbild"><img src="'+B[0]+'" alt="'+esc(B[1])+'"><figcaption>'+esc(B[2])+'</figcaption></figure>':'')+'<p class="drimpk">Dein Impuls des Tages</p><p class="drimpq">'+esc(q)+'</p><p class="drimps">Was meinst du, und warum?</p><button class="drimpb" '+go+'>Jetzt durchdenken →</button></div>';
  h+='<div class="drtueren">'+drTuer("drdenken")+drTuer("drreden")+drTuer("drmischen")+'</div>';
  var w=drPick(d,".stweiter");if(w)h+=w;
  /* 27.12. (Doreen): Suchen muss sofort gehen („gib mal EU ein“), und die eigenen Räume gehören nach vorn. */
@@ -24706,7 +24785,7 @@ function drDenken(){var d=drTmp(),h='<div class="drw">'+drKopf("drdenken");
  var stf="";try{stf=ld("stufe",null)===null?drPick(d,".stfwahl"):drPick(d,".stfline");}catch(e){}h+=stf;
  h+=drPick(d,".stweiter");
  h+='<h2 class="drsec">Allein lernen</h2><p class="drsub">Wähl einen Lernweg. Der Fuchs führt dich Level für Level, am Ende wartet das Diplom.</p>';try{h+='<div class="drlist">'+ZIELE.map(function(Z){return '<button class="drli" data-zl="'+Z.id+'"><b>'+esc(Z.n)+'<small>'+esc(Z.kurz||"")+'</small></b><i>›</i></button>';}).join("")+'</div>';}catch(e){var t=d.querySelector(".sttop .sttuer:not(.stzwei)");if(t)h+=t.outerHTML;}
-  h+='<h2 class="drsec">Stöbern</h2>'+drList([['data-drei="drraeume"',"","Alle Räume","Nach Themen sortiert"],['data-stbk="1"',"","Bücherkiste","Bücher, die mitdenken lassen"]]);
+  h+='<h2 class="drsec">Stöbern</h2>'+drList([['data-drei="drraeume"',"","Alle Räume","Nach Themen sortiert"],['data-go="welten"',"","Die Welten","Trickkiste, Arena, Bühne, Gedankenlabor und mehr"],['data-go="begleiter"',"","Deine Trainer","Sokrates, Cicero, Hannah Arendt, Simone de Beauvoir und andere"],['data-stbk="1"',"","Bücherkiste","Bücher, die mitdenken lassen"]]);
  h+=drPick(d,".rvcard");
  h+=drPick(d,".straeume")+drPick(d,".stdip");
  return h+'</div>';}
@@ -24739,7 +24818,7 @@ function drReden(){var d=drTmp(),h='<div class="drw">'+drKopf("drreden");
  h+='<h2 class="drsec">Alles zum Mitreden</h2>'+drList([['data-stb="1"',"🗞️","Mitreden, was gerade passiert","Aktuelle Runden, Zeitungen, Fragen"]]);
  var m=d.querySelector("details.stmehr");if(m){var s=m.querySelector("summary small");if(s)s.textContent="Fuchspost, Zitat der Woche, Bücherfuchs";h+=m.outerHTML;}
  return h+'</div>';}
-function drMischen(){var d=drTmp(),h='<div class="drw">'+drKopf("drmischen");
+function drMischen(){var d=drTmp(),h='<div class="drw">'+drKopf("drmischen");try{var MB=drMBild();if(MB)h+='<button class="drbildb" '+MB[3]+'><figure class="drbild"><img src="'+MB[0]+'" alt="'+esc(MB[1])+'"><figcaption>'+esc(MB[2])+' ›</figcaption></figure></button>';}catch(e){}
  h+='<h2 class="drsec">Spielen</h2>';
  var L=[['data-go="voraus"',"🏃","Tagesquiz","Schneller als der Fuchs?"]];try{SP_LIST.forEach(function(s){if(s[0]!=="tduell")L.push(['data-sp="'+s[0]+'"',s[1],s[2],s[3]]);});}catch(e){}
  h+=drList(L);
@@ -24784,7 +24863,7 @@ hmItems=(function(old){
  var mischen=[sub("Spielen"),drMB('data-go="voraus"',"Tagesquiz: Schneller als der Fuchs?"),drMB('data-sp="uez"',"Überzeug die anderen")].concat(pick(R,/SPIELE/),[sub("Zu mehreren"),drMB('data-go="ehrlich"',"Heikle Momente")],[sub("Draußen")],pick(R,/DRAUSSEN|DRAUEN/));
  var seen={};function uniq(L){return L.filter(function(h){if(/class="drmsub"/.test(h))return true;var k=h.replace(/<[^>]+>/g,"").trim();if(!k||seen[k])return false;seen[k]=1;return true;});}
  return '<div class="hmsec"><button class="hmb" data-suopen="1"><span></span>Raum oder Thema suchen</button><button class="hmb" data-hfopen="1"><span></span>Mein Heft</button><button class="hmb" data-drei="start"><span></span>Start</button></div>'
- +drMSec("drdenken","Mitdenken: lernen",uniq(Z.concat([drMB('data-drei="drraeume"',"Alle Räume"),drMB('data-stbk="1"',"Bücherkiste")])))
+ +drMSec("drdenken","Mitdenken: lernen",uniq(Z.concat([drMB('data-drei="drraeume"',"Alle Räume"),drMB('data-go="welten"',"Die Welten"),drMB('data-go="begleiter"',"Deine Trainer"),drMB('data-stbk="1"',"Bücherkiste")])))
  +drMSec("drreden","Mitreden: was gerade passiert",uniq(reden))
  +drMSec("drmischen","Mitmischen: spielen, draußen",uniq(mischen))
  +'<div class="hmsec"><p>Über den Fuchs</p><button class="hmb" data-go="info"><span></span>Über diese App · Impressum · Datenschutz</button>'+mail+'</div>';};})(hmItems);
@@ -24846,6 +24925,24 @@ viewInfo=(function(old){return function(){if(ST.tab==="drparl")return drParl();v
 window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-drparlpos]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var v=b.getAttribute("data-drparlpos"),f=document.querySelector(".drparlfb");
  [].forEach.call(document.querySelectorAll("[data-drparlpos]"),function(x){x.classList.toggle("on",x===b);});
  if(f)f.textContent=v==="1"?"Dann prüf den stärksten Grund der Gegenseite: Wer zahlt, wenn immer mehr Menschen länger Rente bekommen?":v==="3"?"Dann prüf den stärksten Grund der Gegenseite: Wer kann mit 70 noch auf dem Bau oder in der Pflege arbeiten?":"Wovon hängt es für dich ab? Vom Beruf, von der Gesundheit, von der Zahl der Beitragsjahre? Genau da wird es spannend.";},true);
+
+/* 27.12. nachmittags (Doreen): Der Start war ihr zu nackt. Ein Bild, nicht mehr, und es wechselt mit dem Impuls des Tages: mal Bundestag, mal Museum, mal Cicero. */
+function drBild(room){var L=[];
+ try{if(typeof HERO_IMG!=="undefined")L.push([HERO_IMG,"Das Marie-Elisabeth-Lüders-Haus des Bundestages an der Spree","Marie-Elisabeth-Lüders-Haus des Bundestages · Foto: privat","deb urteil begr fehl stat"]);}catch(e){}
+ try{if(typeof IMG_BODE_L!=="undefined")L.push([IMG_BODE_L,"Das Bode-Museum mit seiner großen Kuppel an der Spree","Bode-Museum auf der Museumsinsel · Foto: privat","bdeut box insel gedanken esprit"]);}catch(e){}
+ try{if(typeof CIC_IMG!=="undefined")L.push([CIC_IMG,"Gemälde: Cicero steht im römischen Senat und spricht, die Senatoren hören zu","Cesare Maccari: Cicero klagt Catilina an, 1889 (Ausschnitt)","reden zitate sch"]);}catch(e){}
+ if(!L.length)return null;
+ for(var i=0;i<L.length;i++)if(room&&(" "+L[i][3]+" ").indexOf(" "+room+" ")>=0)return L[i];
+ return L[Math.floor((Date.now()+3600000)/864e5)%L.length];}
+
+/* 27.12. nachmittags (Doreen): auch bei Mitmischen ein wechselndes Foto, jeden Tag ein anderer Ort zum Hingehen. Später kommen Gigis Berlin-Fotos und Bilder aus dem Humboldt Forum dazu. */
+function drMBild(){var L=[];
+ try{if(typeof HERO_IMG!=="undefined")L.push([HERO_IMG,"Das Marie-Elisabeth-Lüders-Haus des Bundestages an der Spree","Hingehen: Am Bundestag · Foto: privat",'data-go="redew"']);}catch(e){}
+ try{if(typeof IMG_BODE_L!=="undefined")L.push([IMG_BODE_L,"Das Bode-Museum mit seiner großen Kuppel an der Spree","Hingehen: Ins Museum · Foto: privat",'data-go="bdeut"']);}catch(e){}
+ try{if(typeof IMG_T_ZAUN!=="undefined")L.push([IMG_T_ZAUN,"Ein Zaun im Kiez","Hingehen: In deinen Kiez · Foto: privat",'data-go="orte" data-ortziel="kiez"']);}catch(e){}
+ if(!L.length)return null;var i=Math.floor((Date.now()+3600000)/864e5)%L.length;
+ try{var I=DR_IMP[Math.floor((Date.now()+3600000)/864e5)%DR_IMP.length],SB=drBild(I?I[1]:"");if(SB&&L[i][0]===SB[0])i=(i+1)%L.length;}catch(e){}
+ return L[i];}
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
