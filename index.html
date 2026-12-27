@@ -9017,6 +9017,16 @@ details.hmwgk[open]>summary b{color:#1F5E3A}
 .wsend{margin-top:10px}
 .wsbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .wsmehr{text-align:center;margin-top:18px}
+/* 27.12.2026 (Doreen): Symbole zusätzlich zu den Farben, auch bei Farbsehschwäche */
+.wsc,.wsk{position:relative}
+.wsc.ok::after,.wsc.da::after,.wsc.no::after,.wsk.ok::after,.wsk.da::after,.wsk.no::after{position:absolute;top:1px;right:3px;font-size:11px;line-height:1;font-weight:900;opacity:.95}
+.wsk.ok::after,.wsk.da::after,.wsk.no::after{font-size:8px;top:2px;right:2px}
+.wsc.ok::after,.wsk.ok::after{content:"✓"}
+.wsc.da::after,.wsk.da::after{content:"↔"}
+.wsc.no::after,.wsk.no::after{content:"✕"}
+.wsleg span{width:auto;min-width:20px;padding:0 4px}
+.wsleg .ok::after{content:" ✓"}.wsleg .da::after{content:" ↔"}.wsleg .no::after{content:" ✕"}
+.wsc.da{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.18) 0 4px,transparent 4px 9px)}
 .rzlv{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
 .rzlv button{border:2px solid #E7DCCB;background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;color:#2B2540;cursor:pointer}
 .rzlv button.on{border-color:#E07B2E;background:#FFF1E3}
@@ -24017,14 +24027,14 @@ function wsDone(){var w=WS_W[WS.i][0];return WS.g.indexOf(w)>=0?"won":(WS.g.leng
 function viewWspur(){if(WS.i<0)wsNeu();var W=WS_W[WS.i],w=W[0],n=w.length,M=wsMax(),st=wsDone(),h='<div class="wsp"><h1>🔤 Wortspur</h1><p class="lead">Der Fuchs denkt an ein Wort aus dem Rhetorikfuchs mit <b>'+n+' Buchstaben</b>. Du hast '+M+' Versuche.</p>';
  h+='<p class="small wsleg"><span class="ok">A</span> richtig und an der richtigen Stelle <span class="da">A</span> kommt vor, aber woanders <span class="no">A</span> kommt nicht vor</p><div class="wsgrid" style="--n:'+n+'">';
  for(var r=0;r<M;r++){var g=WS.g[r],c=g?wsCol(g,w):null,row=(!g&&r===WS.g.length&&!st)?WS.cur:"";
-  for(var k=0;k<n;k++)h+='<span class="wsc'+(c?' '+c[k]:(row.charAt(k)?' on':''))+'">'+esc(g?g.charAt(k):row.charAt(k))+'</span>';}
+  for(var k=0;k<n;k++)h+='<span class="wsc'+(c?' '+c[k]:(row.charAt(k)?' on':''))+'"'+(c?' aria-label="'+esc(g.charAt(k))+': '+({ok:'richtig',da:'kommt vor, andere Stelle',no:'kommt nicht vor'})[c[k]]+'"':'')+'>'+esc(g?g.charAt(k):row.charAt(k))+'</span>';}
  h+='</div>';
  if(WS.msg)h+='<p class="wsmsg">'+esc(WS.msg)+'</p>';
  if(st){var go="";try{var R=W[2]&&typeof rfRoom==="function"?rfRoom(W[2]):null;if(R)go='<button class="rhlnk" '+R.go+'>Zum Raum: '+esc(R.n||"")+' ›</button>';}catch(e){}
   h+='<div class="wsend">'+(typeof rdFig==="function"?rdFig("fox",(st==="won"?"Ausgefuchst! ":"Diesmal nicht. Das Wort war "+w+". ")+esc(W[1])):'<p>🦊 '+esc(W[1])+'</p>')+'<div class="wsbtns"><button class="btn" data-ws="neu">Neues Wort</button>'+go+'</div></div>';}
  else{var used={},RK={no:1,da:2,ok:3};WS.g.forEach(function(g){var c=wsCol(g,w);for(var k=0;k<g.length;k++){var o=used[g[k]];if(!o||RK[c[k]]>RK[o])used[g[k]]=c[k];}});
   h+='<div class="wskeys">'+["QWERTZUIOP","ASDFGHJKL","YXCVBNM"].map(function(row,ri){return '<div>'+(ri===2?'<button class="wsk wide" data-ws="ok">Prüfen</button>':'')+row.split("").map(function(ch){return '<button class="wsk'+(used[ch]?' '+used[ch]:'')+'" data-ws="k:'+ch+'">'+ch+'</button>';}).join("")+(ri===2?'<button class="wsk wide" data-ws="del" aria-label="Löschen">⌫</button>':'')+'</div>';}).join("")+'</div>';}
- h+='<p class="small muted wsmehr">🎲 Mehr Spiele findest du im Menü unter „Spiele“.</p>';
+ h+='<p class="small muted wsmehr">🎲 Mehr Spiele findest du auf der Startseite unter „Spiel und Spaß“ und im Menü.</p>';
  return h+'</div>';}
 function wsKey(ch){if(wsDone())return;var n=WS_W[WS.i][0].length;WS.msg="";
  if(ch==="del")WS.cur=WS.cur.slice(0,-1);
@@ -24146,6 +24156,12 @@ spSec=(function(old){return function(){var h=old.apply(this,arguments),add='<but
  +'<button class="hmb hmwgorte" data-sp="bwort"><span>🌉</span><span class="hmbrt"><b>Brückenwort</b><small>Das Wort dazwischen finden</small></span></button>'
  +'<button class="hmb hmwgorte" data-sp="slf"><span>🏙️</span><span class="hmbrt"><b>Stadt, Land, Fuchs</b><small>Ein Buchstabe, witzige Kategorien</small></span></button>'
  +'<button class="hmb hmwgorte" data-sp="tduell"><span>👥</span><span class="hmbrt"><b>Team-Duell</b><small>Für die ganze Klasse am Beamer</small></span></button>';return h.replace(/<\/div>$/,add+'</div>');};})(spSec);
+/* 27.12.2026 (Doreen): Spiele auch unter „Spiel und Spaß“ auf der Startseite, sofort erreichbar. */
+try{ST_HUB[3][0]="🎲 Spiel und Spaß";}catch(e){}
+var SP_LIST=[["wspur","🔤","Wortspur","Ein Wort erraten, Zeile für Zeile"],["bwort","🌉","Brückenwort","Welches Wort passt an beide?"],["ecken","🔀","Um drei Ecken","Rätsel mit Doppelsinn"],["slf","🗺️","Stadt Land Fuchs","Mit witzigen Kategorien"],["wfuchs","🍂","Wortfuchs","Buchstaben raten, bevor die Blätter fallen"],["tduell","👥","Team-Duell","Für die ganze Klasse am Beamer"]];
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);if(ST.tab!=="sthub"||ST.sthub!==3||typeof h!=="string")return h;
+ var g='<p class="stlab">🎲 Spiele</p><div class="sttuer">'+SP_LIST.map(function(s){return '<button class="sttur" data-sp="'+s[0]+'"><span>'+s[1]+'</span><b>'+s[2]+'<small>'+s[3]+'</small></b><i>›</i></button>';}).join("")+'</div><p class="stlab">🧭 Zum Entdecken</p>';
+ var k='<div class="sttuer">',i=h.indexOf(k);return i<0?h:h.slice(0,i)+g+h.slice(i);};})(viewInfo);
 
 /* 🚪 STUFE BEIM ERSTEN START (27.12.2026, Doreen: „super Idee“)
    Der Fuchs ist ab 12. Er fragt nie nach dem Alter, sondern einmal: Wie willst du einsteigen?
