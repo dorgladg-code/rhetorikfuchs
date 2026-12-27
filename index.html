@@ -9366,6 +9366,8 @@ nav.bar button.on b{color:#C8642A}
 .gerseiten{display:flex;flex-direction:column;gap:10px}.gerpro,.gercon{background:#fff;border:1.5px solid #EADCCB;border-radius:14px;padding:10px 14px}.gerpro{border-left:6px solid #2E7D4F}.gercon{border-left:6px solid #A8461A}.gerpro>b,.gercon>b{display:block;font-size:.8em;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
 .gerfb{font-weight:700;color:#5A4A3C}
 .drpos button.on{background:#2B2540;color:#fff}
+.thbox{margin:24px 0 8px;border-top:2px solid #EADCCB;padding-top:12px}.thk{font-size:.78em;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#6B5A4B;margin:0 0 8px}
+.thtags{display:flex;flex-direction:column;gap:8px}.thtag>summary{list-style:none;display:inline-block;cursor:pointer;font-weight:700;color:#2B2540;background:#fff;border:1.5px solid #C9B49C;border-radius:999px;padding:6px 14px}.thtag>summary::-webkit-details-marker{display:none}.thtag[open]>summary{background:#2B2540;color:#fff;border-color:#2B2540}.thtag .drlist{margin-top:8px}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -24938,8 +24940,8 @@ function drStart(){var d=drTmp(),h='<div class="drw drstart">';
    h+='<div class="drposfx">'+(typeof rdFig==="function"?rdFig("fox",FR[PS]||FR[2]):'<p>'+esc(FR[PS]||FR[2])+'</p>')+'</div><button class="drimpb" data-drei="drreden">Beide Seiten ansehen →</button><button class="drposneu" data-drpos="x">Antwort ändern</button>';}
  }
  if(typeof KI!=="undefined")h+='<button class="drskrow" data-go="kiosk" data-kdafd="1"><span class="drskic"><svg viewBox="0 0 48 36" width="52" height="40" aria-hidden="true"><rect x="3" y="3" width="36" height="30" rx="3" fill="#fff" stroke="#2B2540" stroke-width="2.5"/><path d="M39 10h5v19a4 4 0 0 1-4 4" fill="none" stroke="#2B2540" stroke-width="2.5"/><rect x="9" y="9" width="12" height="9" fill="#E0742A"/><path d="M25 10h9M25 15h9M9 23h25M9 28h25" stroke="#2B2540" stroke-width="2.2"/></svg></span><span><small>Zeitungskiosk</small><b>'+(typeof kdPasst==="function"&&kdPasst()?'Dieselbe Frage in vier Zeitungen':'Ein Thema, vier Zeitungen: Wer schreibt was?')+'</b></span><i>›</i></button>';
- try{if(typeof DR_PARL!=="undefined"&&DR_PARL.frage)h+='<button class="drskrow" data-drei="drparl">'+(typeof HERO_IMG!=="undefined"?'<img src="'+HERO_IMG+'" alt="">':'')+'<span><small>Aus dem Bundestag</small><b>'+esc(DR_PARL.frage)+'</b></span><i>›</i></button>';}catch(e){}
- try{if(typeof GER!=="undefined")h+='<button class="drskrow" data-drei="drgericht"><span class="drskic"><svg viewBox="0 0 48 40" width="46" height="38" aria-hidden="true"><path d="M24 4v30M10 34h28" stroke="#2B2540" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M8 10h32" stroke="#2B2540" stroke-width="2.6" stroke-linecap="round"/><path d="M12 10l-6 12h12zM36 10l-6 12h12z" fill="#E0742A" stroke="#2B2540" stroke-width="2" stroke-linejoin="round"/></svg></span><span><small>Aus den Gerichten</small><b>'+esc(GER.frage)+'</b></span><i>›</i></button>';}catch(e){}
+ try{if(typeof DR_PARL!=="undefined"&&DR_PARL.frage)h+='<button class="drskrow" data-drei="drparl">'+(typeof HERO_IMG!=="undefined"?'<img src="'+HERO_IMG+'" alt="">':'')+'<span><small>Aus dem Bundestag · '+esc(DR_PARL.datum)+'</small><b>'+esc(DR_PARL.frage)+'</b></span><i>›</i></button>';}catch(e){}
+ try{if(typeof GER!=="undefined")h+='<button class="drskrow" data-drei="drgericht"><span class="drskic"><svg viewBox="0 0 48 40" width="46" height="38" aria-hidden="true"><path d="M24 4v30M10 34h28" stroke="#2B2540" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M8 10h32" stroke="#2B2540" stroke-width="2.6" stroke-linecap="round"/><path d="M12 10l-6 12h12zM36 10l-6 12h12z" fill="#E0742A" stroke="#2B2540" stroke-width="2" stroke-linejoin="round"/></svg></span><span><small>Aus den Gerichten · Menschenrechtsgerichtshof · '+esc(GER.datum)+'</small><b>'+esc(GER.frage)+'</b></span><i>›</i></button>';}catch(e){}
  h+='</section>';
  h+='<section class="drsk drsk-d"><p class="drskk">Mitdenken</p>';
  if(q)h+='<button class="drskrow" '+go+'><span><small>Impuls des Tages</small><b>'+esc(q)+'</b></span><i>›</i></button>';
@@ -25187,6 +25189,8 @@ function drGericht(){var G=GER,h='<div class="drw"><button class="back drback" d
  h+='<div class="drdeb"><p class="drimpk">'+esc(G.gericht)+' · '+esc(G.datum)+'</p><p class="drdebt">'+esc(G.frage)+'</p></div>';
  h+='<h2 class="drsec">Der Fall</h2><p>'+esc(G.fall)+'</p>';
  h+='<h2 class="drsec">Was meinst du, bevor du das Urteil kennst?</h2><div class="drpos"><button data-gerpos="1">Ja</button><button data-gerpos="2">Kommt drauf an</button><button data-gerpos="3">Nein</button></div><p class="gerfb" aria-live="polite"></p>';
+ /* 27.12. abends (Doreen): Die Wendung. Sich selbst hinterfragen statt nachplappern. */
+ h+='<div class="gerwend" hidden><p><b>Der Fuchs fragt nach:</b> Stell dir vor, der Mann säße wegen einer schweren Gewalttat in Haft, nicht wegen Sachbeschädigung. Bleibst du bei deiner Antwort?</p><div class="drpos"><button data-gerw="1">Ich bleibe dabei</button><button data-gerw="2">Ich ändere meine Meinung</button></div><p class="gerwfb" aria-live="polite"></p></div>';
  h+='<details class="gerurt"><summary>Das Urteil aufdecken</summary><p>'+esc(G.urteil)+'</p><p class="small">'+esc(G.recht)+'</p></details>';
  h+='<h2 class="drsec">Was man dafür und dagegen sagen kann</h2><div class="gerseiten"><div class="gerpro"><b>Dafür</b>'+G.pro.map(function(a){return '<p><b>'+esc(a[0])+'</b> '+esc(a[1])+'</p>';}).join("")+'</div><div class="gercon"><b>Dagegen</b>'+G.con.map(function(a){return '<p><b>'+esc(a[0])+'</b> '+esc(a[1])+'</p>';}).join("")+'</div></div><p class="small">Die Argumente sind in eigenen Worten zusammengefasst, keine Zitate.</p>';
  h+='<div class="drstatq"><b>Der Fuchs fragt nach:</b><ol>'+G.fq.map(function(q){return '<li>'+esc(q)+'</li>';}).join("")+'</ol></div>';
@@ -25195,7 +25199,25 @@ function drGericht(){var G=GER,h='<div class="drw"><button class="back drback" d
 viewInfo=(function(old){return function(){if(ST.tab==="drgericht")return drGericht();var h=old.apply(this,arguments);
  if(ST.tab==="drreden"&&typeof h==="string"){var k='<h2 class="drsec">Werkzeuge zur Frage</h2>',i=h.indexOf(k);var add='<h2 class="drsec">Aus den Gerichten</h2>'+drList([['data-drei="drgericht"',"",esc(GER.frage),"Ein Urteil aus Straßburg, kurz erklärt"]]);if(i>=0)h=h.slice(0,i)+add+h.slice(i);}
  return h;};})(viewInfo);
-window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gerpos]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var v=+b.getAttribute("data-gerpos"),f=document.querySelector(".gerfb");[].forEach.call(document.querySelectorAll("[data-gerpos]"),function(x){x.classList.toggle("on",x===b);});if(f)f.textContent=GER.posfb[v-1]+" Jetzt kannst du das Urteil aufdecken.";},true);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gerpos]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var v=+b.getAttribute("data-gerpos"),f=document.querySelector(".gerfb");[].forEach.call(document.querySelectorAll("[data-gerpos]"),function(x){x.classList.toggle("on",x===b);});if(f)f.textContent=GER.posfb[v-1];var w=document.querySelector(".gerwend");if(w)w.hidden=false;},true);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gerw]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var v=b.getAttribute("data-gerw"),f=document.querySelector(".gerwfb");[].forEach.call(document.querySelectorAll("[data-gerw]"),function(x){x.classList.toggle("on",x===b);});
+ if(f)f.textContent=(v==="1"?"Du bleibst dabei, auch wenn dir der Mensch unsympathischer wird. Genau das ist der Gedanke hinter Menschenrechten: Sie hängen am Menschen, nicht an seinen Taten.":"Ehrlich, das geht vielen so. Frag dich aber: Was genau hat sich geändert, die Frage oder nur dein Gefühl für den Menschen? Menschenrechte heißen so, weil sie am Menschen hängen, nicht an seinen Taten. Ob du das richtig findest, entscheidest du selbst. Du solltest nur wissen, dass du gerade eine Ausnahme machst.")+" Jetzt kannst du das Urteil aufdecken.";},true);
+
+/* 27.12.2026 abends (Doreen, nach dem Vorbild von LTO): Unter jedem Fall „Mehr zum Thema“ mit Themen-Schlagworten. Tippt man eines an, klappen die passenden Räume und Rubriken auf. Feste Zuordnung statt Suche, damit nur Passendes kommt. */
+var TH_T={
+ grund:["Grundrechte",[["drei:drgericht","Aus den Gerichten: Veganes Essen in Haft"],["urteil","Du bist Richterin"],["insel","Die Insel: In welcher Gesellschaft wollen wir leben?"],["begriff","Begriffslabor: Woher kommt das Wort?"]]],
+ gewissen:["Gewissens- und Religionsfreiheit",[["drei:drgericht","Aus den Gerichten: Veganes Essen in Haft"],["gemein","Raum der Gemeinsamkeiten"]]],
+ gericht:["Gerichte und Urteile",[["drei:drgericht","Aus den Gerichten"],["urteil","Du bist Richterin"],["lw_mst","Lernweg: Strafmündigkeit ab 12?"]]],
+ schulden:["Schulden und Haushalt",[["drei:drparl","Aus dem Bundestag: Haushalt 2027"],["akt","Aktuelle Runde: EU-Schulden"],["wirt","Wirtschaftsraum"]]],
+ statistik:["Statistik lesen",[["drei:drparl","Aus dem Bundestag: die Kreisdiagramme"],["stat","Statistik-Duell"],["mathe","Zahlenfuchs: Zahlentreppe"],["fakt","Fakt oder Fake?"]]],
+ parlament:["Parlament und Demokratie",[["drei:drparl","Aus dem Bundestag"],["opd","Offene Parlamentarische Debatte"],["aufreger","Debatte der Woche"],["insel","Die Insel"]]],
+ wohnen:["Wohnen und Mieten",[["bk:SPQR","Cicero, der Vermieter (in der Bücherkiste bei SPQR)"],["kiosk","Zeitungskiosk"]]]};
+function thGo(t){if(t.indexOf("drei:")===0)return 'data-drei="'+t.slice(5)+'"';if(t.indexOf("bk:")===0)return 'data-stbk="1"';if(t==="kiosk")return 'data-go="kiosk"';try{var r=rfRoom(t);return r?r.go:"";}catch(e){return "";}}
+function thBox(keys,ohne){return '<div class="thbox"><p class="thk">Mehr zum Thema</p><div class="thtags">'+keys.map(function(k){var T=TH_T[k];if(!T)return "";var L=T[1].filter(function(x){return x[0]!==ohne;}).map(function(x){var g=thGo(x[0]);return g?'<button class="drli" '+g+'><b>'+esc(x[1])+'</b><i>›</i></button>':"";}).join("");return L?'<details class="thtag"><summary>'+esc(T[0])+'</summary><div class="drlist">'+L+'</div></details>':"";}).join("")+'</div></div>';}
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{if(typeof h==="string"){
+ if(ST.tab==="drgericht")h=h.replace(/<\/div>\s*$/,thBox(["grund","gewissen","gericht"],"drei:drgericht")+'</div>');
+ if(ST.tab==="drparl")h=h.replace(/<\/div>\s*$/,thBox(["schulden","statistik","parlament"],"drei:drparl")+'</div>');
+}}catch(e){}return h;};})(viewInfo);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
