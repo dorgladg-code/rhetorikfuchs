@@ -9368,6 +9368,10 @@ nav.bar button.on b{color:#C8642A}
 .drpos button.on{background:#2B2540;color:#fff}
 .thbox{margin:24px 0 8px;border-top:2px solid #EADCCB;padding-top:12px}.thk{font-size:.78em;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#6B5A4B;margin:0 0 8px}
 .thtags{display:flex;flex-direction:column;gap:8px}.thtag>summary{list-style:none;display:inline-block;cursor:pointer;font-weight:700;color:#2B2540;background:#fff;border:1.5px solid #C9B49C;border-radius:999px;padding:6px 14px}.thtag>summary::-webkit-details-marker{display:none}.thtag[open]>summary{background:#2B2540;color:#fff;border-color:#2B2540}.thtag .drlist{margin-top:8px}
+.hmb > span.mem{display:inline-block!important;width:1.6em!important;margin-right:6px;text-align:center;font-size:1rem;background:none!important;border:0!important}
+.drmsec summary .memh{margin-right:8px}
+.drmsec summary{justify-content:flex-start!important}
+.drmsec summary::after{margin-left:auto}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -25247,6 +25251,21 @@ var TH_R={begriff:["woerter","seite"],fehl:["person","seite"],konter:["person"],
 viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{if(typeof h==="string"&&TH_R[ST.tab]&&h.indexOf('class="thbox"')<0){var r=rfRoom(ST.tab),b=thBox(TH_R[ST.tab],ST.tab);var k=h.lastIndexOf('Das kannst du jetzt');var i=k>0?h.lastIndexOf('<div',k):-1;h=i>0?h.slice(0,i)+b+h.slice(i):(/<\/div>\s*$/.test(h)?h.replace(/<\/div>\s*$/,b+'</div>'):h+b);}}catch(e){}return h;};})(viewInfo);
 try{bkSpqr=(function(old){return function(){var h=old.apply(this,arguments);var k='<p class="fksub">🚪 Raus in die Welt';var i=h.indexOf(k),x=thBox(["seite","recht","woerter","wohnen","person"],"bk:SPQR");if(i<0)return h+x;return h.slice(0,i)+x+h.slice(i);};})(bkSpqr);}catch(e){}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-thbk]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();try{var t=b.getAttribute("data-thbk");for(var i=0;i<BKX.length;i++)if(BKX[i].t===t){BKS.b=i;BKS.c=BKS["m"+i]!==undefined?BKX[i].k.length:0;break;}}catch(x){}ST.tab="buecher";render();window.scrollTo(0,0);},true);
+
+/* 27.12.2026 abends (Doreen): Menü wieder mit ein paar Emojis, aber ruhig. Ein Emoji je Hauptbereich, bei Einträgen dasselbe Zeichen wie im Raum. Unterzeilen bleiben ohne. */
+var MEM_FIX={'data-suopen="1"':"🔍",'data-hfopen="1"':"📓",'data-drei="start"':"🏠",'data-drei="drraeume"':"🚪",'data-go="welten"':"🌍",'data-go="begleiter"':"🦊",'data-stbk="1"':"📚",'data-go="aufreger"':"🔥",'data-go="kiosk"':"📰",'data-drei="drparl"':"🏛️",'data-drei="drgericht"':"⚖️",'data-go="voraus"':"⏱️",'data-sp="uez"':"🗣️",'data-go="ehrlich"':"🤝",'data-go="info"':"ℹ️"};
+var MEM_SEC={drdenken:"🧠",drreden:"💬",drmischen:"🎲"};
+var MEM_TXT=[[/^Rede der Woche/,"🎤"],[/^Fuchs ermittelt/,"🕵️"],[/^Die Theorie-Brille/,"👓"],[/^Aufreger/,"🧊"],[/^Wortfuchs/,"🔠"],[/^Stadt, Land, Fuchs/,"🗺️"],[/^Orte zum Mitdenken/,"📍"],[/^Fakt oder Fake/,"🧐"],[/^Debattenraum/,"🎙️"],[/^Fuchspost/,"🗞️"]];
+function memIc(b){var tx=b.textContent.trim();for(var j=0;j<MEM_TXT.length;j++)if(MEM_TXT[j][0].test(tx))return MEM_TXT[j][1];var h=b.outerHTML.slice(0,300);for(var k in MEM_FIX)if(h.indexOf(k)>=0)return MEM_FIX[k];
+ if(/^mailto:/.test(b.getAttribute("href")||""))return "✉️";
+ var g=b.getAttribute("data-go");if(g){try{var r=rfRoom(g);if(r&&r.ic)return r.ic;}catch(e){}}
+ var z=b.getAttribute("data-zl");if(z){try{for(var i=0;i<ZIELE.length;i++)if(ZIELE[i].id===z&&ZIELE[i].ic)return ZIELE[i].ic;}catch(e){}}
+ var sp=b.getAttribute("data-sp");if(sp){try{var r2=rfRoom(sp);if(r2&&r2.ic)return r2.ic;}catch(e){}}
+ return "";}
+hmItems=(function(old){return function(){var h=old.apply(this,arguments);try{var d=document.createElement("div");d.innerHTML=h;
+ [].forEach.call(d.querySelectorAll(".hmb"),function(b){var t=b.textContent.trim();if(t==="Übersicht")return;var ic=memIc(b);if(!ic)return;var s=b.querySelector(":scope > span");if(!s){s=document.createElement("span");b.insertBefore(s,b.firstChild);}s.textContent=ic;s.className=(s.className?s.className+" ":"")+"mem";});
+ [].forEach.call(d.querySelectorAll(".drmsec"),function(sec){var b=sec.querySelector('[data-drei]');var k=b&&b.getAttribute("data-drei");var sm=sec.querySelector("summary");if(sm&&MEM_SEC[k])sm.innerHTML='<span class="memh">'+MEM_SEC[k]+'</span>'+sm.innerHTML;});
+ return d.innerHTML;}catch(e){return h;}};})(hmItems);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
