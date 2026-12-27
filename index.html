@@ -9067,6 +9067,7 @@ details.hmwgk[open]>summary b{color:#1F5E3A}
 .rvroom>span:first-child{font-size:30px}
 .rvt b{display:block;font-size:16px}.rvt small{display:block;color:#5E554C;font-size:14px;margin-top:3px;line-height:1.35}
 .rvroom i{margin-left:auto;font-style:normal;font-size:22px;color:#E07B2E}
+.rvstd{font-weight:600;text-transform:none;letter-spacing:0;opacity:.75}
 .bdmus{background:#2B2540;color:#fff;border-radius:16px;overflow:hidden;margin:12px 0}.bdmus img{display:block;width:100%;height:auto}.bdmus p{margin:8px 14px 12px}.bdmus .bdcap{font-size:.75em;opacity:.75;margin:4px 14px 0;text-align:right}
 .bdfig{margin:10px 0}.bdfig img{display:block;width:100%;max-width:420px;height:auto;border-radius:12px;margin:0 auto}.bdfig figcaption{font-size:.8em;color:#5A4A3C;text-align:center;margin-top:4px}
 .bddesc{background:#FFF6EC;border-radius:14px;padding:12px 14px;margin:8px 0}
@@ -9165,7 +9166,67 @@ nav.bar[data-nv] button b{font-weight:700}
 nav.bar[data-nv] button[aria-current="page"]{color:#A8461A!important}
 nav.bar[data-nv] button[aria-current="page"] b{font-weight:800}
 nav.bar[data-nv] button[aria-current="page"]::before{content:"";position:absolute;top:0;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:0 0 3px 3px;background:#A8461A}
-/* veredeln */
+/* ruhigere Startseite */
+body.vdruhig .sttop .wncard,body.vdruhig .sttop .mdcard{background:#fff!important;background-image:none!important;border:1.5px solid #EADCCB!important;box-shadow:none!important}
+body.vdruhig .sttop .wncard *{text-shadow:none}
+body.vdruhig details.stmehr .ukach{margin:12px 0}
+body.vdruhig .sttop h2.stsec{margin-top:28px}
+/* Klarheit: eine Schrift, ruhiger Kopf, drei Türen */
+body,body button,body input,body textarea,body select,body blockquote,body cite,body em,body i,body q{font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif}
+body .hword,body .hword *{font-family:Fredoka,Nunito,sans-serif}
+header.top .bub{display:none!important}
+.drw{max-width:640px;margin:0 auto}
+.drstart .stfox{margin-bottom:8px}
+.drtueren{display:flex;flex-direction:column;gap:12px;margin:8px 0 18px}
+.drtuer{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1.5px solid #EADCCB;border-radius:18px;padding:18px 18px;cursor:pointer;font:inherit;color:#2B2540}
+.drtuer:hover,.drtuer:focus-visible{border-color:#E0742A}
+.drti{font-size:28px;line-height:1;width:40px;text-align:center}
+.drtt{flex:1;display:flex;flex-direction:column;gap:2px}
+.drtt b{font-size:1.2em;font-weight:800}
+.drtt small{color:#6B5A4B;font-size:.95em}
+.drtuer>i{font-style:normal;color:#C9B49C;font-size:1.4em}
+.drh1{margin:6px 0 4px}
+.drlead{color:#5A4A3C;margin:0 0 14px}
+.drsec{font-size:1.05em;font-weight:800;margin:24px 0 8px;color:#2B2540}
+.drlist{display:flex;flex-direction:column;background:#fff;border:1.5px solid #EADCCB;border-radius:16px;overflow:hidden}
+.drli{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid #F1E7DA;padding:13px 16px;cursor:pointer;font:inherit;color:#2B2540;text-decoration:none}
+.drlist .drli:first-child{border-top:0}
+.drw>a.drli{border:1.5px solid #EADCCB;border-radius:16px;margin-top:10px}
+.drli>span{font-size:20px;width:28px;text-align:center}
+.drli b{flex:1;display:flex;flex-direction:column;font-weight:700}
+.drli small{font-weight:400;color:#6B5A4B;font-size:.88em}
+.drli>i{font-style:normal;color:#C9B49C}
+.drw .wncard,.drw .mdcard,.drw .aufscard,.drw .kioscard{background:#fff!important;background-image:none!important;border:1.5px solid #EADCCB!important;box-shadow:none!important;color:#2B2540}
+.drw .aufscard b,.drw .aufscard small,.drw .kioscard b,.drw .kioscard small{color:#2B2540}.drw .kioscard .aufsgo{color:#fff!important}
+.drw .ukach{margin:0}
+.view>.drstart~.fbcard{display:none}
+nav.bar button.on b{color:#C8642A}
+/* Ohne Emojis: Klickbares erkennt man am Rahmen, am Pfeil und an der Farbe beim Antippen */
+.drw .sttur>span,.drw .ukk span:empty{display:none}
+.drw .sttur{padding-left:16px}
+.drw .sttur>b,.drli b{font-weight:700}
+.drtuer>i,.drli>i,.drw .sttur>i{color:#E0742A!important;font-weight:800}
+.drtuer:active,.drli:active,.drw .sttur:active{background:#FFF3E8}
+.drw .rvk,.drw .ukt,.drw .stlab{font-size:.8em;letter-spacing:.04em}
+/* Impuls des Tages + Wege als Zeilen */
+.drimp{padding:8px 2px 18px}
+.drimpk{margin:0 0 6px;color:#6B5A4B;font-size:.95em}
+.drimpq{margin:0 0 6px;font-size:1.6em;line-height:1.2;font-weight:800;color:#2B2540}
+.drimps{margin:0 0 14px;color:#6B5A4B}
+.drimpb{display:block;width:100%;border:0;border-radius:14px;background:#2B2540;color:#fff;font:inherit;font-weight:800;font-size:1.05em;padding:15px 18px;cursor:pointer}
+.drstart .drtueren{gap:0;border-top:1px solid #EADCCB;margin-top:6px}
+.drstart .drtuer{border:0;border-bottom:1px solid #EADCCB;border-radius:0;background:transparent;padding:18px 4px}
+.drstart .stfox{transform:scale(.85);transform-origin:left top;margin-bottom:-24px}
+.drstart .stfox{transform:none!important;margin-bottom:0!important}
+.drsuche{display:block;width:100%;box-sizing:border-box;margin:18px 0 6px;padding:13px 16px;border:1.5px solid #EADCCB;border-radius:14px;font:inherit;background:#fff}
+.drfav{margin:14px 0 4px}
+.drfavk{margin:0 0 8px;color:#6B5A4B;font-size:.95em}
+.drfavl{display:flex;flex-wrap:wrap;gap:8px}
+.drfavb{border:1.5px solid #EADCCB;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;color:#2B2540;cursor:pointer}
+.drsub{margin:-4px 0 10px;color:#6B5A4B;font-size:.95em}
+[data-kuhome],[data-fsk="kurse"],[data-ksbar],[data-go="kurs"],.kwlist,.kwhd,.kwcard,#pts,.zlart{display:none!important}
+.hmb span:empty{display:none}
+#rlbtn{display:none!important}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -24223,7 +24284,9 @@ var RV_NEXT={begr:"zitate",trag:"fehl",fehl:"sch",sch:"konter",zitate:"fakt",fak
 function rvDay(){return Math.floor((Date.now()+3600000)/86400000);}
 function rvToday(ex){var ids=Object.keys(RV_T).filter(function(id){return id!==ex&&rfRoom(id);});if(!ids.length)return null;return ids[rvDay()%ids.length];}
 function rvCard(id,kopf){var r=rfRoom(id);if(!r)return "";return '<div class="rvcard"><p class="rvk">'+kopf+'</p><button class="rvroom" '+r.go+'><span>'+r.ic+'</span><span class="rvt"><b>'+esc(r.n)+'</b><small>'+esc(RV_T[id]||r.e||"")+'</small></span><i>›</i></button></div>';}
-viewStart=(function(old){return function(){var h=old.apply(this,arguments);try{var id=rvToday(null);if(!id)return h;var c=rvCard(id,"🚪 Ein Raum stellt sich vor"),k=h.indexOf('<details class="stmehr">');return k>=0?h.slice(0,k)+c+h.slice(k):h+c;}catch(e){return h;}};})(viewStart);
+/* 27.12.2026 (Doreen): jede Stunde stellt sich ein anderer Raum vor, es gibt so viele. */
+function rvStunde(){var ids=Object.keys(RV_T).filter(function(id){return rfRoom(id);});if(!ids.length)return null;return ids[Math.floor((Date.now()+3600000)/3600000)%ids.length];}
+viewStart=(function(old){return function(){var h=old.apply(this,arguments);try{var id=rvStunde();if(!id)return h;var c=rvCard(id,"🚪 Ein Raum stellt sich vor <small class=\"rvstd\">· jede Stunde ein anderer</small>");var k=h.indexOf('<details class="stmehr">');return k>=0?h.slice(0,k)+c+h.slice(k):h+c;}catch(e){return h;}};})(viewStart);
 function rvNextAdd(){try{if(ST.tab==="start")return;var M=document.querySelector("main")||document.body;if(!M||M.querySelector(".rvnext"))return;
  var els=M.querySelectorAll("p,h2,h3,b,strong"),hd=null;for(var i=0;i<els.length;i++){var t=(els[i].textContent||"").trim();if(/^(🎓\s*)?Das kannst du jetzt/.test(t)){hd=els[i];break;}}if(!hd)return;
  var box=hd.closest(".bgsec,.panel,section,div")||hd.parentNode;var cur=null;try{cur=rfCurRoom();}catch(e){}var cid=cur&&cur.id;
@@ -24491,6 +24554,108 @@ function vdStart(){if(ST.tab!=="start")return;var top=document.querySelector("#a
  try{if(ld("stufe",null)!==null){var e=top.querySelector(".sterf");if(e)e.style.display="none";var l=hs[0]&&hs[0].nextElementSibling;if(l&&l.classList.contains("stsecs")&&/Wie viel Erfahrung/.test(l.textContent))l.textContent="Der Fuchs führt dich Schritt für Schritt. Wähl ein Ziel.";}}catch(x){}}
 function vdRaum(){try{var w=document.createTreeWalker(document.getElementById("app")||document.body,NodeFilter.SHOW_TEXT,null,false),n;while(n=w.nextNode()){if(/(^|\D)1 Räume/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/(^|\D)1 Räume/g,"$11 Raum");}}catch(e){}}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{vdStart();vdRaum();}catch(e){}return r;};})(render);
+
+/* 27.12.2026 mittags (Doreen): „Der Fuchs darf nicht so hektisch sein, zu überladen.“ Ruhigere Startseite:
+   oben nur Fuchs + Lernen; unter „Heute beim Fuchs“ eine einzige Meldung, dann die Liste. Aufreger und Kiosk wohnen unter „Mitreden“,
+   die Orte unter „Mehr vom Fuchs“. Karten ohne Farbverläufe. */
+function vdRuhig(){if(ST.tab!=="start")return;var top=document.querySelector("#app .sttop");if(!top||top.getAttribute("data-vr"))return;top.setAttribute("data-vr","1");document.body.classList.add("vdruhig");
+ ["aufscard","kioscard"].forEach(function(c){var e=top.querySelector("."+c);if(e)e.style.display="none";});
+ var uk=top.querySelector(".ukach"),mehr=document.querySelector("#app details.stmehr");if(uk&&mehr){var sm=mehr.querySelector("summary");if(sm&&sm.nextSibling)mehr.insertBefore(uk,sm.nextSibling);else mehr.appendChild(uk);}
+ var hs=top.querySelectorAll("h2.stsec");for(var i=0;i<hs.length;i++){if(/Heute beim Fuchs/.test(hs[i].textContent)){var p=hs[i].nextElementSibling;if(p&&p.classList.contains("stsecs"))p.textContent="Eine Meldung zum Mitdenken, dazu Mitreden, Bücher und Spiele.";}}}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{vdRuhig();}catch(e){}return r;};})(render);
+
+/* 27.12.2026 mittags (Doreen): „Der Fuchs braucht mehr Klarheit. Wann mische ich mit, wann denke ich mit, wann lerne ich?“
+   Neuer Bauplan nach dem Leitsatz: drei Türen Mitdenken (lernen) · Mitreden (was gerade passiert) · Mitmischen (spielen, draußen, gemeinsam), dazu „Ich“.
+   Startseite: nur Fuchs, drei Türen, „Weiter, wo du warst“. Alles andere wohnt hinter den Türen. Eine Schrift, keine schwebenden Emojis im Kopf. */
+var DR_ALT=null;
+/* Impuls des Tages: offene Fragen zum Mitdenken, ausgewogen, nicht parteipolitisch; jede führt in einen passenden Raum. */
+var DR_IMP=[["Muss man tolerant gegenüber Intoleranten sein?","urteil"],["Darf man lügen, um jemanden zu schützen?","gedanken"],["Sollte die Schule erst um neun beginnen?","begr"],["Sollten Handys an Schulen ganz verboten werden?","deb"],["Kann ein Bild lügen?","bdeut"],["Zählt eine gute Absicht mehr als das Ergebnis?","urteil"],["Darf ein Witz alles?","esprit"],["Ist eine Statistik schon ein Beweis?","stat"],["Muss ein guter Redner auch ein guter Mensch sein?","reden"],["Ist Schweigen Zustimmung?","fehl"],["Sollte man schon ab 16 wählen dürfen?","begr"],["Woher weißt du, dass ein Zitat echt ist?","zitate"],["Will man im Streit recht haben oder die Wahrheit finden?","sch"],["Was ist gerechter: allen das Gleiche oder jedem das Seine?","insel"],["Woher kommen unsere Ideen?","box"],["Wann ist ein Grund wirklich ein Grund?","begr"]];
+var DR_T={drdenken:["💡","Mitdenken","Lernen, Schritt für Schritt","Allein auf einem Lernweg, gemeinsam im Kurs oder einfach stöbern."],
+ drreden:["💬","Mitreden","Was gerade passiert","Eine Meldung zum Mitdenken, der Aufreger der Woche und was die Zeitungen schreiben. Sag deine Meinung und streite fair."],
+ drmischen:["🤝","Mitmischen","Spielen, draußen, gemeinsam","Wortspiele, Team-Duell für die Klasse, das Tagesquiz und echte Orte in Berlin."]};
+function drTmp(){var d=document.createElement("div");try{d.innerHTML=DR_ALT?DR_ALT():"";}catch(e){}return d;}
+function drPick(d,sel){var e=d.querySelector(sel);return e?e.outerHTML:"";}
+function drKopf(k){var T=DR_T[k];return '<button class="back drback" data-drei="start">‹ Start</button><h1 class="drh1">'+T[1]+'</h1><p class="drlead">'+T[3]+'</p>';}
+function drTuer(k){var T=DR_T[k];return '<button class="drtuer" data-drei="'+k+'"><span class="drtt"><b>'+T[1]+'</b><small>'+T[2]+'</small></span><i>›</i></button>';}
+function drList(items){return '<div class="drlist">'+items.map(function(x){return '<button class="drli" '+x[0]+'><b>'+x[2]+(x[3]?'<small>'+x[3]+'</small>':'')+'</b><i>›</i></button>';}).join("")+'</div>';}
+function drStart(){var d=drTmp(),h='<div class="drw drstart">';
+ var stf="";try{stf=ld("stufe",null)===null?drPick(d,".stfwahl"):"";}catch(e){}
+ var fox=d.querySelector(".stfox");if(fox){var b=fox.querySelector(".stfoxb b");if(b)b.textContent="Was willst du heute?";h+=fox.outerHTML;}
+ /* Nach Doreens Vorbild (27.12.): ein Impuls des Tages als einziger großer Einstieg, darunter die drei Wege als ruhige Zeilen. */
+ var I=DR_IMP[Math.floor((Date.now()+3600000)/864e5)%DR_IMP.length],r=I&&typeof rfRoom==="function"?rfRoom(I[1]):null,q=I?I[0]:"",go=r?r.go:'data-drei="drdenken"';
+if(q)h+='<div class="drimp"><p class="drimpk">Dein Impuls des Tages</p><p class="drimpq">'+esc(q)+'</p><p class="drimps">Was meinst du, und warum?</p><button class="drimpb" '+go+'>Jetzt durchdenken →</button></div>';
+ h+='<div class="drtueren">'+drTuer("drdenken")+drTuer("drreden")+drTuer("drmischen")+'</div>';
+ var w=drPick(d,".stweiter");if(w)h+=w;
+ /* 27.12. (Doreen): Suchen muss sofort gehen („gib mal EU ein“), und die eigenen Räume gehören nach vorn. */
+ h+='<input class="stsuche drsuche" type="search" placeholder="Raum oder Thema suchen, z. B. EU" autocomplete="off" aria-label="Raum oder Thema suchen" value="'+esc(window.ST_Q||"")+'"><div class="stres">'+((window.ST_Q&&typeof favRes==="function")?favRes(window.ST_Q):"")+'</div>';
+ var T=[];try{T=favTop()||[];}catch(e){}
+ if(T.length)h+='<div class="drfav"><p class="drfavk">Deine Räume</p><div class="drfavl">'+T.slice(0,6).map(function(r){return '<button class="drfavb" '+r.go+'>'+esc(r.n.replace(/:.*$/,""))+'</button>';}).join("")+'</div></div>';
+ return h+'</div>';}
+/* 27.12. (Doreen): „Ich muss einen Lernweg finden, wo ich allein anfange. Und es muss den Gruppenmodus geben, für die Oberstufe gemeinsam, wie im Debattenraum.“
+   Mitdenken = allein (fünf Lernwege mit Leveln, am Ende das Diplom) · gemeinsam im Kurs · stöbern (schlichte Übersicht statt Bauten). */
+var DR_GEM=[["deb","Debatte vorbereiten und führen, Schritt für Schritt"],["box","Erkenntnistheorie in Stationen, mit Fuchswort zum Weitergehen"],["kunst","Zu einem Bild den passenden Satz finden"],["ehrlich","Heikle Situationen: entscheiden und verteidigen"],["konter","Behauptungen fangen und kontern, reihum"],["faust","Aufwärmen: zwingen, überreden oder überzeugen?"],["daen","Zwei gegen zwei, nach dänischem Vorbild"],["tduell","Wortspiele, Teams gegeneinander am Beamer"]];
+function drRoomList(L){return '<div class="drlist">'+L.map(function(x){var r=rfRoom(x[0]);if(!r)return "";return '<button class="drli" '+r.go+'><b>'+esc(r.n)+'<small>'+esc(x[1]||r.e||"")+'</small></b><i>›</i></button>';}).join("")+'</div>';}
+function drDenken(){var d=drTmp(),h='<div class="drw">'+drKopf("drdenken");
+ var stf="";try{stf=ld("stufe",null)===null?drPick(d,".stfwahl"):drPick(d,".stfline");}catch(e){}h+=stf;
+ h+=drPick(d,".stweiter");
+ h+='<h2 class="drsec">Allein lernen</h2><p class="drsub">Wähl einen Lernweg. Der Fuchs führt dich Level für Level, am Ende wartet das Diplom.</p>';try{h+='<div class="drlist">'+ZIELE.map(function(Z){return '<button class="drli" data-zl="'+Z.id+'"><b>'+esc(Z.n)+'<small>'+esc(Z.kurz||"")+'</small></b><i>›</i></button>';}).join("")+'</div>';}catch(e){var t=d.querySelector(".sttop .sttuer:not(.stzwei)");if(t)h+=t.outerHTML;}
+ h+='<h2 class="drsec">Gemeinsam im Kurs</h2><p class="drsub">Für die Klasse am Beamer oder Board. Die Lehrkraft führt, der Fuchs tritt zurück.</p>'+drRoomList(DR_GEM);
+ h+='<h2 class="drsec">Stöbern</h2>'+drList([['data-drei="drraeume"',"","Alle Räume","Nach Themen sortiert"],['data-stbk="1"',"","Bücherkiste","Bücher, die mitdenken lassen"]]);
+ h+=drPick(d,".rvcard");
+ h+=drPick(d,".straeume")+drPick(d,".stdip");
+ return h+'</div>';}
+var DR_THEMEN=[["Argumentieren","Gründe finden, prüfen, verteidigen",["begr","trag","thesen","fehl","sch","konter","stat","zfrage","duel","gedanken","boss_sch"]],
+ ["Reden halten","Einstieg, Aufbau, Stimme, Stil",["einstieg","rede","reden","redeart","stimme","stil","treff","cic","sprech","esprit","boss_rede"]],
+ ["Debattieren","Allein vorbereiten, gemeinsam streiten",["deb","opd","daen","disput","ehrlich","mc","stamm2","boss_deb"]],
+ ["Texte, Bilder, Quellen","Lesen, deuten, prüfen",["zitate","fakt","dossier","bdeut","kunst","wortgesch","begriff","uefalle"]],
+ ["Philosophie, Staat, Gesellschaft","Urteilen über das, was gerecht ist",["box","insel","urteil","wirt","crash","zeit","reise","gemein","welten","wahr"]],
+ ["Was gerade passiert","Aktuelle Fragen zum Mitreden",["akt","aufreger","news","zeitung"]],
+ ["Spiele","Für zwischendurch und für die Klasse",["voraus","wspur","bwort","ecken","tduell","esc","mathe"]]];
+function drRaeume(){var h='<div class="drw"><button class="back drback" data-drei="drdenken">‹ Mitdenken</button><h1 class="drh1">Alle Räume</h1><p class="drlead">Nach Themen sortiert, zum Stöbern. Tipp einen Raum an, um hineinzugehen.</p>',seen={};
+ DR_THEMEN.forEach(function(T){var L=T[2].map(function(id){return rfRoom(id);}).filter(function(r){return r&&r.go;});if(!L.length)return;L.forEach(function(r){seen[r.id]=1;});
+  h+='<h2 class="drsec">'+esc(T[0])+'</h2><p class="drsub">'+esc(T[1])+'</p><div class="drlist">'+L.map(function(r){return '<button class="drli" '+r.go+'><b>'+esc(r.n)+'<small>'+esc(r.e||"")+'</small></b><i>›</i></button>';}).join("")+'</div>';});
+ var R=[];try{R=RFR.filter(function(r){return r.id&&r.go&&!seen[r.id]&&!/^lw_/.test(r.id)&&["kurs","futter","rueck","gruppe"].indexOf(r.id)<0;});}catch(e){}
+ if(R.length)h+='<h2 class="drsec">Weitere Räume</h2><div class="drlist">'+R.map(function(r){return '<button class="drli" '+r.go+'><b>'+esc(r.n)+'<small>'+esc(r.e||"")+'</small></b><i>›</i></button>';}).join("")+'</div>';
+ return h+'</div>';}
+function drReden(){var d=drTmp(),h='<div class="drw">'+drKopf("drreden");
+ var md="";try{md=typeof mdCard==="function"?mdCard():"";}catch(e){}if(!md)try{md=typeof wnCard==="function"?wnCard():"";}catch(e){}
+ if(md)h+='<h2 class="drsec">Heute</h2>'+md;
+ var wk="";try{wk=(typeof aufsCard==="function"?aufsCard():"")+(typeof kiosCard==="function"?kiosCard():"");}catch(e){}
+ if(wk)h+='<h2 class="drsec">Diese Woche</h2>'+wk;
+ h+='<h2 class="drsec">Alles zum Mitreden</h2>'+drList([['data-stb="1"',"🗞️","Mitreden, was gerade passiert","Aktuelle Runden, Zeitungen, Fragen"]]);
+ var m=d.querySelector("details.stmehr");if(m){var s=m.querySelector("summary small");if(s)s.textContent="Fuchspost, Zitat der Woche, Bücherfuchs";h+=m.outerHTML;}
+ return h+'</div>';}
+function drMischen(){var d=drTmp(),h='<div class="drw">'+drKopf("drmischen");
+ h+='<h2 class="drsec">Spielen</h2>';
+ var L=[['data-go="voraus"',"🏃","Tagesquiz","Schneller als der Fuchs?"]];try{SP_LIST.forEach(function(s){L.push(['data-sp="'+s[0]+'"',s[1],s[2],s[3]]);});}catch(e){}
+ h+=drList(L);
+ h+='<h2 class="drsec">Draußen</h2>'+drList([['data-go="redew"',"","Am Bundestag","Reden, wo Politik gemacht wird"],['data-go="bdeut"',"","Im Museum","Bilder lesen und deuten"],['data-go="orte" data-ortziel="kiez"',"","Im Kiez","Mitreden, wo du wohnst"],['data-go="orte"',"","Alle Orte","Echte Orte zum Mitdenken"]]);
+ h+='<h2 class="drsec">Mit dem Fuchs</h2>'+drList([['data-hfopen="1"',"📓","Mein Heft","Deine Notizen"]]);
+ try{h+='<a class="drli" href="mailto:'+FB_MAIL+'?subject='+encodeURIComponent('Nachricht an den Rhetorikfuchs')+'"><b>Dem Fuchs schreiben<small>Wünsche, Ideen, Verbesserungen</small></b><i>›</i></a>';}catch(e){}
+ return h+'</div>';}
+viewStart=(function(old){DR_ALT=function(){return old.apply(this,arguments);};return function(){return drStart();};})(viewStart);
+viewInfo=(function(old){return function(){if(ST.tab==="drdenken")return drDenken();if(ST.tab==="drraeume")return drRaeume();if(ST.tab==="drreden")return drReden();if(ST.tab==="drmischen")return drMischen();return old.apply(this,arguments);};})(viewInfo);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-drei]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var k=b.getAttribute("data-drei");ST.tab=k;render();window.scrollTo(0,0);},true);
+/* Leiste unten: Mitdenken · Mitreden · Mitmischen · Ich */
+function drNav(){var n=document.querySelector("nav.bar");if(!n)return;var M={spur:["drdenken","Mitdenken"],mit:["drreden","Mitreden"],bau:["drmischen","Mitmischen"]};
+ [].forEach.call(n.querySelectorAll("button[data-nvk]"),function(b){var k=b.getAttribute("data-nvk");if(M[k]){b.setAttribute("data-drei",M[k][0]);var t=b.querySelector("b");if(t)t.textContent=M[k][1];b.classList.toggle("on",ST.tab===M[k][0]||(M[k][0]==="drdenken"&&ST.tab==="drraeume"));}if(k==="buch")b.style.display="none";});}
+function drOhneEmoji(){var r=document.querySelector("#app .drw");if(!r)return;var re=/[\uD83C-\uDBFF][\uDC00-\uDFFF]\uFE0F?|[\u2600-\u27BF]\uFE0F?|\u2B50|\u2B06|\u2194/g;
+ var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,null,false),n,L=[];while(n=w.nextNode())L.push(n);L.forEach(function(t){var pe=t.parentNode;if(pe&&pe.closest&&pe.closest(".fxs,[aria-label]")&&!(t.nodeValue||"").replace(re,"").trim()){re.lastIndex=0;return;}if(re.test(t.nodeValue)){re.lastIndex=0;t.nodeValue=t.nodeValue.replace(re,"").replace(/^\s+/,"");}re.lastIndex=0;});}
+/* Andere Module hängen per DOM Karten an die Startseite; auf der neuen Startseite bleibt nur, was hierher gehört. */
+function drAufr(){if(ST.tab!=="start")return;var st=document.querySelector("#app .drstart");if(!st)return;var v=st.parentNode;
+ [].slice.call(v.children).forEach(function(c){if(c!==st)c.remove();});
+ [].slice.call(st.children).forEach(function(c){if(!c.matches(".stfox,.drimp,.drtueren,.stweiter,.drsuche,.stres,.drfav"))c.remove();});}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{drAufr();drOhneEmoji();drNav();}catch(e){}return r;};})(render);
+/* 27.12. (Doreen): „Es soll übersichtlich sein, nichts soll sich doppeln.“ Kurse, Kursweg, Bauten und Missionen haben keinen Eingang mehr
+   (nichts gelöscht, alte Links funktionieren). Das Menü spiegelt nur noch die drei Wege. */
+hmItems=(function(old){return function(){var mail="";try{mail='<a class="hmb" href="mailto:'+FB_MAIL+'?subject='+encodeURIComponent('Nachricht an den Rhetorikfuchs')+'"><span></span>Dem Fuchs schreiben</a>';}catch(e){}
+ return '<div class="hmsec"><button class="hmb" data-suopen="1"><span></span>Raum oder Thema suchen</button><button class="hmb" data-hfopen="1"><span></span>Mein Heft</button></div>'
+ +'<div class="hmsec"><p>Bereiche</p><button class="hmb" data-drei="start"><span></span>Start</button><button class="hmb" data-drei="drdenken"><span></span>Mitdenken: lernen</button><button class="hmb" data-drei="drreden"><span></span>Mitreden: was gerade passiert</button><button class="hmb" data-drei="drmischen"><span></span>Mitmischen: spielen, draußen</button></div>'
+ +'<div class="hmsec"><p>Stöbern</p><button class="hmb" data-drei="drraeume"><span></span>Alle Räume</button><button class="hmb" data-stbk="1"><span></span>Bücherkiste</button></div>'
+ +'<div class="hmsec"><p>Über den Fuchs</p><button class="hmb" data-go="info"><span></span>Über diese App · Impressum · Datenschutz</button>'+mail+'</div>';};})(hmItems);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-znbau]");if(!b||b.closest("nav.bar"))return;e.preventDefault();e.stopImmediatePropagation();ST.tab="drraeume";render();window.scrollTo(0,0);},true);
+function drSpur(){if(ST.tab!=="spur")return;var v=document.querySelector("#app .view");if(!v)return;[].forEach.call(v.querySelectorAll("p"),function(p){if(/Lieber mitreden oder spielen/.test(p.textContent))p.innerHTML='Lieber mitreden oder spielen? Das findest du unter <button class="rhlnk" data-drei="drreden">Mitreden</button> und <button class="rhlnk" data-drei="drmischen">Mitmischen</button>.';});}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{drSpur();}catch(e){}return r;};})(render);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
