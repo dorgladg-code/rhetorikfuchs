@@ -9227,6 +9227,20 @@ nav.bar button.on b{color:#C8642A}
 [data-kuhome],[data-fsk="kurse"],[data-ksbar],[data-go="kurs"],.kwlist,.kwhd,.kwcard,#pts,.zlart{display:none!important}
 .hmb span:empty{display:none}
 #rlbtn{display:none!important}
+.drsf label{display:block;font-weight:700;margin:12px 0 4px}
+.drin{display:block;width:100%;box-sizing:border-box;padding:11px 12px;border:2px solid #EADCCB;border-radius:12px;font:inherit;background:#fff}
+.drsf .drimpb{margin-top:14px}
+.drdeb{background:#fff;border:1.5px solid #EADCCB;border-radius:18px;padding:18px 16px;margin:4px 0 8px}
+.drdebt{margin:0 0 14px;font-size:1.35em;line-height:1.25;font-weight:800;color:#2B2540}
+.drpc{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 14px}
+.drpc>div{border-top:1px solid #EADCCB;padding-top:8px}
+.drpch{margin:0 0 4px;font-weight:800;color:#6B5A4B;font-size:.9em}
+.drpc ul{margin:0;padding-left:18px}.drpc li{margin:3px 0}
+.drpos{display:flex;gap:8px;flex-wrap:wrap}
+.drpos button{flex:1;min-width:90px;border:1.5px solid #2B2540;background:#fff;color:#2B2540;border-radius:12px;padding:11px 8px;font:inherit;font-weight:700;cursor:pointer}
+.drpos button:active{background:#2B2540;color:#fff}
+.drdebl{margin:12px 0 0;display:flex;flex-direction:column;gap:4px}
+.drfq{margin:0 0 14px;padding:10px 12px;background:#FFF6EC;border-radius:12px;color:#2B2540}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -24568,10 +24582,12 @@ render=(function(old){return function(){var r=old.apply(this,arguments);try{vdRu
    Neuer Bauplan nach dem Leitsatz: drei Türen Mitdenken (lernen) · Mitreden (was gerade passiert) · Mitmischen (spielen, draußen, gemeinsam), dazu „Ich“.
    Startseite: nur Fuchs, drei Türen, „Weiter, wo du warst“. Alles andere wohnt hinter den Türen. Eine Schrift, keine schwebenden Emojis im Kopf. */
 var DR_ALT=null;
+/* Der Fuchs lenkt nicht zur richtigen Meinung, er fragt nach (Doreen, 27.12.). */
+var DR_FQ=["Wer sagt das, und woher weiß er es?","Was fehlt in beiden Spalten?","Welcher Grund wäre auch dann noch stark, wenn ihn die andere Seite vorbringt?","Was müsstest du wissen, um dich wirklich zu entscheiden?","Welches Wort in der These ist schon eine Wertung?","Stimmen die Fakten hinter den Gründen, oder klingen sie nur gut?"];
 /* Impuls des Tages: offene Fragen zum Mitdenken, ausgewogen, nicht parteipolitisch; jede führt in einen passenden Raum. */
 var DR_IMP=[["Muss man tolerant gegenüber Intoleranten sein?","urteil"],["Darf man lügen, um jemanden zu schützen?","gedanken"],["Sollte die Schule erst um neun beginnen?","begr"],["Sollten Handys an Schulen ganz verboten werden?","deb"],["Kann ein Bild lügen?","bdeut"],["Zählt eine gute Absicht mehr als das Ergebnis?","urteil"],["Darf ein Witz alles?","esprit"],["Ist eine Statistik schon ein Beweis?","stat"],["Muss ein guter Redner auch ein guter Mensch sein?","reden"],["Ist Schweigen Zustimmung?","fehl"],["Sollte man schon ab 16 wählen dürfen?","begr"],["Woher weißt du, dass ein Zitat echt ist?","zitate"],["Will man im Streit recht haben oder die Wahrheit finden?","sch"],["Was ist gerechter: allen das Gleiche oder jedem das Seine?","insel"],["Woher kommen unsere Ideen?","box"],["Wann ist ein Grund wirklich ein Grund?","begr"]];
 var DR_T={drdenken:["💡","Mitdenken","Lernen, Schritt für Schritt","Allein auf einem Lernweg, gemeinsam im Kurs oder einfach stöbern."],
- drreden:["💬","Mitreden","Was gerade passiert","Eine Meldung zum Mitdenken, der Aufreger der Woche und was die Zeitungen schreiben. Sag deine Meinung und streite fair."],
+ drreden:["💬","Mitreden","Was gerade passiert","Eine Debatte der Woche, die Meldung von heute und die Nachrichten im Original. Sag deine Meinung und streite fair."],
  drmischen:["🤝","Mitmischen","Spielen, draußen, gemeinsam","Wortspiele, Team-Duell für die Klasse, das Tagesquiz und echte Orte in Berlin."]};
 function drTmp(){var d=document.createElement("div");try{d.innerHTML=DR_ALT?DR_ALT():"";}catch(e){}return d;}
 function drPick(d,sel){var e=d.querySelector(sel);return e?e.outerHTML:"";}
@@ -24618,10 +24634,15 @@ function drRaeume(){var h='<div class="drw"><button class="back drback" data-dre
  if(R.length)h+='<h2 class="drsec">Weitere Räume</h2><div class="drlist">'+R.map(function(r){return '<button class="drli" '+r.go+'><b>'+esc(r.n)+'<small>'+esc(r.e||"")+'</small></b><i>›</i></button>';}).join("")+'</div>';
  return h+'</div>';}
 function drReden(){var d=drTmp(),h='<div class="drw">'+drKopf("drreden");
+ /* 27.12. (Doreen, angeregt durch Buzzard, nichts übernommen): eine Debatte kompakt statt vieler Karten. */
+ var A=null;try{A=typeof aufsCur==="function"?aufsCur():null;}catch(e){}
+ if(A&&A.these&&A.imp&&A.imp.P&&A.imp.C){h+='<div class="drdeb"><p class="drimpk">Debatte der Woche · ca. 3 Min.</p><p class="drdebt">'+esc(A.these)+'</p>'
+  +'<div class="drpc"><div><p class="drpch">Dafür</p><ul>'+A.imp.P.slice(0,2).map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></div><div><p class="drpch">Dagegen</p><ul>'+A.imp.C.slice(0,2).map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></div></div>'
+  +'<p class="drfq"><b>Der Fuchs fragt nach:</b> '+esc(DR_FQ[Math.floor(Date.now()/864e5)%DR_FQ.length])+'</p>'
+  +'<p class="drimps">Und wo stehst du?</p><div class="drpos"><button data-go="aufreger">Stimme zu</button><button data-go="aufreger">Teils</button><button data-go="aufreger">Sehe ich anders</button></div>'
+  +'<p class="drdebl"><button class="rhlnk" data-go="aufreger">Alle Gründe, Fakten und Stimmen ›</button>'+(typeof KI!=="undefined"?' <button class="rhlnk" data-go="kiosk">Wie berichten die Zeitungen? ›</button>':'')+'</p></div>';}
  var md="";try{md=typeof mdCard==="function"?mdCard():"";}catch(e){}if(!md)try{md=typeof wnCard==="function"?wnCard():"";}catch(e){}
  if(md)h+='<h2 class="drsec">Heute</h2>'+md;
- var wk="";try{wk=(typeof aufsCard==="function"?aufsCard():"")+(typeof kiosCard==="function"?kiosCard():"");}catch(e){}
- if(wk)h+='<h2 class="drsec">Diese Woche</h2>'+wk;
  h+='<h2 class="drsec">Alles zum Mitreden</h2>'+drList([['data-stb="1"',"🗞️","Mitreden, was gerade passiert","Aktuelle Runden, Zeitungen, Fragen"]]);
  var m=d.querySelector("details.stmehr");if(m){var s=m.querySelector("summary small");if(s)s.textContent="Fuchspost, Zitat der Woche, Bücherfuchs";h+=m.outerHTML;}
  return h+'</div>';}
@@ -24656,6 +24677,27 @@ hmItems=(function(old){return function(){var mail="";try{mail='<a class="hmb" hr
 window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-znbau]");if(!b||b.closest("nav.bar"))return;e.preventDefault();e.stopImmediatePropagation();ST.tab="drraeume";render();window.scrollTo(0,0);},true);
 function drSpur(){if(ST.tab!=="spur")return;var v=document.querySelector("#app .view");if(!v)return;[].forEach.call(v.querySelectorAll("p"),function(p){if(/Lieber mitreden oder spielen/.test(p.textContent))p.innerHTML='Lieber mitreden oder spielen? Das findest du unter <button class="rhlnk" data-drei="drreden">Mitreden</button> und <button class="rhlnk" data-drei="drmischen">Mitmischen</button>.';});}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{drSpur();}catch(e){}return r;};})(render);
+/* 27.12. (Doreen): Mitreden mit Zugang zu den öffentlich-rechtlichen Nachrichten und einer Übung „Finde die Streitfrage“. Links öffnen erst beim Antippen. */
+var DR_NEWS=[["tagesschau.de","ARD, Nachrichten und Hintergründe","https://www.tagesschau.de/"],["ZDFheute","ZDF, Nachrichten und Erklärstücke","https://www.zdf.de/nachrichten"],["Deutschlandfunk","Radio, Nachrichten und Interviews","https://www.deutschlandfunk.de/"]];
+function drSfCheck(S){var q=(S.q||"").trim(),R=[];
+ R.push([/^(soll|sollte|sollten|darf|dürfen|muss|müssen|braucht|brauchen)\b/i.test(q)&&/\?$/.test(q),"Eine Soll-Frage mit Fragezeichen, zum Beispiel „Soll …?“"]);
+ R.push([(S.p||"").trim().split(/\s+/).length>=4,"Ein Grund dafür, in einem ganzen Satz"]);
+ R.push([(S.c||"").trim().split(/\s+/).length>=4,"Ein Grund dagegen, in einem ganzen Satz"]);
+ return R;}
+function drStreitfrage(){var S=ld("drsf",{})||{},h='<h2 class="drsec">Finde die Streitfrage</h2><p class="drsub">Nachrichten berichten. Die Streitfrage musst du selbst herausziehen. Lies eine Meldung und schreib:</p><div class="drsf">';
+ h+='<label for="drsfa">Worum geht es, in einem Satz?</label><textarea id="drsfa" class="bgta" rows="2">'+esc(S.a||"")+'</textarea>';
+ h+='<label for="drsfq">Welche Streitfrage steckt darin?</label><input id="drsfq" class="drin" placeholder="Soll …?" value="'+esc(S.q||"")+'">';
+ h+='<label for="drsfp">Ein Grund dafür</label><textarea id="drsfp" class="bgta" rows="2">'+esc(S.p||"")+'</textarea>';
+ h+='<label for="drsfc">Ein Grund dagegen</label><textarea id="drsfc" class="bgta" rows="2">'+esc(S.c||"")+'</textarea>';
+ h+='<button class="drimpb" data-drsf="1">Dem Fuchs zeigen</button>';
+ if(S.z){var C=drSfCheck(S),ok=C.filter(function(c){return c[0];}).length;h+='<ul class="bgcheck">'+C.map(function(c){return '<li class="'+(c[0]?"ok":"no")+'">'+(c[0]?"✓ ":"○ ")+esc(c[1])+'</li>';}).join("")+'</ul>';
+  h+=(typeof rdFig==="function"?rdFig("fox",ok===3?"Daraus lässt sich eine Debatte machen. Probier sie aus: Wer sieht es anders als du, und warum?":(C[0][0]?"Die Frage steht. Jetzt brauchen beide Seiten einen echten Grund, sonst ist es keine Debatte.":"Fast. Eine Streitfrage fragt, was getan werden soll. Mit „Was“ oder „Wie“ fragst du nach Wissen, mit „Soll“ nach einer Entscheidung.")):"");}
+ return h+'</div>';}
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);if(ST.tab!=="drreden"||typeof h!=="string")return h;
+ var n='<h2 class="drsec">Selbst nachlesen</h2><p class="drsub">Nachrichten im Original. Die Links öffnen fremde Seiten, erst wenn du tippst.</p><div class="drlist">'+DR_NEWS.map(function(x){return '<a class="drli" href="'+x[2]+'" target="_blank" rel="noopener"><b>'+esc(x[0])+'<small>'+esc(x[1])+'</small></b><i>↗</i></a>';}).join("")+'</div>';
+ var k='<h2 class="drsec">Alles zum Mitreden</h2>',i=h.indexOf(k);return i<0?h.replace(/<\/div>$/,n+'</div>'):h.slice(0,i)+n+h.slice(i);};})(viewInfo);
+document.addEventListener("input",function(e){var m={drsfa:"a",drsfq:"q",drsfp:"p",drsfc:"c"},id=e.target&&e.target.id;if(!m[id])return;var S=ld("drsf",{})||{};S[m[id]]=e.target.value;sv("drsf",S);},true);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-drsf]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var S=ld("drsf",{})||{};S.z=1;sv("drsf",S);var y=window.scrollY;render();window.scrollTo(0,y);},true);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
