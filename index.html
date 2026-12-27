@@ -9204,6 +9204,8 @@ body.vdruhig .sttop h2.stsec{margin-top:28px}
 .uzr.ok{border-color:#2E7D4F;background:#EEF6F0}
 .uzr.no{border-color:#C9B49C;background:#FAF5EF}
 .uzsrc{font-size:.85em;color:#6B5A4B;margin:4px 0 12px}
+
+.uzzwei{display:flex;flex-direction:column;gap:8px;margin:10px 0}.uzz{background:#fff;border:1.5px solid #EADCCB;border-left:6px solid #C9B49C;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}.uzz.ok{border-left-color:#2E7D4F}.uzz.no{border-left-color:#B5483A}.uzz small{font-size:.75em;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#A8461A}.uzz span{color:#5A4A3C;font-size:.92em}
 /* Klarheit: eine Schrift, ruhiger Kopf, drei Türen */
 body,body button,body input,body textarea,body select,body blockquote,body cite,body em,body i,body q{font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif}
 body .hword,body .hword *{font-family:Fredoka,Nunito,sans-serif}
@@ -9335,6 +9337,16 @@ nav.bar button.on b{color:#C8642A}
 .drskic{font-size:1.5em;width:64px;text-align:center;flex:none}.drske{color:#6B5A4B;font-size:.85em;font-weight:400}
 .drfav{background:#fff;border:1.5px dashed #C9B49C;border-radius:16px;padding:12px 14px;margin:0 0 14px}.drfavk small{font-weight:400;color:#6B5A4B}.drfavleer{margin:4px 0 0;color:#6B5A4B;font-size:.9em}
 .drskrow span.drskic{flex:0 0 64px;display:flex;align-items:center;justify-content:center}
+.drthema{border:1.5px solid #EADCCB;border-radius:16px;background:#fff;margin:0 0 10px;overflow:hidden}
+.drthema>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.drthema>summary::-webkit-details-marker{display:none}
+.drthema>summary span{flex:1;display:flex;flex-direction:column;gap:2px}.drthema>summary small{color:#6B5A4B;font-size:.85em}
+.drthema>summary::after{content:"›";color:#E0742A;font-weight:800;font-size:1.4em;transition:transform .2s}
+.drthema[open]>summary::after{transform:rotate(90deg)}
+.drthema[open]>summary{border-bottom:1px solid #EADCCB}
+.drthema .drlist{margin:0;padding:4px 8px 8px}
+.kdbox{display:flex;gap:12px;align-items:flex-start;background:#FFF9F3;border:1.5px solid #EADCCB;border-left:6px solid #E0742A;border-radius:16px;padding:14px;margin:18px 0}
+.kdbox>div{display:flex;flex-direction:column;gap:4px}.kdbox small{font-size:.75em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#A8461A}.kdbox span{color:#5A4A3C}.kdbox .rhgo{align-self:flex-start;margin-top:6px}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -15295,7 +15307,7 @@ function dzCards(N){var c=[{t:N.thesen[0],r:"these"}];for(var i=1;i<Math.min(3,N
 function dzFig(k,t,r){return typeof rdFig==="function"?rdFig(k,t,r):'<p>'+t+'</p>';}
 function dzPrOrd(N){var n=0;for(var i=0;i<N.id.length;i++)n+=N.id.charCodeAt(i);var c=n%3,o=[1,2];o.splice(c,0,0);return o;}
 function dzAuthor(N,t){return '<div class="dzau"><span class="dzauic">🗣️</span><div><small>'+esc(N.autor.split(" (")[0])+'</small><p>'+esc(t)+'</p></div></div>';}
-function dzScreen(N,S,key){var D=DZ_STAND[N.id]||{},W=dzWer(N),WG=dzWerG(N),kick='<p class="grkick">Autorenduell · '+DZ_LBL[key]+'</p>',h="";
+function dzScreen(N,S,key){var D=DZ_STAND[N.id]||{},W=dzWer(N),WG=dzWerG(N),kick='<p class="grkick">Autorenduell · '+DZ_LBL[key]+(N.url&&key!=="wer"?' · <a class="grlnk" href="'+N.url+'" target="_blank" rel="noopener">Originaltext ›</a>':'')+'</p>',h="";
  if(key==="wer"){h=kick+'<h2>'+esc(N.titel)+'</h2><div class="grq"><p class="grde">'+esc(N.kurz)+'</p><small>'+esc(N.autor)+' · '+esc(N.rolle)+' · '+esc(N.medium)+', '+esc(N.datum)+'</small></div>'
    +'<p><a class="grlnk" href="'+N.url+'" target="_blank" rel="noopener">Den ganzen Text lesen ›</a></p>'
    +dzFig("hab","Bevor du streitest, musst du verstehen, <b>von wo aus</b> jemand spricht. Erste Frage: Was will "+W+" mit diesem Text?");
@@ -22022,8 +22034,11 @@ window.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")re
 var FPB_K=["ja","teils","nein"],FPB_L=["Stimme zu","Teils","Sehe ich anders"];
 function fpbStat(){return (typeof mrStat==="function")?mrStat():{v:{},m:0,g:0};}
 function fpbSave(S){try{sv("mrstat",S);}catch(e){}}
+/* 27.12. abends (Gutachten): Der Weg zum Original muss vor der ersten Aufgabe da sein. Mit c.u direkt zum Artikel, sonst zur Nachrichtenseite der genannten Quelle. Öffnet nur auf Tipp. */
+var FPB_Q=[["ZDFheute","https://www.zdfheute.de/"],["tagesschau","https://www.tagesschau.de/"],["Deutschlandfunk","https://www.deutschlandfunk.de/"],["Euronews","https://de.euronews.com/"],["Der Standard","https://www.derstandard.at/"],["Spiegel","https://www.spiegel.de/"],["Zeit","https://www.zeit.de/"],["Süddeutsche","https://www.sueddeutsche.de/"],["FAZ","https://www.faz.net/"]];
+function fpbQuelle(c){if(c.u)return ' · <a class="fpsrcl" href="'+c.u+'" target="_blank" rel="noopener">Originalartikel ›</a>';var s=c.src||"";for(var i=0;i<FPB_Q.length;i++)if(s.indexOf(FPB_Q[i][0])>=0)return ' · <a class="fpsrcl" href="'+FPB_Q[i][1]+'" target="_blank" rel="noopener">Bei '+FPB_Q[i][0]+' nachlesen ›</a>';return "";}
 function fpbArt(c,i){var S=fpbStat(),m=S.v[c.t],L=(c.o&&c.o.length===3)?c.o:FPB_L,G=c.g||[],R=FP.r[i];
- var h='<article class="fpart'+(i===0?' fplead':'')+'"><h2>'+esc(c.t)+'</h2><p>'+esc(c.x)+'</p><p class="fpsrc">'+esc(c.src||"")+'</p>'
+ var h='<article class="fpart'+(i===0?' fplead':'')+'"><h2>'+esc(c.t)+'</h2><p>'+esc(c.x)+'</p><p class="fpsrc">'+esc(c.src||"")+fpbQuelle(c)+'</p>'
   +'<div class="fpb"><p class="fpbq">'+esc(c.f)+'</p><div class="fpbm">';
  FPB_K.forEach(function(k,j){h+='<button class="fpbk'+(m===k?' on':'')+'" data-fpb="m:'+i+':'+k+'">'+esc(L[j])+'</button>';});
  h+='</div>';
@@ -24789,7 +24804,7 @@ try{BK_AO["Das Prachtboot"]=[["In Berlin lassen","Dann brauchst du gute Gründe:
 viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try{
  if(h.indexOf('href="https://www.humboldtforum.org/"')>=0){
   h=h.replace('<a class="rhlnk" href="https://www.humboldtforum.org/" target="_blank" rel="noopener">Zum Humboldt Forum ›</a>','<a class="rhlnk" href="https://www.humboldtforum.org/de/auslegerboot-der-insel-luf/" target="_blank" rel="noopener">Das Luf-Boot beim Humboldt Forum ›</a><br><a class="rhlnk" href="https://www.smb.museum/museen-einrichtungen/humboldt-forum/online-angebote/detail/luf-2024-anbahnung-einer-kooperation/" target="_blank" rel="noopener">Luf 2024: Besuch bei den Nachfahren ›</a>');
-  h=h.replace('Das Museum verweist auf seine Provenienzforschung und auf Gespräche mit Papua-Neuguinea.','Das Humboldt Forum schreibt heute selbst, dass das Boot nach einem Überfall auf Luf 1882/83 gebaut wurde und dass nicht belegt ist, wie das Museum es 1903 erwarb. 2024 reiste ein Vertreter des Museums zu den Nachfahren, um über eine Zusammenarbeit zu sprechen.');}
+  h=h.replace('Das Museum verweist auf seine Provenienzforschung und auf Gespräche mit Papua-Neuguinea.','Das Humboldt Forum schreibt heute selbst, dass das Boot nach einem Überfall auf Luf 1882/83 gebaut wurde. <b>Belegt</b> ist: 1903 verkaufte Max Thiel von der Handelsgesellschaft Hernsheim & Co. das Boot an das Berliner Museum für Völkerkunde. <b>Offen</b> ist: Unter welchen Umständen das Boot vorher auf Luf den Besitzer wechselte, ist nicht überliefert. 2024 reiste ein Vertreter des Museums zu den Nachfahren, um über eine Zusammenarbeit zu sprechen.');}
  }catch(e){}return h;};})(viewBuecher);
 function vdStart(){if(ST.tab!=="start")return;var top=document.querySelector("#app .sttop");if(!top||top.getAttribute("data-vd"))return;top.setAttribute("data-vd","1");
  var hs=top.querySelectorAll("h2.stsec"),heute=null;for(var i=0;i<hs.length;i++)if(/Heute beim Fuchs/.test(hs[i].textContent))heute=hs[i];
@@ -24824,9 +24839,9 @@ var UEZ_Q=[
  {q:"Wer darf in Deutschland beim Bundesverfassungsgericht beantragen, eine Partei zu verbieten?",o:[["Nur die Bundesregierung",0,"Nein, sie ist nicht die einzige."],["Bundestag, Bundesrat oder Bundesregierung, jede Stelle auch allein",1,"Richtig. Jede der drei Stellen darf den Antrag stellen. Entscheiden darf nur das Bundesverfassungsgericht."],["Nur der Bundestag mit Zweidrittelmehrheit",0,"Nein. Der Bundestag braucht für den Antrag eine einfache Mehrheit, und er ist nicht der einzige."],["Jedes einzelne Bundesland",0,"Nein. Die Länder handeln gemeinsam über den Bundesrat."]],s:"Grundgesetz Art. 21; Bundesverfassungsgerichtsgesetz § 43"}];
 var UZ={m:null,i:0,a:null,w:"",r:0,p:0,t:0,tt:null};
 function uzNeu(m){UZ={m:m,i:0,a:null,w:"",r:0,p:0,t:0,tt:null};}
-function viewUez(){var h='<div class="drw uez"><button class="back drback" data-drei="drmischen">‹ Mitmischen</button><h1 class="drh1">Überzeug die anderen</h1><p class="drlead">Ein Quiz mit Fakten, die sich geändert haben. Stimmt das noch? Wer gut begründet, kann auch mit der falschen Antwort punkten.</p>';
+function viewUez(){var h='<div class="drw uez"><button class="back drback" data-drei="drmischen">‹ Mitmischen</button><h1 class="drh1">Überzeug die anderen</h1><p class="drlead">Ein Quiz mit Fakten, die sich geändert haben. Stimmt das noch? Zwei Dinge zählen getrennt: ob deine Antwort stimmt und wie gut du sie begründest. Wer gut überzeugt, hat deshalb noch nicht recht.</p>';
  if(!UZ.m){h+='<div class="drlist"><button class="drli" data-uz="m:solo"><b>Allein<small>Wählen, begründen, dann die Auflösung</small></b><i>›</i></button><button class="drli" data-uz="m:gruppe"><b>Zu mehreren<small>Verdeckt wählen, 30 Sekunden überzeugen, wechseln, auflösen</small></b><i>›</i></button></div>';return h+'</div>';}
- if(UZ.i>=UEZ_Q.length){h+='<div class="drdeb"><p class="drdebt">Geschafft!</p>'+(UZ.m==="solo"?'<p>Du hattest '+UZ.p+' von '+UEZ_Q.length+' richtig.</p>':'<p>Zählt eure Punkte: einen für jede richtige Antwort, einen für jede Person, die ihr zum Wechseln gebracht habt.</p>')+(typeof rdFig==="function"?rdFig("fox",UZ.m==="solo"?"Und jetzt die wichtigste Frage: Wie oft war dein Wissen schon älter, als du dachtest? Gutes Mitreden heißt: erst prüfen, dann behaupten.":"Und jetzt die wichtigste Frage: Wie oft hat euch eine gute Begründung zur falschen Antwort gezogen? Genau darauf achtet ein guter Zuhörer."):"")+'<button class="drimpb" data-uz="neu">Noch einmal</button></div>';return h+'</div>';}
+ if(UZ.i>=UEZ_Q.length){h+='<div class="drdeb"><p class="drdebt">Geschafft!</p>'+(UZ.m==="solo"?'<p>Du hattest '+UZ.p+' von '+UEZ_Q.length+' richtig.</p>':'<p>Zählt zwei Spalten getrennt: <b>Stimmt</b> (ein Punkt für jede richtige Antwort) und <b>Überzeugt</b> (ein Punkt für jede Person, die ihr zum Wechseln gebracht habt). Wichtig: Wer andere zur falschen Antwort überredet hat, bekommt dafür keinen Stimmt-Punkt. Überzeugen ersetzt keine Wahrheit.</p>')+(typeof rdFig==="function"?rdFig("fox",UZ.m==="solo"?"Und jetzt die wichtigste Frage: Wie oft war dein Wissen schon älter, als du dachtest? Gutes Mitreden heißt: erst prüfen, dann behaupten.":"Und jetzt die wichtigste Frage: Wie oft hat euch eine gute Begründung zur falschen Antwort gezogen? Genau darauf achtet ein guter Zuhörer."):"")+'<button class="drimpb" data-uz="neu">Noch einmal</button></div>';return h+'</div>';}
  var Q=UEZ_Q[UZ.i];h+='<p class="drimpk">Frage '+(UZ.i+1)+' von '+UEZ_Q.length+'</p><p class="drdebt">'+esc(Q.q)+'</p>';
  if(!UZ.r){
   if(UZ.m==="solo"){h+='<div class="uzopts">'+Q.o.map(function(o,i){return '<button class="uzo'+(UZ.a===i?" sel":"")+'" data-uz="a:'+i+'">'+esc(o[0])+'</button>';}).join("")+'</div>';
@@ -24834,7 +24849,10 @@ function viewUez(){var h='<div class="drw uez"><button class="back drback" data-
   else{h+='<ol class="uzsteps"><li>Jede Person merkt sich oder notiert verdeckt eine Antwort.</li><li>Reihum hat jede Person 30 Sekunden, die anderen zu überzeugen.</li><li>Wer will, darf jetzt wechseln.</li></ol><div class="uzopts">'+Q.o.map(function(o,i){return '<div class="uzo uzshow"><b>'+"ABCD".charAt(i)+'</b> '+esc(o[0])+'</div>';}).join("")+'</div>';
    h+='<button class="uztimer" data-uz="timer">'+(UZ.tt?'Noch '+UZ.t+' Sekunden':'30 Sekunden starten')+'</button><button class="drimpb" data-uz="r">Auflösen</button>';}}
  else{h+='<div class="uzres">'+Q.o.map(function(o,i){return '<div class="uzr'+(o[1]?" ok":"")+(UZ.a===i&&!o[1]?" no":"")+'"><b>'+(UZ.m==="gruppe"?"ABCD".charAt(i)+' ':'')+esc(o[0])+'</b><small>'+esc(o[2])+'</small></div>';}).join("")+'</div><p class="uzsrc">Quelle: '+esc(Q.s)+'</p>';
-  if(UZ.m==="solo"&&UZ.a!==null&&typeof rdFig==="function")h+=rdFig("fox",Q.o[UZ.a][1]?"Stimmt. Und war deine Begründung auch der Grund, warum es stimmt?":"Daneben. Schau in die Auflösung: War deine Antwort früher einmal richtig, oder nie? Und woher hattest du dein Wissen?");
+  if(UZ.m==="solo"&&UZ.a!==null){var ok=!!Q.o[UZ.a][1],bg=/\b(19|20)\d\d\b|quelle|laut|seit|gelesen|nachrichten|gesetz|artikel|statistik|zählung/i.test(UZ.w||"");
+   h+='<div class="uzzwei"><div class="uzz'+(ok?' ok':' no')+'"><small>1 · Stimmt es?</small><b>'+(ok?'Ja, sachlich richtig.':'Nein, sachlich falsch.')+'</b><span>Das entscheiden die Fakten, nicht die Begründung.</span></div>'
+    +'<div class="uzz"><small>2 · Wie gut begründet?</small><b>„'+esc((UZ.w||"").trim())+'“</b><span>'+(bg?'Du nennst etwas Prüfbares, zum Beispiel ein Jahr oder eine Quelle. Das ist eine starke Art zu begründen.':'Deine Begründung nennt nichts, was man nachprüfen kann. Ein Jahr, eine Quelle oder ein Ereignis würde sie stärker machen.')+'</span></div></div>';
+   if(typeof rdFig==="function")h+=rdFig("fox",ok?(bg?"Richtig und gut begründet. So soll es sein.":"Richtig, aber eher geraten. Beim nächsten Mal: Woher weißt du es?"):(bg?"Gut begründet und trotzdem falsch. Genau das ist die Falle: Eine gute Begründung macht eine Antwort noch nicht wahr. Prüf, ob dein Wissen veraltet ist.":"Falsch und ohne Beleg. Schau in die Auflösung: War die Antwort früher einmal richtig?"));}
   h+='<button class="drimpb" data-uz="next">'+(UZ.i+1<UEZ_Q.length?'Nächste Frage':'Zum Ende')+'</button>';}
  return h+'</div>';}
 viewInfo=(function(old){return function(){if(ST.tab==="uez")return viewUez();return old.apply(this,arguments);};})(viewInfo);
@@ -24884,8 +24902,8 @@ function drStart(){var d=drTmp(),h='<div class="drw drstart">';
   else{var FR=["Du sagst Ja. Und was würde jemand antworten, der Nein sagt? Kennst du sein bestes Argument?","Du sagst Nein. Und was würde jemand antworten, der Ja sagt? Kennst du sein bestes Argument?","Ehrlich, das ist ein guter Anfang. Wer nicht sofort urteilt, hört besser zu. Was müsstest du wissen, um dich zu entscheiden?"];
    h+='<div class="drposfx">'+(typeof rdFig==="function"?rdFig("fox",FR[PS]||FR[2]):'<p>'+esc(FR[PS]||FR[2])+'</p>')+'</div><button class="drimpb" data-drei="drreden">Beide Seiten ansehen →</button><button class="drposneu" data-drpos="x">Antwort ändern</button>';}
  }
+ if(typeof KI!=="undefined")h+='<button class="drskrow" data-go="kiosk" data-kdafd="1"><span class="drskic"><svg viewBox="0 0 48 36" width="52" height="40" aria-hidden="true"><rect x="3" y="3" width="36" height="30" rx="3" fill="#fff" stroke="#2B2540" stroke-width="2.5"/><path d="M39 10h5v19a4 4 0 0 1-4 4" fill="none" stroke="#2B2540" stroke-width="2.5"/><rect x="9" y="9" width="12" height="9" fill="#E0742A"/><path d="M25 10h9M25 15h9M9 23h25M9 28h25" stroke="#2B2540" stroke-width="2.2"/></svg></span><span><small>Zeitungskiosk</small><b>'+(typeof kdPasst==="function"&&kdPasst()?'Dieselbe Frage in vier Zeitungen':'Ein Thema, vier Zeitungen: Wer schreibt was?')+'</b></span><i>›</i></button>';
  try{if(typeof DR_PARL!=="undefined"&&DR_PARL.frage)h+='<button class="drskrow" data-drei="drparl">'+(typeof HERO_IMG!=="undefined"?'<img src="'+HERO_IMG+'" alt="">':'')+'<span><small>Aus dem Bundestag</small><b>'+esc(DR_PARL.frage)+'</b></span><i>›</i></button>';}catch(e){}
- if(typeof KI!=="undefined")h+='<button class="drskrow" data-go="kiosk"><span class="drskic"><svg viewBox="0 0 48 36" width="52" height="40" aria-hidden="true"><rect x="3" y="3" width="36" height="30" rx="3" fill="#fff" stroke="#2B2540" stroke-width="2.5"/><path d="M39 10h5v19a4 4 0 0 1-4 4" fill="none" stroke="#2B2540" stroke-width="2.5"/><rect x="9" y="9" width="12" height="9" fill="#E0742A"/><path d="M25 10h9M25 15h9M9 23h25M9 28h25" stroke="#2B2540" stroke-width="2.2"/></svg></span><span><small>Zeitungskiosk</small><b>Ein Thema, vier Zeitungen: Wer schreibt was?</b></span><i>›</i></button>';
  h+='</section>';
  h+='<section class="drsk drsk-d"><p class="drskk">Mitdenken</p>';
  if(q)h+='<button class="drskrow" '+go+'><span><small>Impuls des Tages</small><b>'+esc(q)+'</b></span><i>›</i></button>';
@@ -24921,18 +24939,18 @@ function drDenken(){var d=drTmp(),h='<div class="drw">'+drKopf("drdenken");
  h+=drPick(d,".rvcard");
  h+=drPick(d,".straeume")+drPick(d,".stdip");
  return h+'</div>';}
-var DR_THEMEN=[["Argumentieren","Gründe finden, prüfen, verteidigen",["begr","trag","thesen","fehl","sch","konter","stat","zfrage","duel","gedanken","boss_sch"]],
+var DR_THEMEN=[["Argumentieren","Gründe finden, prüfen, verteidigen",["begr","werarg","kpr","trag","thesen","fehl","sch","konter","stat","zfrage","duel","gedanken","boss_sch"]],
  ["Reden halten","Einstieg, Aufbau, Stimme, Stil",["einstieg","rede","reden","redeart","stimme","stil","treff","cic","sprech","esprit","boss_rede"]],
  ["Debattieren","Allein vorbereiten, gemeinsam streiten",["deb","opd","daen","disput","ehrlich","mc","stamm2","boss_deb"]],
  ["Texte, Bilder, Quellen","Lesen, deuten, prüfen",["zitate","fakt","dossier","bdeut","kunst","wortgesch","begriff","uefalle"]],
  ["Philosophie, Staat, Gesellschaft","Urteilen über das, was gerecht ist",["box","insel","urteil","wirt","crash","zeit","reise","gemein","welten","wahr"]],
  ["Was gerade passiert","Aktuelle Fragen zum Mitreden",["akt","aufreger","news","zeitung"]],
  ["Spiele","Für zwischendurch, allein oder zu mehreren",["voraus","wspur","bwort","ecken","tduell","esc","mathe"]]];
-function drRaeume(){var h='<div class="drw"><button class="back drback" data-drei="drdenken">‹ Mitdenken</button><h1 class="drh1">Alle Räume</h1><p class="drlead">Nach Themen sortiert, zum Stöbern. Tipp einen Raum an, um hineinzugehen.</p>',seen={};
+function drRaeume(){var h='<div class="drw"><button class="back drback" data-drei="drdenken">‹ Mitdenken</button><h1 class="drh1">Alle Räume</h1><p class="drlead">Nach Themen sortiert. Tipp ein Thema an, dann klappen seine Räume auf.</p>',seen={};
  DR_THEMEN.forEach(function(T){var L=T[2].map(function(id){return rfRoom(id);}).filter(function(r){return r&&r.go;});if(!L.length)return;L.forEach(function(r){seen[r.id]=1;});
-  h+='<h2 class="drsec">'+esc(T[0])+'</h2><p class="drsub">'+esc(T[1])+'</p><div class="drlist">'+L.map(function(r){return '<button class="drli" '+r.go+'><b>'+esc(r.n)+'<small>'+esc(r.e||"")+'</small></b><i>›</i></button>';}).join("")+'</div>';});
+  h+='<details class="drthema"><summary><span><b>'+esc(T[0])+'</b><small>'+esc(T[1])+' · '+L.length+(L.length===1?' Raum':' Räume')+'</small></span></summary><div class="drlist">'+L.map(function(r){return '<button class="drli" '+r.go+'><b>'+esc(r.n)+'<small>'+esc(r.e||"")+'</small></b><i>›</i></button>';}).join("")+'</div></details>';});
  var R=[];try{R=RFR.filter(function(r){return r.id&&r.go&&!seen[r.id]&&!/^lw_/.test(r.id)&&["kurs","futter","rueck","gruppe"].indexOf(r.id)<0;});}catch(e){}
- if(R.length)h+='<h2 class="drsec">Weitere Räume</h2><div class="drlist">'+R.map(function(r){return '<button class="drli" '+r.go+'><b>'+esc(r.n)+'<small>'+esc(r.e||"")+'</small></b><i>›</i></button>';}).join("")+'</div>';
+ if(R.length)h+='<details class="drthema"><summary><span><b>Weitere Räume</b><small>'+R.length+' Räume</small></span></summary><div class="drlist">'+R.map(function(r){return '<button class="drli" '+r.go+'><b>'+esc(r.n)+'<small>'+esc(r.e||"")+'</small></b><i>›</i></button>';}).join("")+'</div></details>';
  return h+'</div>';}
 function drReden(){var d=drTmp(),h='<div class="drw">'+drKopf("drreden");
  /* 27.12. (Doreen, angeregt durch Buzzard, nichts übernommen): eine Debatte kompakt statt vieler Karten. */
@@ -24942,7 +24960,7 @@ function drReden(){var d=drTmp(),h='<div class="drw">'+drKopf("drreden");
   +(DR_LAB[A.id]?'<p class="drleg">Belegt heißt: mit Quelle prüfbar. Einschätzung: eine begründete Vermutung. Wertung: ein Urteil, was gut oder schlecht ist. Gleich viele Gründe heißt nicht gleich starke Gründe.</p>':'')
   +'<p class="drfq"><b>Der Fuchs fragt nach:</b> '+esc(DR_FQ[Math.floor(Date.now()/864e5)%DR_FQ.length])+'</p>'
   +'<p class="drimps">Und wo stehst du?</p><div class="drpos"><button data-go="aufreger">Stimme zu</button><button data-go="aufreger">Teils</button><button data-go="aufreger">Sehe ich anders</button></div>'
-  +'<p class="drdebl"><button class="rhlnk" data-go="aufreger">Alle Gründe, Fakten und Stimmen ›</button>'+'</p></div>';
+  +'<p class="drdebl"><button class="rhlnk" data-go="aufreger">Alle Gründe, Fakten und Stimmen ›</button>'+(typeof kdPasst==="function"&&kdPasst()?' · <button class="rhlnk" data-go="kiosk" data-kdafd="1">Dieselbe Frage in vier Zeitungen ›</button>':'')+'</p></div>';
   if(typeof KI!=="undefined")h+=drList([['data-go="kiosk"',"","Zeitungskiosk","Ein Thema, vier Zeitungen: Wer schreibt was, und wie?"]]);
   h+='<h2 class="drsec">Werkzeuge zur Frage</h2><p class="drsub">Bevor du urteilst: Prüf, was die Gründe taugen.</p>'+drRoomList([["begr","Prüf die Gründe: Trägt das Weil, oder klingt es nur so?"],["fehl","Erkenne den Trick: Strohmann, Angriff auf die Person, falsches Entweder-oder"],["stat","Prüf die Zahl: Was eine Statistik zeigt und was nicht"],["einstieg","Sag es selbst: dein erster Satz zur Frage"]]);}
  var md="";try{md=typeof mdCard==="function"?mdCard():"";}catch(e){}if(!md)try{md=typeof wnCard==="function"?wnCard():"";}catch(e){}
@@ -25019,7 +25037,7 @@ function drStreitfrage(){var S=ld("drsf",{})||{},h='<h2 class="drsec">Finde die 
   h+=(typeof rdFig==="function"?rdFig("fox",ok===3?"Daraus lässt sich eine Debatte machen. Probier sie aus: Wer sieht es anders als du, und warum?":(C[0][0]?"Die Frage steht. Jetzt brauchen beide Seiten einen echten Grund, sonst ist es keine Debatte.":"Fast. Eine Streitfrage fragt, was getan werden soll. Mit „Was“ oder „Wie“ fragst du nach Wissen, mit „Soll“ nach einer Entscheidung.")):"");}
  return h+'</div>';}
 viewInfo=(function(old){return function(){var h=old.apply(this,arguments);if(ST.tab!=="drreden"||typeof h!=="string")return h;
- var n='<h2 class="drsec">Selbst nachlesen</h2><p class="drsub">Nachrichten im Original. Die Links öffnen fremde Seiten, erst wenn du tippst.</p><div class="drlist">'+DR_NEWS.map(function(x){return '<a class="drli" href="'+x[2]+'" target="_blank" rel="noopener"><b>'+esc(x[0])+'<small>'+esc(x[1])+'</small></b><i>↗</i></a>';}).join("")+'</div>';
+ var n='<h2 class="drsec">Selbst nachlesen</h2><p class="drsub">Nachrichten im Original. Die Links öffnen fremde Seiten, erst wenn du tippst.</p><div class="drlist">'+(typeof KI!=="undefined"?'<button class="drli" data-go="kiosk"'+(typeof kdPasst==="function"&&kdPasst()?' data-kdafd="1"':'')+'><b>Zeitungskiosk<small>'+(typeof kdPasst==="function"&&kdPasst()?'Die Frage der Woche in vier Zeitungen, im Vergleich':'Ein Thema, vier Zeitungen, im Vergleich')+'</small></b><i>›</i></button>':'')+DR_NEWS.map(function(x){return '<a class="drli" href="'+x[2]+'" target="_blank" rel="noopener"><b>'+esc(x[0])+'<small>'+esc(x[1])+'</small></b><i>↗</i></a>';}).join("")+'</div>';
  var k='<h2 class="drsec">Alles zum Mitreden</h2>',i=h.indexOf(k);return i<0?h.replace(/<\/div>$/,n+'</div>'):h.slice(0,i)+n+h.slice(i);};})(viewInfo);
 document.addEventListener("input",function(e){var m={drsfa:"a",drsfq:"q",drsfp:"p",drsfc:"c"},id=e.target&&e.target.id;if(!m[id])return;var S=ld("drsf",{})||{};S[m[id]]=e.target.value;sv("drsf",S);},true);
 window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-drsf]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var S=ld("drsf",{})||{};S.z=1;sv("drsf",S);var y=window.scrollY;render();window.scrollTo(0,y);},true);
@@ -25077,6 +25095,12 @@ function drMBild(){var L=[];/* Lüders-Haus gehört jetzt zu Mitreden (Aus dem B
  return L[i];}
 
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-drpos]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();var A=null;try{A=aufsCur();}catch(x){}var K="drpos_"+(A&&A.id||""),v=t.getAttribute("data-drpos"),y=window.scrollY;try{if(v==="x")localStorage.removeItem("rf10_"+K);else sv(K,+v);}catch(x){}render();window.scrollTo(0,y);},true);
+
+/* 27.12. abends (Doreen): Wer sich durch die Perspektiven der Debatte der Woche geklickt hat, soll gleich darunter sehen, wie vier Zeitungen dieselbe Frage behandeln. Nur wenn das Kiosk-Thema zur Debatte passt. */
+function kdPasst(){try{var A=typeof aufsCur==="function"?aufsCur():null;if(!A||typeof KI==="undefined")return false;var m={"afd-pruefgruppe":"afd"};return m[A.id]?(typeof KI_AFD!=="undefined"):false;}catch(e){return false;}}
+function kdBox(){return '<div class="kdbox"><svg viewBox="0 0 48 36" width="46" height="36" aria-hidden="true"><rect x="3" y="3" width="36" height="30" rx="3" fill="#fff" stroke="#2B2540" stroke-width="2.5"/><path d="M39 10h5v19a4 4 0 0 1-4 4" fill="none" stroke="#2B2540" stroke-width="2.5"/><rect x="9" y="9" width="12" height="9" fill="#E0742A"/><path d="M25 10h9M25 15h9M9 23h25M9 28h25" stroke="#2B2540" stroke-width="2.2"/></svg><div><small>Zeitungskiosk</small><b>Dieselbe Frage in vier Zeitungen</b><span>Wer schreibt was, und aus welcher Perspektive? Vergleich die Zeitungen mit dem, was du gerade abgewogen hast.</span><button class="rhgo" data-go="kiosk" data-kdafd="1">Zum Zeitungskiosk ›</button></div></div>';}
+viewAufreger=(function(old){return function(){var h=old.apply(this,arguments);try{var A=aufsCur(),S=ST.auf||{};if(kdPasst()&&(!S.id||S.id===A.id))h=h.replace(/<\/div>\s*$/,kdBox()+'</div>');}catch(e){}return h;};})(viewAufreger);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-kdafd]");if(!b)return;try{if(typeof KI_AFD!=="undefined")KI=KI_AFD;}catch(x){}},true);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
