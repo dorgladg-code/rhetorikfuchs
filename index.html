@@ -24586,9 +24586,9 @@ var DR_ALT=null;
 var DR_FQ=["Wer sagt das, und woher weiß er es?","Was fehlt in beiden Spalten?","Welcher Grund wäre auch dann noch stark, wenn ihn die andere Seite vorbringt?","Was müsstest du wissen, um dich wirklich zu entscheiden?","Welches Wort in der These ist schon eine Wertung?","Stimmen die Fakten hinter den Gründen, oder klingen sie nur gut?"];
 /* Impuls des Tages: offene Fragen zum Mitdenken, ausgewogen, nicht parteipolitisch; jede führt in einen passenden Raum. */
 var DR_IMP=[["Muss man tolerant gegenüber Intoleranten sein?","urteil"],["Darf man lügen, um jemanden zu schützen?","gedanken"],["Sollte die Schule erst um neun beginnen?","begr"],["Sollten Handys an Schulen ganz verboten werden?","deb"],["Kann ein Bild lügen?","bdeut"],["Zählt eine gute Absicht mehr als das Ergebnis?","urteil"],["Darf ein Witz alles?","esprit"],["Ist eine Statistik schon ein Beweis?","stat"],["Muss ein guter Redner auch ein guter Mensch sein?","reden"],["Ist Schweigen Zustimmung?","fehl"],["Sollte man schon ab 16 wählen dürfen?","begr"],["Woher weißt du, dass ein Zitat echt ist?","zitate"],["Will man im Streit recht haben oder die Wahrheit finden?","sch"],["Was ist gerechter: allen das Gleiche oder jedem das Seine?","insel"],["Woher kommen unsere Ideen?","box"],["Wann ist ein Grund wirklich ein Grund?","begr"]];
-var DR_T={drdenken:["💡","Mitdenken","Lernen, Schritt für Schritt","Allein auf einem Lernweg, gemeinsam im Kurs oder einfach stöbern."],
+var DR_T={drdenken:["💡","Mitdenken","Lernen, Schritt für Schritt","Auf einem Lernweg, Schritt für Schritt, oder einfach stöbern."],
  drreden:["💬","Mitreden","Was gerade passiert","Eine Debatte der Woche, die Meldung von heute und die Nachrichten im Original. Sag deine Meinung und streite fair."],
- drmischen:["🤝","Mitmischen","Spielen, draußen, gemeinsam","Wortspiele, Team-Duell für die Klasse, das Tagesquiz und echte Orte in Berlin."]};
+ drmischen:["🤝","Mitmischen","Spielen, draußen, gemeinsam","Wortspiele, das Tagesquiz, Spiele für mehrere und echte Orte in Berlin."]};
 function drTmp(){var d=document.createElement("div");try{d.innerHTML=DR_ALT?DR_ALT():"";}catch(e){}return d;}
 function drPick(d,sel){var e=d.querySelector(sel);return e?e.outerHTML:"";}
 function drKopf(k){var T=DR_T[k];return '<button class="back drback" data-drei="start">‹ Start</button><h1 class="drh1">'+T[1]+'</h1><p class="drlead">'+T[3]+'</p>';}
@@ -24609,14 +24609,13 @@ if(q)h+='<div class="drimp"><p class="drimpk">Dein Impuls des Tages</p><p class=
  return h+'</div>';}
 /* 27.12. (Doreen): „Ich muss einen Lernweg finden, wo ich allein anfange. Und es muss den Gruppenmodus geben, für die Oberstufe gemeinsam, wie im Debattenraum.“
    Mitdenken = allein (fünf Lernwege mit Leveln, am Ende das Diplom) · gemeinsam im Kurs · stöbern (schlichte Übersicht statt Bauten). */
-var DR_GEM=[["deb","Debatte vorbereiten und führen, Schritt für Schritt"],["box","Erkenntnistheorie in Stationen, mit Fuchswort zum Weitergehen"],["kunst","Zu einem Bild den passenden Satz finden"],["ehrlich","Heikle Situationen: entscheiden und verteidigen"],["konter","Behauptungen fangen und kontern, reihum"],["faust","Aufwärmen: zwingen, überreden oder überzeugen?"],["daen","Zwei gegen zwei, nach dänischem Vorbild"],["tduell","Wortspiele, Teams gegeneinander am Beamer"]];
+var DR_GEM=[["deb","Debatte vorbereiten und führen, Schritt für Schritt"],["box","Erkenntnistheorie in Stationen, mit Fuchswort zum Weitergehen"],["kunst","Zu einem Bild den passenden Satz finden"],["ehrlich","Heikle Situationen: entscheiden und verteidigen"],["konter","Behauptungen fangen und kontern, reihum"],["faust","Aufwärmen: zwingen, überreden oder überzeugen?"],["daen","Zwei gegen zwei: frei, witzig, schlagfertig"],["tduell","Wortspiele, Teams gegeneinander"]];
 function drRoomList(L){return '<div class="drlist">'+L.map(function(x){var r=rfRoom(x[0]);if(!r)return "";return '<button class="drli" '+r.go+'><b>'+esc(r.n)+'<small>'+esc(x[1]||r.e||"")+'</small></b><i>›</i></button>';}).join("")+'</div>';}
 function drDenken(){var d=drTmp(),h='<div class="drw">'+drKopf("drdenken");
  var stf="";try{stf=ld("stufe",null)===null?drPick(d,".stfwahl"):drPick(d,".stfline");}catch(e){}h+=stf;
  h+=drPick(d,".stweiter");
  h+='<h2 class="drsec">Allein lernen</h2><p class="drsub">Wähl einen Lernweg. Der Fuchs führt dich Level für Level, am Ende wartet das Diplom.</p>';try{h+='<div class="drlist">'+ZIELE.map(function(Z){return '<button class="drli" data-zl="'+Z.id+'"><b>'+esc(Z.n)+'<small>'+esc(Z.kurz||"")+'</small></b><i>›</i></button>';}).join("")+'</div>';}catch(e){var t=d.querySelector(".sttop .sttuer:not(.stzwei)");if(t)h+=t.outerHTML;}
- h+='<h2 class="drsec">Gemeinsam im Kurs</h2><p class="drsub">Für die Klasse am Beamer oder Board. Die Lehrkraft führt, der Fuchs tritt zurück.</p>'+drRoomList(DR_GEM);
- h+='<h2 class="drsec">Stöbern</h2>'+drList([['data-drei="drraeume"',"","Alle Räume","Nach Themen sortiert"],['data-stbk="1"',"","Bücherkiste","Bücher, die mitdenken lassen"]]);
+  h+='<h2 class="drsec">Stöbern</h2>'+drList([['data-drei="drraeume"',"","Alle Räume","Nach Themen sortiert"],['data-stbk="1"',"","Bücherkiste","Bücher, die mitdenken lassen"]]);
  h+=drPick(d,".rvcard");
  h+=drPick(d,".straeume")+drPick(d,".stdip");
  return h+'</div>';}
@@ -24626,7 +24625,7 @@ var DR_THEMEN=[["Argumentieren","Gründe finden, prüfen, verteidigen",["begr","
  ["Texte, Bilder, Quellen","Lesen, deuten, prüfen",["zitate","fakt","dossier","bdeut","kunst","wortgesch","begriff","uefalle"]],
  ["Philosophie, Staat, Gesellschaft","Urteilen über das, was gerecht ist",["box","insel","urteil","wirt","crash","zeit","reise","gemein","welten","wahr"]],
  ["Was gerade passiert","Aktuelle Fragen zum Mitreden",["akt","aufreger","news","zeitung"]],
- ["Spiele","Für zwischendurch und für die Klasse",["voraus","wspur","bwort","ecken","tduell","esc","mathe"]]];
+ ["Spiele","Für zwischendurch, allein oder zu mehreren",["voraus","wspur","bwort","ecken","tduell","esc","mathe"]]];
 function drRaeume(){var h='<div class="drw"><button class="back drback" data-drei="drdenken">‹ Mitdenken</button><h1 class="drh1">Alle Räume</h1><p class="drlead">Nach Themen sortiert, zum Stöbern. Tipp einen Raum an, um hineinzugehen.</p>',seen={};
  DR_THEMEN.forEach(function(T){var L=T[2].map(function(id){return rfRoom(id);}).filter(function(r){return r&&r.go;});if(!L.length)return;L.forEach(function(r){seen[r.id]=1;});
   h+='<h2 class="drsec">'+esc(T[0])+'</h2><p class="drsub">'+esc(T[1])+'</p><div class="drlist">'+L.map(function(r){return '<button class="drli" '+r.go+'><b>'+esc(r.n)+'<small>'+esc(r.e||"")+'</small></b><i>›</i></button>';}).join("")+'</div>';});
@@ -24648,8 +24647,10 @@ function drReden(){var d=drTmp(),h='<div class="drw">'+drKopf("drreden");
  return h+'</div>';}
 function drMischen(){var d=drTmp(),h='<div class="drw">'+drKopf("drmischen");
  h+='<h2 class="drsec">Spielen</h2>';
- var L=[['data-go="voraus"',"🏃","Tagesquiz","Schneller als der Fuchs?"]];try{SP_LIST.forEach(function(s){L.push(['data-sp="'+s[0]+'"',s[1],s[2],s[3]]);});}catch(e){}
+ var L=[['data-go="voraus"',"🏃","Tagesquiz","Schneller als der Fuchs?"]];try{SP_LIST.forEach(function(s){if(s[0]!=="tduell")L.push(['data-sp="'+s[0]+'"',s[1],s[2],s[3]]);});}catch(e){}
  h+=drList(L);
+ /* 27.12. (Doreen): Nur was wirklich mehrere Leute braucht, steht unter „Zu mehreren“. */
+ h+='<h2 class="drsec">Zu mehreren</h2><p class="drsub">Geht nur mit anderen, am besten auf einem großen Bildschirm.</p>'+drList([['data-sp="tduell"',"","Team-Duell","Wortspiele, Teams gegeneinander"]])+drRoomList([["ehrlich","Eine Person entscheidet verdeckt, die anderen schätzen ein, dann wird verteidigt"]]).replace('<div class="drlist">','<div class="drlist" style="margin-top:10px">');
  h+='<h2 class="drsec">Draußen</h2>'+drList([['data-go="redew"',"","Am Bundestag","Reden, wo Politik gemacht wird"],['data-go="bdeut"',"","Im Museum","Bilder lesen und deuten"],['data-go="orte" data-ortziel="kiez"',"","Im Kiez","Mitreden, wo du wohnst"],['data-go="orte"',"","Alle Orte","Echte Orte zum Mitdenken"]]);
  h+='<h2 class="drsec">Mit dem Fuchs</h2>'+drList([['data-hfopen="1"',"📓","Mein Heft","Deine Notizen"]]);
  try{h+='<a class="drli" href="mailto:'+FB_MAIL+'?subject='+encodeURIComponent('Nachricht an den Rhetorikfuchs')+'"><b>Dem Fuchs schreiben<small>Wünsche, Ideen, Verbesserungen</small></b><i>›</i></a>';}catch(e){}
@@ -24698,6 +24699,8 @@ viewInfo=(function(old){return function(){var h=old.apply(this,arguments);if(ST.
  var k='<h2 class="drsec">Alles zum Mitreden</h2>',i=h.indexOf(k);return i<0?h.replace(/<\/div>$/,n+'</div>'):h.slice(0,i)+n+h.slice(i);};})(viewInfo);
 document.addEventListener("input",function(e){var m={drsfa:"a",drsfq:"q",drsfp:"p",drsfc:"c"},id=e.target&&e.target.id;if(!m[id])return;var S=ld("drsf",{})||{};S[m[id]]=e.target.value;sv("drsf",S);},true);
 window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-drsf]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var S=ld("drsf",{})||{};S.z=1;sv("drsf",S);var y=window.scrollY;render();window.scrollTo(0,y);},true);
+/* Keine Lehrkräfte in den Texten (Doreen, 27.12.): der Fuchs ist keine Schul-App. */
+try{SP_LIST.forEach(function(x){if(x[0]==="tduell")x[3]="Teams gegeneinander, auf einem großen Bildschirm";});var td=rfRoom("tduell");if(td)td.n="Team-Duell: Rätsel für Teams";}catch(e){}
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
