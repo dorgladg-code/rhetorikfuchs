@@ -9385,6 +9385,9 @@ nav.bar button.on b{color:#C8642A}
 .fhsatz{background:#fff;border-radius:12px;margin:8px 0;border:1px solid #F0E2D2;overflow:hidden}
 .fhskopf{display:flex;gap:10px;justify-content:space-between;width:100%;text-align:left;background:none;border:0;padding:12px 14px;font:inherit;font-style:italic;color:#2B2540;cursor:pointer;line-height:1.45}
 .fhskopf i{font-style:normal;color:#E0742A;font-weight:900}
+.sugrp{font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#B5551B;margin:12px 4px 4px}
+.hfzum{display:inline-block;margin-top:6px;background:none;border:0;padding:4px 0;color:#B5551B;font-weight:700;font:inherit;font-size:.9rem;cursor:pointer;text-align:left}
+@media print{.hfzum{display:none}}
 .hmb > span.mem{display:inline-block!important;width:1.6em!important;margin-right:6px;text-align:center;font-size:1rem;background:none!important;border:0!important}
 .drmsec summary .memh{margin-right:8px}
 .drmsec summary{justify-content:flex-start!important}
@@ -25333,6 +25336,36 @@ document.addEventListener("input",function(e){var id=e.target&&e.target.id;if(id
 viewInfo=(function(old){return function(){if(ST.tab==="freiheit")return viewFreiheit();return old.apply(this,arguments);};})(viewInfo);
 document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="freiheit"]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="freiheit";render();window.scrollTo(0,0);if(/Freiheit in deiner Stadt/.test(g.textContent))setTimeout(function(){var el=document.getElementById("fhdraussen");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},120);},true);
 try{TH_T.freiheit=["Freiheit und ihre Symbole",[["freiheit","Wem gehört die Freiheit?"],["bk:SPQR","Der Tempel auf Ciceros Haus (Bücherkiste, SPQR)"],["begriff","Begriffslabor: Wörter mit Geschichte"],["insel","Die Insel: In welcher Gesellschaft wollen wir leben?"]]];TH_R.begriff=["woerter","seite","freiheit"];TH_R.zeit=["woerter","seite","freiheit"];}catch(e){}
+
+/* 27.12.2026 abends (Doreen): Die Suche soll zu einem Thema nicht nur Räume finden, sondern alles, was es dazu gibt
+   (Aktuelle Runde, Debatten, Thesenarena, Heft-Themen), damit man z. B. fürs Abitur alles zur EU auf einen Blick hat.
+   Treffer zählen nur am Wortanfang, damit „EU“ nicht in „neu“ gefunden wird. Dazu: im Heft führt jeder Text zurück in seinen Raum. */
+function siTok(t){return " "+suNorm(t).replace(/[^a-z0-9]+/g," ")+" ";}
+function siHit(q,t){var w=suNorm(q).trim().split(/\s+/).filter(Boolean);if(!w.length)return false;var T=siTok(t);return w.every(function(x){return T.indexOf(" "+x)>=0;});}
+function siRow(attr,ic,n,sub){return '<button class="surow" '+attr+'><span class="suic">'+ic+'</span><span><b>'+esc(n)+'</b><small>'+esc(sub)+'</small></span></button>';}
+function siInhalt(q){var out=[],seen={};function add(k,h){if(seen[k])return;seen[k]=1;out.push(h);}
+ var TH=[];try{TH=HF_TH.filter(function(T){return siHit(q,T.n+" "+(T.tags||""));});}catch(e){}
+ function aktItem(a){var p=a.id.split(":"),ic="🗞️",sub="Aktuelle Runde",attr='data-wlink="'+a.id+'"';
+  if(p[0]==="thesen"){ic="🎯";sub="Thesenarena";attr='data-go="thesen"';}
+  else if(p[0]==="auf"){ic="🔥";sub="Debatte der Woche";attr='data-go="aufreger"';}
+  else if(p[0]!=="akt")return;
+  add(a.id,siRow(attr,ic,a.n.replace(/^(Aktuelle Runde|Thesenarena|Aufreger der Woche):\s*/,""),sub));}
+ try{AKTUAL.forEach(function(a){var tt=a.n+" "+(a.tags||"");var viaTh=TH.some(function(T){return (T.akt||[]).some(function(x){return a.id==="akt:"+x;});});if(siHit(q,tt)||viaTh)aktItem(a);});}catch(e){}
+ try{AKTTH.forEach(function(t){if(siHit(q,t.titel)){var a=AKTUAL.filter(function(x){return x.id==="thesen:"+String(t.id).replace(/^akt_/,"");})[0];if(a)aktItem(a);}});}catch(e){}
+ try{DEB.forEach(function(d,i){var tt=(d.frage||"")+" "+(d.kurz||"");var viaTh=TH.some(function(T){return (T.deb||[]).some(function(x){try{return hfDebIdx(x)===i;}catch(e){return false;}});});if(siHit(q,tt)||viaTh)add("deb"+i,siRow('data-wlink="deb:'+i+'"',"🎤",d.frage||d.kurz,"Debattenraum"));});}catch(e){}
+ try{THEMEN.forEach(function(t){if(siHit(q,t.titel+" "+(t.aktuell||"")))add("th"+t.id,siRow('data-go="arena"',t.ic||"🎭",t.titel,"Arena"));});}catch(e){}
+ try{if(typeof DR_PARL!=="undefined"&&siHit(q,(DR_PARL.frage||"")+" Haushalt Schulden Bundestag"))add("parl",siRow('data-drei="drparl"',"🏛️",DR_PARL.frage||"Aus dem Bundestag","Aus dem Bundestag"));}catch(e){}
+ try{if(typeof GER!=="undefined"&&siHit(q,(GER.frage||GER.titel||"")+" Gericht Urteil Menschenrechte EGMR"))add("ger",siRow('data-drei="drgericht"',"⚖️",GER.frage||GER.titel||"Aus den Gerichten","Aus den Gerichten"));}catch(e){}
+ TH.forEach(function(T){add("hf"+T.id,siRow('data-hft="'+T.id+'"',T.ic||"📓",T.n,"Thema in deinem Heft: Notizen und Urteil"));});
+ return out;}
+suRows=(function(old){return function(q){var h=old.apply(this,arguments);if(!q||!q.trim())return h;var C=siInhalt(q);if(!C.length)return h;
+ if(/Kein Raum gefunden/.test(h))h="";return (h?'<p class="sugrp">Räume</p>'+h:'')+'<p class="sugrp">Runden, Debatten und mehr</p>'+C.join("");};})(suRows);
+favRes=(function(old){return function(q){if(!q||!q.trim())return old.apply(this,arguments);var L=suList(q).slice(0,6).map(function(r){return '<button class="surow" data-suid="'+r.id+'"><span class="suic">'+(r.ic||"🚪")+'</span><span><b>'+esc(r.n)+'</b>'+(r.e?'<small>'+esc(r.e)+'</small>':'')+'</span></button>';}),C=siInhalt(q);
+ if(!L.length&&!C.length)return old.apply(this,arguments);return (L.length?'<p class="sugrp">Räume</p>'+L.join(""):'')+(C.length?'<p class="sugrp">Runden, Debatten und mehr</p>'+C.join(""):'');};})(favRes);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#suov [data-wlink],#suov [data-go],#suov [data-drei],#suov [data-hft]");if(!b)return;setTimeout(function(){var o=document.getElementById("suov");if(o)o.remove();},0);},true);
+/* Heft: jeder Text führt zurück in seinen Raum */
+function siRaumVonKey(k){var tab=String(k).split("|")[0];if(!tab||tab==="heft")return null;for(var i=0;i<RFR.length;i++)if(RFR[i].tab===tab&&RFR[i].id&&RFR[i].go)return RFR[i];return null;}
+hfEntries=(function(old){return function(list){var h=old.apply(this,arguments);try{list.forEach(function(x){var r=siRaumVonKey(x.k);if(!r)return;var mk='data-hfdel="'+esc(x.k)+'"';var i=h.indexOf(mk);if(i<0)return;var j=h.indexOf('</p>',i);if(j<0)return;h=h.slice(0,j+4)+'<button class="hfzum" data-suid="'+r.id+'">Zum Raum: '+esc(r.n)+' ›</button>'+h.slice(j+4);});}catch(e){}return h;};})(hfEntries);
 
 /* 27.12.2026 abends (Doreen): Menü wieder mit ein paar Emojis, aber ruhig. Ein Emoji je Hauptbereich, bei Einträgen dasselbe Zeichen wie im Raum. Unterzeilen bleiben ohne. */
 var MEM_FIX={'data-suopen="1"':"🔍",'data-hfopen="1"':"📓",'data-drei="start"':"🏠",'data-drei="drraeume"':"🚪",'data-go="welten"':"🌍",'data-go="begleiter"':"🦊",'data-stbk="1"':"📚",'data-go="aufreger"':"🔥",'data-go="kiosk"':"📰",'data-drei="drparl"':"🏛️",'data-drei="drgericht"':"⚖️",'data-go="voraus"':"⏱️",'data-sp="uez"':"🗣️",'data-go="ehrlich"':"🤝",'data-go="info"':"ℹ️"};
