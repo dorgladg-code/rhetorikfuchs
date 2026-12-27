@@ -24703,6 +24703,8 @@ function cicBlock(){var S=cicS(),h='<div class="cicw"><p class="fksub">🖼️ W
   if(S.d){h+='<p>Schreib dein stärkstes Argument. Dann das stärkste der Gegenseite.</p><textarea id="cicdt" class="bgta" rows="2" placeholder="Mein stärkstes Argument …">'+esc(S.dt||"")+'</textarea><textarea id="cicdg" class="bgta" rows="2" placeholder="Das stärkste Argument der anderen Seite …">'+esc(S.dg||"")+'</textarea><button class="rhgo" data-cic="dok">Wie ging es aus? ›</button>';
    if(S.dok)h+='<div class="bgaha"><p class="bgah">📜 Wie es ausging</p><p>Catos Rede überzeugte, die Männer wurden noch am selben Tag hingerichtet. Fünf Jahre später, 58 v. Chr., musste Cicero genau deshalb ins Exil: Er hatte römische Bürger ohne Prozess töten lassen.</p>'+rdFig("fox","Ich baue eine Brücke: Beide Seiten wollen die Republik retten. Sie streiten nicht über das Ziel, sondern über eine Frage: Wie sicher muss eine Gefahr sein, bevor man Regeln bricht, und wer prüft das danach? An dieser Frage hängt der Streit bis heute.")+'</div>';}
   h+='</div>';}
+ /* 27.12. abends (Doreen, beim Lesen von SPQR): Die weiße Toga. Eigene Worte, nichts aus dem Buch übernommen. */
+ if(S.b1q===1)h+='<div class="bgsec cictoga"><p class="bgk">Ein Wort mit Geschichte: Kandidat</p><p>Wer sich in Rom um ein Amt bewarb, trug eine besonders weiß gebleichte Toga. Lateinisch heißt „weiß“ <i>candidus</i>. Daher kommt unser Wort <b>Kandidat</b>: der Weißgekleidete.</p>'+rdFig("fox","Die Römer zeigten mit ihrer Kleidung, wer sie sind und was sie wollen. Wie machen Kandidaten das heute? Mit Wahlplakaten, mit dem Anzug, mit dem Kapuzenpulli im Video? Und überzeugt dich das, oder nur der Eindruck?")+'<button class="rhlnk" data-cickand="1">Mehr Wörter aus Rom im Begriffslabor ›</button></div>';
  if(S.dok)h+='<p class="cicmerk">💡 Bild, erster Satz, Haltung: Alles kann Partei ergreifen. Frag immer, wer es so gebaut hat und wozu.</p>';
  return h+'</div>';}
 window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-cic],[data-cicw],[data-cicv],[data-cicd]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();var S=cicS(),y=window.scrollY;
@@ -24713,6 +24715,8 @@ window.addEventListener("click",function(e){var t=e.target.closest&&e.target.clo
  cicSv(S);render();window.scrollTo(0,y);},true);
 document.addEventListener("input",function(e){var id=e.target&&e.target.id,m={cicb1:"b1",cicvt:"vt",cicdt:"dt",cicdg:"dg"};if(m[id]){var S=cicS();S[m[id]]=e.target.value;cicSv(S);}},true);
 bkSpqr=(function(old){return function(){var h=old.apply(this,arguments);var k='<p class="fksub">🚪 Raus in die Welt';var i=h.indexOf(k);if(i<0)return h;return h.slice(0,i)+cicBlock()+h.slice(i);};})(bkSpqr);
+
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cickand]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();try{var s=blS(),k=-1;BL_W.forEach(function(x,i){if(x.w==="Kandidat")k=i;});if(k>=0){s.i=k;blSv(s);}}catch(x){}ST.tab="begriff";render();window.scrollTo(0,0);},true);
 
 /* 25.12.2026 (Doreen): Mehr Klarheit, weniger Text auf einmal. Regel: Der erste Bildschirm zeigt Überschrift, einen Fuchs-Satz und den ersten Tipp-Schritt. Alles Weitere klappt erst auf, wenn man es braucht. Start: Zeitungskiosk. */
 function kiGelesen(){try{return KI.z.filter(function(z){return kiDone(z.k);}).length;}catch(e){return 0;}}
