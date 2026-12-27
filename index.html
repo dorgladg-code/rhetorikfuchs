@@ -6178,6 +6178,8 @@ function ghandle(D){
 .zrmodes button.on{border-color:var(--or);background:#FFF1E0}
 .zrmodes.card button{background:rgba(255,255,255,.92)}
 .zdwcard .zdwwas button{font:inherit;font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.2);border:0;color:inherit;cursor:pointer}
+
+.rfmotto{font-style:italic;font-size:1.05em;margin:8px 0 6px}.rfmotto small{display:block;font-style:normal;font-size:.75em;color:#6B5A4B;margin-top:2px}
 .mtpanel h4{margin:14px 0 6px}
 .mtk{margin:6px 0}
 .mtup{display:grid;gap:6px;margin:4px 0 12px}
@@ -9308,6 +9310,31 @@ nav.bar button.on b{color:#C8642A}
 
 .drbild{margin:0 0 12px;border-radius:16px;overflow:hidden;background:#EADCCB}.drbild img{display:block;width:100%;height:190px;object-fit:cover}.drbild figcaption{font-size:.75em;color:#5A4A3C;background:#FFF6EC;padding:5px 10px}
 .drbildb{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left;font:inherit}
+.drtimg{width:64px;height:48px;object-fit:cover;border-radius:10px;flex:none}
+.drtt{flex:1}
+.drsk{background:#fff;border:1.5px solid #EADCCB;border-radius:18px;padding:14px 14px 10px;margin:0 0 14px}
+.drsk-r{border-top:6px solid #E0742A;background:#FFF9F3}.drsk-d{border-top:6px solid #2B2540}.drsk-m{border-top:6px solid #2E7D4F}
+.drskk{margin:0 0 8px;font-size:.78em;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#A8461A}
+.drsk-d .drskk{color:#2B2540}.drsk-m .drskk{color:#2E7D4F}
+.drsk .drimpq{font-size:1.4em}
+.drskrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid #EADCCB;padding:12px 2px;margin-top:8px;cursor:pointer;font:inherit;color:#2B2540}
+.drsk-d .drskrow:first-of-type{border-top:0;margin-top:0}.drsk-m .drskrow{border-top:0;margin-top:0}
+.drskrow img{width:64px;height:48px;object-fit:cover;border-radius:10px;flex:none}
+.drskrow span{flex:1;display:flex;flex-direction:column;gap:2px}.drskrow small{color:#6B5A4B;font-size:.82em}.drskrow b{font-weight:800;line-height:1.3}
+.drskrow i{font-style:normal;color:#E0742A;font-weight:800;font-size:1.3em}
+.drsk .rvcard{margin:8px 0 4px}
+.drunten{margin-top:22px;color:#6B5A4B!important}
+.drstart .stfox .stfoxsvg,.drstart .stfox svg{max-height:110px}
+.drpos{display:flex;gap:8px;margin:4px 0 6px}.drpos button{flex:1;font:inherit;font-weight:800;font-size:1.05em;padding:14px 6px;border-radius:14px;border:2px solid #2B2540;background:#fff;color:#2B2540;cursor:pointer}.drpos button:active{background:#2B2540;color:#fff}
+.drposfx{margin:4px 0 10px}.drposneu{display:block;margin:8px auto 0;background:none;border:0;color:#6B5A4B;font:inherit;font-size:.85em;text-decoration:underline;cursor:pointer}
+.drlauf{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px -4px 0;padding:2px 4px 8px;-webkit-overflow-scrolling:touch}
+.drlaufi{flex:0 0 86%;scroll-snap-align:start;display:flex}.drlaufi>*{flex:1;margin:0!important}
+.drbk{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:#2B2540;background:#F3F0FA;border:2px solid #CFC6E6;border-radius:16px;padding:14px;cursor:pointer}
+.drbk small{font-size:.72em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5B4C8A}.drbk b{font-size:1.08em;line-height:1.25}.drbka{color:#6B5A4B;font-size:.88em}.drbkf{font-style:italic;margin-top:4px}.drbk i{font-style:normal;font-weight:800;color:#5B4C8A;margin-top:auto;padding-top:6px}
+.drlaufh{text-align:center;font-size:.75em;color:#9A8B7C;margin:0 0 4px}
+.drskic{font-size:1.5em;width:64px;text-align:center;flex:none}.drske{color:#6B5A4B;font-size:.85em;font-weight:400}
+.drfav{background:#fff;border:1.5px dashed #C9B49C;border-radius:16px;padding:12px 14px;margin:0 0 14px}.drfavk small{font-weight:400;color:#6B5A4B}.drfavleer{margin:4px 0 0;color:#6B5A4B;font-size:.9em}
+.drskrow span.drskic{flex:0 0 64px;display:flex;align-items:center;justify-content:center}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -10447,7 +10474,7 @@ try{render();}catch(e){}
 /* ---------- Leitsatz ---------- */
 var RFLEIT='<p class="rfleit"><b>Mitdenken. Mitreden. Mitmischen.</b></p>';
 var _lsStart=viewStart;viewStart=function(){var h=_lsStart.apply(this,arguments);return h.replace('<p class="stagebtns msstage">',RFLEIT+'<p class="stagebtns msstage">');};
-var _lsInfo=viewInfo;viewInfo=function(){var h=_lsInfo.apply(this,arguments);if(ST.tab!=="info")return h;var i=h.indexOf('</h1>');var box='<div class="rfleitbox"><b>Mitdenken. Mitreden. Mitmischen.</b><p>Rhetorik heißt hier, was sie bei den Römern hieß: gut denken und gut reden, zusammen. Der Fuchs ist für alle ab 12.</p><p>Der Rhetorikfuchs gibt dir keine fertigen Antworten. Er fragt nach, widerspricht, bietet Hilfen in Stufen an und lässt dich selbst denken. Du liest nicht über Texte, du trittst mit ihnen in Beziehung: Stellung beziehen, einordnen, streiten, zurückblicken.</p></div>';return i>0?h.slice(0,i+5)+box+h.slice(i+5):box+h;};
+var _lsInfo=viewInfo;viewInfo=function(){var h=_lsInfo.apply(this,arguments);if(ST.tab!=="info")return h;var i=h.indexOf('</h1>');var box='<div class="rfleitbox"><b>Mitdenken. Mitreden. Mitmischen.</b><p class="rfmotto">„Denk falsch, wenn du magst, aber denk selbst.“<small>Gotthold Ephraim Lessing zugeschrieben, Originalquelle unbekannt</small></p><p>Rhetorik heißt hier, was sie bei den Römern hieß: gut denken und gut reden, zusammen. Der Fuchs ist für alle ab 12.</p><p>Der Rhetorikfuchs gibt dir keine fertigen Antworten. Er fragt nach, widerspricht, bietet Hilfen in Stufen an und lässt dich selbst denken. Du liest nicht über Texte, du trittst mit ihnen in Beziehung: Stellung beziehen, einordnen, streiten, zurückblicken.</p></div>';return i>0?h.slice(0,i+5)+box+h.slice(i+5):box+h;};
 try{render();}catch(e){}
 
 /* =====================================================================
@@ -22296,6 +22323,7 @@ var ZF_S=[
   ["Habe Mut, dich deines eigenen Verstandes zu bedienen!","Immanuel Kant","Beantwortung der Frage: Was ist Aufklärung?, 1784","Kant nennt es den Wahlspruch der Aufklärung: Habe Mut, dich deines eigenen Verstandes zu bedienen. Du hast beides, den Mut und den Verstand."],
   ["Wer noch nie einen Fehler gemacht hat, hat sich noch nie an etwas Neuem versucht.","Albert Einstein","zugeschrieben (Kalenderblatt), ein Beleg ist nicht bekannt","Den Satz schreibt man Einstein zu. Wenn er stimmt, dann bist du gerade auf dem besten Weg. Fehler gehören zum Neuen dazu."]]],
  ["fehl","Fehlerkultur",[
+  ["Denk falsch, wenn du magst, aber denk selbst.","Gotthold Ephraim Lessing","zugeschrieben, Originalquelle unbekannt; schon im 19. Jahrhundert mit ihm verbunden, oft fälschlich Doris Lessing zugeschrieben (eigene Übersetzung)","Lieber ein eigener Gedanke, der sich als falsch herausstellt, als ein richtiger, den man nur nachplappert. Und passend dazu: Selbst denken heißt auch nachprüfen, wer etwas wirklich gesagt hat."],
   ["Alberne Leute sagen Dummheiten, Gescheite machen sie.","Marie von Ebner-Eschenbach","Aphorismen (nach Duden Zitate und Aussprüche)","Ebner-Eschenbach tröstet alle, die gerade etwas Dummes gemacht haben: Dummheiten machen nur die Gescheiten. Willkommen im Club."],
   ["Wer noch nie einen Fehler gemacht hat, hat sich noch nie an etwas Neuem versucht.","Albert Einstein","zugeschrieben (Kalenderblatt), ein Beleg ist nicht bekannt","Den Satz schreibt man Einstein zu. 1928 ließ Alexander Fleming Bakterienschalen über den Urlaub stehen, eine verschimmelte. Ein Fehler, eigentlich. Daraus wurde das Penicillin."]]],
  ["dank","Danke",[
@@ -24178,7 +24206,7 @@ function viewWerarg(){var S=waS(),h='<div class="bgw waw"><button class="back" d
  if(n===WA_G.length){
   h+='<p class="bgfb'+(ok>=6?' ok':'')+'">Du hast '+ok+' von '+WA_G.length+' Sätzen richtig eingeordnet.'+(ok<6?' <button class="rhlnk" data-wareset="1">Gespräch noch mal ›</button>':'')+'</p>';
   h+='<div class="bgaha"><p class="bgah">Derselbe Satz kann allein ein Bericht sein und im Gespräch ein Grund.</p><p>Erinnerst du dich an Schritt 1? Cans Satz über das Video ist für sich allein nur eine Erzählung. Erst als Antwort auf „Warum denn?“ stützt er sein Ja. Ob ein Satz argumentiert, steht also nicht im Satz selbst. Es kommt darauf an, <b>wofür er steht</b>.</p></div>';
-  if(window.BIBER_SVG)h+='<div class="bgbiber"><div class="bbstage">'+window.BIBER_SVG+'</div><p class="bbcap">Der Biber kommt mit seinem Stamm angelatscht. Liegt der Stamm allein im Sumpf, versinkt er. Erst im Damm, an der richtigen Stelle, trägt er. Wer nur klagt, kann nicht nagen. Also: Gründe auf die Nagenda!</p></div>';
+
   h+='<div class="bgsec"><p class="bgk">4 · Jetzt du</p><p>Jetzt drehst du es um. Hier ist ein Satz, der allein nur dasteht. Schreib eine Behauptung, für die er ein Grund wird.</p><div class="bgopts">';
   WA_S.forEach(function(s,i){h+='<button class="bgo'+(S.s===i?' sel':'')+'" data-was="'+i+'">'+esc(s.s)+'</button>';});
   h+='</div>';
@@ -24242,7 +24270,6 @@ function viewKpr(){var S=kpS(),h='<div class="bgw kpw"><button class="back" data
  if(n===KP_U.length){
   h+='<p class="bgfb'+(ok>=4?' ok':'')+'">Du hast '+ok+' von '+KP_U.length+' richtig erkannt.'+(ok<4?' <button class="rhlnk" data-kpreset="1">Noch mal ›</button>':'')+'</p>';
   h+='<div class="bgaha"><p class="bgah">Nicht die Stelle verrät die Behauptung, sondern die Frage: Was spricht hier wofür?</p><p>Die Behauptung kann vorne, hinten oder in der Mitte stehen. Signalwörter helfen beim Finden. Wenn keins da ist, fragst du: Was soll hier wen überzeugen, und womit?</p></div>';
-  if(window.BIBER_SVG)h+='<div class="bgbiber"><div class="bbstage">'+window.BIBER_SVG+'</div><p class="bbcap">Der Biber baut seinen Damm mal von links, mal von rechts. Wichtig ist nur, welcher Stamm welchen trägt.</p></div>';
   h+='<div class="bgsec"><p class="bgk">4 · Jetzt du</p><p>Hier sind ein Grund und eine Behauptung. Schreib daraus <b>einen</b> Satz, in dem die Behauptung <b>vorne</b> steht und der Grund mit „denn“ oder „weil“ folgt.</p><div class="bgopts">';
   KP_S.forEach(function(s,i){h+='<button class="bgo'+(S.s===i?' sel':'')+'" data-kps="'+i+'">'+esc(s.b)+'</button>';});
   h+='</div>';
@@ -24847,9 +24874,36 @@ function drStart(){var d=drTmp(),h='<div class="drw drstart">';
  var fox=d.querySelector(".stfox");if(fox){var b=fox.querySelector(".stfoxb b");if(b)b.textContent="Was willst du heute?";h+=fox.outerHTML;}
  /* Nach Doreens Vorbild (27.12.): ein Impuls des Tages als einziger großer Einstieg, darunter die drei Wege als ruhige Zeilen. */
  var I=DR_IMP[Math.floor((Date.now()+3600000)/864e5)%DR_IMP.length],r=I&&typeof rfRoom==="function"?rfRoom(I[1]):null,q=I?I[0]:"",go=r?r.go:'data-drei="drdenken"';
-var B=drBild(I?I[1]:"");if(q)h+='<div class="drimp">'+(B?'<figure class="drbild"><img src="'+B[0]+'" alt="'+esc(B[1])+'"><figcaption>'+esc(B[2])+'</figcaption></figure>':'')+'<p class="drimpk">Dein Impuls des Tages</p><p class="drimpq">'+esc(q)+'</p><p class="drimps">Was meinst du, und warum?</p><button class="drimpb" '+go+'>Jetzt durchdenken →</button></div>';
- h+='<div class="drtueren">'+drTuer("drdenken")+drTuer("drreden")+drTuer("drmischen")+'</div>';
- var w=drPick(d,".stweiter");if(w)h+=w;
+/* 27.12. abends (Doreen): Mitreden ist der Fokus. Reihenfolge: Mitreden (Debatte der Woche, Aus dem Bundestag), Mitdenken (Impuls, Raum der Stunde), Mitmischen (klein, mit Foto), deine Räume, ganz unten die drei Wege. Schlagzeile neutral als Frage, nicht als These. */
+ var A=null;try{A=typeof aufsCur==="function"?aufsCur():null;}catch(e){}
+ var DQ={"afd-pruefgruppe":"Braucht es eine Bund-Länder-Arbeitsgruppe zum AfD-Verbot?"},fq=A?(DQ[A.id]||A.these):"";
+ h+='<section class="drsk drsk-r"><p class="drskk">Mitreden</p>';
+ if(fq){var PK="drpos_"+(A.id||""),PS=null;try{PS=ld(PK,null);}catch(e){}
+  h+='<p class="drimpk">Debatte der Woche</p><p class="drimpq">'+esc(fq)+'</p>';
+  if(PS==null)h+='<p class="drimps">Was sagst du? Tipp an, ganz spontan.</p><div class="drpos"><button data-drpos="0">Ja</button><button data-drpos="1">Nein</button><button data-drpos="2">Weiß nicht</button></div>';
+  else{var FR=["Du sagst Ja. Und was würde jemand antworten, der Nein sagt? Kennst du sein bestes Argument?","Du sagst Nein. Und was würde jemand antworten, der Ja sagt? Kennst du sein bestes Argument?","Ehrlich, das ist ein guter Anfang. Wer nicht sofort urteilt, hört besser zu. Was müsstest du wissen, um dich zu entscheiden?"];
+   h+='<div class="drposfx">'+(typeof rdFig==="function"?rdFig("fox",FR[PS]||FR[2]):'<p>'+esc(FR[PS]||FR[2])+'</p>')+'</div><button class="drimpb" data-drei="drreden">Beide Seiten ansehen →</button><button class="drposneu" data-drpos="x">Antwort ändern</button>';}
+ }
+ try{if(typeof DR_PARL!=="undefined"&&DR_PARL.frage)h+='<button class="drskrow" data-drei="drparl">'+(typeof HERO_IMG!=="undefined"?'<img src="'+HERO_IMG+'" alt="">':'')+'<span><small>Aus dem Bundestag</small><b>'+esc(DR_PARL.frage)+'</b></span><i>›</i></button>';}catch(e){}
+ if(typeof KI!=="undefined")h+='<button class="drskrow" data-go="kiosk"><span class="drskic"><svg viewBox="0 0 48 36" width="52" height="40" aria-hidden="true"><rect x="3" y="3" width="36" height="30" rx="3" fill="#fff" stroke="#2B2540" stroke-width="2.5"/><path d="M39 10h5v19a4 4 0 0 1-4 4" fill="none" stroke="#2B2540" stroke-width="2.5"/><rect x="9" y="9" width="12" height="9" fill="#E0742A"/><path d="M25 10h9M25 15h9M9 23h25M9 28h25" stroke="#2B2540" stroke-width="2.2"/></svg></span><span><small>Zeitungskiosk</small><b>Ein Thema, vier Zeitungen: Wer schreibt was?</b></span><i>›</i></button>';
+ h+='</section>';
+ h+='<section class="drsk drsk-d"><p class="drskk">Mitdenken</p>';
+ if(q)h+='<button class="drskrow" '+go+'><span><small>Impuls des Tages</small><b>'+esc(q)+'</b></span><i>›</i></button>';
+ /* 27.12. abends (Doreen): Raum der Woche, jede Woche ein starker Raum, montags neu. */
+ try{var RW=DR_RDW.map(function(x){return rfRoom(x);}).filter(Boolean);if(RW.length){var wk=Math.floor((Date.now()/864e5+3)/7),R1=RW[wk%RW.length];h+='<button class="drskrow" '+R1.go+'><span><small>Raum der Woche · montags neu</small><b>'+esc(R1.n.replace(/:.*$/,""))+'</b>'+(R1.e?'<span class="drske">'+esc(R1.e)+'</span>':'')+'</span><i>›</i></button>';}}catch(e){}
+ var rv=drPick(d,".rvcard");
+ /* 27.12. abends (Doreen): Im Eingang muss immer etwas Spannendes durchlaufen: Raum der Stunde und Buch des Tages nebeneinander zum Wischen. */
+ var bk="";try{if(typeof BK!=="undefined"&&BK.length){var BB=BK[Math.floor((Date.now()+3600000)/864e5)%BK.length];bk='<button class="drbk" data-stbk="1"><small>Aus der Bücherkiste · jeden Tag ein anderes</small><b>'+esc(BB.t)+'</b><span class="drbka">'+esc(BB.a)+'</span><span class="drbkf">'+esc(BB.f)+'</span><i>Zum Buch ›</i></button>';}}catch(e){}
+ if(rv||bk)h+='<div class="drlauf">'+(rv?'<div class="drlaufi">'+rv+'</div>':'')+(bk?'<div class="drlaufi">'+bk+'</div>':'')+'</div>'+(rv&&bk?'<p class="drlaufh">← wischen →</p>':'');
+ h+='</section>';
+ var MB=null;try{MB=drMBild();}catch(e){}
+ h+='<section class="drsk drsk-m"><p class="drskk">Mitmischen</p><button class="drskrow" data-drei="drmischen">'+(MB?'<img src="'+MB[0]+'" alt="'+esc(MB[1])+'">':'')+'<span><small>Spielen, draußen, gemeinsam</small><b>Tagesquiz, Wortspiele und echte Orte in Berlin</b></span><i>›</i></button></section>';
+ var T0=[];try{T0=favTop()||[];}catch(e){}
+ h+='<div class="drfav"><p class="drfavk">Deine Räume <small>· die du am häufigsten besuchst</small></p>'+(T0.length?'<div class="drfavl">'+T0.slice(0,6).map(function(r){return '<button class="drfavb" '+r.go+'>'+esc(r.n.replace(/:.*$/,""))+'</button>';}).join("")+'</div>':'<p class="drfavleer">Noch leer. Sobald du Räume besuchst, stehen deine liebsten hier, damit du schnell wieder hinfindest.</p>')+'</div>';
+ h+='<input class="stsuche drsuche" type="search" placeholder="Raum oder Thema suchen, z. B. EU" autocomplete="off" aria-label="Raum oder Thema suchen" value="'+esc(window.ST_Q||"")+'"><div class="stres">'+((window.ST_Q&&typeof favRes==="function")?favRes(window.ST_Q):"")+'</div>';
+ h+='<p class="drskk drunten">Alle Wege</p><div class="drtueren">'+drTuer("drdenken")+drTuer("drreden")+drTuer("drmischen")+'</div>';
+ return h+'</div>';}
+function drStartAlt_(){var h=""; var w=drPick(d,".stweiter");if(w)h+=w;
  /* 27.12. (Doreen): Suchen muss sofort gehen („gib mal EU ein“), und die eigenen Räume gehören nach vorn. */
  h+='<input class="stsuche drsuche" type="search" placeholder="Raum oder Thema suchen, z. B. EU" autocomplete="off" aria-label="Raum oder Thema suchen" value="'+esc(window.ST_Q||"")+'"><div class="stres">'+((window.ST_Q&&typeof favRes==="function")?favRes(window.ST_Q):"")+'</div>';
  var T=[];try{T=favTop()||[];}catch(e){}
@@ -24896,7 +24950,7 @@ function drReden(){var d=drTmp(),h='<div class="drw">'+drKopf("drreden");
  h+='<h2 class="drsec">Alles zum Mitreden</h2>'+drList([['data-stb="1"',"🗞️","Mitreden, was gerade passiert","Aktuelle Runden, Zeitungen, Fragen"]]);
  var m=d.querySelector("details.stmehr");if(m){var s=m.querySelector("summary small");if(s)s.textContent="Fuchspost, Zitat der Woche, Bücherfuchs";h+=m.outerHTML;}
  return h+'</div>';}
-function drMischen(){var d=drTmp(),h='<div class="drw">'+drKopf("drmischen");try{var MB=drMBild();if(MB)h+='<button class="drbildb" '+MB[3]+'><figure class="drbild"><img src="'+MB[0]+'" alt="'+esc(MB[1])+'"><figcaption>'+esc(MB[2])+' ›</figcaption></figure></button>';}catch(e){}
+function drMischen(){var d=drTmp(),h='<div class="drw">'+drKopf("drmischen");/* 27.12. abends (Doreen): Foto oben bei Mitmischen wieder raus, sonst wirkt es wie eine Rausgeh-App. */
  h+='<h2 class="drsec">Spielen</h2>';
  var L=[['data-go="voraus"',"🏃","Tagesquiz","Schneller als der Fuchs?"]];try{SP_LIST.forEach(function(s){if(s[0]!=="tduell")L.push(['data-sp="'+s[0]+'"',s[1],s[2],s[3]]);});}catch(e){}
  h+=drList(L);
@@ -24917,7 +24971,7 @@ function drOhneEmoji(){var r=document.querySelector("#app .drw");if(!r)return;va
 /* Andere Module hängen per DOM Karten an die Startseite; auf der neuen Startseite bleibt nur, was hierher gehört. */
 function drAufr(){if(ST.tab!=="start")return;var st=document.querySelector("#app .drstart");if(!st)return;var v=st.parentNode;
  [].slice.call(v.children).forEach(function(c){if(c!==st)c.remove();});
- [].slice.call(st.children).forEach(function(c){if(!c.matches(".stfox,.drimp,.drtueren,.stweiter,.drsuche,.stres,.drfav"))c.remove();});}
+ [].slice.call(st.children).forEach(function(c){if(!c.matches(".stfox,.drimp,.drtueren,.stweiter,.drsuche,.stres,.drfav,.drsk,.drskk"))c.remove();});}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{drAufr();drOhneEmoji();drNav();}catch(e){}return r;};})(render);
 /* 27.12. (Doreen): „Es soll übersichtlich sein, nichts soll sich doppeln.“ Kurse, Kursweg, Bauten und Missionen haben keinen Eingang mehr
    (nichts gelöscht, alte Links funktionieren). Das Menü spiegelt nur noch die drei Wege. */
@@ -25014,13 +25068,15 @@ function drBild(room){var L=[];
  return L[Math.floor((Date.now()+3600000)/864e5)%L.length];}
 
 /* 27.12. nachmittags (Doreen): auch bei Mitmischen ein wechselndes Foto, jeden Tag ein anderer Ort zum Hingehen. Später kommen Gigis Berlin-Fotos und Bilder aus dem Humboldt Forum dazu. */
-function drMBild(){var L=[];
- try{if(typeof HERO_IMG!=="undefined")L.push([HERO_IMG,"Das Marie-Elisabeth-Lüders-Haus des Bundestages an der Spree","Hingehen: Am Bundestag · Foto: privat",'data-go="redew"']);}catch(e){}
+var DR_RDW=["begr","insel","kunst","fehl","werarg","zeit","esprit","kpr","stat","deb"];
+function drMBild(){var L=[];/* Lüders-Haus gehört jetzt zu Mitreden (Aus dem Bundestag) */
  try{if(typeof IMG_BODE_L!=="undefined")L.push([IMG_BODE_L,"Das Bode-Museum mit seiner großen Kuppel an der Spree","Hingehen: Ins Museum · Foto: privat",'data-go="bdeut"']);}catch(e){}
  try{if(typeof IMG_T_ZAUN!=="undefined")L.push([IMG_T_ZAUN,"Ein Zaun im Kiez","Hingehen: In deinen Kiez · Foto: privat",'data-go="orte" data-ortziel="kiez"']);}catch(e){}
  if(!L.length)return null;var i=Math.floor((Date.now()+3600000)/864e5)%L.length;
- try{var I=DR_IMP[Math.floor((Date.now()+3600000)/864e5)%DR_IMP.length],SB=drBild(I?I[1]:"");if(SB&&L[i][0]===SB[0])i=(i+1)%L.length;}catch(e){}
+ 
  return L[i];}
+
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-drpos]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();var A=null;try{A=aufsCur();}catch(x){}var K="drpos_"+(A&&A.id||""),v=t.getAttribute("data-drpos"),y=window.scrollY;try{if(v==="x")localStorage.removeItem("rf10_"+K);else sv(K,+v);}catch(x){}render();window.scrollTo(0,y);},true);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
