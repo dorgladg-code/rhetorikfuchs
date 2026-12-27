@@ -9008,6 +9008,15 @@ details.hmwgk[open]>summary b{color:#1F5E3A}
 .wastamm.on{background:#8A5A33}
 .wadamm small{color:#5A4A3C;margin-left:4px}
 #waueb{scroll-margin-top:90px}
+.kpteile{display:flex;flex-direction:column;gap:6px}
+.kpt small{display:inline-block;margin-left:6px;font-size:.72em;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#2E7D4F}
+.kpt[disabled]{cursor:default;color:inherit}
+.kpt.kpgrau{opacity:.65}
+.kppaar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.kppaar span{flex:1;min-width:150px;background:#fff;border-radius:12px;padding:9px 12px;border-left:5px solid #C9B49C}
+.kppaar span:last-child{border-left-color:#2B2540}
+.kppaar small{display:block;font-size:.72em;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#A8461A}
+#kpueb{scroll-margin-top:90px}
 .wsp h1{margin-bottom:4px}
 .wsleg span{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:5px;font-weight:800;color:#fff;margin:0 3px 0 8px;font-size:12px}
 .wsleg span:first-child{margin-left:0}
@@ -24010,7 +24019,7 @@ function viewBegr(){var S=bgS(),h='<div class="bgw"><button class="back" data-go
       if(S.bf&&bw>=4){if(FX)h+='<div class="bgfox">'+(typeof rdFig==="function"?rdFig("fox",FX.hit?"Gut, das nehme ich mit. So wird dein Grund stärker.":"Danke, das merke ich mir. So lerne ich dazu."):'')+'</div>';h+='<div class="bgfrag"><p><b>Und jetzt du selbst:</b> Würde dein Zusammenhang jemanden überzeugen, der anderer Meinung ist?</p><p class="bgx">Zum Vergleich ein möglicher Grund: <i>'+esc(C.x)+'</i></p><p class="small">Der Fuchs erkennt Signalwörter, Wiederholungen und Themenwörter. Ob dein Grund wirklich trägt, kann er nicht sicher sagen. Das entscheidest du, am besten im Gespräch mit jemandem.</p></div>';
       h+='<div class="bgsec bgtrans"><p class="bgk">🎓 Das kannst du jetzt</p><p>Du erkennst, ob ein Grund eine Behauptung wirklich stützt oder sie nur wiederholt. <b>Draußen:</b> Wenn im nächsten Streit jemand „weil“ sagt, prüf: Kommt etwas Neues, oder nur die Behauptung noch einmal?</p><div class="bgweiter"><button class="rhgo" data-go="werarg">Weiter: Wer argumentiert hier eigentlich? ›</button><button class="rhlnk" data-go="trag">Der tragende Satz ›</button>'+(function(){try{var r=rfRoom("fehl");return r?'<button class="rhlnk" '+r.go+'>Den Zirkelschluss im Fehlschluss-Labor ›</button>':"";}catch(x){return "";}})()+'</div></div>';}}}}
    h+='</div>';}}
- h+='<p class="small bgquelle">📚 Angeregt durch: Ulla Franzen, Ronja Burkard, Dorothee Löwenstein (Hg.), <a href="https://www.philovernetzt.de/argumentieren-lernen/" target="_blank" rel="noopener">Argumentieren lernen</a>, philovernetzt, frei verfügbar unter CC BY-NC-SA 4.0. Beispiele und Übungen hier sind eigene.</p>';
+ h+='<p class="small bgquelle">📚 Angeregt durch: Henning Franzen, Anne Burkard, David Löwenstein, <a href="https://www.philovernetzt.de/argumentieren-lernen/" target="_blank" rel="noopener">Argumentieren lernen. Aufgaben für den Philosophie- und Ethikunterricht</a>, wbg 2023, frei verfügbar unter CC BY-NC-SA 4.0. Beispiele und Übungen hier sind eigene.</p>';
  return h+'</div>';}
 window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-bgv],[data-bgu],[data-bga],[data-bgs],[data-bgp],[data-bglv],[data-bgc],[data-bgpr],[data-bgb]");if(!t||ST.tab!=="begr")return;e.preventDefault();e.stopImmediatePropagation();
  var S=bgS(),y=window.scrollY;
@@ -24180,10 +24189,10 @@ function viewWerarg(){var S=waS(),h='<div class="bgw waw"><button class="back" d
      var fx=fr?"Das ist eine Frage. Eine Frage kann man nicht stützen. Mach daraus eine Behauptung.":(hit?"Lies beides zusammen: „"+(S.t||"").trim()+" Denn: "+C.s+"“ Klingt das wie ein Grund? Dann hast du aus einem Bericht ein Argument gemacht.":"Lies beides zusammen. Spricht der Satz wirklich für deine Behauptung? Wenn ja, erklär dir selbst, wie. Wenn nein, versuch eine Behauptung, die näher dran ist.");
      h+='<div class="bgfox">'+(typeof rdFig==="function"?rdFig("fox",fx):'<p>'+esc(fx)+'</p>')+'</div>';
      h+='<p class="bgx">Zum Vergleich eine mögliche Behauptung: <i>'+esc(C.x)+'</i></p>';
-     h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du erkennst in einem Gespräch, wer begründet und wer nur meint. Und du weißt: Ob ein Satz ein Grund ist, entscheidet das, wofür er steht. <b>Draußen:</b> Hör beim nächsten Streit in der Gruppe hin. Wer begründet, und wer meint nur?</p><div class="bgweiter"><button class="rhgo" data-go="trag">Weiter: Der tragende Satz ›</button><button class="rhlnk" data-go="begr">Zurück: Nicht jedes Weil ist ein Grund ›</button></div></div>';}}}
+     h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du erkennst in einem Gespräch, wer begründet und wer nur meint. Und du weißt: Ob ein Satz ein Grund ist, entscheidet das, wofür er steht. <b>Draußen:</b> Hör beim nächsten Streit in der Gruppe hin. Wer begründet, und wer meint nur?</p><div class="bgweiter"><button class="rhgo" data-go="kpr">Weiter: Was ist hier die Behauptung? ›</button><button class="rhlnk" data-go="begr">Zurück: Nicht jedes Weil ist ein Grund ›</button></div></div>';}}}
   h+='</div>';}
  return h+waQuelle()+'</div>';}
-function waQuelle(){return '<p class="small bgquelle">Angeregt durch: Ulla Franzen, Ronja Burkard, Dorothee Löwenstein (Hg.), <a href="https://www.philovernetzt.de/argumentieren-lernen/" target="_blank" rel="noopener">Argumentieren lernen</a>, philovernetzt, frei verfügbar unter CC BY-NC-SA 4.0. Gespräch und Übungen hier sind eigene.</p>';}
+function waQuelle(){return '<p class="small bgquelle">Angeregt durch: Henning Franzen, Anne Burkard, David Löwenstein, <a href="https://www.philovernetzt.de/argumentieren-lernen/" target="_blank" rel="noopener">Argumentieren lernen. Aufgaben für den Philosophie- und Ethikunterricht</a>, wbg 2023, frei verfügbar unter CC BY-NC-SA 4.0. Gespräch und Übungen hier sind eigene.</p>';}
 window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-wav],[data-wag],[data-was],[data-wap],[data-wareset]");if(!t||ST.tab!=="werarg")return;e.preventDefault();e.stopImmediatePropagation();
  var S=waS(),y=window.scrollY;
  if(t.hasAttribute("data-wav"))S.v=+t.getAttribute("data-wav");
@@ -24195,6 +24204,75 @@ window.addEventListener("click",function(e){var t=e.target.closest&&e.target.clo
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="wata"){var S=waS();S.t=e.target.value;waSv(S);}},true);
 viewInfo=(function(old){return function(){if(ST.tab==="werarg")return viewWerarg();return old.apply(this,arguments);};})(viewInfo);
 document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="werarg"]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="werarg";render();window.scrollTo(0,0);},true);
+
+/* 27.12.2026 abends (Doreen, gemeinsam entwickelt): Lernraum „Was ist hier die Behauptung?“, Stufe Einstieg, nach „Wer argumentiert hier eigentlich?“.
+   Angeregt durch „Argumentieren lernen“ (B.I.2 Unterscheidung von Prämissen und Konklusion), aber eigene Beispiele und Übungen (Grundsatz: nichts übernehmen).
+   Kern: Nicht die Stelle verrät die Behauptung, sondern die Frage, was wofür spricht. Ruhig, Biber nur einmal kurz beim Aha. */
+try{RFR.push({id:"kpr",ic:"🦫",n:"Was ist hier die Behauptung?",reg:"W",d:1,go:'data-go="kpr"',tab:"kpr",e:"Behauptung und Grund auseinanderhalten, egal wo sie stehen.",t:"Prämisse und Konklusion erkennen.",w:"Wenn du in einem Argument sofort sehen willst, worum es eigentlich geht."});}catch(e){}
+try{ZIELE.forEach(function(z){if((z.id==="struktur"||z.id==="deb")&&!z.lv.some(function(l){return l[0]==="kpr";})){var i=-1;z.lv.forEach(function(l,k){if(l[0]==="werarg")i=k;});if(i<0)return;var L=z.lv.filter(function(l){return l[0];});L.splice(i+1,0,["kpr","Du erkennst Behauptung und Grund, egal wo sie stehen."]);if(z.id==="struktur"){z.lv=L.slice(0,6);while(z.lv.length<6)z.lv.push(["",""]);}else z.lv=L;}});}catch(e){}
+var KP_V=[["Am Anfang.",0,"Manchmal. Aber oft kommt erst der Grund und dann die Behauptung."],["Am Ende.",0,"Manchmal. Aber genauso oft steht sie vorne, und der Grund folgt."],["Das verrät die Stelle nicht.",1,"Genau. Die Behauptung kann vorne, hinten oder sogar in der Mitte stehen. Du erkennst sie an etwas anderem."]];
+var KP_U=[
+ {p:["Der Bus kommt heute nicht.","Also müssen wir laufen."],k:1,fb:"„Also“ zeigt nach vorn auf die Behauptung. Dass der Bus nicht kommt, ist der Grund."},
+ {p:["Wir sollten das Referat schon am Samstag vorbereiten,","denn sonntags ist die Bibliothek geschlossen."],k:0,fb:"„Denn“ zeigt auf den Grund. Die Behauptung steht hier vorne."},
+ {p:["Weil die Bibliothek sonntags geschlossen ist,","sollten wir das Referat schon am Samstag vorbereiten."],k:1,fb:"Dieselben zwei Aussagen wie eben, nur umgedreht. Die Behauptung bleibt dieselbe, egal wo sie steht."},
+ {p:["Du brauchst heute einen Schirm.","Für den Nachmittag ist Regen angesagt."],k:0,fb:"Kein Signalwort. Frag: Was spricht wofür? Der Regen spricht für den Schirm, nicht umgekehrt."},
+ {p:["Die Ausstellung ist nachmittags immer voll.","Also sollten wir gleich morgens hingehen,","denn dann haben wir Ruhe vor den Bildern."],k:1,fb:"Die Behauptung steht in der Mitte. Vorne und hinten stehen zwei Gründe, die sie von beiden Seiten stützen."}];
+var KP_S=[
+ {g:"Im Sommer ist das Freibad abends brechend voll.",b:"Das Freibad sollte länger geöffnet haben.",k:"freibad länger öffn offen geöffnet"},
+ {g:"In der ersten Stunde sind viele noch sehr müde.",b:"Die Schule sollte später anfangen.",k:"schule später anfang beginn"},
+ {g:"Auf dem Schulhof gibt es keinen einzigen Fahrradständer.",b:"Die Schule braucht Fahrradständer.",k:"fahrrad ständer stellpl"}];
+function kpS(){var s=ld("kpr",null);if(!s||typeof s!=="object")s={};s.u=s.u||{};return s;}
+function kpSv(s){sv("kpr",s);}
+function viewKpr(){var S=kpS(),h='<div class="bgw kpw"><button class="back" data-go="start">‹ Start</button><h1>Was ist hier die Behauptung?</h1><p class="bglern"><b>Hier lernst du,</b> in einem Argument die Behauptung vom Grund zu unterscheiden, egal wo sie steht.</p>';
+ h+='<div class="bgsec"><p class="bgk">1 · Was glaubst du?</p><p><b>Wo steht in einem Argument die Behauptung?</b></p><div class="bgopts">';
+ KP_V.forEach(function(v,i){var on=S.v===i;h+='<button class="bgo'+(on?(v[1]?' ok':' no'):'')+'" data-kpv="'+i+'">'+esc(v[0])+'</button>'+(on?'<p class="bgfb'+(v[1]?' ok':'')+'">'+esc(v[2])+'</p>':'');});
+ h+='</div></div>';
+ if(S.v==null)return h+kpQuelle()+'</div>';
+ h+='<div class="bgsec bgtool"><p class="bgk">2 · Das Werkzeug</p><p>Die <b>Behauptung</b> ist das, wofür jemand argumentiert. Fachwort: <b>Konklusion</b>. Der <b>Grund</b> soll sie stützen. Fachwort: <b>Prämisse</b>.</p><div class="bgpf"><span><b>weil · denn · da</b><small>kündigen den Grund an</small></span><span><b>also · deshalb · daher</b><small>kündigen die Behauptung an</small></span></div><p class="bgbsp">Fehlt das Signalwort, hilft die Prüffrage: <b>Was spricht hier wofür?</b></p></div>';
+ h+='<div class="bgsec" id="kpueb"><p class="bgk">3 · Tipp die Behauptung an</p><p>Jedes Argument ist in Teile zerlegt. Welcher Teil ist die Behauptung?</p>';
+ var ok=0,n=0;
+ for(var i=0;i<KP_U.length;i++){var u=KP_U[i],a=S.u[i];
+  h+='<div class="bgcase"><div class="kpteile">';
+  u.p.forEach(function(t,j){var cls=a==null?'':(j===u.k?' ok':(j===a?' no':' kpgrau'));h+='<button class="bgo kpt'+cls+'" data-kpu="'+i+':'+j+'"'+(a!=null?' disabled':'')+'>'+esc(t)+(a!=null&&j===u.k?' <small>Behauptung</small>':'')+'</button>';});
+  h+='</div>';
+  if(a==null){h+='</div>';break;}
+  var r=a===u.k;if(r)ok++;n++;
+  h+='<p class="bgfb'+(r?' ok':'')+'">'+(r?'<b>Richtig.</b> ':'<b>Fast.</b> ')+esc(u.fb)+'</p></div>';}
+ h+='</div>';
+ if(n===KP_U.length){
+  h+='<p class="bgfb'+(ok>=4?' ok':'')+'">Du hast '+ok+' von '+KP_U.length+' richtig erkannt.'+(ok<4?' <button class="rhlnk" data-kpreset="1">Noch mal ›</button>':'')+'</p>';
+  h+='<div class="bgaha"><p class="bgah">Nicht die Stelle verrät die Behauptung, sondern die Frage: Was spricht hier wofür?</p><p>Die Behauptung kann vorne, hinten oder in der Mitte stehen. Signalwörter helfen beim Finden. Wenn keins da ist, fragst du: Was soll hier wen überzeugen, und womit?</p></div>';
+  if(window.BIBER_SVG)h+='<div class="bgbiber"><div class="bbstage">'+window.BIBER_SVG+'</div><p class="bbcap">Der Biber baut seinen Damm mal von links, mal von rechts. Wichtig ist nur, welcher Stamm welchen trägt.</p></div>';
+  h+='<div class="bgsec"><p class="bgk">4 · Jetzt du</p><p>Hier sind ein Grund und eine Behauptung. Schreib daraus <b>einen</b> Satz, in dem die Behauptung <b>vorne</b> steht und der Grund mit „denn“ oder „weil“ folgt.</p><div class="bgopts">';
+  KP_S.forEach(function(s,i){h+='<button class="bgo'+(S.s===i?' sel':'')+'" data-kps="'+i+'">'+esc(s.b)+'</button>';});
+  h+='</div>';
+  if(S.s!=null){var C=KP_S[S.s];h+='<p class="kppaar"><span><small>Grund</small>'+esc(C.g)+'</span><span><small>Behauptung</small>'+esc(C.b)+'</span></p><textarea class="bgta" id="kpta" rows="2" placeholder="… denn …">'+esc(S.t||"")+'</textarea><button class="btn" data-kpp="1">Prüfen</button>';
+   if(S.f){var t=(S.t||"").trim(),tl=t.toLowerCase(),w=(t.match(/\S+/g)||[]).length;
+    if(w<5)h+='<p class="bgfb">Schreib einen ganzen Satz mit Behauptung und Grund.</p>';
+    else{var m=tl.match(/(^|[^a-zäöüß])(denn|weil|da)([^a-zäöüß]|$)/),pos=m?m.index:-1,kw=C.k.split(" "),kpos=-1;
+     kw.forEach(function(k){var p=tl.indexOf(k);if(p>=0&&(kpos<0||p<kpos))kpos=p;});
+     var fx;
+     if(!m)fx="Ich finde kein „denn“ oder „weil“. Häng den Grund mit einem der beiden an die Behauptung an.";
+     else if(kpos<0)fx="Das Signalwort ist da. Aber steht die Behauptung „"+C.b+"“ wirklich in deinem Satz? Prüf es noch einmal.";
+     else if(kpos>pos)fx="Bei dir kommt zuerst der Grund und dann die Behauptung. Das ist auch ein gutes Argument! Die Aufgabe war aber, die Behauptung nach vorne zu stellen. Dreh es einmal um.";
+     else fx="Genau so: vorne die Behauptung, dann das Signalwort, dann der Grund. Lies es laut. Klingt es überzeugend?";
+     h+='<div class="bgfox">'+(typeof rdFig==="function"?rdFig("fox",fx):'<p>'+esc(fx)+'</p>')+'</div>';
+     h+='<p class="bgx">Zum Vergleich: <i>'+esc(C.b.replace(/\.$/,""))+', denn '+esc(C.g.charAt(0).toLowerCase()+C.g.slice(1))+'</i></p>';
+     h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du erkennst in einem Argument, was die Behauptung ist und was der Grund, auch ohne Signalwort und egal wo sie stehen. <b>Draußen:</b> Wenn dich jemand überzeugen will, frag dich zuerst: Was genau soll ich hier glauben? Erst dann prüfst du die Gründe.</p><div class="bgweiter"><button class="rhgo" data-go="trag">Weiter: Der tragende Satz ›</button><button class="rhlnk" data-go="werarg">Zurück: Wer argumentiert hier eigentlich? ›</button></div></div>';}}}
+  h+='</div>';}
+ return h+kpQuelle()+'</div>';}
+function kpQuelle(){return '<p class="small bgquelle">Angeregt durch: Henning Franzen, Anne Burkard, David Löwenstein, <a href="https://www.philovernetzt.de/argumentieren-lernen/" target="_blank" rel="noopener">Argumentieren lernen. Aufgaben für den Philosophie- und Ethikunterricht</a>, wbg 2023, frei verfügbar unter CC BY-NC-SA 4.0. Beispiele und Übungen hier sind eigene.</p>';}
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-kpv],[data-kpu],[data-kps],[data-kpp],[data-kpreset]");if(!t||ST.tab!=="kpr")return;e.preventDefault();e.stopImmediatePropagation();
+ var S=kpS(),y=window.scrollY;
+ if(t.hasAttribute("data-kpv"))S.v=+t.getAttribute("data-kpv");
+ else if(t.hasAttribute("data-kpu")){var p=t.getAttribute("data-kpu").split(":");if(S.u[+p[0]]==null)S.u[+p[0]]=+p[1];}
+ else if(t.hasAttribute("data-kpreset")){S.u={};kpSv(S);render();setTimeout(function(){var el=document.getElementById("kpueb");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},80);return;}
+ else if(t.hasAttribute("data-kps")){if(S.s!==+t.getAttribute("data-kps")){S.s=+t.getAttribute("data-kps");S.f=0;S.t="";}}
+ else if(t.hasAttribute("data-kpp")){var ta=document.getElementById("kpta");S.t=ta?ta.value:"";S.f=1;try{addPts&&addPts("kpr",3);}catch(x){}try{ukMark&&ukMark("kpr");}catch(x){}}
+ kpSv(S);render();window.scrollTo(0,y);},true);
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="kpta"){var S=kpS();S.t=e.target.value;kpSv(S);}},true);
+viewInfo=(function(old){return function(){if(ST.tab==="kpr")return viewKpr();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="kpr"]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="kpr";render();window.scrollTo(0,0);},true);
 
 /* 🎲 SPIELE (27.12.2026, Doreen: kleine Spiele zwischen den Einheiten, eigene Spalte im Menü)
    1. Wortspur: Wort erraten in leeren Zeilen, Farbhinweise. Versuche = Wortlänge + 1 (höchstens 7).
