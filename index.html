@@ -25255,7 +25255,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 /* 27.12.2026 abends (Doreen): Menü wieder mit ein paar Emojis, aber ruhig. Ein Emoji je Hauptbereich, bei Einträgen dasselbe Zeichen wie im Raum. Unterzeilen bleiben ohne. */
 var MEM_FIX={'data-suopen="1"':"🔍",'data-hfopen="1"':"📓",'data-drei="start"':"🏠",'data-drei="drraeume"':"🚪",'data-go="welten"':"🌍",'data-go="begleiter"':"🦊",'data-stbk="1"':"📚",'data-go="aufreger"':"🔥",'data-go="kiosk"':"📰",'data-drei="drparl"':"🏛️",'data-drei="drgericht"':"⚖️",'data-go="voraus"':"⏱️",'data-sp="uez"':"🗣️",'data-go="ehrlich"':"🤝",'data-go="info"':"ℹ️"};
 var MEM_SEC={drdenken:"🧠",drreden:"💬",drmischen:"🎲"};
-var MEM_TXT=[[/^Rede der Woche/,"🎤"],[/^Fuchs ermittelt/,"🕵️"],[/^Die Theorie-Brille/,"👓"],[/^Aufreger/,"🧊"],[/^Wortfuchs/,"🔠"],[/^Stadt, Land, Fuchs/,"🗺️"],[/^Orte zum Mitdenken/,"📍"],[/^Fakt oder Fake/,"🧐"],[/^Debattenraum/,"🎙️"],[/^Fuchspost/,"🗞️"]];
+var MEM_TXT=[[/^Zitat der Woche/,"🪶"],[/^Argumente durchschauen/,"🧩"],[/^Parlamentarische Debatte/,"🗳️"],[/^Rede der Woche/,"📜"],[/^Fuchs ermittelt/,"🕵️"],[/^Die Theorie-Brille/,"👓"],[/^Aufreger/,"🧊"],[/^Wortfuchs/,"🔠"],[/^Stadt, Land, Fuchs/,"🗺️"],[/^Orte zum Mitdenken/,"📍"],[/^Fakt oder Fake/,"🧐"],[/^Debattenraum/,"🎙️"],[/^Fuchspost/,"📮"]];
 function memIc(b){var tx=b.textContent.trim();for(var j=0;j<MEM_TXT.length;j++)if(MEM_TXT[j][0].test(tx))return MEM_TXT[j][1];var h=b.outerHTML.slice(0,300);for(var k in MEM_FIX)if(h.indexOf(k)>=0)return MEM_FIX[k];
  if(/^mailto:/.test(b.getAttribute("href")||""))return "✉️";
  var g=b.getAttribute("data-go");if(g){try{var r=rfRoom(g);if(r&&r.ic)return r.ic;}catch(e){}}
