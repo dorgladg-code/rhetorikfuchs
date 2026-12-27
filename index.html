@@ -9017,6 +9017,40 @@ details.hmwgk[open]>summary b{color:#1F5E3A}
 .wsend{margin-top:10px}
 .wsbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .wsmehr{text-align:center;margin-top:18px}
+.rzlv{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.rzlv button{border:2px solid #E7DCCB;background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;color:#2B2540;cursor:pointer}
+.rzlv button.on{border-color:#E07B2E;background:#FFF1E3}
+.bwrow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0 6px;font-weight:800;font-size:20px;color:#2B2540}
+.bwrow span{background:#fff;border:2px solid #E7DCCB;border-radius:10px;padding:8px 12px}
+.bwrow .bwq{background:#FFF1E3;border-color:#E07B2E;color:#E07B2E}
+.bwrow i{color:#9A8F80;font-style:normal}
+.bwrow.big{font-size:30px}.bwrow.big span{padding:12px 18px}
+.uerq{font-size:21px;font-weight:800;text-align:center;margin:18px 6px 6px;color:#2B2540}
+.uerq.big{font-size:32px}
+.rzn{text-align:center;margin:4px 0}
+.rzbox{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:8px 0 14px}
+.rzbox span{width:34px;height:40px;border-bottom:3px solid #2B2540;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#2E7D4F}
+.rzin{display:flex;gap:8px;max-width:420px;margin:0 auto}
+.rzin input{flex:1;min-width:0;font:inherit;font-size:18px;font-weight:700;text-transform:uppercase;padding:10px 12px;border:2px solid #E7DCCB;border-radius:10px}
+.rzno{text-align:center;color:#A8461A;font-weight:700}
+.rzbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.tdl{font-weight:800;margin:14px 0 4px}
+.tdscore{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.tdscore div{background:#fff;border:2px solid #E7DCCB;border-radius:14px;padding:8px 14px;text-align:center;min-width:72px}
+.tdscore span{font-size:26px;display:block}.tdscore b{font-size:26px;display:block;color:#2B2540}.tdscore small{color:#6B6157}
+.tdr{text-align:center;font-weight:700;color:#6B6157}
+.tde{text-align:center;font-size:18px;color:#2E7D4F;font-weight:700}
+.tdteams{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tdteams button{border:0;border-radius:12px;padding:12px 16px;font-weight:800;font-size:16px;background:#2E7D4F;color:#fff;cursor:pointer}
+.tdteams .tdnone{background:#8E8A86}
+.tdend{text-align:center}.tdwin{font-size:28px;font-weight:800}
+.stfwahl h2{margin:0 0 4px}
+.stfbtns{display:grid;gap:8px;margin-top:10px}
+.stfb{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid #E7DCCB;background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;color:#2B2540;font:inherit}
+.stfb span{font-size:28px}
+.stfb b{font-size:16px}.stfb small{display:block;font-weight:400;color:#6B6157;font-size:13px;margin-top:2px}
+.stfb.on{border-color:#E07B2E;background:#FFF1E3}
+.stfline{margin:6px 2px 10px;color:#6B6157}
 .bdmus{background:#2B2540;color:#fff;border-radius:16px;overflow:hidden;margin:12px 0}.bdmus img{display:block;width:100%;height:auto}.bdmus p{margin:8px 14px 12px}.bdmus .bdcap{font-size:.75em;opacity:.75;margin:4px 14px 0;text-align:right}
 .bdfig{margin:10px 0}.bdfig img{display:block;width:100%;max-width:420px;height:auto;border-radius:12px;margin:0 auto}.bdfig figcaption{font-size:.8em;color:#5A4A3C;text-align:center;margin-top:4px}
 .bddesc{background:#FFF6EC;border-radius:14px;padding:12px 14px;margin:8px 0}
@@ -24000,6 +24034,124 @@ function spSec(){return '<div class="hmsec hmsp"><p>🎲 Spiele</p><small class=
  +'<button class="hmb hmwgorte" data-sp="wspur"><span>🔤</span><span class="hmbrt"><b>Wortspur</b><small>Ein Wort erraten, Zeile für Zeile</small></span></button>'
  +'<button class="hmb hmwgorte" data-sp="wfuchs"><span>🍂</span><span class="hmbrt"><b>Wortfuchs</b><small>Buchstaben raten, bevor die Blätter fallen</small></span></button></div>';}
 hmItems=(function(old){return function(){var h=old.apply(this,arguments);try{var w=h.indexOf('<div class="hmsec"><p>Alle Räume, nach Welten</p>');h=w>=0?h.slice(0,w)+spSec()+h.slice(w):h+spSec();}catch(e){}return h;};})(hmItems);
+
+/* 🎲 SPIELE, Teil 2 (27.12.2026): Brückenwort, Um drei Ecken, Team-Duell am Beamer.
+   Grundsatz (Doreen): Der Fuchs ist ab 12, auch die Spiele. Einstieg heißt leicht, nie kindisch. Profi mit Rhetorik-Wörtern.
+   Brückenwort: Zwei Wörter, ein Wort dazwischen verbindet beide (WORT · SPIEL · PLATZ).
+   Um drei Ecken: eigene Rätsel mit Doppelsinn (nicht das ZEIT-Rätsel, eigener Name).
+   Team-Duell: 2 bis 4 Teams, Rätsel groß am Beamer, die Lehrkraft vergibt Punkte. Keine Verbindung zwischen Geräten nötig. */
+var BW_R=[[ // Einstieg
+ ["WORT","SPIEL","PLATZ","Wortspiel und Spielplatz."],["SCHUL","TASCHE","LAMPE","Schultasche und Taschenlampe."],["HAUS","TÜR","KLINKE","Haustür und Türklinke."],
+ ["FUSS","BALL","KLEID","Fußball und Ballkleid."],["SCHNEE","MANN","SCHAFT","Schneemann und Mannschaft."],["APFEL","BAUM","HAUS","Apfelbaum und Baumhaus."],
+ ["GEBURTS","TAG","TRAUM","Geburtstag und Tagtraum."],["TASCHEN","GELD","BEUTEL","Taschengeld und Geldbeutel."],["REGEN","BOGEN","SCHIESSEN","Regenbogen und Bogenschießen."],
+ ["HAND","SCHUH","KARTON","Handschuh und Schuhkarton."],["FEUER","WERK","ZEUG","Feuerwerk und Werkzeug."],["SONNEN","BRILLE","N-ETUI","Sonnenbrille und Brillenetui."]
+],[ // Profi
+ ["REDE","FLUSS","PFERD","Redefluss und Flusspferd."],["FRAGE","ZEICHEN","TRICK","Fragezeichen und Zeichentrick."],["STREIT","KULTUR","BEUTEL","Streitkultur und Kulturbeutel."],
+ ["GEDANKEN","BLITZ","LICHT","Gedankenblitz und Blitzlicht."],["REDNER","PULT","DACH","Rednerpult und Pultdach."],["SCHLUSS","WORT","SPIEL","Schlusswort und Wortspiel."],
+ ["BEWEIS","STÜCK","WERK","Beweisstück und Stückwerk."],["STIMM","BAND","NUDEL","Stimmband und Bandnudel."],["MEINUNGS","FREIHEIT","S-STATUE","Meinungsfreiheit und Freiheitsstatue."],
+ ["ZITATEN","SCHATZ","KARTE","Zitatenschatz und Schatzkarte."],["GEGEN","WIND","MÜHLE","Gegenwind und Windmühle."],["STREIT","GESPRÄCH","S-PARTNER","Streitgespräch und Gesprächspartner."]
+]];
+var UE_R=[[ // Einstieg
+ ["Hat Zähne, beißt aber nie.","KAMM","Ein Kamm hat Zähne zum Kämmen."],["Hat einen Rücken, liegt aber nie im Bett.","BUCH","Ein Buch hat einen Buchrücken."],
+ ["Hat Zeiger, zeigt aber nie mit dem Finger.","UHR","Die Uhr hat Zeiger."],["Hat ein Bett, schläft aber nie.","FLUSS","Ein Fluss fließt in seinem Flussbett."],
+ ["Hat einen Hals, aber keinen Kopf.","FLASCHE","Der Flaschenhals."],["Hat Augen, sieht aber nichts.","WÜRFEL","Die Punkte auf dem Würfel heißen Augen."],
+ ["Hat Tasten, aber keine Finger.","KLAVIER","Man drückt die Tasten mit den eigenen Fingern."],["Wird nass, während es trocknet.","HANDTUCH","Es trocknet dich ab und wird dabei selbst nass."],
+ ["Je mehr man wegnimmt, desto größer wird es.","LOCH","Beim Loch wächst, was fehlt."],["Steht unter jedem Haus und hinter jedem Weil.","GRUND","Grund ist der Boden unter dem Haus und der Grund für eine Behauptung."],
+ ["Hat einen Kopf und einen Fuß, aber keine Beine.","SEITE","Eine Buchseite hat Kopfzeile und Fußzeile."],["Geht immer, kommt aber nie an.","ZEIT","Die Zeit vergeht und vergeht."]
+],[ // Profi
+ ["Steht unter jedem Haus und unter jedem Weil, das trägt.","GRUND","Grund heißt Boden und Begründung. Ein Schein-Grund versumpft."],["Wer sie aufstellt, braucht keine Leiter.","THESE","Eine These stellt man auf."],
+ ["Sitzt im Hals und zählt bei der Wahl.","STIMME","Die Stimme spricht und die Stimme wählt."],["Sprudelt im Wald und steht unter jedem Zitat.","QUELLE","Wasserquelle und Quellenangabe."],
+ ["Kommt beim Boxen an und in der Debatte auch.","KONTER","Ein Konter trifft im Ring und im Streitgespräch."],["Man hält sie, ohne die Hände zu benutzen.","REDE","Eine Rede hält man."],
+ ["Man zieht ihn, ohne an etwas zu ziehen.","SCHLUSS","Man zieht einen Schluss."],["Man bringt es vor, aber nicht nach vorn.","ARGUMENT","Ein Argument bringt man vor."],
+ ["Wird gefasst, aber nie verhaftet.","ENTSCHLUSS","Einen Entschluss fasst man."],["Man wirft sie auf, ohne zu werfen.","FRAGE","Eine Frage wirft man auf."],
+ ["Man fällt hinein, ohne zu stolpern.","WORT","Man fällt jemandem ins Wort."],["Hat einen roten Faden, aber keine Nadel.","VORTRAG","Ein guter Vortrag hat einen roten Faden."]
+]];
+var RZ={g:"bwort",lv:0,i:{},inp:"",st:"",tip:0};
+function rzNorm(s){return String(s||"").toUpperCase().replace(/Ä/g,"AE").replace(/Ö/g,"OE").replace(/Ü/g,"UE").replace(/ß/g,"SS").replace(/[^A-Z]/g,"");}
+function rzSet(){return RZ.g==="bwort"?BW_R[RZ.lv]:UE_R[RZ.lv];}
+function rzKey(){return RZ.g+RZ.lv;}
+function rzCur(){var S=rzSet(),k=rzKey();if(RZ.i[k]==null)RZ.i[k]=Math.floor(Math.random()*S.length);return S[RZ.i[k]];}
+function rzAns(c){return RZ.g==="bwort"?c[1]:c[1];}
+function rzNext(){var S=rzSet(),k=rzKey(),j=RZ.i[k];if(S.length>1)while(j===RZ.i[k])j=Math.floor(Math.random()*S.length);RZ.i[k]=j;RZ.inp="";RZ.st="";RZ.tip=0;}
+function rzClue(c,big){if(RZ.g==="bwort"){var b=c[2].replace(/^[A-Z]-/,"");return '<div class="bwrow'+(big?' big':'')+'"><span>'+esc(c[0])+'</span><i>·</i><span class="bwq">?</span><i>·</i><span>'+esc(b)+'</span></div>';}
+ return '<p class="uerq'+(big?' big':'')+'">„'+esc(c[0])+'“</p>';}
+function rzBoxes(w,show,tip){return '<div class="rzbox">'+w.split("").map(function(ch,k){return '<span>'+(show||(tip&&k<tip)?esc(ch):'')+'</span>';}).join("")+'</div>';}
+function viewRaetsel(){var c=rzCur(),w=rzAns(c),bw=RZ.g==="bwort",done=RZ.st==="ok"||RZ.st==="show",h='<div class="rzw">';
+ h+=bw?'<h1>🌉 Brückenwort</h1><p class="lead">Welches Wort passt dazwischen? Es muss mit dem linken und mit dem rechten Wort ein neues Wort ergeben.</p>':'<h1>🔀 Um drei Ecken</h1><p class="lead">Rätsel mit Doppelsinn. Lies jedes Wort zweimal, einmal wörtlich und einmal im übertragenen Sinn.</p>';
+ h+='<div class="rzlv">'+["🌱 Einstieg","🌳 Profi"].map(function(n,i){return '<button class="'+(RZ.lv===i?'on':'')+'" data-rz="lv:'+i+'">'+n+'</button>';}).join("")+'</div>';
+ h+=rzClue(c)+'<p class="small muted rzn">'+w.length+' Buchstaben</p>'+rzBoxes(w,done,RZ.tip);
+ if(!done){h+='<div class="rzin"><input id="rzin" autocomplete="off" autocapitalize="characters" placeholder="Deine Lösung" value="'+esc(RZ.inp)+'"><button class="btn" data-rz="ok">Prüfen</button></div>';
+  if(RZ.st==="no")h+='<p class="rzno">Noch nicht. Denk um die Ecke!</p>';
+  h+='<div class="rzbtns"><button class="rhlnk" data-rz="tip">💡 Tipp vom Fuchs</button><button class="rhlnk" data-rz="show">Lösung zeigen</button></div>';}
+ else{var e=bw?c[3]:c[2];h+=(typeof rdFig==="function"?rdFig("fox",(RZ.st==="ok"?"Ausgefuchst! ":"Die Lösung: "+w+". ")+esc(e)):'<p>🦊 '+esc(e)+'</p>')+'<div class="rzbtns"><button class="btn" data-rz="next">Nächstes Rätsel</button><button class="rhlnk" data-sp="'+(bw?'ecken':'bwort')+'">'+(bw?'🔀 Um drei Ecken':'🌉 Brückenwort')+' ›</button></div>';}
+ h+='<p class="small muted wsmehr">👥 Mit der ganzen Klasse spielen? <button class="lnk" data-sp="tduell">Team-Duell am Beamer ›</button></p>';
+ return h+'</div>';}
+function rzCheck(){var c=rzCur(),w=rzAns(c);if(!RZ.inp.trim())return;if(rzNorm(RZ.inp)===rzNorm(w)){RZ.st="ok";try{addPts&&addPts(RZ.g,3);}catch(e){}}else RZ.st="no";}
+
+/* ---------- Team-Duell am Beamer ---------- */
+var TD={n:0,t:[["🦊","Füchse"],["🦫","Biber"],["🦉","Eulen"],["🦔","Igel"]],p:[0,0,0,0],g:"mix",lv:0,q:null,show:0,tip:0,r:0,R:10,used:{}};
+function tdPick(){var pool=[];[["bwort",BW_R],["ecken",UE_R]].forEach(function(G){if(TD.g!=="mix"&&TD.g!==G[0])return;G[1][TD.lv].forEach(function(x,i){var k=G[0]+TD.lv+":"+i;if(!TD.used[k])pool.push({g:G[0],c:x,k:k});});});
+ if(!pool.length){TD.used={};return tdPick();}var q=pool[Math.floor(Math.random()*pool.length)];TD.used[q.k]=1;TD.q=q;TD.show=0;TD.tip=0;}
+function viewTduell(){var h='<div class="tdw"><h1>👥 Team-Duell</h1>';
+ if(!TD.n){h+='<p class="lead">Für die ganze Klasse am Beamer oder Smartboard. Die Teams raten laut, du vergibst die Punkte.</p>';
+  h+='<p class="tdl">Wie viele Teams?</p><div class="rzlv">'+[2,3,4].map(function(n){return '<button data-td="n:'+n+'">'+n+' Teams</button>';}).join("")+'</div>';
+  h+='<p class="tdl">Welche Rätsel?</p><div class="rzlv">'+[["mix","Gemischt"],["bwort","🌉 Brückenwort"],["ecken","🔀 Um drei Ecken"]].map(function(x){return '<button class="'+(TD.g===x[0]?'on':'')+'" data-td="g:'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';
+  h+='<p class="tdl">Stufe</p><div class="rzlv">'+["🌱 Einstieg","🌳 Profi"].map(function(n,i){return '<button class="'+(TD.lv===i?'on':'')+'" data-td="lv:'+i+'">'+n+'</button>';}).join("")+'</div>';
+  h+='<p class="small muted">Zehn Rätsel pro Runde. Wer zuerst die richtige Lösung ruft, bekommt den Punkt. Mit Tipp gibt es nur einen halben.</p>';
+  return h+'</div>';}
+ h+='<div class="tdscore">'+TD.t.slice(0,TD.n).map(function(t,i){return '<div><span>'+t[0]+'</span><b>'+(Math.round(TD.p[i]*10)/10)+'</b><small>'+t[1]+'</small></div>';}).join("")+'</div>';
+ if(TD.r>=TD.R){var mx=Math.max.apply(null,TD.p.slice(0,TD.n)),win=TD.t.slice(0,TD.n).filter(function(t,i){return TD.p[i]===mx;});
+  h+='<div class="tdend"><p class="tdwin">🏆 '+win.map(function(t){return t[0]+' '+t[1];}).join(" und ")+'</p>'+(typeof rdFig==="function"?rdFig("fox",win.length>1?"Unentschieden! Ihr habt beide um die Ecke gedacht.":"Gewonnen! Und alle anderen haben auch Brücken gebaut."):'')+'<div class="rzbtns"><button class="btn" data-td="neu">Neue Runde</button><button class="rhlnk" data-td="setup">Teams ändern</button></div></div>';return h+'</div>';}
+ if(!TD.q)tdPick();var q=TD.q,w=q.c[1],bw=q.g==="bwort";
+ h+='<p class="tdr">Rätsel '+(TD.r+1)+' von '+TD.R+' · '+(bw?'🌉 Brückenwort':'🔀 Um drei Ecken')+'</p>'+(function(){var o=RZ.g;RZ.g=q.g;var s=rzClue(q.c,1);RZ.g=o;return s;})()+rzBoxes(w,TD.show,TD.tip);
+ if(TD.show)h+='<p class="tde">'+esc(bw?q.c[3]:q.c[2])+'</p>';
+ h+='<p class="tdl">Wer hatte es richtig?</p><div class="tdteams">'+TD.t.slice(0,TD.n).map(function(t,i){return '<button data-td="p:'+i+'">'+t[0]+' '+t[1]+(TD.tip?' +½':' +1')+'</button>';}).join("")+'<button class="tdnone" data-td="p:-1">Niemand</button></div>';
+ h+='<div class="rzbtns">'+(TD.show?'':'<button class="rhlnk" data-td="tip">💡 Tipp</button><button class="rhlnk" data-td="show">Lösung zeigen</button>')+'<button class="rhlnk" data-td="setup">Beenden</button></div>';
+ return h+'</div>';}
+
+viewInfo=(function(old){return function(){if(ST.tab==="bwort"||ST.tab==="ecken"){if(RZ.g!==ST.tab){RZ.g=ST.tab;RZ.st="";RZ.inp="";RZ.tip=0;}return viewRaetsel();}if(ST.tab==="tduell")return viewTduell();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-rz],[data-td]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();
+ var a=t.getAttribute("data-rz"),d=t.getAttribute("data-td");
+ if(a!=null){var inp=document.getElementById("rzin");if(inp)RZ.inp=inp.value;
+  if(a.indexOf("lv:")===0){RZ.lv=+a.slice(3);RZ.inp="";RZ.st="";RZ.tip=0;}else if(a==="ok")rzCheck();else if(a==="tip"){var w=rzAns(rzCur());RZ.tip=Math.min(w.length-1,RZ.tip+1);}else if(a==="show")RZ.st="show";else if(a==="next")rzNext();
+  render();var r=document.querySelector(".rzbox");if(r)r.scrollIntoView({block:"center"});return;}
+ if(d.indexOf("n:")===0){TD.n=+d.slice(2);TD.p=[0,0,0,0];TD.r=0;TD.q=null;}
+ else if(d.indexOf("g:")===0)TD.g=d.slice(2);else if(d.indexOf("lv:")===0)TD.lv=+d.slice(3);
+ else if(d==="tip"){TD.tip=Math.min(TD.q.c[1].length-1,TD.tip+1);}else if(d==="show")TD.show=1;
+ else if(d.indexOf("p:")===0){var i=+d.slice(2);if(i>=0)TD.p[i]+=TD.tip?0.5:1;TD.r++;TD.q=null;}
+ else if(d==="neu"){TD.p=[0,0,0,0];TD.r=0;TD.q=null;TD.used={};}else if(d==="setup"){TD.n=0;TD.q=null;}
+ render();window.scrollTo(0,0);},true);
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="rzin"){e.preventDefault();RZ.inp=e.target.value;rzCheck();render();var r=document.querySelector(".rzbox");if(r)r.scrollIntoView({block:"center"});}});
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="rzin")RZ.inp=e.target.value;},true);
+try{RFR.push({id:"bwort",ic:"🌉",n:"Brückenwort: das Wort dazwischen finden",reg:"P",d:1,go:'data-sp="bwort"',tab:"bwort",e:"Zwei Wörter, ein Brückenwort: WORT · SPIEL · PLATZ."});
+ RFR.push({id:"ecken",ic:"🔀",n:"Um drei Ecken: Rätsel mit Doppelsinn",reg:"P",d:1,go:'data-sp="ecken"',tab:"ecken",e:"Hat Zähne, beißt aber nie. Rätsel, bei denen man jedes Wort zweimal liest."});
+ RFR.push({id:"tduell",ic:"👥",n:"Team-Duell: Rätsel für die ganze Klasse",reg:"P",d:1,go:'data-sp="tduell"',tab:"tduell",e:"Am Beamer oder Smartboard, 2 bis 4 Teams, die Lehrkraft vergibt die Punkte."});}catch(e){}
+/* Menü „Spiele“ erweitern */
+spSec=(function(old){return function(){var h=old.apply(this,arguments),add='<button class="hmb hmwgorte" data-sp="ecken"><span>🔀</span><span class="hmbrt"><b>Um drei Ecken</b><small>Rätsel mit Doppelsinn</small></span></button>'
+ +'<button class="hmb hmwgorte" data-sp="bwort"><span>🌉</span><span class="hmbrt"><b>Brückenwort</b><small>Das Wort dazwischen finden</small></span></button>'
+ +'<button class="hmb hmwgorte" data-sp="slf"><span>🏙️</span><span class="hmbrt"><b>Stadt, Land, Fuchs</b><small>Ein Buchstabe, witzige Kategorien</small></span></button>'
+ +'<button class="hmb hmwgorte" data-sp="tduell"><span>👥</span><span class="hmbrt"><b>Team-Duell</b><small>Für die ganze Klasse am Beamer</small></span></button>';return h.replace(/<\/div>$/,add+'</div>');};})(spSec);
+
+/* 🚪 STUFE BEIM ERSTEN START (27.12.2026, Doreen: „super Idee“)
+   Der Fuchs ist ab 12. Er fragt nie nach dem Alter, sondern einmal: Wie willst du einsteigen?
+   🌱 Einstieg (etwa 12–14) · 🌿 Aufbau (etwa 14–17) · 🌳 Profi (etwa ab 17 und Erwachsene). Die Altersangaben stehen nur hier im Code.
+   Die Wahl gilt überall als Startstufe, jederzeit änderbar (Start und Profil). Räume mit Stufen öffnen sich in dieser Stufe.
+   Teil 1: Auswahl, Speicherung, „Nicht jedes Weil ist ein Grund“. Teil 2 folgt: Lernweg überspringt Level nach Kurzcheck. */
+var STF_N=[["🌱","Einstieg","Ich fange neu an.","Ich will lernen, wie man gut argumentiert."],["🌿","Aufbau","Ich kenne mich etwas aus.","Ich habe schon mal diskutiert oder debattiert."],["🌳","Profi","Ich will es genau wissen.","Ich argumentiere im Beruf, in der Politik oder in der Debatte."]];
+function stfGet(){var v=ld("stufe",null);return (v===0||v===1||v===2)?v:null;}
+function stfChooser(cur){return '<div class="panel stfwahl"><h2>Wie willst du einsteigen?</h2><p class="small muted">Du kannst das jederzeit ändern. Jeder Raum öffnet sich dann in der passenden Stufe.</p><div class="stfbtns">'
+ +STF_N.map(function(s,i){return '<button class="stfb'+(cur===i?' on':'')+'" data-stf="'+i+'"><span>'+s[0]+'</span><b>'+s[2]+'<small>'+s[3]+'</small></b></button>';}).join("")+'</div></div>';}
+function stfLine(){var v=stfGet();if(v==null)return "";var s=STF_N[v];return '<p class="small stfline">'+s[0]+' Deine Startstufe: <b>'+s[1]+'</b> · <button class="lnk" data-stf="wahl">ändern</button></p>';}
+var STF_WAHL=0;
+viewStart=(function(old){return function(){var h=old.apply(this,arguments),v=stfGet();return ((v==null||STF_WAHL)?stfChooser(v):stfLine())+h;};})(viewStart);
+viewProfil=(function(old){return function(){var h=old.apply(this,arguments);return stfChooser(stfGet())+h;};})(viewProfil);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-stf]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var k=b.getAttribute("data-stf");
+ if(k==="wahl"){STF_WAHL=1;render();return;}
+ var v=+k;sv("stufe",v);STF_WAHL=0;
+ try{var S=ld("begr",null);if(S&&typeof S==="object"&&!S.lvset){S.lv=v;sv("begr",S);}}catch(x){}
+ render();},true);
+/* Räume: „Nicht jedes Weil ist ein Grund“ startet in der gewählten Stufe, solange man dort noch keine Stufe selbst gewählt hat */
+bgS=(function(old){return function(){var s=old.apply(this,arguments);try{var v=stfGet();if(v!=null&&!s.lvset&&s.lv!==v&&!s.lvdef){s.lv=v;s.lvdef=1;}}catch(e){}return s;};})(bgS);
 
 /* 26.12.2026 (Doreen, nach ihrem Besuch in „Ruin und Rausch. Berlin 1910–1930“, Neue Nationalgalerie): Lernraum „Bilder deuten“.
    Feste Regel: Titel sagt, was man lernt; oben „Hier lernst du“, unten „Das kannst du jetzt“ + Satz für draußen.
