@@ -9165,6 +9165,7 @@ nav.bar[data-nv] button b{font-weight:700}
 nav.bar[data-nv] button[aria-current="page"]{color:#A8461A!important}
 nav.bar[data-nv] button[aria-current="page"] b{font-weight:800}
 nav.bar[data-nv] button[aria-current="page"]::before{content:"";position:absolute;top:0;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:0 0 3px 3px;background:#A8461A}
+/* veredeln */
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -24470,6 +24471,26 @@ document.addEventListener("click",function(){setTimeout(function(){try{klKuerzen
 function msLbl(){try{var b=document.querySelector("header.top .hmbtn");if(b&&!b.classList.contains("mslbl")){b.classList.add("mslbl");}}catch(e){}}
 render=(function(old){return function(){var r=old.apply(this,arguments);msLbl();return r;};})(render);
 msLbl();
+
+/* 27.12.2026 (Doreen, Rückmeldung von außen): veredeln statt neu eröffnen.
+   1. Startseite: Lernen vor den Nachrichten; Zeitungskiosk nicht zusätzlich zum Aufreger (gleiches Thema doppelt); doppelte Stufenwahl ausblenden, wenn die Startstufe gesetzt ist.
+   2. Footer-Stand aktuell. 3. „1 Räume“ → „1 Raum“. 4. Prachtboot und Aly: Antworten passend zur Frage, Links direkt zum Boot und zu Luf 2024. */
+try{TEXTSTAND="27.12.2026";}catch(e){}
+try{BK_AO["Das Prachtboot"]=[["In Berlin lassen","Dann brauchst du gute Gründe: Wie kam das Boot her, und wer darf heute mitreden? Die Nachfahren auf Luf wünschen sich vor allem ihr Wissen zurück."],["Zurückgeben","Viele sehen das so. Aber an wen genau: an den Staat Papua-Neuguinea oder an die Menschen auf Luf? Und was wollen die selbst?"],["Ein dritter Weg","Zum Beispiel gemeinsam ein neues Boot bauen oder das alte zusammen ausstellen und erzählen. Wer entscheidet, ob das gerecht ist?"]];
+ BK_AO["Wie konnte das geschehen?"]=[["Mut Einzelner","Es gab ihn, aber selten. Was macht es so schwer, als Erste oder Erster Nein zu sagen?"],["Freie Presse und Gerichte","Sie wurden 1933 schnell ausgeschaltet. Gerade deshalb lohnt es sich, sie heute zu schützen."],["Bildung und Wissen","Auch viele Gebildete machten mit. Wissen allein reicht also nicht. Was muss dazukommen?"]];}catch(e){}
+viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try{
+ if(h.indexOf('href="https://www.humboldtforum.org/"')>=0){
+  h=h.replace('<a class="rhlnk" href="https://www.humboldtforum.org/" target="_blank" rel="noopener">Zum Humboldt Forum ›</a>','<a class="rhlnk" href="https://www.humboldtforum.org/de/auslegerboot-der-insel-luf/" target="_blank" rel="noopener">Das Luf-Boot beim Humboldt Forum ›</a><br><a class="rhlnk" href="https://www.smb.museum/museen-einrichtungen/humboldt-forum/online-angebote/detail/luf-2024-anbahnung-einer-kooperation/" target="_blank" rel="noopener">Luf 2024: Besuch bei den Nachfahren ›</a>');
+  h=h.replace('Das Museum verweist auf seine Provenienzforschung und auf Gespräche mit Papua-Neuguinea.','Das Humboldt Forum schreibt heute selbst, dass das Boot nach einem Überfall auf Luf 1882/83 gebaut wurde und dass nicht belegt ist, wie das Museum es 1903 erwarb. 2024 reiste ein Vertreter des Museums zu den Nachfahren, um über eine Zusammenarbeit zu sprechen.');}
+ }catch(e){}return h;};})(viewBuecher);
+function vdStart(){if(ST.tab!=="start")return;var top=document.querySelector("#app .sttop");if(!top||top.getAttribute("data-vd"))return;top.setAttribute("data-vd","1");
+ var hs=top.querySelectorAll("h2.stsec"),heute=null;for(var i=0;i<hs.length;i++)if(/Heute beim Fuchs/.test(hs[i].textContent))heute=hs[i];
+ var anchor=heute&&heute.nextElementSibling&&heute.nextElementSibling.classList.contains("stsecs")?heute.nextElementSibling:heute;
+ if(anchor){var mv=top.querySelectorAll(":scope > .wncard, :scope > .aufscard, :scope > .kioscard, :scope > .ukach");var ref=anchor;for(var j=0;j<mv.length;j++){ref.parentNode.insertBefore(mv[j],ref.nextSibling);ref=mv[j];}}
+ try{var kc=top.querySelector(".kioscard"),ac=top.querySelector(".aufscard");if(kc&&ac)kc.style.display="none";}catch(x){}
+ try{if(ld("stufe",null)!==null){var e=top.querySelector(".sterf");if(e)e.style.display="none";var l=hs[0]&&hs[0].nextElementSibling;if(l&&l.classList.contains("stsecs")&&/Wie viel Erfahrung/.test(l.textContent))l.textContent="Der Fuchs führt dich Schritt für Schritt. Wähl ein Ziel.";}}catch(x){}}
+function vdRaum(){try{var w=document.createTreeWalker(document.getElementById("app")||document.body,NodeFilter.SHOW_TEXT,null,false),n;while(n=w.nextNode()){if(/(^|\D)1 Räume/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/(^|\D)1 Räume/g,"$11 Raum");}}catch(e){}}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{vdStart();vdRaum();}catch(e){}return r;};})(render);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
