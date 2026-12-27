@@ -9353,6 +9353,15 @@ nav.bar button.on b{color:#C8642A}
 .drstatq{background:#F3F0FA;border-radius:12px;padding:10px 14px;margin:10px 0}.drstatq ol{margin:6px 0 0;padding-left:20px}.drstatq li{margin:4px 0}
 .kdbox{display:flex;gap:12px;align-items:flex-start;background:#FFF9F3;border:1.5px solid #EADCCB;border-left:6px solid #E0742A;border-radius:16px;padding:14px;margin:18px 0}
 .kdbox>div{display:flex;flex-direction:column;gap:4px}.kdbox small{font-size:.75em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#A8461A}.kdbox span{color:#5A4A3C}.kdbox .rhgo{align-self:flex-start;margin-top:6px}
+.splkarte{background:#fff;border:1.5px solid #CFE3D6;border-left:6px solid #2E7D4F;border-radius:16px;margin:0 0 12px;overflow:hidden}
+.splkarte>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center}.splkarte>summary::-webkit-details-marker{display:none}
+.splkarte>summary span{flex:1;display:flex;flex-direction:column;gap:2px}.splkarte>summary small{color:#5A4A3C}
+.splkarte>summary::after{content:"›";color:#2E7D4F;font-weight:800;font-size:1.4em;transition:transform .2s}.splkarte[open]>summary::after{transform:rotate(90deg)}
+.splgrid{display:flex;flex-direction:column;gap:8px;padding:0 14px 6px}.splz{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;border-top:1px solid #EADCCB;padding-top:8px}.splz b{flex:1}.splz small{width:100%;color:#6B5A4B}
+.splpunkte{display:flex;gap:4px}.splpunkte i{width:14px;height:14px;border-radius:50%;border:2px solid #2E7D4F;display:block}.splpunkte i.on{background:#2E7D4F}
+.splkarte>.small{padding:0 14px 12px;color:#6B5A4B}
+.splbadge{font-weight:800;color:#2E7D4F}
+.spltoast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#2E7D4F;color:#fff;padding:12px 18px;border-radius:14px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.2);transition:opacity .5s}.spltoast.weg{opacity:0}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -24705,6 +24714,16 @@ function cicBlock(){var S=cicS(),h='<div class="cicw"><p class="fksub">🖼️ W
   h+='</div>';}
  /* 27.12. abends (Doreen, beim Lesen von SPQR): Die weiße Toga. Eigene Worte, nichts aus dem Buch übernommen. */
  if(S.b1q===1)h+='<div class="bgsec cictoga"><p class="bgk">Ein Wort mit Geschichte: Kandidat</p><p>Wer sich in Rom um ein Amt bewarb, trug eine besonders weiß gebleichte Toga. Lateinisch heißt „weiß“ <i>candidus</i>. Daher kommt unser Wort <b>Kandidat</b>: der Weißgekleidete.</p>'+rdFig("fox","Die Römer zeigten mit ihrer Kleidung, wer sie sind und was sie wollen. Wie machen Kandidaten das heute? Mit Wahlplakaten, mit dem Anzug, mit dem Kapuzenpulli im Video? Und überzeugt dich das, oder nur der Eindruck?")+'<button class="rhlnk" data-cickand="1">Mehr Wörter aus Rom im Begriffslabor ›</button></div>';
+ /* 27.12. abends (Doreen, beim Lesen von SPQR): Cicero, der Vermieter. Brücke nach heute: Bundestag (Mietrecht, 17.12.2026) und Berlin (Volksentscheid 2021). Eigene Worte, Cicero sinngemäß. Beide Seiten. */
+ if(S.b1q===1)h+='<div class="bgsec cicmiet"><p class="bgk">Cicero, der Vermieter</p><p>Rom war eng, schmutzig und voller Krankheiten. Viele Arme wohnten in billigen, baufälligen Mietshäusern, und reiche Römer verdienten daran, auch Cicero. Als in einem seiner Häuser Läden einstürzten, schrieb er einem Freund sinngemäß, nun seien nicht nur die Mieter ausgezogen, sondern sogar die Mäuse.</p><p class="small">Sinngemäß nach Cicero, Briefe an Atticus 14,9 (44 v. Chr.). Angeregt durch Mary Beard, SPQR.</p>'
+  +rdFig("fox","Cicero macht einen Witz über sein eigenes baufälliges Haus. Was sagt das über ihn? Und wer kommt in seinem Brief gar nicht zu Wort?")
+  +'<p><b>Und heute?</b> Wie viel Schutz brauchen Mieter, und wie viel Freiheit brauchen Vermieter? Darüber wird gerade gestritten, im Bundestag und in Berlin.</p>'
+  +'<div class="bgpf"><span><b>Bundestag, 17. Dezember 2026</b><small>Mit den Stimmen von Union und SPD beschlossen</small>Ein strengeres Mietrecht soll Schlupflöcher bei der Mietpreisbremse schließen, etwa bei möblierten Wohnungen und Indexmieten. Kritik kam von beiden Seiten: den einen geht es zu weit, den anderen nicht weit genug.</span><span><b>Berlin, Volksentscheid 2021</b><small>„Deutsche Wohnen &amp; Co. enteignen“</small>Eine Mehrheit stimmte dafür, große Wohnungskonzerne gegen Entschädigung zu vergesellschaften. Bindend war das nicht. Die Initiative will nun über ein eigenes Gesetz abstimmen lassen. Befürworter wollen so die Mieten bezahlbar halten, Gegner sagen, dadurch entstehe keine einzige neue Wohnung.</span></div>'
+  +'<p><b>Zwei Stimmen vom Tag der Abstimmung</b></p><div class="bgpf"><span><b>Kai Warnecke</b><small>Präsident von Haus &amp; Grund, Verband der Eigentümer</small>„Wer seine Miete nicht erhält, muss trotzdem Kredite bedienen, Rechnungen bezahlen und seine Immobilie instand halten.“ Schon den Gesetzentwurf nannte er ein „Misstrauensvotum gegen die Millionen vermietender Privatpersonen“.</span><span><b>Melanie Weber-Moritz</b><small>Präsidentin des Deutschen Mieterbundes</small>Die neuen Regeln seien „richtig und notwendig, um den Mieterschutz zu verbessern und Umgehungsstrategien des Mietrechts zu begrenzen“.</span></div><p class="small">Quellen: Pressemitteilungen von Haus &amp; Grund Deutschland und des Deutschen Mieterbunds, 17.12.2026.</p>'
+  +rdFig("fox","Schau auf die Wörter: „Misstrauensvotum“ auf der einen Seite, „Umgehungsstrategien“ auf der anderen. Jede Seite stellt sich als die Benachteiligte dar. Welches Wort soll bei dir hängen bleiben, und wer ist in diesem Satz das Opfer?")
+  +'<p><b>Wo stehst du?</b> Was hilft Mietern mehr: strengere Regeln, Enteignung oder mehr Neubau? Begründe in einem Satz.</p><textarea id="cicmt" class="bgta" rows="2" placeholder="Am meisten hilft …">'+esc(S.mt||"")+'</textarea>'
+  +'<p class="small"><b>Mitmischen:</b> Gibt es in deinem Kiez eine Mieterinitiative? Frag nach, was sie fordert. Und frag auch jemanden, der vermietet.</p>'
+  +'<div class="bgweiter"><a class="rhlnk" href="https://www.zdfheute.de/politik/deutschland/mieten-bundesregierung-aenderungen-100.html" target="_blank" rel="noopener">ZDFheute: Was sich beim Mietrecht ändert ›</a><a class="rhlnk" href="https://www.zdfheute.de/politik/deutschland/berlin-wahlkampf-enteignung-immobilienkonzerne-100.html" target="_blank" rel="noopener">ZDFheute: Berlin streitet über Enteignungen ›</a></div></div>';
  if(S.dok)h+='<p class="cicmerk">💡 Bild, erster Satz, Haltung: Alles kann Partei ergreifen. Frag immer, wer es so gebaut hat und wozu.</p>';
  return h+'</div>';}
 window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-cic],[data-cicw],[data-cicv],[data-cicd]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();var S=cicS(),y=window.scrollY;
@@ -24717,6 +24736,8 @@ document.addEventListener("input",function(e){var id=e.target&&e.target.id,m={ci
 bkSpqr=(function(old){return function(){var h=old.apply(this,arguments);var k='<p class="fksub">🚪 Raus in die Welt';var i=h.indexOf(k);if(i<0)return h;return h.slice(0,i)+cicBlock()+h.slice(i);};})(bkSpqr);
 
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cickand]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();try{var s=blS(),k=-1;BL_W.forEach(function(x,i){if(x.w==="Kandidat")k=i;});if(k>=0){s.i=k;blSv(s);}}catch(x){}ST.tab="begriff";render();window.scrollTo(0,0);},true);
+
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="cicmt"){var S=cicS();S.mt=e.target.value;sv("cicero",S);}},true);
 
 /* 25.12.2026 (Doreen): Mehr Klarheit, weniger Text auf einmal. Regel: Der erste Bildschirm zeigt Überschrift, einen Fuchs-Satz und den ersten Tipp-Schritt. Alles Weitere klappt erst auf, wenn man es braucht. Start: Zeitungskiosk. */
 function kiGelesen(){try{return KI.z.filter(function(z){return kiDone(z.k);}).length;}catch(e){return 0;}}
@@ -25120,6 +25141,31 @@ function kdPasst(){try{var A=typeof aufsCur==="function"?aufsCur():null;if(!A||t
 function kdBox(){return '<div class="kdbox"><svg viewBox="0 0 48 36" width="46" height="36" aria-hidden="true"><rect x="3" y="3" width="36" height="30" rx="3" fill="#fff" stroke="#2B2540" stroke-width="2.5"/><path d="M39 10h5v19a4 4 0 0 1-4 4" fill="none" stroke="#2B2540" stroke-width="2.5"/><rect x="9" y="9" width="12" height="9" fill="#E0742A"/><path d="M25 10h9M25 15h9M9 23h25M9 28h25" stroke="#2B2540" stroke-width="2.2"/></svg><div><small>Zeitungskiosk</small><b>Dieselbe Frage in vier Zeitungen</b><span>Wer schreibt was, und aus welcher Perspektive? Vergleich die Zeitungen mit dem, was du gerade abgewogen hast.</span><button class="rhgo" data-go="kiosk" data-kdafd="1">Zum Zeitungskiosk ›</button></div></div>';}
 viewAufreger=(function(old){return function(){var h=old.apply(this,arguments);try{var A=aufsCur(),S=ST.auf||{};if(kdPasst()&&(!S.id||S.id===A.id))h=h.replace(/<\/div>\s*$/,kdBox()+'</div>');}catch(e){}return h;};})(viewAufreger);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-kdafd]");if(!b)return;try{if(typeof KI_AFD!=="undefined")KI=KI_AFD;}catch(x){}},true);
+
+/* 27.12.2026 abends (Doreen): Anreiz zum Weiterspielen. Ein einziges, ruhiges System: jedes Spiel hat drei Stufen (Einsteiger, Könner, Meister). Gezählt werden gelöste Rätsel bzw. geschaffte Runden, jedes Rätsel nur einmal. Alles bleibt auf dem Gerät. */
+var SPL_ST=[[1,"Einsteiger"],[5,"Könner"],[15,"Meister"]];
+var SPL_N={wspur:"Wortspur",bwort:"Brückenwort",ecken:"Um drei Ecken",slf:"Stadt Land Fuchs",wfuchs:"Wortfuchs",uez:"Überzeug die anderen"};
+function splS(){var s=ld("splevel",null);if(!s||typeof s!=="object")s={};s.g=s.g||{};return s;}
+function splHash(t){var h=0;for(var i=0;i<t.length;i++){h=(h*31+t.charCodeAt(i))|0;}return h.toString(36);}
+function splStufe(n){var r=null;SPL_ST.forEach(function(x){if(n>=x[0])r=x;});return r;}
+function splNext(n){for(var i=0;i<SPL_ST.length;i++)if(n<SPL_ST[i][0])return SPL_ST[i];return null;}
+function splAdd(g,key){var s=splS(),G=s.g[g]=s.g[g]||{n:0,k:{}};if(G.k[key])return;var vor=splStufe(G.n);G.k[key]=1;G.n++;sv("splevel",s);var nach=splStufe(G.n);if(nach&&(!vor||vor[1]!==nach[1]))splToast(g,nach[1]);}
+function splToast(g,st){try{var d=document.createElement("div");d.className="spltoast";d.setAttribute("role","status");d.innerHTML='<b>Aufgestiegen!</b> '+esc(SPL_N[g]||"")+': jetzt <b>'+esc(st)+'</b>';document.body.appendChild(d);setTimeout(function(){d.classList.add("weg");},2600);setTimeout(function(){d.remove();},3200);}catch(e){}}
+function splCheck(){try{var t=ST.tab,b=document.body.innerText||"",i;
+ if((t==="wspur"||t==="bwort"||t==="ecken")&&b.indexOf("Ausgefuchst!")>=0){var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nd;while((nd=tw.nextNode())){if(nd.nodeValue.indexOf("Ausgefuchst!")>=0&&!(nd.parentElement&&nd.parentElement.closest(".spltoast"))){var bl=nd.parentElement.closest("p,div,section")||nd.parentElement;splAdd(t,splHash(bl.textContent.slice(0,200)));break;}}}
+ if(t==="buecher"){var w=document.querySelector(".wfok"),h=document.querySelector(".wfh");if(w&&h)splAdd("wfuchs",splHash(h.textContent+(document.querySelector(".wfw")||{}).textContent));}
+ if(t==="slf"&&typeof SLF!=="undefined"&&SLF.st===2&&SLF.ok&&Object.keys(SLF.ok).filter(function(k){return SLF.ok[k];}).length>=2)splAdd("slf",SLF.l+(SLF.k||[]).join(""));
+ if(t==="uez"&&typeof UZ!=="undefined"&&UZ.m==="solo"&&UZ.i>=UEZ_Q.length){for(var p=0;p<UZ.p;p++)splAdd("uez","q"+p);}
+}catch(e){}}
+render=(function(old){return function(){var r=old.apply(this,arguments);setTimeout(splCheck,60);return r;};})(render);
+document.addEventListener("click",function(){setTimeout(splCheck,120);},false);
+function splZeile(g){var s=splS(),G=s.g[g],n=G?G.n:0,st=splStufe(n),nx=splNext(n);return (st?st[1]:"Noch keine Stufe")+(nx?' · noch '+(nx[0]-n)+' bis '+nx[1]:' · höchste Stufe');}
+function splKarte(){var s=splS(),ids=["wspur","bwort","ecken","slf","wfuchs","uez"],tot=0;ids.forEach(function(g){tot+=(s.g[g]&&s.g[g].n)||0;});
+ return '<details class="splkarte"><summary><span><b>Deine Spielekarte</b><small>'+(tot?tot+(tot===1?' Rätsel gelöst':' Rätsel gelöst')+'. Tipp an, um deine Stufen zu sehen.':'Löse Rätsel und steig in jedem Spiel auf: Einsteiger, Könner, Meister.')+'</small></span></summary><div class="splgrid">'
+  +ids.map(function(g){var n=(s.g[g]&&s.g[g].n)||0,st=splStufe(n),lv=st?SPL_ST.indexOf(st)+1:0;return '<div class="splz"><b>'+esc(SPL_N[g])+'</b><span class="splpunkte" aria-label="Stufe '+lv+' von 3">'+[1,2,3].map(function(k){return '<i class="'+(k<=lv?'on':'')+'"></i>';}).join("")+'</span><small>'+esc(splZeile(g))+'</small></div>';}).join("")
+  +'</div><p class="small">Einsteiger ab 1, Könner ab 5, Meister ab 15 gelösten Rätseln. Jedes Rätsel zählt nur einmal. Gespeichert wird nur auf diesem Gerät.</p></details>';}
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{if(ST.tab==="drmischen"&&typeof h==="string"){var k='<h2 class="drsec">Spielen</h2>',i=h.indexOf(k);if(i>=0)h=h.slice(0,i+k.length)+splKarte()+h.slice(i+k.length);
+  h=h.replace(/(<button class="drli" data-sp="(wspur|bwort|ecken|slf|wfuchs|uez)"[^>]*><b>[^<]*<small>)([^<]*)(<\/small>)/g,function(m,a,g,c,e){var s=splS(),n=(s.g[g]&&s.g[g].n)||0,st=splStufe(n);return a+c+(st?' · <span class="splbadge">'+st[1]+'</span>':'')+e;});}}catch(e){}return h;};})(viewInfo);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
