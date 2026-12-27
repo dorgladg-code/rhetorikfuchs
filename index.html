@@ -9362,6 +9362,10 @@ nav.bar button.on b{color:#C8642A}
 .splkarte>.small{padding:0 14px 12px;color:#6B5A4B}
 .splbadge{font-weight:800;color:#2E7D4F}
 .spltoast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#2E7D4F;color:#fff;padding:12px 18px;border-radius:14px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.2);transition:opacity .5s}.spltoast.weg{opacity:0}
+.gerurt{background:#EEF6F0;border-radius:14px;padding:12px 14px;margin:10px 0 6px}.gerurt summary{cursor:pointer;font-weight:800;color:#2E7D4F}.gerurt[open] summary{margin-bottom:6px}
+.gerseiten{display:flex;flex-direction:column;gap:10px}.gerpro,.gercon{background:#fff;border:1.5px solid #EADCCB;border-radius:14px;padding:10px 14px}.gerpro{border-left:6px solid #2E7D4F}.gercon{border-left:6px solid #A8461A}.gerpro>b,.gercon>b{display:block;font-size:.8em;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.gerfb{font-weight:700;color:#5A4A3C}
+.drpos button.on{background:#2B2540;color:#fff}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -24935,6 +24939,7 @@ function drStart(){var d=drTmp(),h='<div class="drw drstart">';
  }
  if(typeof KI!=="undefined")h+='<button class="drskrow" data-go="kiosk" data-kdafd="1"><span class="drskic"><svg viewBox="0 0 48 36" width="52" height="40" aria-hidden="true"><rect x="3" y="3" width="36" height="30" rx="3" fill="#fff" stroke="#2B2540" stroke-width="2.5"/><path d="M39 10h5v19a4 4 0 0 1-4 4" fill="none" stroke="#2B2540" stroke-width="2.5"/><rect x="9" y="9" width="12" height="9" fill="#E0742A"/><path d="M25 10h9M25 15h9M9 23h25M9 28h25" stroke="#2B2540" stroke-width="2.2"/></svg></span><span><small>Zeitungskiosk</small><b>'+(typeof kdPasst==="function"&&kdPasst()?'Dieselbe Frage in vier Zeitungen':'Ein Thema, vier Zeitungen: Wer schreibt was?')+'</b></span><i>›</i></button>';
  try{if(typeof DR_PARL!=="undefined"&&DR_PARL.frage)h+='<button class="drskrow" data-drei="drparl">'+(typeof HERO_IMG!=="undefined"?'<img src="'+HERO_IMG+'" alt="">':'')+'<span><small>Aus dem Bundestag</small><b>'+esc(DR_PARL.frage)+'</b></span><i>›</i></button>';}catch(e){}
+ try{if(typeof GER!=="undefined")h+='<button class="drskrow" data-drei="drgericht"><span class="drskic"><svg viewBox="0 0 48 40" width="46" height="38" aria-hidden="true"><path d="M24 4v30M10 34h28" stroke="#2B2540" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M8 10h32" stroke="#2B2540" stroke-width="2.6" stroke-linecap="round"/><path d="M12 10l-6 12h12zM36 10l-6 12h12z" fill="#E0742A" stroke="#2B2540" stroke-width="2" stroke-linejoin="round"/></svg></span><span><small>Aus den Gerichten</small><b>'+esc(GER.frage)+'</b></span><i>›</i></button>';}catch(e){}
  h+='</section>';
  h+='<section class="drsk drsk-d"><p class="drskk">Mitdenken</p>';
  if(q)h+='<button class="drskrow" '+go+'><span><small>Impuls des Tages</small><b>'+esc(q)+'</b></span><i>›</i></button>';
@@ -25166,6 +25171,31 @@ function splKarte(){var s=splS(),ids=["wspur","bwort","ecken","slf","wfuchs","ue
   +'</div><p class="small">Einsteiger ab 1, Könner ab 5, Meister ab 15 gelösten Rätseln. Jedes Rätsel zählt nur einmal. Gespeichert wird nur auf diesem Gerät.</p></details>';}
 viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{if(ST.tab==="drmischen"&&typeof h==="string"){var k='<h2 class="drsec">Spielen</h2>',i=h.indexOf(k);if(i>=0)h=h.slice(0,i+k.length)+splKarte()+h.slice(i+k.length);
   h=h.replace(/(<button class="drli" data-sp="(wspur|bwort|ecken|slf|wfuchs|uez)"[^>]*><b>[^<]*<small>)([^<]*)(<\/small>)/g,function(m,a,g,c,e){var s=splS(),n=(s.g[g]&&s.g[g].n)||0,st=splStufe(n);return a+c+(st?' · <span class="splbadge">'+st[1]+'</span>':'')+e;});}}catch(e){}return h;};})(viewInfo);
+
+/* 27.12.2026 abends (Doreen): Rubrik „Aus den Gerichten“ unter Mitreden. Regel: ein Fall, eine klare Frage, nicht zu kompliziert, lädt spontan zum Mitreden ein. Erster Fall: EGMR, vegane Kost in Haft (Urteil vom 16.07.2026, 55299/20 und 31515/22). Fakten nach Fachpresse, Argumente beider Seiten in eigenen Worten. */
+var GER={gericht:"Europäischer Gerichtshof für Menschenrechte, Straßburg",datum:"16. Juli 2026",frage:"Muss ein Gefängnis veganes Essen geben, wenn jemand aus Überzeugung vegan lebt?",
+ fall:"Ein junger Mann saß 2018 und 2019 in Genf in Untersuchungshaft. Ihm wurde Sachbeschädigung bei einer Aktion von Tierrechtsaktivisten vorgeworfen. Er lebt vegan, aus Überzeugung, nicht aus Religion. Mehrmals bat er schriftlich um veganes Essen. Er bekam es nicht durchgehend. Einem zweiten Mann in einer Psychiatrie ging es genauso.",
+ urteil:"Der Gerichtshof gab beiden recht. Zum ersten Mal entschied er: Auch eine Überzeugung wie der Veganismus ist durch die Gewissensfreiheit geschützt, nicht nur eine Religion. Die Schweizer Behörden hätten die Bitten nicht ernst genommen. Die Schweiz muss den beiden Männern 12.000 und 4.000 Euro zahlen.",
+ recht:"Artikel 9 der Europäischen Menschenrechtskonvention schützt die Gedanken-, Gewissens- und Religionsfreiheit.",
+ pro:[["Haft nimmt die Freiheit, nicht das Gewissen.","Wer eingesperrt ist, kann nicht selbst einkaufen. Also muss der Staat dafür sorgen, dass er nicht gegen seine Überzeugung essen muss."],["Gewissen ist mehr als Religion.","Wer aus tiefer Überzeugung keine Tiere isst, handelt nicht aus Laune. Warum sollte das weniger zählen als ein religiöses Speisegebot?"]],
+ con:[["Wo hört es auf?","Wenn jede Überzeugung zählt, kann bald jeder Sonderwünsche stellen. Wer entscheidet, was eine echte Überzeugung ist?"],["Ein Gefängnis ist kein Restaurant.","Küchen in Haftanstalten müssen für viele Menschen kochen, mit wenig Geld. Jede Sonderkost kostet Zeit und Personal."]],
+ fq:["Was ist der Unterschied zwischen einer Überzeugung und einer Vorliebe? Woran erkennt man ihn?","Ändert sich deine Meinung, wenn du weißt, warum der Mann in Haft war? Sollte sie das?","Der Gerichtshof sagt, die Behörden hätten die Bitten „nicht ernst genommen“. Ist das ein anderer Vorwurf als „sie hätten veganes Essen geben müssen“?"],
+ posfb:["Dann prüf den stärksten Grund der Gegenseite: Wer entscheidet, welche Überzeugung zählt, und welche nur eine Vorliebe ist?","Wovon hängt es für dich ab? Vom Aufwand? Davon, wie ernst die Überzeugung ist? Genau da beginnt die Abwägung, die auch Gerichte machen.","Dann prüf den stärksten Grund der Gegenseite: Wenn du eingesperrt wärst, könntest du nicht mehr selbst entscheiden, was du isst. Wäre dir das egal?"],
+ src:"Urteil des EGMR vom 16.07.2026 (Beschwerden 55299/20 und 31515/22) gegen die Schweiz; berichtet von beck-aktuell (21.07.2026), Der Standard und Plattform J; Fachkommentar im Verfassungsblog (05.08.2026)",
+ links:[["Bericht bei beck-aktuell","https://www.beck-aktuell.de/heute-im-recht/rechtsprechung/egmr-55299/20-veganes-essen-gefaengnis-2026-07-21"],["Bericht bei Plattform J","https://www.plattformj.ch/artikel/244944/"],["Der Gerichtshof (Startseite)","https://echr.coe.int/"]]};
+function drGericht(){var G=GER,h='<div class="drw"><button class="back drback" data-drei="drreden">‹ Mitreden</button><h1 class="drh1">Aus den Gerichten</h1><p class="drlead">Ein Fall, eine Frage. Erst verstehen, worum es geht, dann selbst urteilen.</p>';
+ h+='<div class="drdeb"><p class="drimpk">'+esc(G.gericht)+' · '+esc(G.datum)+'</p><p class="drdebt">'+esc(G.frage)+'</p></div>';
+ h+='<h2 class="drsec">Der Fall</h2><p>'+esc(G.fall)+'</p>';
+ h+='<h2 class="drsec">Was meinst du, bevor du das Urteil kennst?</h2><div class="drpos"><button data-gerpos="1">Ja</button><button data-gerpos="2">Kommt drauf an</button><button data-gerpos="3">Nein</button></div><p class="gerfb" aria-live="polite"></p>';
+ h+='<details class="gerurt"><summary>Das Urteil aufdecken</summary><p>'+esc(G.urteil)+'</p><p class="small">'+esc(G.recht)+'</p></details>';
+ h+='<h2 class="drsec">Was man dafür und dagegen sagen kann</h2><div class="gerseiten"><div class="gerpro"><b>Dafür</b>'+G.pro.map(function(a){return '<p><b>'+esc(a[0])+'</b> '+esc(a[1])+'</p>';}).join("")+'</div><div class="gercon"><b>Dagegen</b>'+G.con.map(function(a){return '<p><b>'+esc(a[0])+'</b> '+esc(a[1])+'</p>';}).join("")+'</div></div><p class="small">Die Argumente sind in eigenen Worten zusammengefasst, keine Zitate.</p>';
+ h+='<div class="drstatq"><b>Der Fuchs fragt nach:</b><ol>'+G.fq.map(function(q){return '<li>'+esc(q)+'</li>';}).join("")+'</ol></div>';
+ h+='<h2 class="drsec">Selbst nachlesen</h2><div class="drlist">'+G.links.map(function(l){return '<a class="drli" href="'+l[1]+'" target="_blank" rel="noopener"><b>'+esc(l[0])+'</b><i>↗</i></a>';}).join("")+'</div><p class="uzsrc">Quelle: '+esc(G.src)+'</p>';
+ return h+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="drgericht")return drGericht();var h=old.apply(this,arguments);
+ if(ST.tab==="drreden"&&typeof h==="string"){var k='<h2 class="drsec">Werkzeuge zur Frage</h2>',i=h.indexOf(k);var add='<h2 class="drsec">Aus den Gerichten</h2>'+drList([['data-drei="drgericht"',"",esc(GER.frage),"Ein Urteil aus Straßburg, kurz erklärt"]]);if(i>=0)h=h.slice(0,i)+add+h.slice(i);}
+ return h;};})(viewInfo);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gerpos]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var v=+b.getAttribute("data-gerpos"),f=document.querySelector(".gerfb");[].forEach.call(document.querySelectorAll("[data-gerpos]"),function(x){x.classList.toggle("on",x===b);});if(f)f.textContent=GER.posfb[v-1]+" Jetzt kannst du das Urteil aufdecken.";},true);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
