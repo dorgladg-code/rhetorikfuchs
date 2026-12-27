@@ -9388,6 +9388,11 @@ nav.bar button.on b{color:#C8642A}
 .sugrp{font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#B5551B;margin:12px 4px 4px}
 .hfzum{display:inline-block;margin-top:6px;background:none;border:0;padding:4px 0;color:#B5551B;font-weight:700;font:inherit;font-size:.9rem;cursor:pointer;text-align:left}
 @media print{.hfzum{display:none}}
+.rhwas{background:#fff;border:1px solid #F0E2D2;border-radius:14px;padding:14px 16px;margin:14px 0;line-height:1.55;scroll-margin-top:90px}
+.rhwasl{list-style:none;padding:0;margin:8px 0}
+.rhwasl li{margin:8px 0}
+.rhwaslnk{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 2px 10px;color:#6B5E7A;font:inherit;font-size:.9rem;cursor:pointer}
+.rhwaslnk b{color:#B5551B}
 .hmb > span.mem{display:inline-block!important;width:1.6em!important;margin-right:6px;text-align:center;font-size:1rem;background:none!important;border:0!important}
 .drmsec summary .memh{margin-right:8px}
 .drmsec summary{justify-content:flex-start!important}
@@ -9414,6 +9419,7 @@ nav.bar button.on b{color:#C8642A}
 #rfsplash .spraus{margin-top:8px;font-size:.92rem;font-weight:800;color:#1F5A9A;opacity:0;animation:sprein .6s ease-out 1.5s forwards}
 @keyframes sprein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#rfsplash .spraus{animation:none;opacity:1}}
+.spsatz{margin:0 auto 10px;font-size:1rem;line-height:1.45;color:#2B2540;font-weight:600;max-width:300px;background:rgba(255,255,255,.88);border-radius:12px;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:0;animation:spsatzein .6s ease .4s forwards}@keyframes spsatzein{to{opacity:1}}
 </style>
 <script>
 /* =====================================================================
@@ -23904,10 +23910,10 @@ var ORTE=[
   ["Abgeordnetenhaus von Berlin","Werktags offen, mit Ausweis. Plenarsitzungen von der Tribüne verfolgen, Ausstellungen in der Wandelhalle kostenlos ansehen.","https://parlament-berlin.de/das-haus/ausstellungen-im-parlament","parlament-berlin.de"],
   ["Deutscher Bundestag","Eine Debatte von der Tribüne erleben, kostenlos, am besten einige Wochen vorher anmelden.","https://www.bundestag.de/besuche/besucheinerplenarsitzung","bundestag.de",'IMG_T_BT']]],
  ["🖼️","Schauen und deuten",[
-  ["Staatliche Museen zu Berlin","Erst sehen, dann deuten: Nationalgalerie, Hamburger Bahnhof, Bode-Museum und viele mehr. Bis 18 ist der Eintritt frei.","https://www.smb.museum/ausstellungen/aktuell/","smb.museum",'IMG_T_BODE']]],
+  ["Staatliche Museen zu Berlin","Erst sehen, dann deuten: Nationalgalerie, Hamburger Bahnhof, Bode-Museum und viele mehr. Bis 18 ist der Eintritt frei.","https://www.smb.museum/ausstellungen/aktuell/","smb.museum",'IMG_T_BODE'],
+  ["GRIPS Theater, Hansaplatz","Altonaer Straße 22, am U-Bahnhof Hansaplatz. Theater für Kinder und Jugendliche, berühmt durch „Linie 1“, oft mit Stücken über Ausgrenzung, Mut und Mitbestimmung. Fuchs-Aufgabe: Nach Vormittagsvorstellungen kann man auf Anfrage die Schauspielerinnen und Schauspieler befragen. Bereite drei gute Fragen vor: eine zum Stück, eine zur Rolle und eine, die du dir danach selbst stellst.","https://www.grips-theater.de","grips-theater.de"]]],
  ["🏘️","Im Kiez",[
   ["Buchkantine, Moabit","Buchhandlung und Lesecafé an der Spree, Dortmunder Straße 1. Stöbern, lesen, ins Gespräch kommen, ab und zu mit Lesungen.","https://www.buchkantine.de","buchkantine.de",null,["2027-01-12","Lesung: Di 12.1.2027, 19 Uhr, Eintritt frei"]],
-  ["Hansabibliothek, Hansaviertel","Altonaer Straße 15, direkt am U-Bahnhof Hansaplatz. Ein Baudenkmal: Werner Düttmann entwarf sie für die Interbau 1957, die als West-Berlins Antwort auf die Stalinallee im Osten galt. Das Schönste ist der Lesegarten im Innenhof. Fuchs-Aufgabe: Nimm ein Buch mit in den Garten, leg das Handy weg und denk eine Frage in Ruhe zu Ende, bevor du mitredest.","https://www.berlin.de/stadtbibliothek-mitte/bibliotheken/hansabibliothek/architektur-geschichte/","berlin.de/stadtbibliothek-mitte"],
   ["Librería La Escalera, Prenzlauer Berg","Antiquariat mit spanischsprachigen Büchern im zweiten Hof, Kopenhagener Straße 73. Stöbern, ins Gespräch kommen, manchmal Lesungen. Hier liest auch Sabine Restrepo Lucena aus „Welt aus der Bahn“.","https://www.instagram.com/librerialaescaleraberlin/","Instagram: @librerialaescaleraberlin"]]]];
 function viewOrte(){var mail=(typeof FB_MAIL!=="undefined")?FB_MAIL:"";
  var h='<button class="back" data-go="start">‹ Start</button><div class="ortew"><h1>📍 Orte zum Mitdenken</h1><p class="lead">Tipps vom Fuchs: Orte, an denen man in Ruhe liest, schaut, nachdenkt und miteinander redet.</p>';
@@ -25058,7 +25064,7 @@ function drMischen(){var d=drTmp(),h='<div class="drw">'+drKopf("drmischen");/* 
  h+=drList(L);
  /* 27.12. (Doreen): Nur was wirklich mehrere Leute braucht, steht unter „Zu mehreren“. */
  h+='<h2 class="drsec">Zu mehreren</h2><p class="drsub">Geht nur mit anderen, am besten auf einem großen Bildschirm.</p>'+drList([['data-sp="tduell"',"","Team-Duell","Wortspiele, Teams gegeneinander"]])+drRoomList([["ehrlich","Eine Person entscheidet verdeckt, die anderen schätzen ein, dann wird verteidigt"]]).replace('<div class="drlist">','<div class="drlist" style="margin-top:10px">');
- h+='<h2 class="drsec">Draußen</h2>'+drList([['data-go="redew"',"","Am Bundestag","Reden, wo Politik gemacht wird"],['data-go="bdeut"',"","Im Museum","Bilder lesen und deuten"],['data-go="freiheit"',"","Freiheit in deiner Stadt","Ein Freiheitsdenkmal finden und befragen"],['data-go="orte"',"","In der Bibliothek","Zeitungen vergleichen, in Kreuzberg, Pankow oder Moabit"],['data-go="orte" data-ortziel="kiez"',"","Im Kiez","Mitreden, wo du wohnst"],['data-go="orte"',"","Alle Orte","Echte Orte zum Mitdenken"]]);
+ h+='<h2 class="drsec">Draußen</h2>'+drList([['data-go="redew"',"","Am Bundestag","Reden, wo Politik gemacht wird"],['data-go="bdeut"',"","Im Museum","Bilder lesen und deuten"],['data-go="freiheit"',"","Freiheit in deiner Stadt","Ein Freiheitsdenkmal finden und befragen"],['data-go="orte"',"","In der Bibliothek","Zeitungen vergleichen, in Kreuzberg oder Pankow"],['data-go="orte" data-ortziel="kiez"',"","Im Kiez","Mitreden, wo du wohnst"],['data-go="orte"',"","Alle Orte","Echte Orte zum Mitdenken"]]);
  h+='<h2 class="drsec">Mit dem Fuchs</h2>'+drList([['data-hfopen="1"',"📓","Mein Heft","Deine Notizen"]]);
  try{h+='<a class="drli" href="mailto:'+FB_MAIL+'?subject='+encodeURIComponent('Nachricht an den Rhetorikfuchs')+'"><b>Dem Fuchs schreiben<small>Wünsche, Ideen, Verbesserungen</small></b><i>›</i></a>';}catch(e){}
  return h+'</div>';}
@@ -25370,8 +25376,24 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 /* Heft: jeder Text führt zurück in seinen Raum */
 function siRaumVonKey(k){var tab=String(k).split("|")[0];if(!tab||tab==="heft")return null;for(var i=0;i<RFR.length;i++)if(RFR[i].tab===tab&&RFR[i].id&&RFR[i].go)return RFR[i];return null;}
 hfEntries=(function(old){return function(list){var h=old.apply(this,arguments);try{list.forEach(function(x){var r=siRaumVonKey(x.k);if(!r)return;var mk='data-hfdel="'+esc(x.k)+'"';var i=h.indexOf(mk);if(i<0)return;var j=h.indexOf('</p>',i);if(j<0)return;h=h.slice(0,j+4)+'<button class="hfzum" data-suid="'+r.id+'">Zum Raum: '+esc(r.n)+' ›</button>'+h.slice(j+4);});}catch(e){}return h;};})(hfEntries);
-try{TH_R.kiosk=["zeitung"];TH_R.orte=["zeitung","freiheit","grund"];SU_KW.orte="bibliothek bibliotheken agb amerika gedenkbibliothek korczak pankow hansabibliothek moabit kreuzberg zeitungen";SU_KW.kiosk=(SU_KW.kiosk||"")+" zeitung zeitungen presse vergleich";}catch(e){}
-try{if(!rfRoom("orte"))RFR.push({id:"orte",ic:"📍",n:"Orte zum Mitdenken",reg:"P",d:1,go:'data-go="orte"',tab:"orte",e:"Bibliotheken, Parlamente, Museen und Kiez: Tipps vom Fuchs, z. B. Amerika-Gedenkbibliothek, Korczak-Bibliothek, Hansabibliothek"});}catch(e){}
+try{TH_R.kiosk=["zeitung"];TH_R.orte=["zeitung","freiheit","grund"];SU_KW.orte="bibliothek bibliotheken agb amerika gedenkbibliothek korczak pankow kreuzberg zeitungen grips theater hansaplatz";SU_KW.kiosk=(SU_KW.kiosk||"")+" zeitung zeitungen presse vergleich";}catch(e){}
+try{if(!rfRoom("orte"))RFR.push({id:"orte",ic:"📍",n:"Orte zum Mitdenken",reg:"P",d:1,go:'data-go="orte"',tab:"orte",e:"Bibliotheken, Parlamente, Museen und Kiez: Tipps vom Fuchs, z. B. Amerika-Gedenkbibliothek, Korczak-Bibliothek, GRIPS Theater"});}catch(e){}
+
+/* 27.12.2026 spät (Doreen): Der Fuchs bleibt „Rhetorikfuchs“. Eingangs erklären, was Rhetorik eigentlich ist:
+   nicht nur Redekunst, sondern Miteinanderreden, und dazu gehören Mitdenken, Mitreden, Mitmischen, wie in der antiken Rhetorik. */
+var RH_WAS='<div class="rhwas" id="rhwas"><p class="bgk">Was ist eigentlich Rhetorik?</p>'
+ +'<p>Heute denken viele bei Rhetorik an schöne Reden oder geschickte Tricks. Ursprünglich war sie viel mehr: In Athen und Rom war Rhetorik die Schule für alle, die in der Versammlung, im Rat und vor Gericht mitreden wollten. Sie gehörte zur Bildung freier Bürger.</p>'
+ +'<ul class="rhwasl"><li><b>🧠 Mitdenken.</b> Wer überzeugen will, muss zuerst die Sache verstehen und gute Gründe finden. Für Aristoteles war Rhetorik sinngemäß die Fähigkeit, bei jeder Frage zu erkennen, was überzeugen kann. Die Römer nannten den ersten Schritt <i>inventio</i>, das Finden.</li>'
+ +'<li><b>💬 Mitreden.</b> Dann kommen Ordnen, Formulieren und Vortragen, und das Zuhören, denn jede Rede antwortet auf andere. Rhetorik ist Miteinanderreden.</li>'
+ +'<li><b>🎲 Mitmischen.</b> Reden hatte immer einen Ort. Die antike Rhetorik unterschied die Gerichtsrede, die Beratungsrede in der Volksversammlung und die Lobrede. Im Fuchs findest du sie wieder: in „Aus den Gerichten“, „Aus dem Bundestag“ und den Reden der Woche.</li></ul>'
+ +'<p>Die Römer hatten dafür ein Ideal: <i>vir bonus dicendi peritus</i>, ein guter Mensch, der reden kann. So überliefert es Quintilian, der den Satz Cato zuschreibt. Gut reden ohne gut denken galt nicht als Rhetorik.</p>'
+ +(typeof rdFig==="function"?rdFig("fox","Darum heiße ich Rhetorikfuchs. Nicht, weil ich dir Tricks beibringe, sondern weil Denken, Reden und Handeln zusammengehören."):'')+'</div>';
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);if(ST.tab!=="info"||typeof h!=="string"||h.indexOf('id="rhwas"')>=0)return h;try{var d=document.createElement("div");d.innerHTML=h;var b=d.querySelector(".rfleitbox");if(b){b.insertAdjacentHTML("afterend",RH_WAS);return d.innerHTML;}var i=h.indexOf("</h1>");if(i>0)return h.slice(0,i+5)+RH_WAS+h.slice(i+5);}catch(e){}return h;};})(viewInfo);
+var RH_LNK='<button class="rhwaslnk" data-rhwas="1">Warum <b>Rhetorik</b>fuchs? Mitdenken, mitreden, mitmischen ›</button>';
+viewStart=(function(old){return function(){var h=old.apply(this,arguments);if(typeof h!=="string"||h.indexOf("rhwaslnk")>=0)return h;var k='<div class="drw drstart">';var i=h.indexOf(k);if(i<0)return h;return h.slice(0,i+k.length)+RH_LNK+h.slice(i+k.length);};})(viewStart);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rhwas]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();ST.tab="info";render();setTimeout(function(){var el=document.getElementById("rhwas");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},120);},true);
+try{SU_KW.info=(SU_KW.info||"")+" rhetorik was ist rhetorik aristoteles cicero quintilian redekunst";}catch(e){}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="start"){var d=document.querySelector(".drstart");if(d&&!d.querySelector(".rhwaslnk"))d.insertAdjacentHTML("afterbegin",RH_LNK);}}catch(e){}return r;};})(render);
 
 /* 27.12.2026 abends (Doreen): Menü wieder mit ein paar Emojis, aber ruhig. Ein Emoji je Hauptbereich, bei Einträgen dasselbe Zeichen wie im Raum. Unterzeilen bleiben ohne. */
 var MEM_FIX={'data-suopen="1"':"🔍",'data-hfopen="1"':"📓",'data-drei="start"':"🏠",'data-drei="drraeume"':"🚪",'data-go="welten"':"🌍",'data-go="begleiter"':"🦊",'data-stbk="1"':"📚",'data-go="aufreger"':"🔥",'data-go="kiosk"':"📰",'data-drei="drparl"':"🏛️",'data-drei="drgericht"':"⚖️",'data-go="voraus"':"⏱️",'data-sp="uez"':"🗣️",'data-go="ehrlich"':"🤝",'data-go="info"':"ℹ️"};
@@ -25395,12 +25417,12 @@ hmItems=(function(old){return function(){var h=old.apply(this,arguments);try{var
  var svg=lg?lg.outerHTML.replace(/class="[^"]*"/,'class="spfox"'):(typeof foxSVG==="function"?foxSVG("winken"):"");
  var s=document.createElement("div");s.id="rfsplash";s.setAttribute("role","button");s.setAttribute("aria-label","Begrüßung überspringen");
  var buehne="";try{if(typeof stageHero==="function")buehne=stageHero();}catch(e){}
- s.innerHTML=buehne?'<div class="spin spbuehne">'+buehne+'<div class="spname">Rhetorik<span>fuchs</span></div><div class="sptag">Mitdenken, mitreden, mitmischen</div></div>':'<div class="spin">'+svg+'<div class="spname">Rhetorik<span>fuchs</span></div><div class="sptag">Mitdenken, mitreden, mitmischen</div></div>';
+ s.innerHTML=buehne?'<div class="spin spbuehne"><div class="spsatz">Rhetorik ist mehr als schön reden:<br>gemeinsam denken, streiten und handeln.</div>'+buehne+'<div class="spname">Rhetorik<span>fuchs</span></div><div class="sptag">Mitdenken, mitreden, mitmischen</div></div>':'<div class="spin"><div class="spsatz">Rhetorik ist mehr als schön reden:<br>gemeinsam denken, streiten und handeln.</div>'+svg+'<div class="spname">Rhetorik<span>fuchs</span></div><div class="sptag">Mitdenken, mitreden, mitmischen</div></div>';
  /* 26.12.2026 (Doreen): Wenn der Vorhang aufgeht, wird hinter der Bühne leise die echte Welt angedeutet: das Spree-Foto, stark aufgehellt */
  try{if(typeof HERO_IMG==="string"){s.style.backgroundImage='linear-gradient(rgba(255,227,196,.80),rgba(255,196,138,.86)),url('+HERO_IMG+')';s.style.backgroundSize='cover';s.style.backgroundPosition='50% 40%';var ti=s.querySelector('.sptag');if(ti)ti.insertAdjacentHTML('afterend','<div class="spraus">🌉 … und dann raus in die Welt</div>');}}catch(e){}
  s.insertAdjacentHTML('beforeend','<div class="spvh l"></div><div class="spvh r"></div>');document.body.appendChild(s);setTimeout(function(){s.classList.add('spauf');},60);try{saisonMuetze();}catch(e){}try{saisonExtra();}catch(e){}try{lichterAn();}catch(e){}try{saisonDeko();}catch(e){}
  var gone=false;function weg(){if(gone)return;gone=true;s.classList.add("spout");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},450);}
- s.addEventListener("click",weg);setTimeout(weg,3000);
+ s.addEventListener("click",weg);setTimeout(weg,3800);
 }catch(e){}})();
 /* 25.12.2026 (Doreen): neuer Claim „Mitdenken, mitreden, mitmischen“ im Kopf */
 (function(){var s=document.querySelector("header.top .in small");if(s&&/Rhetorik, Politik/.test(s.textContent))s.textContent="Mitdenken, mitreden, mitmischen";})();
