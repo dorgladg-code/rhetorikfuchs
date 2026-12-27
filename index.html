@@ -9051,6 +9051,12 @@ details.hmwgk[open]>summary b{color:#1F5E3A}
 .stfb b{font-size:16px}.stfb small{display:block;font-weight:400;color:#6B6157;font-size:13px;margin-top:2px}
 .stfb.on{border-color:#E07B2E;background:#FFF1E3}
 .stfline{margin:6px 2px 10px;color:#6B6157}
+.rvcard{margin:14px 0}
+.rvk{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#A8461A;margin:0 0 6px}
+.rvroom{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid #F3C9A4;background:#FFF8F1;border-radius:16px;padding:12px 14px;cursor:pointer;font:inherit;color:#2B2540}
+.rvroom>span:first-child{font-size:30px}
+.rvt b{display:block;font-size:16px}.rvt small{display:block;color:#5E554C;font-size:14px;margin-top:3px;line-height:1.35}
+.rvroom i{margin-left:auto;font-style:normal;font-size:22px;color:#E07B2E}
 .bdmus{background:#2B2540;color:#fff;border-radius:16px;overflow:hidden;margin:12px 0}.bdmus img{display:block;width:100%;height:auto}.bdmus p{margin:8px 14px 12px}.bdmus .bdcap{font-size:.75em;opacity:.75;margin:4px 14px 0;text-align:right}
 .bdfig{margin:10px 0}.bdfig img{display:block;width:100%;max-width:420px;height:auto;border-radius:12px;margin:0 auto}.bdfig figcaption{font-size:.8em;color:#5A4A3C;text-align:center;margin-top:4px}
 .bddesc{background:#FFF6EC;border-radius:14px;padding:12px 14px;margin:8px 0}
@@ -24152,6 +24158,52 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  render();},true);
 /* Räume: „Nicht jedes Weil ist ein Grund“ startet in der gewählten Stufe, solange man dort noch keine Stufe selbst gewählt hat */
 bgS=(function(old){return function(){var s=old.apply(this,arguments);try{var v=stfGet();if(v!=null&&!s.lvset&&s.lv!==v&&!s.lvdef){s.lv=v;s.lvdef=1;}}catch(e){}return s;};})(bgS);
+
+/* 🚪 RÄUME SICHTBAR MACHEN (27.12.2026, Doreen: Vorschläge 1 und 3)
+   1. „Ein Raum stellt sich vor“: Auf der Startseite jeden Tag ein anderer Raum mit einer Frage, die neugierig macht.
+   3. Weiterempfehlung: Unter „Das kannst du jetzt“ empfiehlt der Fuchs einen passenden nächsten Raum.
+   Teaser sind eigene Formulierungen, keine erfundenen Zitate. */
+var RV_T={
+ zitate:"Hat Einstein das wirklich gesagt? Hier prüfst du, woher ein Zitat stammt und was es bedeutet.",
+ fehl:"„Du bist doch selbst so einer!“ Ist das ein Argument? Hier entlarvst du Denkfehler.",
+ fakt:"Tatsache, Legende oder Fake? Mit Hannah Arendt lernst du, den Unterschied zu sehen.",
+ stil:"Warum bleibt „Veni, vidi, vici“ im Kopf? Hier baust du selbst solche Sätze.",
+ esprit:"Warum ist ein Witz witzig? Hier nimmst du Pointen auseinander.",
+ insel:"Gestrandet mit 99 anderen: Welche Regeln gebt ihr euch?",
+ urteil:"Wie würdest du entscheiden? Echte Fälle, erst aus dem Bauch, dann nach dem Gesetz.",
+ gedanken:"Stell dir vor, du stehst am Rand des Universums und wirfst einen Speer. Was passiert?",
+ box:"Mary weiß alles über Farben, hat aber nie Rot gesehen. Lernt sie etwas Neues, wenn sie eine Tomate sieht?",
+ crash:"Holland 1637: Alle wollen Tulpenzwiebeln, die Preise steigen und steigen. Steigst du ein, bevor es kracht?",
+ begriff:"Warum heißt ein Kandidat Kandidat? Hier findest du heraus, woher Wörter der Politik kommen.",
+ uefalle:"„I hold it in the head not out!“ Warum man Redensarten besser nicht wörtlich übersetzt.",
+ treff:"Ein Satz ist ein Pfeil. Triffst du ins Schwarze oder knapp daneben?",
+ reden:"Warum wirken manche Reden noch nach Jahrzehnten? Entdecke, wie große Reden gebaut sind.",
+ wahr:"Mensch oder KI? Wann hilft KI beim Kommunizieren, und wann täuscht sie?",
+ stimme:"Wie klingt ein Text, wenn du ihn wie eine Partitur liest? Pausen, Tempo, Lautstärke.",
+ sch:"Recht haben oder Recht behalten? Schopenhauer kannte die Tricks. Lerne, sie zu kontern.",
+ konter:"Der Fuchs wirft dir eine Behauptung zu. Fängst du sie und wirfst zurück?",
+ trag:"Ein Argument ist ein Turm aus Sätzen. Welcher Stein trägt alles?",
+ bdeut:"Was sagt ein Bild, und woran siehst du das? Ein Rundgang durch Berlin 1910 bis 1930.",
+ zfrage:"Überraschende Zahlenfragen: Wie reagierst du souverän, wenn du die Antwort nicht weißt?",
+ esc:"Vier Schlösser, vier Rätsel. Kommst du aus dem verschlossenen Saal heraus?",
+ redeart:"Informieren, überzeugen oder würdigen? Erkenne eine Rede an ihrem ersten Satz.",
+ wortgesch:"Drei zufällige Wörter, eine Minute: Erzählst du daraus eine Geschichte?",
+ gemein:"Was haben fünf Religionen gemeinsam? Mehr, als du denkst.",
+ begr:"„Ich hab recht, weil ich recht habe.“ Nicht jedes Weil ist ein Grund. Woran erkennst du einen echten?",
+ sprech:"Behauptet der Autor etwas, räumt er ein oder weist er zurück? Hier lernst du, das zu erkennen.",
+ disput:"These, Gegenthese, Gegenfrage: Hältst du eine Disputation durch wie an einer alten Universität?"};
+var RV_NEXT={begr:"zitate",trag:"fehl",fehl:"sch",sch:"konter",zitate:"fakt",fakt:"zfrage",bdeut:"kunst",stil:"reden",reden:"stimme",treff:"stil",
+ esprit:"uefalle",gedanken:"box",box:"insel",insel:"urteil",urteil:"disput",deb:"opd",konter:"stamm2",zfrage:"stat",begriff:"uefalle",uefalle:"esprit",kunst:"bdeut",redeart:"reden"};
+function rvDay(){return Math.floor((Date.now()+3600000)/86400000);}
+function rvToday(ex){var ids=Object.keys(RV_T).filter(function(id){return id!==ex&&rfRoom(id);});if(!ids.length)return null;return ids[rvDay()%ids.length];}
+function rvCard(id,kopf){var r=rfRoom(id);if(!r)return "";return '<div class="rvcard"><p class="rvk">'+kopf+'</p><button class="rvroom" '+r.go+'><span>'+r.ic+'</span><span class="rvt"><b>'+esc(r.n)+'</b><small>'+esc(RV_T[id]||r.e||"")+'</small></span><i>›</i></button></div>';}
+viewStart=(function(old){return function(){var h=old.apply(this,arguments);try{var id=rvToday(null);if(!id)return h;var c=rvCard(id,"🚪 Ein Raum stellt sich vor"),k=h.indexOf('<details class="stmehr">');return k>=0?h.slice(0,k)+c+h.slice(k):h+c;}catch(e){return h;}};})(viewStart);
+function rvNextAdd(){try{if(ST.tab==="start")return;var M=document.querySelector("main")||document.body;if(!M||M.querySelector(".rvnext"))return;
+ var els=M.querySelectorAll("p,h2,h3,b,strong"),hd=null;for(var i=0;i<els.length;i++){var t=(els[i].textContent||"").trim();if(/^(🎓\s*)?Das kannst du jetzt/.test(t)){hd=els[i];break;}}if(!hd)return;
+ var box=hd.closest(".bgsec,.panel,section,div")||hd.parentNode;var cur=null;try{cur=rfCurRoom();}catch(e){}var cid=cur&&cur.id;
+ var nid=(cid&&RV_NEXT[cid]&&rfRoom(RV_NEXT[cid]))?RV_NEXT[cid]:rvToday(cid);if(!nid||nid===cid)return;
+ var c=rvCard(nid,"🦊 Passt dazu als Nächstes");if(!c)return;box.insertAdjacentHTML("afterend",c.replace('class="rvcard"','class="rvcard rvnext"'));}catch(e){}}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{rvNextAdd();}catch(e){}return r;};})(render);
 
 /* 26.12.2026 (Doreen, nach ihrem Besuch in „Ruin und Rausch. Berlin 1910–1930“, Neue Nationalgalerie): Lernraum „Bilder deuten“.
    Feste Regel: Titel sagt, was man lernt; oben „Hier lernst du“, unten „Das kannst du jetzt“ + Satz für draußen.
