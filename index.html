@@ -24871,6 +24871,15 @@ function cicBlock(){var S=cicS(),h='<div class="cicw"><p class="fksub">🖼️ W
   +rdFig("fox","Und im eigenen Leben? Denk an jemanden, der andere schlechtgemacht hat, um selbst nach oben zu kommen, in einer Gruppe, einem Team, einer Klasse. Nenn keine Namen, es geht ums Muster. Hat sich das Blatt gewendet?")
   +rdFig("fox","Ehrlich gesagt: Oft passiert gar nichts. Viele kommen damit durch. Wir erinnern uns nur besser an die Fälle, in denen es schiefging, und wünschen uns eine gerechte Welt. Wendet sich das Blatt also von selbst, oder nur, wenn Menschen und Gerichte dafür sorgen?")
   +'<textarea id="cicbl" class="bgta" rows="2" placeholder="Ich glaube, das Blatt wendet sich, wenn …">'+esc(S.bl||"")+'</textarea></div>';
+ /* 28.12. (Doreen, beim Lesen von SPQR, Kapitel „Aufzeichnungen“): Wer erzählt hier? Quellen haben einen Standort, wie Zeitungen. Mary Beard nur sinngemäß. */
+ if(S.dok)h+='<div class="bgsec cicseite"><p class="bgk">Wer erzählt hier?</p><p>Was wir über Catilina wissen, stammt fast nur von anderen. Und jeder von ihnen hatte einen Standort.</p>'
+  +'<ul class="cicseh"><li><b>Cicero selbst</b><small>Er erzählt als Sieger, in Reden und Briefen. Pikant: In einem Brief an seinen Freund Atticus überlegt er 65 v. Chr. noch, Catilina vor Gericht zu verteidigen, in der Hoffnung auf spätere Zusammenarbeit.</small></li>'
+  +'<li><b>Sallust, rund 20 Jahre später</b><small>Ein Anhänger Caesars, als Statthalter selbst berüchtigt für Korruption. Trotzdem schrieb er eine der schärfsten Analysen der Antike. Für ihn ist Catilina ein Zeichen für Roms Verfall nach dem Sieg über Karthago, und er gesteht ihm sogar Ausdauer und Tapferkeit zu.</small></li>'
+  +'<li><b>Spätere Historiker</b><small>Sie schrieben mindestens hundert Jahre danach und stützten sich wieder auf Ciceros Version.</small></li>'
+  +'<li><b>Wer fehlt?</b><small>Catilina selbst hat keine eigene Stimme. Auch Frauen und Arme kommen kaum vor. Die Historikerin Mary Beard hält die Klage darüber allerdings für schief: Geschrieben haben in Rom fast nur wohlhabende Männer, das muss man mitlesen, statt es zu beklagen (sinngemäß).</small></li></ul>'
+  +rdFig("fox","Wessen Version hörst du gerade? Stell dir vor, Catilina hätte ein Buch geschrieben. Was stünde darin, und was würde er weglassen?")
+  +'<textarea id="cicwer" class="bgta" rows="2" placeholder="Catilina würde erzählen, dass …">'+esc(S.wer||"")+'</textarea>'
+  +'<div class="bgweiter"><button class="rhlnk" data-go="kiosk">Dasselbe heute: Im Zeitungskiosk den Standort erkennen ›</button></div></div>';
  if(S.dok)h+='<p class="cicmerk">💡 Bild, erster Satz, Haltung: Alles kann Partei ergreifen. Frag immer, wer es so gebaut hat und wozu.</p>';
  return h+'</div>';}
 window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-cic],[data-cicw],[data-cicv],[data-cicd]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();var S=cicS(),y=window.scrollY;
@@ -24887,6 +24896,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="cicmt"){var S=cicS();S.mt=e.target.value;sv("cicero",S);}},true);
 
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="cicbl"){var S=cicS();S.bl=e.target.value;sv("cicero",S);}},true);
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="cicwer"){var S=cicS();S.wer=e.target.value;sv("cicero",S);}},true);
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="cicsw"){var S=cicS();S.sw=e.target.value;sv("cicero",S);}},true);
 
 /* 25.12.2026 (Doreen): Mehr Klarheit, weniger Text auf einmal. Regel: Der erste Bildschirm zeigt Überschrift, einen Fuchs-Satz und den ersten Tipp-Schritt. Alles Weitere klappt erst auf, wenn man es braucht. Start: Zeitungskiosk. */
