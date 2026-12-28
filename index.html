@@ -26369,6 +26369,23 @@ try{HF_TH.push({id:"anlass",ic:"🗨️",n:"Fuchsbibliothek",tags:"Bibliothek Bu
 try{SU_KW.anlass="bibliothek fuchsbibliothek redebibliothek buch bücher regal redeanlass redeanlässe redeanfang kommentar erklären perspektivwechsel rollenwechsel streitfrage rede üben minute sprechen anlass";}catch(e){}
 try{RV_NEXT.anlass="einstieg";}catch(e){}
 
+/* 29.12.2026 (Doreen): Literatur und Politik verknüpfen. Erster Roman: Doris Lessing, „Afrikanische Tragödie“ (The Grass Is Singing, 1950), Kolonialgeschichte.
+   Belegt: taz (dt. Titel, Rassismus-Kritik), Nobelpreis-Bio (weiße Farmersfrau und schwarzer Diener; Einreiseverbot Südafrika ab 1956, Südrhodesien), dtv/jpc-Klappentexte (Mary, Moses, Ruin), WLB (Zeitungsnotiz am Anfang). Eigene Worte, keine Zitate. */
+BKX.push(
+ {t:"Afrikanische Tragödie",u:"Roman",a:"Doris Lessing",j:"1950",c:"#7A4A2B",r:"dinge",g:"roman",
+  k:["Der Roman beginnt mit einer kurzen Zeitungsmeldung: Eine weiße Farmersfrau ist tot. Dann erzählt er, wie es dazu kam. Wir sind in Südrhodesien, dem heutigen Simbabwe, in der britischen Kolonialzeit.","Mary ist arm aufgewachsen und heiratet einen Farmer. Die beiden haben sich wenig zu sagen, das Geld wird jedes Jahr knapper. Die schwarzen Arbeiter behandelt Mary hart und von oben herab, so wie es die weißen Siedler erwarten.","Dann wird Moses, ein Farmarbeiter, als Diener ins Haus geholt. Die Ordnung, auf der die Kolonie beruht, bekommt Risse. Der Roman zeigt, wie eng diese Ordnung alle einschnürt."],
+  f:"Was erfährt man über eine Kolonie, wenn ein Roman sie aus einem einzigen Haus heraus erzählt?",w:["SIEDLER","Menschen aus Europa, die sich in einer Kolonie Land aneigneten"]});
+viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try{var B=BKX[BKS.b];
+ if(B&&B.t==="Afrikanische Tragödie"&&BKS.c>=B.k.length&&BKS["m"+BKS.b]&&h.indexOf("bkles")<0){
+  var x='<div class="bkmq bkles">'+rdFig("fox","Doris Lessing wuchs selbst auf einer Farm in Südrhodesien auf. Weil sie die Herrschaft der weißen Minderheit kritisierte, durfte sie ab 1956 viele Jahre nicht mehr nach Südafrika und Südrhodesien einreisen. 2007 bekam sie den Literaturnobelpreis. Wer erzählt hier eigentlich, und wessen Geschichte fehlt noch?")+'</div>';
+  var i=h.indexOf('<button class="rhlnk" data-bk="wf:');h=i>=0?h.slice(0,i)+x+h.slice(i):h.replace(/<\/div>\s*$/,x+'</div>');}
+}catch(e){}return h;};})(viewBuecher);
+/* Ein Buch der Bücherkiste direkt öffnen: data-bkopen="Titel" */
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-bkopen]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();var n=t.getAttribute("data-bkopen");try{for(var i=0;i<BKX.length;i++)if(BKX[i].t===n){BKS.b=i;BKS.c=0;break;}}catch(x){}ST.tab="buecher";render();window.scrollTo(0,0);},true);
+/* Brücke aus dem Museumsraum: „Dazu gibt es einen Roman“ */
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{if(ST.tab==="dinge"&&h.indexOf('data-bkopen="Afrikanische Tragödie"')<0){var i=h.indexOf('<div class="bgsec bgtrans">');if(i>=0)h=h.slice(0,i)+'<div class="bgweiter"><button class="rhlnk" data-bkopen="Afrikanische Tragödie">Dazu gibt es einen Roman: Doris Lessing, „Afrikanische Tragödie“ ›</button></div>'+h.slice(i);}}catch(e){}return h;};})(viewInfo);
+try{RA_LIST.push({f:"k",q:"Was erfährt man über eine Kolonie, wenn ein Roman sie aus einem einzigen Haus heraus erzählt? Denk an Doris Lessings „Afrikanische Tragödie“.",r:"buecher",a:["Szene: Eine kurze Zeitungsmeldung: Eine weiße Farmersfrau ist tot …","Frage: Wer erzählt hier, und wessen Geschichte fehlt?","Satz: „Ein Roman kann zeigen, wie eine Ordnung sich anfühlt, nicht nur, wie sie funktioniert.“"]});}catch(e){}
+
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
  if(location.hash&&location.hash.length>1)return;
