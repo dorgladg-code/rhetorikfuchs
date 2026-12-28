@@ -9531,6 +9531,16 @@ nav.bar button.on b{color:#C8642A}
 @keyframes baopuls{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 .baopred{outline:2px dashed #FFF3E6;outline-offset:2px}
 .baofox.baocan{outline:2px solid #FFE1B8;cursor:pointer;opacity:1}
+.baokurz{background:#FFF8EE;border:1px solid #F0E2D2}
+.baokk{font-weight:800;margin:0 0 .4rem}
+.baosteps{margin:0;padding-left:1.2rem}.baosteps li{margin:.35rem 0;line-height:1.45}
+.baokk2{margin:.5rem 0 0;font-size:.9em;color:#6B5A4B}
+.baopit.baosel{outline:3px solid #2B2540;outline-offset:1px;background:#E0742A!important}
+.baowahl{background:#FFF8EE;border:1px solid #F0E2D2}
+.baodir{display:block;width:100%;text-align:left;background:#fff;border:2px solid #E0742A;border-radius:12px;padding:10px 12px;margin:.5rem 0;font:inherit;color:#2B2540;cursor:pointer}
+.baodir>b{display:block;margin-bottom:.2rem}.baodir>span{font-size:.92em;line-height:1.4}
+.baolern{background:#FFF8EE;border:2px solid #E0742A;margin-top:.6rem}
+.baolern .btn{margin-top:.4rem}
 .bkmq{margin:.8rem 0}
 .bkmq .rhgo{margin-top:.4rem}
 
@@ -26109,7 +26119,7 @@ function viewMaya(){var h='<div class="bgw myw"><button class="back" data-go="st
   try{var pp=MY.d.split("-"),NW=new Date(),Y0=NW.getFullYear(),TD=Date.UTC(Y0,NW.getMonth(),NW.getDate()),BT=Date.UTC(Y0,+pp[1]-1,+pp[2]),LY=BT<=TD?Y0:Y0-1,heute=BT===TD;[[LY,heute?"Heute ist dein Geburtstag! Er fällt auf":"Dein letzter Geburtstag ("+LY+") fiel auf"],[LY+1,"Dein nächster Geburtstag ("+(LY+1)+") fällt auf"]].forEach(function(E){var Y=E[0];if(+pp[0]>=Y)return;var R2=myCalc(Y+"-"+pp[1]+"-"+pp[2]),ok2=R2&&new Date(Date.UTC(Y,+pp[1]-1,+pp[2])).getUTCDate()===+pp[2];
    if(ok2)h+='<div class="mytag mytag2"><span class="myemo" aria-hidden="true">'+MY_E[R2.tn]+'</span><div><p class="small">'+esc(E[1])+'</p><p class="mytn">'+myDots(R2.tz)+' <b>'+R2.tz+' '+esc(MY_T[R2.tn])+'</b></p><p>Etwa: <b>'+esc(MY_TD[R2.tn])+'</b>.</p></div></div>';});
    h+='<p class="small">Der Ritualkalender hat nur 260 Tage, deshalb wandert dein Geburtstag jedes Jahr auf ein anderes Zeichen. Dein Geburtszeichen bleibt.</p>';}catch(e){}
-  h+='<p class="small muted">Die Wörter sind Übersetzungen, keine Horoskope. Was die Maya genau mit jedem Zeichen verbanden, weiß man nur zum Teil.</p>'+rdFig("fox","Im Internet steht vielleicht: Krokodil-Menschen sind geborene Anführer. Woher weiß der das? Steht das in einem Maya-Buch, oder hat es sich jemand ausgedacht?")+((typeof rfRoom==="function"&&rfRoom("fakt"))?'<div class="bgweiter"><button class="rhlnk" '+rfRoom("fakt").go+'>Fakt oder Fake? ›</button></div>':'');
+  h+='<p class="small muted">Die Wörter sind Übersetzungen, keine Horoskope. Was die Maya genau mit jedem Zeichen verbanden, weiß man nur zum Teil.</p>'+rdFig("fox","Manche Seiten im Internet behaupten, das Tageszeichen verrate, wie ein Mensch ist. Woher wollen sie das wissen? Steht das in einem Maya-Buch, oder hat es sich jemand ausgedacht?")+((typeof rfRoom==="function"&&rfRoom("fakt"))?'<div class="bgweiter"><button class="rhlnk" '+rfRoom("fakt").go+'>Fakt oder Fake? ›</button></div>':'');
   h+='<details class="mydet" data-myd="1"'+(MY_OPEN[1]?' open':'')+'><summary>🔢 So hätten die Maya deine Zahl geschrieben</summary>';
   h+='<p>Seit dem Nulldatum der Maya sind bis zu deinem Geburtstag <b>'+R.d.toLocaleString("de-DE")+' Tage</b> vergangen. Die Maya schrieben diese Zahl als Bündel von Zeiteinheiten:</p><table class="mytab">'+MY_U.map(function(u,i){return '<tr><td>'+myDots(R.lc[i])+'</td><td><b>'+R.lc[i]+'</b> '+esc(u[0])+'</td><td class="small">je '+u[1].toLocaleString("de-DE")+' Tage</td></tr>';}).join("")+'</table>';
   h+='<p class="small">Ein Punkt zählt eins, ein Strich fünf, die Muschel steht für null. Fällt dir auf? Ein Winal hat 20 Tage, ein Tun 18 Winal, danach geht es immer mal 20.</p>';
@@ -26145,18 +26155,18 @@ try{SU_KW.bao="bao tansania spiel strategie mancala nyerere vorausdenken mulden 
 var BAO=null;
 /* 28.12. abends (Rückmeldung): Denkprozess sichtbar machen. Samen wandern einzeln, der letzte Zug bleibt markiert,
    ein geführter Probezug zum Start, und ab und zu fragt der Fuchs: Welchen Zug erwartest du von mir? */
-function baoNew(){BAO={P:[],F:[],turn:"p",over:"",last:null,cur:null,anim:false,tut:true,ask:false,n:0,msg:""};for(var i=0;i<16;i++){BAO.P[i]=2;BAO.F[i]=2;}BAO.tip=baoTipp();
- BAO.msg="Probezug: Tipp die leuchtende Mulde unten an. Dann schau zu, wie deine Samen einzeln weiterwandern.";}
+function baoNew(){BAO={P:[],F:[],turn:"p",over:"",last:null,cur:null,anim:false,tut:true,ask:false,n:0,msg:"",lern:true,lseen:{},lpause:"",lcont:null};for(var i=0;i<16;i++){BAO.P[i]=2;BAO.F[i]=2;}BAO.tip=baoTipp();
+ BAO.msg="Dein erster Zug, Schritt für Schritt: Tipp die leuchtende Mulde in deiner vorderen Reihe an. Ihre 2 Samen wandern einzeln weiter, einer in die nächste Mulde, einer in die übernächste. An den wichtigen Stellen halte ich an und erkläre dir, was passiert.";}
 /* Säen: me = eigener Ring (16 Mulden, 0–7 innere Reihe), op = Ring des Gegners. Gibt die Zahl gefangener Samen zurück. */
-function baoSow(me,op,start){var n=me[start];me[start]=0;var pos=start,cap=0,steps=0;
- while(n>0&&steps<400){pos=(pos+1)%16;me[pos]++;n--;steps++;
+function baoSow(me,op,start,dir){dir=dir||1;var n=me[start];me[start]=0;var pos=start,cap=0,steps=0;
+ while(n>0&&steps<400){pos=(pos+dir+16)%16;me[pos]++;n--;steps++;
   if(n===0){if(pos<8&&me[pos]>1&&op[7-pos]>0){var c=op[7-pos];op[7-pos]=0;cap+=c;n=c;}
    else if(me[pos]>1){n=me[pos];me[pos]=0;}}}
  return cap;}
 /* Dasselbe, aber mit Einzelbildern für die Anzeige */
-function baoSowT(side,start){var me=side==="p"?BAO.P:BAO.F,op=side==="p"?BAO.F:BAO.P,F=[],snap=function(cur,note){F.push({P:BAO.P.slice(),F:BAO.F.slice(),cur:cur,note:note||""});};
+function baoSowT(side,start,dir){dir=dir||1;var me=side==="p"?BAO.P:BAO.F,op=side==="p"?BAO.F:BAO.P,F=[],snap=function(cur,note){F.push({P:BAO.P.slice(),F:BAO.F.slice(),cur:cur,note:note||""});};
  var n=me[start];me[start]=0;var pos=start,cap=0,steps=0,relay=0;snap([side,start]);
- while(n>0&&steps<400){pos=(pos+1)%16;me[pos]++;n--;steps++;snap([side,pos]);
+ while(n>0&&steps<400){pos=(pos+dir+16)%16;me[pos]++;n--;steps++;snap([side,pos]);
   if(n===0){if(pos<8&&me[pos]>1&&op[7-pos]>0){var c=op[7-pos];op[7-pos]=0;cap+=c;n=c;snap([side==="p"?"f":"p",7-pos],"fang");}
    else if(me[pos]>1){n=me[pos];me[pos]=0;relay++;snap([side,pos],"weiter");}}}
  return {cap:cap,frames:F,relay:relay};}
@@ -26164,32 +26174,46 @@ function baoMoves(me){var L=[];for(var i=0;i<16;i++)if(me[i]>=2)L.push(i);return
 function baoSum(a){var s=0;for(var i=0;i<16;i++)s+=a[i];return s;}
 function baoTipp(){var M=baoMoves(BAO.P),best=M[0],bv=-1;M.forEach(function(m){var p=BAO.P.slice(),f=BAO.F.slice(),c=baoSow(p,f,m);if(c>bv){bv=c;best=m;}});return best;}
 /* Der Fuchs denkt zwei Züge voraus: Er wählt den Zug, nach dem deine beste Antwort ihm am wenigsten schadet. Manchmal patzt er. */
-function baoFoxBest(){var best=null,bv=-1e9,M=baoMoves(BAO.F);
- M.forEach(function(m){var f=BAO.F.slice(),p=BAO.P.slice();baoSow(f,p,m);var R=baoMoves(p),worst=1e9;
-  if(!R.length)worst=1000;else R.forEach(function(r){var f2=f.slice(),p2=p.slice();baoSow(p2,f2,r);var v=baoSum(f2)-baoSum(p2);if(!baoMoves(f2).length)v=-1000;if(v<worst)worst=v;});
+function baoZuege(me){var L=[];baoMoves(me).forEach(function(m){L.push([m,1],[m,-1]);});return L;}
+function baoFoxBest(){var best=null,bv=-1e9,M=baoZuege(BAO.F);
+ M.forEach(function(m){var f=BAO.F.slice(),p=BAO.P.slice();baoSow(f,p,m[0],m[1]);var R=baoZuege(p),worst=1e9;
+  if(!R.length)worst=1000;else R.forEach(function(r){var f2=f.slice(),p2=p.slice();baoSow(p2,f2,r[0],r[1]);var v=baoSum(f2)-baoSum(p2);if(!baoMoves(f2).length)v=-1000;if(v<worst)worst=v;});
   if(worst>bv){bv=worst;best=m;}});return best;}
-function baoFox(){var M=baoMoves(BAO.F);if(M.length>1&&Math.random()<0.15)return M[Math.floor(Math.random()*M.length)];return baoFoxBest();}
+function baoFox(){var M=baoZuege(BAO.F);if(M.length>2&&Math.random()<0.15)return M[Math.floor(Math.random()*M.length)];return baoFoxBest();}
+/* Vorschau für einen eigenen Zug: was fange ich, und wie viel könnte der Fuchs danach höchstens fangen? */
+function baoVorschau(k,d){var p=BAO.P.slice(),f=BAO.F.slice(),cap=baoSow(p,f,k,d),R=baoZuege(f),gef=0;
+ if(!R.length)return {cap:cap,sieg:true,gef:0};
+ R.forEach(function(r){var f2=f.slice(),p2=p.slice(),c=baoSow(f2,p2,r[0],r[1]);if(c>gef)gef=c;});return {cap:cap,gef:gef,sieg:false};}
+function baoWahl(){var k=BAO.sel;if(k==null||BAO.anim||BAO.over||BAO.turn!=="p"||BAO.ask)return "";
+ var h='<div class="panel baowahl"><p class="baokk">In welche Richtung säst du die '+baoS(BAO.P[k])+'?</p>';
+ [[-1,"← Vorne nach links"],[1,"Vorne nach rechts →"]].forEach(function(o){var v=baoVorschau(k,o[0]);
+  h+='<button class="baodir" data-baodir="'+o[0]+'"><b>'+o[1]+'</b><span>'+(v.cap?'Du fängst <b>'+baoS(v.cap)+'</b>.':'Du fängst nichts.')+' '+(v.sieg?'Danach kann ich nicht mehr ziehen: Du gewinnst!':(v.gef?'Danach könnte ich bis zu <b>'+baoS(v.gef)+'</b> von dir fangen.':'Danach kann ich dir nichts wegnehmen.'))+'</span></button>';});
+ return h+'<p class="baokk2">Vergleiche: Was bringt dir der Zug, und was riskierst du damit? Oder tipp eine andere Mulde an.</p></div>';}
 function baoEnd(){if(!baoMoves(BAO.P).length){BAO.over="f";return "Du kannst nicht mehr ziehen. Der Fuchs gewinnt diese Runde.";}
  if(!baoMoves(BAO.F).length){BAO.over="p";return "Der Fuchs kann nicht mehr ziehen. Du hast gewonnen!";}return "";}
 function baoPit(n,attr,cls){var d=new Array(Math.min(n,9)+1).join("●");return '<button class="baopit'+(cls||'')+'" '+attr+' aria-label="'+n+' Samen"><span class="baodots" aria-hidden="true">'+(d||"&nbsp;")+'</span><b>'+n+'</b></button>';}
 function baoBoard(){var B=BAO,h='<p class="baolbl">Fuchs</p>';
  var row=function(get,mine){var x='<div class="baorow">';for(var c=0;c<8;c++){var k=get(c),n=mine?B.P[k]:B.F[k],sd=mine?"p":"f";
    var can=!B.anim&&!B.over&&(mine?(B.turn==="p"&&!B.ask&&n>=2&&(!B.tut||k===B.tip)):(B.ask&&n>=2));
-   var cls=(mine?' baomine':' baofox')+(can?' baocan':'')+(B.last&&B.last[0]===sd&&B.last[1]===k?' baolast':'')+(B.cur&&B.cur[0]===sd&&B.cur[1]===k?' baocur':'')+(mine&&B.tut&&k===B.tip&&!B.anim?' baotipp':'')+(B.pred!=null&&!mine&&B.pred===k?' baopred':'');
+   var cls=(mine?' baomine':' baofox')+(can?' baocan':'')+(B.last&&B.last[0]===sd&&B.last[1]===k?' baolast':'')+(B.cur&&B.cur[0]===sd&&B.cur[1]===k?' baocur':'')+(mine&&B.tut&&k===B.tip&&!B.anim?' baotipp':'')+(mine&&B.sel===k&&!B.anim?' baosel':'')+(B.pred!=null&&!mine&&B.pred===k?' baopred':'');
    x+=baoPit(n,(can?(mine?'data-bao="'+k+'"':'data-baotip="'+k+'"'):'disabled'),cls);}return x+'</div>';};
  return h+row(function(c){return 8+c;},false)+row(function(c){return 7-c;},false)+'<div class="baomid"></div>'+row(function(c){return c;},true)+row(function(c){return 15-c;},true)+'<p class="baolbl">Du</p>';}
 function baoStand(){return 'Deine Samen: <b>'+baoSum(BAO.P)+'</b> · Fuchs: <b>'+baoSum(BAO.F)+'</b>';}
-function baoDraw(){var b=document.getElementById("baob"),s=document.getElementById("baost");if(b)b.innerHTML=baoBoard();if(s)s.innerHTML=baoStand();}
+function baoLernBox(){return BAO.lpause?'<div class="panel baolern">'+rdFig("fox",BAO.lpause)+'<button class="btn" data-baolern="1">Weiter ›</button></div>':'';}
+function baoDraw(){var b=document.getElementById("baob"),s=document.getElementById("baost"),l=document.getElementById("baol");if(b)b.innerHTML=baoBoard();if(s)s.innerHTML=baoStand();if(l){l.innerHTML=baoLernBox();if(BAO.lpause&&l.scrollIntoView)l.scrollIntoView({block:"nearest",behavior:"smooth"});}}
+var BAO_LT={fang:"Stopp! Dein letzter Samen ist in deiner vorderen Reihe gelandet, in einer Mulde, in der schon Samen lagen. Gegenüber bei mir lagen auch Samen: Die hast du gefangen, meine Mulde ist jetzt leer (hell umrandet). Gleich verteilst du die gefangenen Samen einzeln weiter, ab der nächsten Mulde.",weiter:"Stopp! Der letzte Samen liegt wieder in einer Mulde, in der schon Samen lagen. Hier kannst du aber nichts fangen. Also nimmst du alle Samen aus dieser Mulde und verteilst sie weiter. Ab jetzt läuft der Zug ohne Pause, bis ein letzter Samen in einer leeren Mulde landet."};
 function baoPlay(fr,done){BAO.anim=true;var i=0,d=fr.length>40?45:(fr.length>20?80:130);
- (function st(){if(ST.tab!=="bao"){BAO.anim=false;var L=fr[fr.length-1];BAO.P=L.P;BAO.F=L.F;BAO.cur=null;done();return;}
-  var f=fr[i];BAO.P=f.P.slice();BAO.F=f.F.slice();BAO.cur=f.cur;baoDraw();i++;
+ (function st(){var lern=BAO.lern&&!(BAO.lseen.fang&&BAO.lseen.weiter);if(lern)d=320;if(ST.tab!=="bao"){BAO.anim=false;var L=fr[fr.length-1];BAO.P=L.P;BAO.F=L.F;BAO.cur=null;done();return;}
+  var f=fr[i];BAO.P=f.P.slice();BAO.F=f.F.slice();BAO.cur=f.cur;i++;
+  if(BAO.lern&&BAO_LT[f.note]&&!BAO.lseen[f.note]&&i<fr.length){BAO.lseen[f.note]=1;BAO.lpause=BAO_LT[f.note];BAO.lcont=st;baoDraw();return;}
+  baoDraw();
   if(i<fr.length)setTimeout(st,f.note==="fang"?450:(f.note==="weiter"?260:d));else setTimeout(function(){BAO.anim=false;BAO.cur=null;done();},250);})();}
 function baoS(n){return n===1?"einen Samen":n+" Samen";}
 function baoRerender(){var y=window.scrollY;render();window.scrollTo(0,y);}
 function viewBao(){if(!BAO)baoNew();var B=BAO,h='<div class="bgw baow"><button class="back" data-go="start">‹ Start</button><h1>🌰 Bao: Denk zwei Züge voraus</h1><p class="bglern"><b>Hier lernst du,</b> die Züge deines Gegenübers vorauszudenken, wie beim Kontern in einer Debatte.</p>';
  h+=rdFig("fox","Bao ist ein altes Strategiespiel aus Ostafrika. Im Humboldt Forum steht ein großer Spieltisch dafür. Tansanias erster Präsident Julius Nyerere sah in Bao ein Symbol für strategisches Denken und Diplomatie. Hier spielst du eine einfache Form gegen mich.");
- h+='<details class="panel baoreg"><summary><b>So geht’s</b></summary><p>Die unteren zwei Reihen gehören dir, die oberen zwei mir. Tipp eine deiner Mulden mit mindestens 2 Samen an. Du nimmst alle Samen heraus und legst sie einzeln in die nächsten Mulden, immer im Kreis durch deine zwei Reihen: in der vorderen Reihe nach rechts, in der hinteren nach links.</p><p>Landet der letzte Samen in einer Mulde, in der schon Samen liegen, nimmst du alle heraus und säst weiter. Landet er in deiner vorderen Reihe und gegenüber liegen Samen von mir, fängst du sie und säst sie weiter. Landet er in einer leeren Mulde, ist dein Zug zu Ende.</p><p>Wer keine Mulde mit mindestens 2 Samen mehr hat, verliert.</p><p class="small">Orange umrandet: die Mulde, mit der zuletzt gezogen wurde. Hell leuchtend: wo gerade ein Samen hinfällt.</p></details>';
- h+='<div class="baoboard" id="baob">'+baoBoard()+'</div><p class="baostand" id="baost">'+baoStand()+'</p>';
+ h+='<div class="panel baokurz"><p class="baokk">Worum geht’s?</p><ol class="baosteps"><li><b>Ziel:</b> Fang dem Fuchs möglichst viele Samen weg. Wer keine Mulde mit mindestens 2 Samen mehr hat, verliert.</li><li><b>Ziehen:</b> Dir gehören die unteren zwei Reihen. Tipp eine Mulde an und wähl die Richtung. Die Samen wandern einzeln weiter, eine Mulde nach der anderen, im Kreis durch deine zwei Reihen.</li><li><b>Fangen:</b> Landet dein letzter Samen in deiner vorderen Reihe in einer Mulde, in der schon Samen liegen? Dann holst du dir die Samen, die gegenüber beim Fuchs liegen.</li><li><b>Weiter oder Schluss:</b> Landet dein letzter Samen sonst in einer Mulde mit Samen, nimmst du sie alle und säst weiter. Erst wenn er in einer leeren Mulde landet, ist der Fuchs dran.</li></ol><p class="baokk2">Die Strategie: Vor jedem Zug siehst du, was du fängst und wie viel ich danach höchstens fangen könnte. Wähl den Zug, der dir viel bringt und wenig riskiert. Beim ersten Zug zeige ich dir, wo du tippen kannst.</p></div><details class="panel baoreg"><summary><b>Genauer erklärt</b></summary><p>Die unteren zwei Reihen gehören dir, die oberen zwei mir. Tipp eine deiner Mulden mit mindestens 2 Samen an. Du nimmst alle Samen heraus und legst sie einzeln in die nächsten Mulden, immer im Kreis durch deine zwei Reihen. Die Richtung wählst du selbst: Säst du vorne nach rechts, laufen die Samen hinten nach links zurück, und umgekehrt.</p><p>Landet der letzte Samen in einer Mulde, in der schon Samen liegen, nimmst du alle heraus und säst weiter. Landet er in deiner vorderen Reihe und gegenüber liegen Samen von mir, fängst du sie und säst sie weiter. Landet er in einer leeren Mulde, ist dein Zug zu Ende.</p><p>Wer keine Mulde mit mindestens 2 Samen mehr hat, verliert.</p><p class="small">Orange umrandet: die Mulde, mit der zuletzt gezogen wurde. Hell leuchtend: wo gerade ein Samen hinfällt.</p></details>';
+ h+='<div class="baoboard" id="baob">'+baoBoard()+'</div><div id="baol">'+baoLernBox()+'</div><p class="baostand" id="baost">'+baoStand()+'</p>'+baoWahl();
  h+=rdFig("fox",B.msg);
  if(B.tut&&!B.over)h+='<div class="bgweiter"><button class="rhlnk" data-baoskip="tut">Probezug überspringen ›</button></div>';
  else if(B.ask)h+='<div class="bgweiter"><button class="rhlnk" data-baoskip="ask">Lieber nicht raten, zieh einfach ›</button></div>';
@@ -26201,21 +26225,25 @@ function viewBao(){if(!BAO)baoNew();var B=BAO,h='<div class="bgw baow"><button c
  return h+'</div>';}
 viewInfo=(function(old){return function(){if(ST.tab==="bao")return viewBao();return old.apply(this,arguments);};})(viewInfo);
 /* Zug des Fuchses, mit sichtbarer Begründung */
-function baoFoxZug(vorher,pred){var m=baoFox(),best=baoFoxBest(),t=baoSowT("f",m);BAO.last=["f",m];
+function baoFoxZug(vorher,pred){var mm=baoFox(),best=baoFoxBest(),m=mm[0],t=baoSowT("f",m,mm[1]);BAO.last=["f",m];
  baoPlay(t.frames,function(){var e=baoEnd(),x=vorher;
   if(pred!=null)x+=(pred===m?"Gut vorausgedacht! Genau diese Mulde habe ich genommen. ":"Ich habe eine andere Mulde genommen, sie ist jetzt orange umrandet. Deine Vermutung ist gestrichelt. ");
-  x+=t.cap?"Ich habe "+baoS(t.cap)+" von dir gefangen. ":(m===best?"Ich habe so gezogen, dass du danach möglichst wenig von mir fangen kannst. ":"Ich habe gezogen, vielleicht nicht ganz klug. ");
+  x+=t.cap?"Ich habe "+baoS(t.cap)+" von dir gefangen. ":(mm[0]===best[0]&&mm[1]===best[1]?"Ich habe so gezogen, dass du danach möglichst wenig von mir fangen kannst. ":"Ich habe gezogen, vielleicht nicht ganz klug. ");
   if(e){BAO.msg=x+e;}else{BAO.turn="p";BAO.msg=x+"Du bist dran. "+["Frag dich vorher: Was mache ich danach?","Wo könnte ich als Nächstes fangen? Schütz diese Mulden.","Volle Mulden in deiner vorderen Reihe sind stark, aber auch angreifbar."][BAO.n%3];}
   baoRerender();});}
-window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-bao],[data-baoneu],[data-baotip],[data-baoskip]");if(!t||ST.tab!=="bao")return;e.preventDefault();e.stopImmediatePropagation();
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-bao],[data-baoneu],[data-baotip],[data-baoskip],[data-baodir],[data-baolern]");if(!t||ST.tab!=="bao")return;e.preventDefault();e.stopImmediatePropagation();
  if(t.hasAttribute("data-baoneu")){baoNew();baoRerender();return;}
+ if(BAO&&t.hasAttribute("data-baolern")){var c=BAO.lcont;BAO.lpause="";BAO.lcont=null;baoDraw();if(c)setTimeout(c,200);return;}
  if(!BAO||BAO.anim||BAO.over)return;
- if(t.hasAttribute("data-baoskip")){var w=t.getAttribute("data-baoskip");if(w==="tut"){BAO.tut=false;BAO.msg="Gut, dann los. Tipp eine deiner Mulden mit mindestens 2 Samen an.";baoRerender();}else{BAO.ask=false;baoRerender();baoFoxZug("",null);}return;}
+ if(t.hasAttribute("data-baoskip")){var w=t.getAttribute("data-baoskip");if(w==="tut"){BAO.tut=false;BAO.lern=false;BAO.msg="Gut, dann los. Tipp eine deiner Mulden mit mindestens 2 Samen an, dann wählst du die Richtung.";baoRerender();}else{BAO.ask=false;baoRerender();baoFoxZug("",null);}return;}
  if(t.hasAttribute("data-baotip")){if(!BAO.ask)return;BAO.ask=false;BAO.pred=+t.getAttribute("data-baotip");baoDraw();baoFoxZug("",BAO.pred);return;}
- if(BAO.turn!=="p"||BAO.ask)return;var k=+t.getAttribute("data-bao");if(BAO.P[k]<2)return;if(BAO.tut&&k!==BAO.tip)return;
- var wasTut=BAO.tut;BAO.tut=false;BAO.pred=null;BAO.last=["p",k];BAO.turn="f";BAO.n++;var r=baoSowT("p",k);
+ if(BAO.turn!=="p"||BAO.ask)return;var dir=1,k;
+ if(t.hasAttribute("data-baodir")){if(BAO.sel==null)return;k=BAO.sel;dir=+t.getAttribute("data-baodir");}
+ else{k=+t.getAttribute("data-bao");if(BAO.P[k]<2)return;if(BAO.tut&&k!==BAO.tip)return;
+  if(!BAO.tut){BAO.sel=k;BAO.msg="Gute Wahl? Schau dir unter dem Brett an, was in beide Richtungen passieren würde.";baoRerender();var w=document.querySelector(".baowahl");if(w&&w.scrollIntoView)w.scrollIntoView({block:"nearest",behavior:"smooth"});return;}}
+ var wasTut=BAO.tut;BAO.tut=false;if(!wasTut)BAO.lern=false;BAO.sel=null;BAO.pred=null;BAO.last=["p",k];BAO.turn="f";BAO.n++;var r=baoSowT("p",k,dir);
  baoPlay(r.frames,function(){var x="";
-  if(wasTut)x="So funktioniert es: Deine Samen sind einzeln weitergewandert, vorne nach rechts. "+(r.relay?"Weil der letzte Samen in einer vollen Mulde landete, hast du "+r.relay+" Mal weitergesät. ":"")+(r.cap?"Und du hast "+baoS(r.cap)+" von mir gefangen! ":"");
+  if(wasTut)x="Geschafft! Dein letzter Samen ist in einer leeren Mulde gelandet, deshalb ist dein Zug jetzt zu Ende. "+(r.cap?"Insgesamt hast du "+baoS(r.cap)+" von mir gefangen. ":"")+(r.relay?"Du hast "+r.relay+" Mal weiterverteilt. ":"")+"Ab jetzt entscheidest du selbst: erst die Mulde, dann die Richtung. Vorher zeige ich dir, was du fängst und was du riskierst. ";
   else if(r.cap)x="Du hast "+baoS(r.cap)+" von mir gefangen. ";
   var e2=baoEnd();if(e2){BAO.msg=x+e2;baoRerender();return;}
   if(BAO.n%3===2){BAO.ask=true;BAO.msg=x+"Bevor ich ziehe: Welchen Zug erwartest du von mir? Tipp eine meiner Mulden oben an.";baoRerender();return;}
