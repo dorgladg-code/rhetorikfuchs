@@ -9493,6 +9493,18 @@ nav.bar button.on b{color:#C8642A}
 .myemo{font-size:2.6rem;line-height:1}
 .mytag p{margin:2px 0}
 .mytn{display:flex;align-items:center;gap:8px}
+.baoboard{background:#C8925A;border-radius:16px;padding:10px 8px;margin:10px 0;box-shadow:inset 0 0 0 3px #A8733F}
+.baorow{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:4px 0}
+.baomid{height:6px;border-top:2px dashed rgba(255,255,255,.5);margin:6px 4px}
+.baopit{aspect-ratio:1;border-radius:50%;border:0;background:#8A5A2B;box-shadow:inset 0 2px 4px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;color:#FFF3E6;font:inherit;min-width:0}
+.baopit b{font-size:.7rem;line-height:1}
+.baodots{font-size:.45rem;line-height:1.05;color:#F5EBDC;letter-spacing:-.5px;max-width:92%;text-align:center;word-break:break-all}
+.baodots .baod{width:6px;height:6px;border-radius:50%;background:#F5EBDC;display:block}
+.baofox{opacity:.92}
+.baocan{outline:2px solid #FFE1B8;cursor:pointer}
+.baolast{box-shadow:inset 0 2px 4px rgba(0,0,0,.35),0 0 0 3px #FF9F45}
+.baolbl{color:#FFF3E6;font-size:.78rem;font-weight:700;margin:2px 4px;text-transform:uppercase;letter-spacing:.04em}
+.baostand{text-align:center;font-size:.95rem}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -26083,6 +26095,64 @@ window.addEventListener("click",function(e){var t=e.target.closest&&e.target.clo
 /* Querverweise: Spiele in Mitmischen, Museumsraum */
 viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{
  if(ST.tab==="dinge"&&h.indexOf('data-go="maya"')<0)h=h.replace('<p>Und wenn du in der Ausstellung zu Tansania bist:','<p>Bei den Maya kannst du außerdem ausprobieren, wie man in Zwanzigern zählt. <button class="lnk" data-go="maya">Dein Geburtstag als Maya-Datum ›</button></p><p>Und wenn du in der Ausstellung zu Tansania bist:');
+}catch(e){}return h;};})(viewInfo);
+
+/* 28.12.2026 (Doreen, Humboldt Forum, Tafel und Spieltisch „Bao la Kiswahili“, Tansania): kleines Spiel zwischendurch gegen den Fuchs.
+   Vereinfachte Grundform, eigene Umsetzung (Spielregeln sind alt und gemeinfrei): 4 Reihen zu 8 Mulden, jede Seite 2 Reihen, 2 Samen pro Mulde.
+   Säen im eigenen Ring gegen den Uhrzeigersinn. Endet der Zug in einer vollen Mulde, sät man weiter. Endet er in der inneren Reihe gegenüber
+   von Samen des Gegners, fängt man sie und sät sie weiter. Wer nicht mehr ziehen kann (keine Mulde mit 2 oder mehr Samen), verliert.
+   Kein Bild der Tafel übernommen; Nyerere-Hinweis sinngemäß nach der Tafel. Nichts wird gespeichert. */
+try{RFR.push({id:"bao",ic:"🌰",n:"Bao: Denk zwei Züge voraus",reg:"P",d:1,go:'data-go="bao"',tab:"bao",e:"Ein Strategiespiel aus Ostafrika gegen den Fuchs. Wer gewinnen will, muss die Züge des anderen vorausdenken.",t:"Vorausdenken, wie beim Kontern in einer Debatte.",w:"Wenn du kurz Pause machen und trotzdem den Kopf anstrengen willst."});}catch(e){}
+try{HF_TH.push({id:"bao",ic:"🌰",n:"Bao-Spiel",tags:"Bao Tansania Spiel Strategie Mancala Nyerere Vorausdenken"});}catch(x){}
+try{SU_KW.bao="bao tansania spiel strategie mancala nyerere vorausdenken mulden samen swahili ostafrika";}catch(e){}
+
+var BAO=null;
+function baoNew(){BAO={P:[],F:[],turn:"p",msg:"Du fängst an. Tipp eine deiner Mulden mit mindestens 2 Samen an.",over:"",last:null};for(var i=0;i<16;i++){BAO.P[i]=2;BAO.F[i]=2;}}
+/* Säen: me = eigener Ring (16 Mulden, 0–7 innere Reihe), op = Ring des Gegners. Gibt die Zahl gefangener Samen zurück. */
+function baoSow(me,op,start){var n=me[start];me[start]=0;var pos=start,cap=0,steps=0;
+ while(n>0&&steps<400){pos=(pos+1)%16;me[pos]++;n--;steps++;
+  if(n===0){if(pos<8&&me[pos]>1&&op[7-pos]>0){var c=op[7-pos];op[7-pos]=0;cap+=c;n=c;}
+   else if(me[pos]>1){n=me[pos];me[pos]=0;}}}
+ return cap;}
+function baoMoves(me){var L=[];for(var i=0;i<16;i++)if(me[i]>=2)L.push(i);return L;}
+function baoSum(a){var s=0;for(var i=0;i<16;i++)s+=a[i];return s;}
+/* Der Fuchs denkt zwei Züge voraus: Er wählt den Zug, nach dem deine beste Antwort ihm am wenigsten schadet. */
+function baoFox(){var best=null,bv=-1e9,M=baoMoves(BAO.F);if(M.length>1&&Math.random()<0.15)return M[Math.floor(Math.random()*M.length)];
+ M.forEach(function(m){var f=BAO.F.slice(),p=BAO.P.slice();baoSow(f,p,m);var R=baoMoves(p),worst=1e9;
+  if(!R.length)worst=1000;else R.forEach(function(r){var f2=f.slice(),p2=p.slice();baoSow(p2,f2,r);var v=baoSum(f2)-baoSum(p2);if(!baoMoves(f2).length)v=-1000;if(v<worst)worst=v;});
+  if(worst>bv){bv=worst;best=m;}});return best;}
+function baoEnd(){if(!baoMoves(BAO.P).length){BAO.over="f";BAO.msg="Du kannst nicht mehr ziehen. Der Fuchs gewinnt diese Runde.";return true;}
+ if(!baoMoves(BAO.F).length){BAO.over="p";BAO.msg="Der Fuchs kann nicht mehr ziehen. Du hast gewonnen!";return true;}return false;}
+function baoPit(n,attr,cls){var d=new Array(Math.min(n,9)+1).join("●");return '<button class="baopit'+(cls||'')+'" '+attr+' aria-label="'+n+' Samen"><span class="baodots" aria-hidden="true">'+(d||"&nbsp;")+'</span><b>'+n+'</b></button>';}
+function viewBao(){if(!BAO)baoNew();var B=BAO,h='<div class="bgw baow"><button class="back" data-go="start">‹ Start</button><h1>🌰 Bao: Denk zwei Züge voraus</h1><p class="bglern"><b>Hier lernst du,</b> die Züge deines Gegenübers vorauszudenken, wie beim Kontern in einer Debatte.</p>';
+ h+=rdFig("fox","Bao ist ein altes Strategiespiel aus Ostafrika. Im Humboldt Forum steht ein großer Spieltisch dafür. Tansanias erster Präsident Julius Nyerere sah in Bao ein Symbol für strategisches Denken und Diplomatie. Hier spielst du eine einfache Form gegen mich.");
+ h+='<details class="panel baoreg"><summary><b>So geht’s</b></summary><p>Die unteren zwei Reihen gehören dir, die oberen zwei mir. Tipp eine deiner Mulden mit mindestens 2 Samen an. Du nimmst alle Samen heraus und legst sie einzeln in die nächsten Mulden, immer im Kreis durch deine zwei Reihen: in der vorderen Reihe nach rechts, in der hinteren nach links.</p><p>Landet der letzte Samen in einer Mulde, in der schon Samen liegen, nimmst du alle heraus und säst weiter. Landet er in deiner vorderen Reihe und gegenüber liegen Samen von mir, fängst du sie und säst sie weiter. Landet er in einer leeren Mulde, ist dein Zug zu Ende.</p><p>Wer keine Mulde mit mindestens 2 Samen mehr hat, verliert.</p></details>';
+ h+='<div class="baoboard"><p class="baolbl">Fuchs</p>';
+ var row=function(get,mine){var x='<div class="baorow">';for(var c=0;c<8;c++){var k=get(c),n=mine?B.P[k]:B.F[k],can=mine&&B.turn==="p"&&!B.over&&n>=2,cls=(mine?' baomine':' baofox')+(can?' baocan':'')+(B.last&&B.last[0]===(mine?"p":"f")&&B.last[1]===k?' baolast':'');x+=baoPit(n,(can?'data-bao="'+k+'"':'disabled'),cls);}return x+'</div>';};
+ h+=row(function(c){return 8+c;},false)+row(function(c){return 7-c;},false)+'<div class="baomid"></div>'+row(function(c){return c;},true)+row(function(c){return 15-c;},true);
+ h+='<p class="baolbl">Du</p></div>';
+ h+='<p class="baostand">Deine Samen: <b>'+baoSum(B.P)+'</b> · Fuchs: <b>'+baoSum(B.F)+'</b></p>';
+ h+=rdFig("fox",B.msg);
+ if(B.over)h+='<div class="bgweiter"><button class="btn" data-baoneu="1">Noch eine Runde</button></div>';
+ else h+='<div class="bgweiter"><button class="rhlnk" data-baoneu="1">Neu anfangen ›</button></div>';
+ h+='<div class="bgsec"><p class="bgk">Was hat das mit Debatten zu tun?</p><p>Ich wähle meinen Zug nicht danach, was mir sofort am meisten bringt. Ich frage mich: Was antwortest du darauf? In einer Debatte ist es genauso. Bevor du ein Argument bringst, denk an den Konter, den es auslösen wird.</p><div class="bgweiter"><button class="rhlnk" data-go="konter">Zum Konterraum ›</button></div></div>';
+ h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du denkst nicht nur an deinen Zug, sondern auch an die Antwort darauf. Und du kennst ein Spiel, das in Ostafrika seit langer Zeit gespielt wird.</p><div class="bgweiter"><button class="rhlnk" data-go="dinge">Weiter: Wem gehören die Dinge im Museum? ›</button></div></div>';
+ h+='<p class="small bgquelle">Vereinfachte Form nach der Grundidee von Bao la Kiswahili. Das echte Spiel hat mehr Regeln und viele regionale Varianten.</p>';
+ return h+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="bao")return viewBao();return old.apply(this,arguments);};})(viewInfo);
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-bao],[data-baoneu]");if(!t||ST.tab!=="bao")return;e.preventDefault();e.stopImmediatePropagation();var y=window.scrollY;
+ if(t.hasAttribute("data-baoneu")){baoNew();render();window.scrollTo(0,y);return;}
+ if(!BAO||BAO.turn!=="p"||BAO.over)return;var k=+t.getAttribute("data-bao");if(BAO.P[k]<2)return;
+ var cap=baoSow(BAO.P,BAO.F,k),txt=cap?"Du hast "+cap+" Samen von mir gefangen. ":"";BAO.last=["p",k];
+ if(baoEnd()){render();window.scrollTo(0,y);return;}
+ var m=baoFox(),fc=baoSow(BAO.F,BAO.P,m);BAO.last=["f",m];
+ if(baoEnd()){if(BAO.over==="f")BAO.msg=txt+(fc?"Ich habe "+fc+" Samen gefangen. ":"")+BAO.msg;render();window.scrollTo(0,y);return;}
+ var tips=["Schau mal: Wo könnte ich als Nächstes fangen?","Vor deinem Zug frag dich: Was mache ich danach?","Volle Mulden in deiner vorderen Reihe sind stark, aber auch angreifbar."];
+ BAO.msg=txt+(fc?"Ich habe "+fc+" Samen gefangen. ":"Ich habe gezogen. ")+"Du bist dran. "+tips[Math.floor(Math.random()*tips.length)];
+ render();window.scrollTo(0,y);},true);
+/* Querverweise: Museumsraum (Tansania-Absatz) */
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{
+ if(ST.tab==="dinge"&&h.indexOf('data-go="bao"')<0)h=h.replace('Wer gut spielt, denkt die Züge des anderen voraus, wie beim Debattieren.</p>','Wer gut spielt, denkt die Züge des anderen voraus, wie beim Debattieren.</p><div class="bgweiter"><button class="rhlnk" data-go="bao">Bao gegen den Fuchs spielen ›</button></div>');
 }catch(e){}return h;};})(viewInfo);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
