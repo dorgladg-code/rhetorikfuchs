@@ -9447,6 +9447,8 @@ nav.bar button.on b{color:#C8642A}
 .frort{background:#fff;border:1px solid #F0E2D2;border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.5}
 .frort p{margin:6px 0}
 #frdraussen{scroll-margin-top:90px}
+.frausw{grid-template-columns:1fr}
+.frnfall{background:#fff;border:1px solid #F0E2D2;border-radius:12px;padding:10px 12px}
 .kisq{background:#FFF8F0;border:1px solid #F0E2D2;border-radius:16px;padding:12px 14px;margin:12px 0}
 .kisqk{font-size:.8rem;font-weight:800;letter-spacing:.04em;color:#B5551B;text-transform:uppercase;margin:0}
 .kisqt{margin:4px 0 10px;line-height:1.45}
@@ -25641,7 +25643,7 @@ function viewFragen(){var S=frS(),h='<div class="bgw frw"><button class="back" d
    h+='</div>';});
   h+='<p class="small muted">Der Fuchs erkennt nur, wie eine Frage gebaut ist. Ob sie klug ist, merkst du an der Antwort.</p></div>';
   h+='<div class="bgsec"><p class="bgk">Kritisch, aber fair</p>'+rdFig("fox","Eine kritische Frage ist keine feindliche Frage. Sie will etwas wissen, nicht jemanden vorführen. Prüf dich selbst: Würdest du dieselbe Frage auch jemandem stellen, dessen Meinung du teilst? Wenn ja, ist sie fair.")+'<textarea id="frfair" class="bgta" rows="2" placeholder="Eine Frage, die ich jemandem stellen würde, mit dem ich nicht einer Meinung bin: …">'+esc(S.f||"")+'</textarea></div>';
-  h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du erkennst, wenn eine Frage nur eine Meinung verpackt. Du stützt deine Frage auf eine Beobachtung, stellst eine statt drei, und du hakst nach, wenn die Antwort ausweicht. Damit kannst du im Theater, im Rathaus und in jeder Debatte mitmischen.</p><div class="bgweiter"><button class="rhlnk" data-go="zfrage">Weiter: Die Zahlenfrage, fair nachfragen ›</button></div></div>';
+  h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du erkennst, wenn eine Frage nur eine Meinung verpackt. Du stützt deine Frage auf eine Beobachtung und stellst eine statt drei. Du merkst, wie jemand ausweicht, und hakst gezielt nach. Damit kannst du im Theater, im Rathaus und in jeder Debatte mitmischen.</p><div class="bgweiter"><button class="rhlnk" data-go="zfrage">Weiter: Die Zahlenfrage, fair nachfragen ›</button></div></div>';
  }else h+='<p class="small muted">Sortier mindestens drei Fragen, dann schreibst du deine eigene.</p>';
  h+='<div class="bgsec frdraussen" id="frdraussen"><p class="bgk">Draußen: Wo du fragen kannst</p>';
  h+='<div class="frort"><b>Im Theater</b><p>Im GRIPS Theater am Hansaplatz gibt es nach „Das Heimatkleid“ und „Kuckucksnest“ immer ein Nachgespräch mit dem Publikum. Nach anderen Vormittagsvorstellungen können Gruppen eines anfragen. Nimm eine Frage der Stufe 3 mit.</p><p class="small"><a href="https://www.grips-theater.de/de/theaterpaedagogik/klassen-und-gruppen/workshops" target="_blank" rel="noopener">GRIPS Theater: Nachgespräche und Workshops ›</a></p></div>';
@@ -25668,6 +25670,43 @@ viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{
  if(ST.tab==="freiheit"&&typeof IMG_HF!=="undefined")h=h.replace('<p class="bgk">Draußen: Freiheit in deiner Stadt</p>','<p class="bgk">Draußen: Freiheit in deiner Stadt</p><figure class="frfig"><img src="'+IMG_HF+'" alt="Das Humboldt Forum mit seiner Kuppel, gespiegelt im Wasser"><figcaption>Das Humboldt Forum an der Spree · Foto: privat</figcaption></figure>');
  if(ST.tab==="drparl"&&typeof IMG_LUED!=="undefined")h=h.replace(/(<p class="drlead">[\s\S]*?<\/p>)/,'$1<figure class="frfig"><img src="'+IMG_LUED+'" alt="Das Marie-Elisabeth-Lüders-Haus des Bundestages mit seinem großen runden Fenster, unter einer Brücke an der Spree"><figcaption>Marie-Elisabeth-Lüders-Haus des Bundestages · Foto: privat</figcaption></figure>');
 }catch(e){}return h;};})(viewInfo);
+/* 28.12. nachmittags (Doreen, Rückmeldung für den Medienpreis): Nachhaken selbst üben. Der Fuchs spielt einen ausweichenden Gesprächspartner.
+   Erst erkennen, wie er ausweicht, dann eine zweite, gezieltere Frage stellen. Beispiele ausgedacht.
+   Dazu im Rathaus-Ausgang: Pankow „Mitbestimmen“ (Kinder- und Jugendbüro, Jugendjury, mein.berlin.de), geprüft 28.12.2026. */
+var FR_AUSW={allg:"Allgemeinplatz: klingt gut, sagt nichts",them:"Themenwechsel: redet über etwas anderes",zust:"Nicht zuständig: schiebt es weg"};
+var FR_NACH=[
+ {o:"Im Rathaus",q:"Der Jugendclub in unserer Straße soll im Frühjahr schließen. Welches Angebot plant das Bezirksamt für die Jugendlichen dort?",a:"Jugendarbeit liegt uns sehr am Herzen. Wir prüfen derzeit verschiedene Möglichkeiten.",typ:"allg",m:"Sie sagen, Sie prüfen verschiedene Möglichkeiten. Bis wann wird darüber entschieden?",w:"Schön gesagt, aber keine Antwort. Wer prüft, muss auch entscheiden. Frag nach dem Wann."},
+ {o:"Nach dem Theaterstück",q:"In der letzten Szene schweigt die Mutter, obwohl ihr Sohn sie anschreit. Warum haben Sie sich für das Schweigen entschieden?",a:"Wir hatten übrigens nur sechs Wochen Probenzeit, das war wirklich knapp.",typ:"them",m:"Sechs Wochen sind wirklich knapp. Aber zurück zur Szene: War das Schweigen von Anfang an so geplant?",w:"Interessant, aber eine andere Geschichte. Nimm die Antwort freundlich auf und führe zurück zu deiner Frage."},
+ {o:"Ein Gast in der Aula",q:"Seit der Bus gestrichen wurde, brauchen viele hier 40 Minuten zur Schule. Was tun Sie dagegen?",a:"Für den Busverkehr ist nicht der Bundestag zuständig.",typ:"zust",m:"Dann anders gefragt: Werden Sie sich bei den Zuständigen für die Buslinie einsetzen?",w:"Das kann sogar stimmen. Dann frag, was die Person trotzdem tun kann. Hier ist eine Ja-oder-Nein-Frage gut, denn sie verlangt eine klare Zusage."}];
+function frNach(t,ans){t=(t||"").replace(/\s+/g," ").trim();var R=[],lo=t.toLowerCase(),w=t?t.split(" ").length:0;
+ if(w<4)return [[0,"Schreib erst eine ganze Nachfrage, dann schaue ich drüber."]];
+ var aw=(ans||"").toLowerCase().match(/[a-zäöüß]{6,}/g)||[],teilt=aw.some(function(x){return lo.indexOf(x)>=0;});
+ var bez=teilt||/(sie sagten|sie sagen|sie haben gesagt|sie meinen|ihre antwort|anders gefragt|zurück zu|zurück zur|zurück zum|das heißt also|verstehe ich richtig)/.test(lo);
+ R.push(bez?[1,"Du knüpfst an die Antwort an. So merkt dein Gegenüber: Ausweichen fällt auf."]:[0,"Nimm die Antwort erst auf, zum Beispiel mit „Sie sagen …“ oder „Dann anders gefragt …“."]);
+ R.push(/\?\s*["“”»«]?$/.test(t)?[1,"Am Ende steht eine Frage."]:[0,"Am Ende fehlt die Frage. Eine Nachfrage braucht ein Fragezeichen."]);
+ if((t.match(/\?/g)||[]).length>1)R.push([0,"Das sind mehrere Fragen. Beim Nachhaken gilt erst recht: nur eine, sonst weicht man wieder aus."]);
+ if(/(lügen|lügt|ausrede|schämen|peinlich|lächerlich|unfähig|frech|quatsch|blödsinn)/.test(lo))R.push([0,"Da klingt ein Vorwurf mit. Bleib sachlich, dann muss dein Gegenüber antworten, statt sich zu verteidigen."]);
+ else R.push([1,"Sachlich und ohne Angriff."]);
+ if(/(nicht auch|oder\?|etwa nicht|nicht wahr)/.test(lo))R.push([0,"Da steckt eine Suggestivfrage drin. Damit gibst du die Antwort wieder vor."]);
+ R.push(w<=35?[1,"Kurz genug für eine schnelle Nachfrage."]:[0,"Für eine Nachfrage zu lang ("+w+" Wörter). Hier zählt: kurz und genau."]);
+ return R;}
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);if(ST.tab!=="fragen")return h;try{
+ var S=frS();if(!S.n)S.n={};var k='<div class="bgsec"><p class="bgk">Kritisch, aber fair</p>';
+ if(h.indexOf(k)>=0){var x='<div class="bgsec frnach"><p class="bgk">Nachhaken üben</p><p>Jetzt spielt der Fuchs dein Gegenüber, und er weicht aus. Erkenne erst, wie er ausweicht. Dann stell eine zweite, gezieltere Frage.</p>';
+  FR_NACH.forEach(function(N,i){var A=S.n[i]||{};x+='<div class="frauf frnfall"><p class="small"><b>'+esc(N.o)+'</b></p><p class="frq">Du: „'+esc(N.q)+'“</p>'+rdFig("fox","„"+N.a+"“")+'<p class="kisqf2">Wie weicht er aus?</p><div class="frbtns frausw">'+Object.keys(FR_AUSW).map(function(t){var cl=A.t===undefined?'':(t===N.typ?' ok':(t===A.t?' nein':''));return '<button class="bgo'+cl+'" data-frn="'+i+':t:'+t+'"'+(A.t!==undefined?' disabled':'')+'>'+esc(FR_AUSW[t])+'</button>';}).join("")+'</div>';
+   if(A.t!==undefined){x+='<p class="frfb">'+(A.t===N.typ?'✓ Erkannt. ':'Eher: '+esc(FR_AUSW[N.typ])+'. ')+esc(N.w)+'</p><textarea id="frnta_'+i+'" class="bgta" rows="2" placeholder="Sie sagen … Dann anders gefragt: …?">'+esc(A.x||"")+'</textarea><button class="btn frchk" data-frn="'+i+':c:1">🦊 Fuchs, schau drüber</button>';
+    if(A.c){var R=frNach(A.c,N.a);x+='<ul class="frcheck">'+R.map(function(r){return '<li class="'+(r[0]?'ja':'nein')+'">'+(r[0]?'✓ ':'→ ')+esc(r[1])+'</li>';}).join("")+'</ul><p class="frfb"><b>So könnte es klingen:</b> „'+esc(N.m)+'“</p>';}}
+   x+='</div>';});
+  x+=rdFig("fox","Merk dir: Wer ausweicht, hat oft einen Grund. Deine Nachfrage zeigt, dass du es gemerkt hast, ohne jemanden vorzuführen. Und wenn trotzdem keine Antwort kommt, ist auch das eine Antwort.")+'</div>';
+  h=h.replace(k,x+k);}
+ var r='<p class="small"><a href="https://www.berlin.de/ba-neukoelln/politik-und-verwaltung/bezirksverordnetenversammlung/einwohnerfragestunde/"';
+ if(h.indexOf(r)>=0){var still='<p><b>Nicht gleich ans Mikrofon?</b> Mitmischen geht auch leiser. In Pankow zeigt die Seite „Mitbestimmen“, wo Kinder und Jugendliche ihre Ideen für den Kiez einbringen können: beim Kinder- und Jugendbüro, bei der Jugendjury, die Jugendprojekte fördert, oder online auf mein.berlin.de, wo man Ideen einreicht, abstimmt und kommentiert. Andere Bezirke haben ähnliche Angebote.</p><p class="small"><a href="https://www.berlin.de/ba-pankow/politik-und-verwaltung/service-und-organisationseinheiten/sozialraumorientierte-planungskoordination/stadtteilkoordination/mitbestimmen-1571305.php" target="_blank" rel="noopener">Pankow: Mitbestimmen für Kinder und Jugendliche ›</a> · <a href="https://mein.berlin.de" target="_blank" rel="noopener">mein.berlin.de ›</a></p>';
+  var j=h.indexOf('</div>',h.indexOf(r));h=h.slice(0,j)+still+h.slice(j);}
+}catch(e){}return h;};})(viewInfo);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-frn]");if(!b||ST.tab!=="fragen")return;e.preventDefault();e.stopImmediatePropagation();var p=b.getAttribute("data-frn").split(":"),S=frS();if(!S.n)S.n={};var A=S.n[p[0]]=S.n[p[0]]||{};
+ if(p[1]==="t"&&A.t===undefined)A.t=p[2];else if(p[1]==="c"){var ta=document.getElementById("frnta_"+p[0]);if(ta){A.x=ta.value;A.c=ta.value;}}
+ frSv(S);var y=window.scrollY;render();window.scrollTo(0,y);},true);
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.id||t.id.indexOf("frnta_")!==0||ST.tab!=="fragen")return;var S=frS();if(!S.n)S.n={};var i=t.id.slice(6);S.n[i]=S.n[i]||{};S.n[i].x=t.value;frSv(S);},true);
 
 /* 28.12.2026 (Doreen): „Da steht so ellenlang für jeden Artikel. Das macht kein Mensch.“ Wer nur schnell drüberfliegt, soll trotzdem etwas lernen:
    Überschrift und Leitsatz reichen oft, um den Standort zu erkennen. Die Fragen knüpfen direkt daran an: Berichtet der Satz oder wertet er? Durch welches Mittel?
