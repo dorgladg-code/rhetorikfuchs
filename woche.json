@@ -1,6 +1,44 @@
 {
- "stand": "2026-12-27",
+ "stand": "2026-12-28",
  "h": [
+  {
+   "ic": "🪖",
+   "t": "Neue Debatte über die Wehrpflicht?",
+   "x": "Der CDU-Verteidigungspolitiker Thomas Röwekamp glaubt nicht, dass Freiwillige reichen, um die Bundeswehr dauerhaft einsatzbereit zu machen, und erwartet eine neue Debatte über die Wehrpflicht. Verteidigungsminister Boris Pistorius (SPD) sah vor Weihnachten derzeit keinen Anhaltspunkt, ernsthaft darüber zu diskutieren.",
+   "f": "Reicht Freiwilligkeit, oder braucht die Bundeswehr wieder eine Wehrpflicht?",
+   "go": "deb",
+   "gl": "Zum Debattenraum",
+   "src": "ZDFheute, 27.12.2026",
+   "o": [
+    "Freiwillig reicht",
+    "Teils",
+    "Wehrpflicht nötig"
+   ],
+   "g": [
+    "Wenn sich auf Dauer nicht genug Freiwillige melden, bleibt die Bundeswehr unterbesetzt. Erst im Ernstfall umzusteuern, könnte zu spät sein.",
+    "Eine Pflicht greift tief in das Leben junger Menschen ein. Solange nicht gezeigt ist, dass Freiwilligkeit scheitert, sollte sie zuerst eine echte Chance bekommen."
+   ],
+   "a": "Dieses Haus würde die Wehrpflicht wieder einführen."
+  },
+  {
+   "ic": "📦",
+   "t": "Rüstungsexporte erreichen Rekord",
+   "x": "Die Bundesregierung hat 2026 bis zum 3. Dezember Rüstungsexporte im Wert von 20,71 Milliarden Euro genehmigt, so viel wie nie zuvor. Der bisherige Rekord lag 2024 bei 13,4 Milliarden Euro. Wichtigster Empfänger ist die Ukraine mit 6,23 Milliarden Euro.",
+   "f": "Ein Rekord bei Waffenexporten: eher Verantwortung oder eher ein Grund zur Sorge?",
+   "go": "deb",
+   "gl": "Zum Debattenraum",
+   "src": "ZDFheute / dpa, 28.12.2026",
+   "o": [
+    "Verantwortung",
+    "Teils",
+    "Grund zur Sorge"
+   ],
+   "g": [
+    "Mehr als zwei Drittel der genehmigten Summe gehen nicht an die Ukraine. Wer nur auf den wichtigsten Empfänger schaut, verliert leicht aus dem Blick, wohin der große Rest geht.",
+    "Der wichtigste Empfänger ist ein Land im Krieg, das Unterstützung braucht. Eine hohe Summe allein sagt deshalb wenig darüber, ob die Exporte richtig oder falsch sind."
+   ],
+   "a": "Dieses Haus würde Rüstungsexporte strenger begrenzen."
+  },
   {
    "ic": "🤖",
    "t": "KI-Agenten dichten statt rechnen: OpenAI stoppt Modell",
@@ -66,67 +104,6 @@
    "a": "Dieses Haus glaubt, dass Maschinen kreativ sein können."
   },
   {
-   "ic": "🏛️",
-   "t": "Bundesrat lässt ein mögliches AfD-Verbotsverfahren prüfen",
-   "x": "Der Bundesrat will eine Bund-Länder-Arbeitsgruppe Belege sammeln lassen. Bundesinnenminister Dobrindt (CSU) lehnt das ab und schlägt stattdessen ein Expertengremium vor. Einen Verbotsantrag stellen könnten nur Bundestag, Bundesrat oder Bundesregierung.",
-   "f": "„Prüfen heißt nicht verbieten“, sagen die einen. „Politisch stellen statt verbieten“, sagen die anderen. Was überzeugt dich mehr, und warum?",
-   "go": "deb",
-   "gl": "Zum Debattenraum",
-   "src": "tagesschau.de, 19.12.2026; ZDFheute, 20.12.2026",
-   "ty": [
-    {
-     "kw": [
-      "demokratie",
-      "verfassung\\w*",
-      "grundgesetz",
-      "wehrhaft\\w*"
-     ],
-     "say": "{w}: Das Grundgesetz sieht Parteiverbote ausdrücklich vor, als Schutz der Demokratie. Die Hürden sind aber sehr hoch.",
-     "r": "Woran würdest du festmachen, ob eine Partei die Demokratie gefährdet?"
-    },
-    {
-     "kw": [
-      "wähler\\w*",
-      "stimmen",
-      "gewählt",
-      "meinungsfreiheit"
-     ],
-     "say": "{w}: Das ist das Argument der Kritiker: Viele Menschen haben diese Partei gewählt. Befürworter sagen: Auch Gewählte müssen sich an die Verfassung halten.",
-     "r": "Wie würdest du beide Seiten in einem Satz zusammenbringen?"
-    },
-    {
-     "kw": [
-      "opfer\\w*",
-      "märtyrer\\w*",
-      "stärker",
-      "nützt"
-     ],
-     "say": "{w}: Genau das befürchten manche: dass ein Verfahren die Partei eher stärkt.",
-     "r": "Was spräche dagegen?"
-    },
-    {
-     "kw": [
-      "gericht\\w*",
-      "karlsruhe",
-      "beweis\\w*",
-      "belege"
-     ],
-     "say": "{w}: Richtig, entscheiden würde am Ende das Bundesverfassungsgericht. Deshalb sammelt die Arbeitsgruppe zuerst Belege.",
-     "r": "Warum ist es wohl sinnvoll, erst zu prüfen und dann zu entscheiden?"
-    }
-   ],
-   "o": [
-    "Prüfen",
-    "Beides",
-    "Politisch stellen"
-   ],
-   "g": [
-    "Ein Verbotsverfahren kann eine Partei zum Opfer machen und ihr neue Anhänger bringen. Wähler überzeugt man mit Argumenten, nicht vor Gericht.",
-    "Das Grundgesetz sieht Parteiverbote ausdrücklich als Schutz der Demokratie vor. Prüfen heißt nur, dieses Werkzeug ernst zu nehmen."
-   ],
-   "a": "Dieses Haus glaubt, dass man Parteien politisch statt juristisch stellen sollte."
-  },
-  {
    "ic": "🇺🇳",
    "t": "Erstmals eine Frau an der UN-Spitze, aber nur für zwei Monate",
    "x": "Die UN-Generalversammlung hat Catherine Pollard aus Guyana als Übergangs-Generalsekretärin bestätigt. Der Sicherheitsrat konnte sich nicht auf eine dauerhafte Nachfolge für António Guterres einigen, vor allem wegen unterschiedlicher Interessen der fünf Vetomächte.",
@@ -144,25 +121,6 @@
     "Ohne Veto könnten mächtige Staaten überstimmt werden und sich dann ganz von der UN abwenden. Das Veto hält sie am Tisch."
    ],
    "a": "Dieses Haus würde das Vetorecht im UN-Sicherheitsrat abschaffen."
-  },
-  {
-   "ic": "🛍️",
-   "t": "Händler enttäuscht vom Weihnachtsgeschäft",
-   "x": "Laut einer Umfrage des Handelsverbands HDE unter rund 300 Händlern sind 71 Prozent mit dem bisherigen Weihnachtsgeschäft unzufrieden. Der Verband rechnet trotzdem mit 129,2 Milliarden Euro Umsatz im November und Dezember, nominal 2 Prozent mehr als 2025.",
-   "f": "Weniger zufrieden, aber mehr Umsatz? Wie passt das zusammen?",
-   "go": "wirt",
-   "gl": "Zum Wirtschaftsraum",
-   "src": "Münster Aktuell (HDE-Umfrage), 20.12.2026",
-   "o": [
-    "Passt zusammen",
-    "Teils",
-    "Passt nicht"
-   ],
-   "g": [
-    "Wenn der Umsatz wirklich wächst, müssten die Händler eigentlich zufrieden sein. Dass 71 Prozent klagen, spricht eher dafür, dass die Prognose zu optimistisch ist.",
-    "Das Plus von 2 Prozent ist nominal, Preissteigerungen sind nicht herausgerechnet. Mehr Geld in der Kasse kann also trotzdem weniger Besucher und weniger verkaufte Ware bedeuten."
-   ],
-   "a": "Dieses Haus würde lieber online als im Laden einkaufen."
   }
  ]
 }

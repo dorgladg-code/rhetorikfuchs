@@ -1,55 +1,55 @@
 {
- "stand": "2026-12-27",
+ "stand": "2026-12-28",
  "fragen": [
   {
-   "q": "Welche vier Länder sollen von 2027 bis 2030 nacheinander den Vorsitz der OSZE übernehmen (Stand: 26.12.2026)?",
+   "q": "Wie hoch waren die von der Bundesregierung genehmigten Rüstungsexporte 2026 bis zum 3. Dezember?",
    "a": [
-    "Norwegen, Aserbaidschan, Österreich und Armenien",
-    "Deutschland, Frankreich, Polen und Italien",
-    "Schweden, Finnland, Dänemark und Island"
+    "Rund 20,7 Milliarden Euro, so viel wie nie zuvor",
+    "Rund 5 Milliarden Euro, deutlich weniger als im Vorjahr",
+    "Rund 100 Milliarden Euro"
    ],
-   "e": "Der amtierende OSZE-Vorsitzende, der Schweizer Außenminister Ignazio Cassis, hat die Einigung verkündet. Sie gilt als angenommen, wenn kein Teilnehmerstaat binnen fünf Tagen schriftlich widerspricht.",
-   "src": "ZDFheute, 26.12.2026"
+   "e": "Das geht aus einer Antwort des Wirtschaftsministeriums auf eine Anfrage aus dem Bundestag hervor. Der bisherige Rekord lag 2024 bei 13,4 Milliarden Euro, wichtigster Empfänger ist die Ukraine.",
+   "src": "ZDFheute / dpa, 28.12.2026"
   },
   {
-   "q": "Was hat Südkoreas Präsident Lee Jae Myung am 26.12.2026 verkündet?",
+   "q": "Wer hat laut Hochrechnung die Präsidentschaftswahl in Serbien gewonnen (Stand: 27.12.2026)?",
    "a": [
-    "Den Baubeginn atomgetriebener U-Boote mit eigener Technik",
-    "Die Anschaffung eigener Atomwaffen",
-    "Die Abschaffung aller U-Boote der Marine"
+    "Radomir Saicic, ein Chemieprofessor, aufgestellt von der Studentenliste",
+    "Ein Kandidat der bisherigen Regierungspartei",
+    "Niemand, die Wahl wurde abgesagt"
    ],
-   "e": "Südkorea hatte bisher nur dieselbetriebene U-Boote. Atomgetriebene U-Boote waren Teil eines Sicherheits- und Handelsabkommens mit den USA vom November 2025.",
-   "src": "ZDFheute, 26.12.2026"
+   "e": "Der 65-Jährige kam laut Hochrechnung auf rund 80 Prozent der Stimmen. Die Oppositionsbewegung hatte schon die Parlamentswahl im Oktober deutlich gewonnen.",
+   "src": "ZDFheute, 27.12.2026"
   },
   {
-   "q": "Warum müssen Astronauten an der Internationalen Raumstation ISS einen Außeneinsatz zur Reparatur machen (Stand: 26.12.2026)?",
+   "q": "Wie will US-Präsident Donald Trump mit dem Gesetz für strengere Exportkontrollen gegen China umgehen (Stand: 27.12.2026)?",
    "a": [
-    "Einer der beiden äußeren Kühlkreisläufe ist ausgefallen",
-    "Ein Sonnensegel ist abgebrochen",
-    "Die Funkverbindung zur Erde ist dauerhaft gestört"
+    "Er unterschreibt es nicht, legt aber auch kein Veto ein",
+    "Er legt sein Veto ein und stoppt es",
+    "Er hat es bereits unterschrieben"
    ],
-   "e": "Laut NASA fiel einer der zwei äußeren Kühlkreisläufe unerwartet aus. Der US-Astronaut Anil Menon und der Kanadier Joshua Kutryk sollen ihn am Sonntag reparieren.",
-   "src": "ZDFheute, 26.12.2026"
+   "e": "So kann das vom Kongress beschlossene Gesetz auch ohne seine Unterschrift in Kraft treten. Es soll verhindern, dass moderne KI-Chips nach China geliefert werden.",
+   "src": "ZDFheute, 27.12.2026"
   },
   {
-   "q": "Wie hat sich 2026 das Geld entwickelt, das Bürgerinnen und Bürger freiwillig zur Tilgung der Staatsschulden spenden (Stand: 21.12.2026)?",
+   "q": "Was erwartet das Vergleichsportal Verivox zum Jahreswechsel für die Preise in der Grundversorgung?",
    "a": [
-    "Es ist auf rund 59.000 Euro gesunken, nach gut 123.000 Euro im Vorjahr",
-    "Es ist auf über eine Million Euro gestiegen",
-    "Es ist ungefähr gleich geblieben"
+    "Strom wird günstiger, Gas teurer",
+    "Strom und Gas werden beide teurer",
+    "Gas wird günstiger, Strom teurer"
    ],
-   "e": "Spenden auf das Konto der Bundesbank zur Schuldentilgung haben sich etwa halbiert. Seit dem Start 2006 kamen rund 1,7 Millionen Euro zusammen, bei Bundesschulden von knapp zwei Billionen Euro.",
-   "src": "ZDFheute, 26.12.2026"
+   "e": "Gas soll sich im Schnitt um knapp neun Prozent verteuern. Strom wird vor allem wegen der gesenkten Stromsteuer billiger.",
+   "src": "dpa / news.de, 28.12.2026"
   },
   {
-   "q": "Wann wollen Linke, Grüne und SPD in Berlin ihren Koalitionsvertrag vorstellen (Stand: 27.12.2026)?",
+   "q": "Was hat die Karibische Gemeinschaft Caricom am 27.12.2026 angeboten?",
    "a": [
-    "Am 4. Januar",
-    "Noch vor Silvester",
-    "Erst im März"
+    "Zwischen den USA und Kuba zu vermitteln",
+    "Truppen nach Kuba zu schicken",
+    "Alle Handelsbeziehungen zu den USA abzubrechen"
    ],
-   "e": "Danach stimmen die Mitglieder ab: bei SPD und Linken verbindlich vom 4. bis 19. Januar. Die Grünen planen eine Mitgliederbefragung und am 16. Januar einen Parteitag.",
-   "src": "dpa / news.de, 27.12.2026"
+   "e": "Die Gemeinschaft mit 23 Mitgliedsstaaten will eine militärische Konfrontation verhindern. Guyana sowie Trinidad und Tobago trugen die Erklärung nicht mit.",
+   "src": "ZDFheute, 27.12.2026"
   }
  ]
 }
