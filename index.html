@@ -9464,6 +9464,12 @@ nav.bar button.on b{color:#C8642A}
 .kisqf2{font-size:.85rem;font-weight:700;margin:8px 0 5px}
 .kisqfb{background:#FFF3E6;border-radius:9px;padding:7px 10px;margin:8px 0 0;font-size:.92rem;line-height:1.45}
 .kisqtief{font-weight:700;margin:14px 0 4px;color:#2B2540}
+.dibtns{grid-template-columns:1fr}
+.dipos{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.dipos .bgo{text-align:left;font-size:.92rem}
+.dipos .bgo.ok{background:#E3F3E6;border-color:#7BB98A}
+.dilist{margin:6px 0 10px 18px;line-height:1.5}
+#didraussen{scroll-margin-top:90px}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -25909,6 +25915,87 @@ function navInRoom(){
 doBack=(function(old){return function(){var vonHandy=false;try{vonHandy=!!(window.event&&window.event.type==="popstate");}catch(e){}
  if(navInRoom()){if(vonHandy){try{history.pushState({n:NAV.length},"");}catch(e){}}return true;}
  return old.apply(this,arguments);};})(doBack);
+
+/* 28.12.2026 (Doreen, im Humboldt Forum): Raum „Wem gehören die Dinge im Museum?“, ein Fuchsort mit Stationen.
+   Quellen: Museumstafeln im Humboldt Forum (nur sinngemäß), Doreens Fotos (nur das Stelen-Foto wird gezeigt, Foto: privat; Kunstwerke von heute nur beschrieben).
+   Geprüft 28.12.2026: Dürer, Tagebuch der niederländischen Reise 1520 (gemeinfrei); Film „Les statues meurent aussi“ 1953, in Frankreich bis 1963 verboten
+   (sensesofcinema, filmsdefrance); Benin-Bronzen: 1897 bei der britischen „Strafexpedition“ geraubt, SPK überträgt im August 2022 das Eigentum an 512 Objekten an Nigeria,
+   rund ein Drittel bleibt als Leihgabe in Berlin (smb.museum); 2023 überträgt Nigerias Präsident das Eigentum an den Oba von Benin, darüber wird gestritten (dpa/Berliner Zeitung, ORF). */
+try{RFR.push({id:"dinge",ic:"🗝️",n:"Wem gehören die Dinge im Museum?",reg:"S",d:1,go:'data-go="dinge"',tab:"dinge",e:"Ein Fuchsort im Humboldt Forum: Wie kamen die Dinge nach Berlin, wessen Geschichte fehlt, und sollen sie zurück?",t:"Herkunft prüfen, fehlende Stimmen suchen, eine eigene Position finden.",w:"Wenn du im Museum stehst und dich fragst, wie das alles hierhergekommen ist."});}catch(e){}
+try{DR_THEMEN.forEach(function(T){if(T[0]==="Philosophie, Staat, Gesellschaft"&&T[2].indexOf("dinge")<0){var i=T[2].indexOf("freiheit");T[2].splice(i>=0?i+1:1,0,"dinge");}});}catch(e){}
+try{HF_TH.push({id:"dinge",ic:"🗝️",n:"Wem gehören die Dinge?",tags:"Museum Humboldt Forum Kolonialismus Rückgabe Benin Guatemala Stelen Dürer Erbe Eigentum"});}catch(x){}
+try{SU_KW.dinge="museum humboldt forum kolonial kolonialismus rückgabe restitution benin bronzen guatemala stelen dürer erbe eigentum sammlung herkunft amazonien raubkunst";}catch(e){}
+try{TH_T.dinge=["Wem gehört das?",[["dinge","Wem gehören die Dinge im Museum?"],["freiheit","Freiheit in deiner Stadt"],["bdeut","Bilder lesen und deuten"],["orte","Orte zum Mitdenken"]]];TH_R.freiheit=(TH_R.freiheit||[]).concat(["dinge"]);TH_R.bdeut=(TH_R.bdeut||[]).concat(["dinge"]);}catch(e){}
+
+var DI_SORT=[
+ ["Der Direktor des Berliner Museums hat mit dem Besitzer des Landes verhandelt und die Steine gekauft.",0,"Es gab einen Kauf. Aber frag weiter: Gehörten Steine, die über tausend Jahre alt sind, wirklich dem Mann, auf dessen Plantage sie lagen?"],
+ ["Ein Minister in Guatemala war gegen die Ausfuhr.",1,"Der Staat, aus dem die Steine kamen, wollte sie behalten. Das zählt."],
+ ["Erst mit Hilfe eines deutschen Diplomaten gab es die Lizenz zur Ausfuhr.",2,"Formal gab es eine Lizenz, also eine Erlaubnis. Aber sie kam durch Druck von außen zustande. Ob das fair war, ist die eigentliche Frage."],
+ ["Statt zu sägen, schlugen Steinbrecher die Reliefs ab und beschädigten sie schwer.",1,"Wer etwas mitnimmt und es dabei zerstört, kann sich schlecht darauf berufen, es nur bewahren zu wollen."],
+ ["Heute graben Fachleute aus Guatemala und den USA gemeinsam vor Ort, und die Funde bleiben im Museo El Baúl.",2,"Das ändert nichts daran, wie die Stelen damals nach Berlin kamen. Es zeigt aber, wie es heute anders geht."]];
+var DI_SK=["spricht eher für Berlin","spricht eher dagegen","kommt drauf an"];
+var DI_POS=[
+ ["zur","Zurückgeben, was unter Zwang oder gegen den Willen nach Europa kam","Stark. Aber prüf: Wem gibst du zurück? 2022 hat Berlin das Eigentum an 512 Benin-Bronzen an Nigeria übertragen. Ein Jahr später hat Nigerias Präsident sie dem König von Benin übertragen, und darüber wird seitdem gestritten. Zurückgeben ist also erst der Anfang der Frage."],
+ ["hier","Im Museum lassen, aber ehrlich erzählen, wie sie herkamen","Das ist ein Argument, das viele Museen bringen: Hier sehen Menschen aus aller Welt die Dinge. Aber prüf: Würdest du genauso urteilen, wenn ein fremdes Museum die Grabsteine deiner Großeltern ausstellt, mit einem ehrlichen Schild daneben?"],
+ ["gem","Fall für Fall gemeinsam mit den Herkunftsländern entscheiden","Klingt fair. Aber prüf: Wer sitzt bei „gemeinsam“ am längeren Hebel? Das Museum hat die Dinge schon. Gemeinsam ist nur dann gemeinsam, wenn auch ein Nein möglich ist."]];
+
+function diS(){var s=ld("dinge",null);if(!s||typeof s!=="object")s={};if(!s.s)s.s={};return s;}
+function diSv(s){sv("dinge",s);}
+function diTa(id,ph,val,rows){return '<textarea id="'+id+'" class="bgta" rows="'+(rows||2)+'" placeholder="'+esc(ph)+'">'+esc(val||"")+'</textarea>';}
+
+function viewDinge(){var S=diS(),h='<div class="bgw diw"><button class="back" data-go="start">‹ Start</button><h1>🗝️ Wem gehören die Dinge im Museum?</h1><p class="bglern"><b>Hier lernst du,</b> zu prüfen, wie ein Ding ins Museum kam, zu fragen, wessen Geschichte dabei fehlt, und eine eigene Position zu finden: Soll es bleiben oder zurück?</p>';
+ if(typeof IMG_STELEN!=="undefined")h+='<figure class="frfig"><img src="'+IMG_STELEN+'" alt="Drei hohe Steinstelen mit Reliefs von Figuren in einem hellen Museumssaal, davor eine Bank"><figcaption>Stelen aus Cotzumalhuapa, Guatemala, im Humboldt Forum · Foto: privat</figcaption></figure>';
+ h+=rdFig("fox","Jedes Ding im Museum hat zwei Geschichten: wofür es gemacht wurde und wie es nach Berlin kam. Die zweite steht oft nur klein auf dem Schild. Lies sie mit mir.");
+
+ /* Mitdenken */
+ h+='<h2 class="drsec">Mitdenken</h2>';
+ h+='<div class="bgsec"><p class="bgk">1 · Bewundern</p><p>Im Jahr 1520 sieht der Maler Albrecht Dürer in Brüssel Schätze aus Mexiko, die man Kaiser Karl V. gebracht hat: eine Sonne aus Gold und einen Mond aus Silber, jeweils so breit, wie ein Mann die Arme ausstrecken kann.</p><p>Dürer ist hingerissen. In seinem Tagebuch schreibt er, er habe in seinem ganzen Leben <q>nichts gesehen, was mein Herz so erfreute</q>. Er staunt über die Erfindungsgabe der Menschen in den fernen Ländern.</p><p>Wie die Dinge nach Brüssel kamen und was die Menschen in Mexiko dazu sagten, steht nicht in seinem Tagebuch.</p>'+'<p>Und noch etwas macht die Geschichte schwieriger: Auch das Aztekenreich war ein Imperium. Von ihrer Hauptstadt Tenochtitlan aus machten die Azteken mit zwei verbündeten Städten Provinzen vom Atlantik bis zum Pazifik tributpflichtig.</p><p>Viele unterworfene Völker waren unzufrieden. Deshalb kämpften sie 1521 an der Seite der Spanier. Ohne sie hätten die Spanier die Azteken wohl nicht besiegt.</p>'+rdFig("fox","Dürer bewundert ehrlich. Aber gibt Bewunderung ein Recht darauf, etwas zu besitzen? Und siehst du: Hier gibt es nicht einfach Gute und Böse. Wer erzählt die Geschichte, und aus wessen Sicht?")+diTa("dita1","Bewundern heißt für mich nicht … / Mir fällt auf, dass Dürer nicht …",S.a)+'</div>';
+
+ var fertig=0;DI_SORT.forEach(function(x,i){if(S.s[i]!==undefined)fertig++;});
+ h+='<div class="bgsec"><p class="bgk">2 · Wie kam es her?</p><p>Die Stelen auf dem Foto wurden Anfang der 1860er Jahre in Guatemala gefunden, bei Rodungen auf einer Plantage. 1876 kaufte der Direktor des Berliner Völkerkundemuseums sie dem Besitzer des Landes ab. Dann begann der Abtransport auf Ochsenkarren zum Hafen.</p><p>Die Stelen stammen aus dem Gebiet, in dem Maya leben. Ihre Sprachen werden bis heute gesprochen, obwohl die Maya lange benachteiligt wurden und im Bürgerkrieg in Guatemala von 1960 bis 1996 schwere Gewalt erlebten.</p><p>Ihre alte Schrift aus etwa 800 Zeichen konnte man lange nicht lesen. Erst in den 1950er Jahren erkannte der russische Forscher Juri Knorossow, dass viele Zeichen für Laute stehen.</p><p class="small">Sortier die Fakten: Was spricht eher dafür, dass die Stelen zu Recht in Berlin stehen, was eher dagegen? '+fertig+' von '+DI_SORT.length+'.</p>';
+ DI_SORT.forEach(function(x,i){var a=S.s[i];h+='<div class="frsort"><p class="frq">'+esc(x[0])+'</p><div class="frbtns dibtns">'+DI_SK.map(function(s,k){var cl=a===undefined?'':(k===x[1]?' ok':(k===a?' nein':''));return '<button class="bgo'+cl+'" data-dis="'+i+':'+k+'"'+(a!==undefined?' disabled':'')+'>'+esc(s)+'</button>';}).join("")+'</div>';
+  if(a!==undefined)h+='<p class="frfb">'+(a===x[1]?'✓ ':'Der Fuchs sieht es so: '+esc(DI_SK[x[1]])+'. ')+esc(x[2])+'</p>';h+='</div>';});
+ if(fertig===DI_SORT.length)h+=rdFig("fox","Fällt dir etwas auf? Nach den Regeln von damals war vieles erlaubt: Es gab einen Kauf und eine Lizenz. Ob es gerecht war, ist eine andere Frage. Genau diesen Unterschied zwischen erlaubt und gerecht musst du in jeder Debatte über Museen auseinanderhalten.");
+ h+=rdFig("fox","Übrigens: Guatemala kennst du vielleicht schon aus der Aktuellen Runde zu Kuba. 1954 half der US-Geheimdienst dort, die gewählte Regierung zu stürzen. Wie oft haben Mächtige von außen über Guatemala entschieden?")+'<div class="bgweiter"><button class="rhlnk" data-dikuba="1">Zur Aktuellen Runde: USA und Kuba ›</button></div></div>';
+
+ h+='<div class="bgsec"><p class="bgk">3 · Wer fehlt?</p><p>In einem Raum hängen fünfzehn kleine Kisten. Aus der Ferne sieht man darin nur zerknüllte Jute. Erst wenn man nah herangeht, werden Gesichter daraus. Die Künstlerin Elotodé Sokpoh aus Togo hat sie 2025 gemacht.</p><p>Jute ist der Stoff, aus dem Säcke für Kaffee und Baumwolle genäht wurden, also für genau die Waren, für die Menschen in den Kolonien ausgebeutet wurden und Zwangsarbeit leisten mussten.</p><p>Die Gesichter stehen für Menschen, deren Leben in den kolonialen Archiven kaum vorkommt. Ihre Geschichten muss man sich vorstellen, weil niemand sie aufgeschrieben hat.</p>'+'<p>Manchmal fehlen Stimmen, weil man sie zerstört hat. Die Azteken und ihre Nachbarn schrieben in bunten Bilderhandschriften, gefaltet wie eine Ziehharmonika. Viele Zeichen funktionierten wie heutige Icons: Ein Adler auf einem Kaktus stand für ihre Hauptstadt.</p><p>Das ist so ähnlich, wie heute das Brandenburger Tor für Berlin steht.</p><p>Die Spanier ließen ganze Bibliotheken davon als Teufelswerk verbrennen. Die Schrift lebte trotzdem weiter, gemischt mit spanischen Elementen. Später nutzten spanische Gerichte solche Familien- und Landkarten-Dokumente sogar als Beweis, wem Land und Herrschaft gehörten.</p>'+rdFig("fox","Erst hinsehen, dann erzählen. Bei Cicero hast du schon gefragt: Wer erzählt hier, und wer fehlt? In einem Archiv ist es genauso. Wer hat aufgeschrieben, was in den Akten steht, und wessen Stimme fehlt?")+diTa("dita3","In den Akten fehlt vermutlich, was … erlebt haben. Erzählen könnte das heute …",S.c)+'</div>';
+
+ /* Mitreden */
+ h+='<h2 class="drsec">Mitreden</h2>';
+ h+='<div class="bgsec"><p class="bgk">4 · Stirbt ein Ding im Museum?</p><p>1953 drehten Chris Marker und Alain Resnais den Film „Auch Statuen sterben“. In Auftrag gegeben hatte ihn Alioune Diop, der Gründer der Zeitschrift Présence Africaine.</p><p>Der Film sagt sinngemäß: Wenn Menschen sterben, werden sie Geschichte. Wenn Statuen sterben, werden sie Kunst. Gemeint ist: Im Museum verliert ein Ding seine Bedeutung.</p><p>Was einmal zu einem Ritual gehörte, wird ein Ausstellungsstück hinter Glas.</p><p>Der Film war so unbequem, dass Frankreich ihn nach der ersten Vorführung 1953 verbot. Vollständig zu sehen war er dort erst 1963.</p><p>Im Humboldt Forum steht an anderer Stelle ein Gegenentwurf. In der Ausstellung zu Amazonien heißt es sinngemäß: Viele dieser Dinge gibt es vor Ort nicht mehr. Das ist ein Grund zur Trauer.</p><p>Aber ein Ding kann wieder lebendig werden, wenn Menschen aus den Herkunftsgemeinschaften es wieder besuchen, wieder benutzen und mit dem Museum zusammenarbeiten.</p>'+rdFig("fox","Zwei Sichtweisen also: Das Museum tötet die Dinge. Oder: Das Museum kann sie wieder zum Leben bringen, wenn es nicht allein entscheidet. Und noch etwas: Die Tafel im Museum lobt den Film nicht nur. Sie kritisiert auch, dass er die afrikanische Kunst seiner Zeit unterschätzt hat. Auch Kritiker haben blinde Flecken.")+diTa("dita4","Ein Ding stirbt im Museum, wenn … Es lebt weiter, wenn …",S.d)+'</div>';
+
+ h+='<div class="bgsec"><p class="bgk">5 · Sollen sie zurück?</p><p>Viele Museen in Europa sammelten in der Kolonialzeit. Manches wurde gekauft oder getauscht, manches unter Druck erworben, manches geraubt.</p><p>Ein bekanntes Beispiel sind die Benin-Bronzen: Britische Soldaten raubten sie 1897 aus dem Königspalast von Benin im heutigen Nigeria. Viele kamen danach über den Kunsthandel auch nach Deutschland.</p><p>2022 übertrug die Stiftung Preußischer Kulturbesitz Nigeria das Eigentum an 512 Objekten. Rund ein Drittel davon bleibt als Leihgabe in Berlin.</p><p class="small"><b>Wo stehst du?</b> Tipp an, was dir am meisten einleuchtet. Der Fuchs hält dagegen.</p><div class="dipos">'+DI_POS.map(function(p){return '<button class="bgo'+(S.p===p[0]?' ok':'')+'" data-dipos="'+p[0]+'">'+esc(p[1])+'</button>';}).join("")+'</div>';
+ var P=DI_POS.filter(function(p){return p[0]===S.p;})[0];
+ if(P)h+=rdFig("fox",P[2])+diTa("dita5","Ich bleibe dabei, weil … / Ich ändere meine Meinung, weil …",S.e,3);
+ h+='<p class="small"><a href="https://www.smb.museum/museen-einrichtungen/humboldt-forum/ueber-das-humboldt-forum/nachrichten/detail/rueckkehr-der-ersten-zehn-benin-objekte-aus-der-sammlung-des-ethnologischen-museum-der-staatlichen-museen-zu-berlin/" target="_blank" rel="noopener">Staatliche Museen zu Berlin: Rückkehr der Benin-Objekte ›</a></p></div>';
+
+ /* Mitmischen */
+ h+='<h2 class="drsec">Mitmischen</h2>';
+ h+='<div class="bgsec" id="didraussen"><p class="bgk">Draußen: Ins Humboldt Forum</p><p>Geh ins Humboldt Forum am Schlossplatz und such dir ein Ding aus, das dich anspricht. Dann lies das Schild wie ein Detektiv:</p><ul class="dilist"><li>Wann und von wem wurde es gemacht, und wofür?</li><li>Wann kam es nach Berlin, und durch wen?</li><li>Steht da, ob jemand gefragt wurde?</li><li>Was steht <i>nicht</i> auf dem Schild?</li></ul><p>Bei den Bilderhandschriften kannst du außerdem ein Spiel machen: Erfinde ein Zeichen wie die Azteken, das für deinen Kiez steht. Würden andere es erkennen?</p>'
+  +'<p>Zurzeit fragt das Humboldt Forum selbst zwei Jahre lang unter dem Titel „Mein. Dein. Unser!?“ nach Eigentum und Erbe: wem Wasser und Erde gehören, wem die Dinge im Museum gehören und wie man fair zusammenlebt.</p><p>Dazu gibt es Führungen, Workshops und Gespräche. Dort kannst du deine Frage stellen. Wie man eine gute Frage stellt, übst du im Raum „Wie stellt man eine gute Frage?“.</p>'
+  +'<p>Und wenn du in der Ausstellung zu Tansania bist: Dort steht ein großer Holztisch für Bao, ein Strategiespiel aus Ostafrika.</p><p>Tansanias erster Präsident Julius Nyerere sah darin ein Symbol für strategisches Denken und Diplomatie. Wer gut spielt, denkt die Züge des anderen voraus, wie beim Debattieren.</p>'
+  +diTa("dita6","Mein Ding: … Auf dem Schild steht … Es fehlt …",S.f,3)
+  +'<p class="small"><a href="https://www.humboldtforum.org" target="_blank" rel="noopener">Humboldt Forum: Ausstellungen und Programm ›</a></p><div class="bgweiter"><button class="rhlnk" data-go="fragen">Eine gute Frage vorbereiten ›</button></div></div>';
+
+ h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du liest ein Museumsschild mit zwei Fragen im Kopf: Wofür wurde das Ding gemacht, und wie kam es hierher? Du unterscheidest zwischen erlaubt und gerecht. Du fragst, wessen Stimme in den Akten fehlt.</p><p>Und du kannst begründen, ob ein Ding bleiben oder zurück soll, und hältst auch die Gegenfrage aus.</p><div class="bgweiter"><button class="rhlnk" data-go="freiheit">Weiter: Freiheit in deiner Stadt ›</button></div></div>';
+ h+='<p class="small bgquelle">Nach den Tafeln im Humboldt Forum (sinngemäß), Dürers Tagebuch (1520), den Staatlichen Museen zu Berlin und Filmgeschichten zu „Les statues meurent aussi“. Die Kunstwerke von heute sind geschützt und werden hier nur beschrieben.</p>';
+ try{if(typeof thBox==="function")h+=thBox(["dinge","fragen"],"dinge");}catch(e){}
+ return h+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="dinge")return viewDinge();return old.apply(this,arguments);};})(viewInfo);
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-dis],[data-dipos],[data-dikuba]");if(!t)return;
+ if(t.hasAttribute("data-dikuba")){e.preventDefault();e.stopImmediatePropagation();try{AKTSEL="kuba";}catch(x){}ST.tab="akt";render();window.scrollTo(0,0);return;}
+ if(ST.tab!=="dinge")return;e.preventDefault();e.stopImmediatePropagation();var S=diS(),y=window.scrollY;
+ if(t.hasAttribute("data-dis")){var p=t.getAttribute("data-dis").split(":");if(S.s[+p[0]]===undefined){S.s[+p[0]]=+p[1];var n=0;for(var k in S.s)n++;if(n===DI_SORT.length){try{addPts&&addPts("dinge",3);}catch(x){}try{ukMark&&ukMark("dinge");}catch(x){}}}}
+ else S.p=t.getAttribute("data-dipos");
+ diSv(S);render();window.scrollTo(0,y);},true);
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.id||t.id.indexOf("dita")!==0||ST.tab!=="dinge")return;var S=diS(),m={dita1:"a",dita3:"c",dita4:"d",dita5:"e",dita6:"f"}[t.id];if(!m)return;S[m]=t.value;diSv(S);},true);
+
+/* Querverweise: Freiheitsraum, Kuba-Runde, Orte, Draußen-Listen */
+try{ORTE.push(["🗝️","Museum mit Fragen",[["Humboldt Forum","Schlossplatz in Mitte. Dinge aus der ganzen Welt, viele aus der Kolonialzeit. Fuchs-Aufgabe: Such dir ein Ding aus und lies das Schild wie ein Detektiv: Wie kam es hierher, und wer fehlt? Die Fragen dazu stehen im Raum „Wem gehören die Dinge im Museum?“.","https://www.humboldtforum.org","Humboldt Forum ›"]]]);}catch(e){}
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{
+ if(ST.tab==="freiheit"&&h.indexOf('data-go="dinge"')<0)h=h.replace('<p class="bgk">Draußen: Freiheit in deiner Stadt</p>','<p class="bgk">Draußen: Freiheit in deiner Stadt</p>'+rdFig("fox","Im Humboldt Forum geht es um eine verwandte Frage: Wem gehören die Dinge? Und wer durfte Nein sagen, als sie mitgenommen wurden?")+'<div class="bgweiter"><button class="rhlnk" data-go="dinge">Wem gehören die Dinge im Museum? ›</button></div>');
+ if(ST.tab==="akt"&&typeof AKTSEL!=="undefined"&&AKTSEL==="kuba"&&h.indexOf('data-go="dinge"')<0){var i=h.lastIndexOf('<div class="thbox"');var x='<div class="bgsec"><p class="bgk">Guatemala im Museum</p>'+rdFig("fox","Im Humboldt Forum stehen Steinstelen aus Guatemala. Ein Minister dort war gegen ihre Ausfuhr, ein deutscher Diplomat hat sie trotzdem durchgesetzt. Auch das ist eine Geschichte über Macht von außen.")+'<div class="bgweiter"><button class="rhlnk" data-go="dinge">Wem gehören die Dinge im Museum? ›</button></div></div>';h=i>0?h.slice(0,i)+x+h.slice(i):h.replace(/<\/div>\s*$/,x+'</div>');}
+}catch(e){}return h;};})(viewInfo);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
