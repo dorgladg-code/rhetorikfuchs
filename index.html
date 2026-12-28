@@ -9470,6 +9470,15 @@ nav.bar button.on b{color:#C8642A}
 .dipos .bgo.ok{background:#E3F3E6;border-color:#7BB98A}
 .dilist{margin:6px 0 10px 18px;line-height:1.5}
 #didraussen{scroll-margin-top:90px}
+.myin{font:inherit;padding:8px 10px;border:1px solid #E5D3BF;border-radius:10px;margin:6px 8px 6px 0}
+.myres{font-size:1.15rem;font-weight:800;color:#B5551B;margin:12px 0 6px}
+.mytab{border-collapse:collapse;margin:6px 0}
+.mytab td{padding:4px 8px;vertical-align:middle}
+.mynum{display:inline-flex;flex-direction:column-reverse;align-items:center;gap:3px;min-width:34px}
+.mynum{flex-direction:column}
+.mydot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2B2540;margin:0 2px}
+.mybar{display:block;width:30px;height:5px;border-radius:3px;background:#2B2540}
+.mynull{font-size:.8rem;color:#7a6f86}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -25215,7 +25224,7 @@ hmItems=(function(old){
  try{Z=ZIELE.map(function(z){return drMB('data-zl="'+z.id+'"',esc(z.n));});}catch(e){}
  var reden=[drMB('data-go="aufreger"',"Debatte der Woche"),drMB('data-go="kiosk"',"Zeitungskiosk"),drMB('data-drei="drparl"',"Aus dem Bundestag")].concat(pick(R,/MITREDEN/).filter(function(h){return !/Tagesquiz/.test(h)&&!/data-go="aufreger"/.test(h)&&!/data-go="kiosk"/.test(h);}));
  var sub=function(t){return '<p class="drmsub">'+t+'</p>';};
- var mischen=[sub("Spielen"),drMB('data-go="voraus"',"Tagesquiz: Schneller als der Fuchs?"),drMB('data-sp="uez"',"Überzeug die anderen")].concat(pick(R,/SPIELE/),[sub("Zu mehreren"),drMB('data-go="ehrlich"',"Heikle Momente")],[sub("Draußen"),drMB('data-go="freiheit"',"Freiheit in deiner Stadt"),drMB('data-go="fragen" data-frziel="1"',"Im Theater und im Rathaus fragen")],pick(R,/DRAUSSEN|DRAUEN/));
+ var mischen=[sub("Spielen"),drMB('data-go="voraus"',"Tagesquiz: Schneller als der Fuchs?"),drMB('data-sp="uez"',"Überzeug die anderen"),drMB('data-go="maya"',"Dein Geburtstag als Maya-Datum")].concat(pick(R,/SPIELE/),[sub("Zu mehreren"),drMB('data-go="ehrlich"',"Heikle Momente")],[sub("Draußen"),drMB('data-go="freiheit"',"Freiheit in deiner Stadt"),drMB('data-go="fragen" data-frziel="1"',"Im Theater und im Rathaus fragen")],pick(R,/DRAUSSEN|DRAUEN/));
  var seen={};function uniq(L){return L.filter(function(h){if(/class="drmsub"/.test(h))return true;var k=h.replace(/<[^>]+>/g,"").trim();if(!k||seen[k])return false;seen[k]=1;return true;});}
  return '<div class="hmsec"><button class="hmb" data-suopen="1"><span></span>Raum oder Thema suchen</button><button class="hmb" data-hfopen="1"><span></span>Mein Heft</button><button class="hmb" data-drei="start"><span></span>Start</button></div>'
  +drMSec("drdenken","Mitdenken: lernen",uniq(Z.concat([drMB('data-drei="drraeume"',"Alle Räume"),drMB('data-go="welten"',"Die Welten"),drMB('data-go="begleiter"',"Deine Trainer"),drMB('data-stbk="1"',"Bücherkiste")])))
@@ -25956,9 +25965,10 @@ function viewDinge(){var S=diS(),h='<div class="bgw diw"><button class="back" da
  DI_SORT.forEach(function(x,i){var a=S.s[i];h+='<div class="frsort"><p class="frq">'+esc(x[0])+'</p><div class="frbtns dibtns">'+DI_SK.map(function(s,k){var cl=a===undefined?'':(k===x[1]?' ok':(k===a?' nein':''));return '<button class="bgo'+cl+'" data-dis="'+i+':'+k+'"'+(a!==undefined?' disabled':'')+'>'+esc(s)+'</button>';}).join("")+'</div>';
   if(a!==undefined)h+='<p class="frfb">'+(a===x[1]?'✓ ':'Der Fuchs sieht es so: '+esc(DI_SK[x[1]])+'. ')+esc(x[2])+'</p>';h+='</div>';});
  if(fertig===DI_SORT.length)h+=rdFig("fox","Fällt dir etwas auf? Nach den Regeln von damals war vieles erlaubt: Es gab einen Kauf und eine Lizenz. Ob es gerecht war, ist eine andere Frage. Genau diesen Unterschied zwischen erlaubt und gerecht musst du in jeder Debatte über Museen auseinanderhalten.");
+ h+='<p class="small">Bilder der Stelen: <a href="https://smb.museum-digital.de/object/41552" target="_blank" rel="noopener">Sammlung online der Staatlichen Museen ›</a></p>';
  h+=rdFig("fox","Übrigens: Guatemala kennst du vielleicht schon aus der Aktuellen Runde zu Kuba. 1954 half der US-Geheimdienst dort, die gewählte Regierung zu stürzen. Wie oft haben Mächtige von außen über Guatemala entschieden?")+'<div class="bgweiter"><button class="rhlnk" data-dikuba="1">Zur Aktuellen Runde: USA und Kuba ›</button></div></div>';
 
- h+='<div class="bgsec"><p class="bgk">3 · Wer fehlt?</p><p>In einem Raum hängen fünfzehn kleine Kisten. Aus der Ferne sieht man darin nur zerknüllte Jute. Erst wenn man nah herangeht, werden Gesichter daraus. Die Künstlerin Elotodé Sokpoh aus Togo hat sie 2025 gemacht.</p><p>Jute ist der Stoff, aus dem Säcke für Kaffee und Baumwolle genäht wurden, also für genau die Waren, für die Menschen in den Kolonien ausgebeutet wurden und Zwangsarbeit leisten mussten.</p><p>Die Gesichter stehen für Menschen, deren Leben in den kolonialen Archiven kaum vorkommt. Ihre Geschichten muss man sich vorstellen, weil niemand sie aufgeschrieben hat.</p>'+'<p>Manchmal fehlen Stimmen, weil man sie zerstört hat. Die Azteken und ihre Nachbarn schrieben in bunten Bilderhandschriften, gefaltet wie eine Ziehharmonika. Viele Zeichen funktionierten wie heutige Icons: Ein Adler auf einem Kaktus stand für ihre Hauptstadt.</p><p>Das ist so ähnlich, wie heute das Brandenburger Tor für Berlin steht.</p><p>Die Spanier ließen ganze Bibliotheken davon als Teufelswerk verbrennen. Die Schrift lebte trotzdem weiter, gemischt mit spanischen Elementen. Später nutzten spanische Gerichte solche Familien- und Landkarten-Dokumente sogar als Beweis, wem Land und Herrschaft gehörten.</p>'+rdFig("fox","Erst hinsehen, dann erzählen. Bei Cicero hast du schon gefragt: Wer erzählt hier, und wer fehlt? In einem Archiv ist es genauso. Wer hat aufgeschrieben, was in den Akten steht, und wessen Stimme fehlt?")+diTa("dita3","In den Akten fehlt vermutlich, was … erlebt haben. Erzählen könnte das heute …",S.c)+'</div>';
+ h+='<div class="bgsec"><p class="bgk">3 · Wer fehlt?</p><p>In einem Raum hängen fünfzehn kleine Kisten. Aus der Ferne sieht man darin nur zerknüllte Jute. Erst wenn man nah herangeht, werden Gesichter daraus. Die Künstlerin Elotodé Sokpoh aus Togo hat sie 2025 gemacht.</p><p>Jute ist der Stoff, aus dem Säcke für Kaffee und Baumwolle genäht wurden, also für genau die Waren, für die Menschen in den Kolonien ausgebeutet wurden und Zwangsarbeit leisten mussten.</p><p>Die Gesichter stehen für Menschen, deren Leben in den kolonialen Archiven kaum vorkommt. Ihre Geschichten muss man sich vorstellen, weil niemand sie aufgeschrieben hat.</p>'+'<p>Manchmal fehlen Stimmen, weil man sie zerstört hat. Die Azteken und ihre Nachbarn schrieben in bunten Bilderhandschriften, gefaltet wie eine Ziehharmonika. Viele Zeichen funktionierten wie heutige Icons: Ein Adler auf einem Kaktus stand für ihre Hauptstadt.</p><p>Das ist so ähnlich, wie heute das Brandenburger Tor für Berlin steht.</p><p>Die Spanier ließen ganze Bibliotheken davon als Teufelswerk verbrennen. Die Schrift lebte trotzdem weiter, gemischt mit spanischen Elementen. Später nutzten spanische Gerichte solche Familien- und Landkarten-Dokumente sogar als Beweis, wem Land und Herrschaft gehörten.</p>'+rdFig("fox","Erst hinsehen, dann erzählen. Bei Cicero hast du schon gefragt: Wer erzählt hier, und wer fehlt? In einem Archiv ist es genauso. Wer hat aufgeschrieben, was in den Akten steht, und wessen Stimme fehlt?")+diTa("dita3","In den Akten fehlt vermutlich, was … erlebt haben. Erzählen könnte das heute …",S.c)+'<p>Wie Gegenstimmen aussehen können, zeigt ein Heft des Museums: Zu einem alten Reisebericht des Sammlers Johan Adrian Jacobsen schreiben Menschen aus den Herkunftsgemeinschaften ihre kritischen Kommentare.</p><p class="small"><a href="https://www.smb.museum/ausstellungen/detail/togo-neue-verbindungen-knuepfen/" target="_blank" rel="noopener">Ausstellung „Togo: Neue Verbindungen knüpfen“ ›</a> · <a href="https://storage.smb.museum/qr/hf/modul19/Jacobsen_DE.pdf" target="_blank" rel="noopener">Heft „Die Wahrheit sagen“ (PDF) ›</a></p>'+'</div>';
 
  /* Mitreden */
  h+='<h2 class="drsec">Mitreden</h2>';
@@ -25967,6 +25977,7 @@ function viewDinge(){var S=diS(),h='<div class="bgw diw"><button class="back" da
  h+='<div class="bgsec"><p class="bgk">5 · Sollen sie zurück?</p><p>Viele Museen in Europa sammelten in der Kolonialzeit. Manches wurde gekauft oder getauscht, manches unter Druck erworben, manches geraubt.</p><p>Ein bekanntes Beispiel sind die Benin-Bronzen: Britische Soldaten raubten sie 1897 aus dem Königspalast von Benin im heutigen Nigeria. Viele kamen danach über den Kunsthandel auch nach Deutschland.</p><p>2022 übertrug die Stiftung Preußischer Kulturbesitz Nigeria das Eigentum an 512 Objekten. Rund ein Drittel davon bleibt als Leihgabe in Berlin.</p><p class="small"><b>Wo stehst du?</b> Tipp an, was dir am meisten einleuchtet. Der Fuchs hält dagegen.</p><div class="dipos">'+DI_POS.map(function(p){return '<button class="bgo'+(S.p===p[0]?' ok':'')+'" data-dipos="'+p[0]+'">'+esc(p[1])+'</button>';}).join("")+'</div>';
  var P=DI_POS.filter(function(p){return p[0]===S.p;})[0];
  if(P)h+=rdFig("fox",P[2])+diTa("dita5","Ich bleibe dabei, weil … / Ich ändere meine Meinung, weil …",S.e,3);
+ h+='<p>Auch über das große Boot von der Insel Luf im Humboldt Forum wird gestritten: Wurde es gekauft oder bei kolonialer Gewalt erbeutet? Das Museum erforscht seine Herkunft und hat dazu einen kurzen Film gemacht. Das Buch „Das Prachtboot“ dazu findest du in der Bücherkiste.</p><p class="small">'+'<a href="https://www.smb.museum/museen-einrichtungen/ethnologisches-museum/online-angebote/detail/postkoloniale-provenienzforschung-im-humboldt-forum-luf-boot/" target="_blank" rel="noopener">Film: Woher kommt das Luf-Boot? (Raum 214) ›</a>'+'</p>';
  h+='<p class="small"><a href="https://www.smb.museum/museen-einrichtungen/humboldt-forum/ueber-das-humboldt-forum/nachrichten/detail/rueckkehr-der-ersten-zehn-benin-objekte-aus-der-sammlung-des-ethnologischen-museum-der-staatlichen-museen-zu-berlin/" target="_blank" rel="noopener">Staatliche Museen zu Berlin: Rückkehr der Benin-Objekte ›</a></p></div>';
 
  /* Mitmischen */
@@ -25995,6 +26006,45 @@ try{ORTE.push(["🗝️","Museum mit Fragen",[["Humboldt Forum","Schlossplatz in
 viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{
  if(ST.tab==="freiheit"&&h.indexOf('data-go="dinge"')<0)h=h.replace('<p class="bgk">Draußen: Freiheit in deiner Stadt</p>','<p class="bgk">Draußen: Freiheit in deiner Stadt</p>'+rdFig("fox","Im Humboldt Forum geht es um eine verwandte Frage: Wem gehören die Dinge? Und wer durfte Nein sagen, als sie mitgenommen wurden?")+'<div class="bgweiter"><button class="rhlnk" data-go="dinge">Wem gehören die Dinge im Museum? ›</button></div>');
  if(ST.tab==="akt"&&typeof AKTSEL!=="undefined"&&AKTSEL==="kuba"&&h.indexOf('data-go="dinge"')<0){var i=h.lastIndexOf('<div class="thbox"');var x='<div class="bgsec"><p class="bgk">Guatemala im Museum</p>'+rdFig("fox","Im Humboldt Forum stehen Steinstelen aus Guatemala. Ein Minister dort war gegen ihre Ausfuhr, ein deutscher Diplomat hat sie trotzdem durchgesetzt. Auch das ist eine Geschichte über Macht von außen.")+'<div class="bgweiter"><button class="rhlnk" data-go="dinge">Wem gehören die Dinge im Museum? ›</button></div></div>';h=i>0?h.slice(0,i)+x+h.slice(i):h.replace(/<\/div>\s*$/,x+'</div>');}
+}catch(e){}return h;};})(viewInfo);
+
+/* 28.12.2026 (Doreen, Humboldt Forum, Tafel „Sonnenjahr und Ritualzyklus“): kleines Spiel zwischendurch „Dein Geburtstag als Maya-Datum“.
+   Rechnung: übliche GMT-Korrelation 584283 (Nulldatum 13.8.-3114, gregorianisch). Probe: 14.9.2019 = 13.0.6.14.18 5 Etz'nab 6 Ch'en (wie auf der Tafel).
+   DSGVO: Das Datum wird nicht gespeichert, nur im Moment gerechnet. Keine Zeichen der Tafel übernommen. */
+try{RFR.push({id:"maya",ic:"🌞",n:"Dein Geburtstag als Maya-Datum",reg:"P",d:1,go:'data-go="maya"',tab:"maya",e:"Ein kleines Spiel zwischendurch: Rechne deinen Geburtstag in den Kalender der Maya um und zähl in Zwanzigern.",t:"Zählen in Zwanzigern, Zeitrechnung als Kultur.",w:"Wenn du kurz Pause machen und trotzdem etwas lernen willst."});}catch(e){}
+try{HF_TH.push({id:"maya",ic:"🌞",n:"Maya-Datum",tags:"Maya Kalender Geburtstag Zwanzigersystem Lange Zählung Spiel"});}catch(x){}
+try{SU_KW.maya="maya kalender geburtstag datum zwanzigersystem lange zählung tzolkin haab azteken spiel";}catch(e){}
+
+var MY_T=["Imix","Ik'","Ak'bal","K'an","Chikchan","Kimi","Manik'","Lamat","Muluk","Ok","Chuwen","Eb","Ben","Hix","Men","Kib","Kaban","Etz'nab","Kawak","Ajaw"];
+var MY_TD=["Krokodil","Wind","Dunkelheit","Mais","Schlange","Tod","Hirsch","Stern","Wasser","Hund","Affe","Gras","Schilfrohr","Jaguar","Adler","Geier","Erdbeben","Feuerstein","Sturm","Herr"];
+var MY_H=["Pop","Wo","Sip","Sotz'","Sek","Xul","Yaxk'in","Mol","Ch'en","Yax","Sak'","Keh","Mak","K'ank'in","Muwan","Pax","K'ayab","Kumk'u","Wayeb"];
+var MY_U=[["Bak'tun",144000],["K'atun",7200],["Tun",360],["Winal",20],["K'in",1]];
+var MY={d:""};
+function myCalc(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");if(!m)return null;var t=Date.UTC(+m[1],+m[2]-1,+m[3]);if(isNaN(t))return null;
+ var d=Math.floor(t/86400000)+2440588-584283;if(d<0)return null;var r=d,lc=MY_U.map(function(u){var q=Math.floor(r/u[1]);r-=q*u[1];return q;});
+ var h=(d+348)%365;return {d:d,lc:lc,tz:(d+3)%13+1,tn:(d+19)%20,hd:h%20,hm:Math.floor(h/20)};}
+function myDots(n){if(n===0)return '<span class="mynull" title="null">◖◗</span>';var x='';for(var i=0;i<n%5;i++)x+='<i class="mydot"></i>';for(var j=0;j<Math.floor(n/5);j++)x+='<i class="mybar"></i>';return '<span class="mynum" aria-label="'+n+'">'+x+'</span>';}
+function viewMaya(){var h='<div class="bgw myw"><button class="back" data-go="start">‹ Start</button><h1>🌞 Dein Geburtstag als Maya-Datum</h1><p class="bglern"><b>Hier lernst du,</b> wie die Maya ihre Tage zählten: nicht in Zehnern wie wir, sondern in Zwanzigern.</p>';
+ h+=rdFig("fox","Wir zählen die Jahre ab Christi Geburt. Das ist eine Entscheidung, kein Naturgesetz. Die Maya zählten ab einem Tag, der für sie der Anfang der Welt war: dem 13. August 3114 vor unserer Zeitrechnung. Wie viele Tage ist dein Geburtstag davon entfernt?");
+ h+='<div class="bgsec"><p class="bgk">Dein Geburtstag</p><input type="date" id="mydate" class="myin" value="'+esc(MY.d)+'" max="2100-12-31"><button class="btn" data-my="go">🦊 Umrechnen</button><p class="small muted">Dein Datum wird nicht gespeichert.</p>';
+ var R=myCalc(MY.d);
+ if(MY.d&&!R)h+='<p class="frfb">Das Datum kann ich nicht umrechnen. Probier ein anderes.</p>';
+ if(R){h+='<p class="myres">'+R.lc.join(".")+' · '+R.tz+' '+esc(MY_T[R.tn])+' · '+R.hd+' '+esc(MY_H[R.hm])+'</p>';
+  h+='<p>Seit dem Nulldatum der Maya sind bis zu deinem Geburtstag <b>'+R.d.toLocaleString("de-DE")+' Tage</b> vergangen. Die Maya schrieben diese Zahl als Bündel von Zeiteinheiten:</p><table class="mytab">'+MY_U.map(function(u,i){return '<tr><td>'+myDots(R.lc[i])+'</td><td><b>'+R.lc[i]+'</b> '+esc(u[0])+'</td><td class="small">je '+u[1].toLocaleString("de-DE")+' Tage</td></tr>';}).join("")+'</table>';
+  h+='<p class="small">Ein Punkt zählt eins, ein Strich fünf, die Muschel steht für null. Fällt dir auf? Ein Winal hat 20 Tage, ein Tun 18 Winal, danach geht es immer mal 20.</p>';
+  h+='<p>Im Ritualkalender mit 260 Tagen heißt dein Tag <b>'+R.tz+' '+esc(MY_T[R.tn])+'</b>, auf Deutsch etwa „'+R.tz+' '+esc(MY_TD[R.tn])+'“. Im Sonnenjahr mit 365 Tagen ist es der Tag <b>'+R.hd+' '+esc(MY_H[R.hm])+'</b>. Erst nach 52 Jahren kommt genau diese Kombination wieder.</p>'
+   +rdFig("fox","Und jetzt du: Warum zählen wir eigentlich in Zehnern und die Maya in Zwanzigern? Ein Tipp: Schau auf deine Hände. Und auf deine Füße.");}
+ h+='<div class="bgweiter"><button class="rhlnk" data-my="humb">Probe: Alexander von Humboldts 250. Geburtstag ›</button></div></div>';
+ h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du weißt, dass es mehr als eine Art gibt, Zeit zu zählen, und dass auch unser Kalender eine Entscheidung ist. Du kannst eine Zahl im Zwanzigersystem lesen.</p><div class="bgweiter"><button class="rhlnk" data-go="dinge">Weiter: Wem gehören die Dinge im Museum? ›</button></div></div>';
+ h+='<p class="small bgquelle">Nach der Tafel „Sonnenjahr und Ritualzyklus“ im Humboldt Forum (sinngemäß). Umrechnung nach der üblichen Korrelation der Forschung. Fachleute streiten über ein paar Tage Unterschied.</p>';
+ return h+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="maya")return viewMaya();return old.apply(this,arguments);};})(viewInfo);
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-my]");if(!t||ST.tab!=="maya")return;e.preventDefault();e.stopImmediatePropagation();
+ var a=t.getAttribute("data-my");if(a==="humb")MY.d="2019-09-14";else{var i=document.getElementById("mydate");MY.d=i?i.value:"";}
+ var y=window.scrollY;render();window.scrollTo(0,y);},true);
+/* Querverweise: Spiele in Mitmischen, Museumsraum */
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{
+ if(ST.tab==="dinge"&&h.indexOf('data-go="maya"')<0)h=h.replace('<p>Und wenn du in der Ausstellung zu Tansania bist:','<p>Bei den Maya kannst du außerdem ausprobieren, wie man in Zwanzigern zählt. <button class="lnk" data-go="maya">Dein Geburtstag als Maya-Datum ›</button></p><p>Und wenn du in der Ausstellung zu Tansania bist:');
 }catch(e){}return h;};})(viewInfo);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
