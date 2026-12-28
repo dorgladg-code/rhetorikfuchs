@@ -9487,6 +9487,12 @@ nav.bar button.on b{color:#C8642A}
 .myrow .myin{margin:0}
 .myt{width:64px}
 .myj{width:84px}
+.mywas{background:#fff;border:1px solid #F0E2D2;border-radius:12px;padding:10px 12px;margin:12px 0;line-height:1.5}
+.mywas p{margin:6px 0}
+.mytag{display:flex;gap:12px;align-items:center;background:#FFF3E6;border-radius:14px;padding:10px 12px;margin:10px 0}
+.myemo{font-size:2.6rem;line-height:1}
+.mytag p{margin:2px 0}
+.mytn{display:flex;align-items:center;gap:8px}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -25193,7 +25199,7 @@ function drReden(){var d=drTmp(),h='<div class="drw">'+drKopf("drreden");
 function drMischen(){var d=drTmp(),h='<div class="drw">'+drKopf("drmischen");/* 27.12. abends (Doreen): Foto oben bei Mitmischen wieder raus, sonst wirkt es wie eine Rausgeh-App. */
  h+='<h2 class="drsec">Spielen</h2>';
  var L=[['data-go="voraus"',"🏃","Tagesquiz","Schneller als der Fuchs?"]];try{SP_LIST.forEach(function(s){if(s[0]!=="tduell")L.push(['data-sp="'+s[0]+'"',s[1],s[2],s[3]]);});}catch(e){}
- L.push(['data-go="maya"',"","Maya-Geburtstag","Dein Geburtstag als Maya-Datum"]);
+ L.push(['data-go="maya"',"","Maya-Geburtstag","Dein Geburtstag als Maya-Datum"]);if(typeof viewBao==="function")L.push(['data-go="bao"',"","Bao","Denk zwei Züge voraus, gegen den Fuchs"]);
  h+=drList(L);
  /* 27.12. (Doreen): Nur was wirklich mehrere Leute braucht, steht unter „Zu mehreren“. */
  h+='<h2 class="drsec">Zu mehreren</h2><p class="drsub">Geht nur mit anderen, am besten auf einem großen Bildschirm.</p>'+drList([['data-sp="tduell"',"","Team-Duell","Wortspiele, Teams gegeneinander"]])+drRoomList([["ehrlich","Eine Person entscheidet verdeckt, die anderen schätzen ein, dann wird verteidigt"]]).replace('<div class="drlist">','<div class="drlist" style="margin-top:10px">');
@@ -26043,6 +26049,7 @@ try{SU_KW.maya="maya kalender geburtstag datum zwanzigersystem lange zählung tz
 
 var MY_T=["Imix","Ik'","Ak'bal","K'an","Chikchan","Kimi","Manik'","Lamat","Muluk","Ok","Chuwen","Eb","Ben","Hix","Men","Kib","Kaban","Etz'nab","Kawak","Ajaw"];
 var MY_TD=["Krokodil","Wind","Dunkelheit","Mais","Schlange","Tod","Hirsch","Stern","Wasser","Hund","Affe","Gras","Schilfrohr","Jaguar","Adler","Geier","Erdbeben","Feuerstein","Sturm","Herr"];
+var MY_E=["🐊","🌬️","🌑","🌽","🐍","🕯️","🦌","⭐","💧","🐕","🐒","🌾","🎋","🐆","🦅","🪶","🌍","🪨","⛈️","👑"];
 var MY_H=["Pop","Wo","Sip","Sotz'","Sek","Xul","Yaxk'in","Mol","Ch'en","Yax","Sak'","Keh","Mak","K'ank'in","Muwan","Pax","K'ayab","Kumk'u","Wayeb"];
 var MY_U=[["Bak'tun",144000],["K'atun",7200],["Tun",360],["Winal",20],["K'in",1]];
 var MY={d:""};
@@ -26057,17 +26064,20 @@ function viewMaya(){var h='<div class="bgw myw"><button class="back" data-go="st
  var R=myCalc(MY.d);
  if(MY.d&&!R)h+='<p class="frfb">Das Datum kann ich nicht umrechnen. Prüf Tag, Monat und Jahr.</p>';
  if(R){h+='<p class="myres">'+R.lc.join(".")+' · '+R.tz+' '+esc(MY_T[R.tn])+' · '+R.hd+' '+esc(MY_H[R.hm])+'</p>';
+  h+='<div class="mytag"><span class="myemo" aria-hidden="true">'+MY_E[R.tn]+'</span><div><p class="small">Dein Tageszeichen</p><p class="mytn">'+myDots(R.tz)+' <b>'+R.tz+' '+esc(MY_T[R.tn])+'</b></p><p>Das bedeutet etwa: <b>'+esc(MY_TD[R.tn])+'</b>. Bei den Maya hatte jeder Tag so ein Zeichen, wie bei uns einen Wochentag. Bei manchen Zeichen ist die Bedeutung bis heute nicht sicher.</p></div></div>';
   h+='<p>Seit dem Nulldatum der Maya sind bis zu deinem Geburtstag <b>'+R.d.toLocaleString("de-DE")+' Tage</b> vergangen. Die Maya schrieben diese Zahl als Bündel von Zeiteinheiten:</p><table class="mytab">'+MY_U.map(function(u,i){return '<tr><td>'+myDots(R.lc[i])+'</td><td><b>'+R.lc[i]+'</b> '+esc(u[0])+'</td><td class="small">je '+u[1].toLocaleString("de-DE")+' Tage</td></tr>';}).join("")+'</table>';
   h+='<p class="small">Ein Punkt zählt eins, ein Strich fünf, die Muschel steht für null. Fällt dir auf? Ein Winal hat 20 Tage, ein Tun 18 Winal, danach geht es immer mal 20.</p>';
   h+='<p>Im Ritualkalender mit 260 Tagen heißt dein Tag <b>'+R.tz+' '+esc(MY_T[R.tn])+'</b>, auf Deutsch etwa „'+R.tz+' '+esc(MY_TD[R.tn])+'“. Im Sonnenjahr mit 365 Tagen ist es der Tag <b>'+R.hd+' '+esc(MY_H[R.hm])+'</b>. Erst nach 52 Jahren kommt genau diese Kombination wieder.</p>'
-   +rdFig("fox","Und jetzt du: Warum zählen wir eigentlich in Zehnern und die Maya in Zwanzigern? Ein Tipp: Schau auf deine Hände. Und auf deine Füße.");}
- h+='<div class="bgweiter"><button class="rhlnk" data-my="humb">Probe: Alexander von Humboldts 250. Geburtstag ›</button></div></div>';
- h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du weißt, dass es mehr als eine Art gibt, Zeit zu zählen, und dass auch unser Kalender eine Entscheidung ist. Du kannst eine Zahl im Zwanzigersystem lesen.</p><div class="bgweiter"><button class="rhlnk" data-go="dinge">Weiter: Wem gehören die Dinge im Museum? ›</button></div></div>';
+   +'<div class="mywas"><p class="bgk">Wie die Welt rechnet und zählt</p><p><b>Die große Zahl</b> ist eigentlich nichts Besonderes: Es sind dieselben Tage, die auch wir zählen könnten, nur ab einem anderen Anfang und in Zwanzigern gebündelt. Spannend wird es woanders.</p><p><b>Die Null.</b> Die Maya schrieben eine Null, ganz ohne Kontakt zum Rest der Welt.</p><p>Unabhängig davon entstand eine Null in Indien. Über arabische Gelehrte kam sie nach Europa, und erst Rechenbücher wie das von Fibonacci aus dem Jahr 1202 machten sie dort bekannt. Wer hat da eigentlich von wem gelernt?</p><p><b>Zwei Zahnräder.</b> Der Ritualkalender mit 260 Tagen und das Sonnenjahr mit 365 Tagen laufen nebeneinander. Erst nach 52 Jahren stehen beide wieder genauso wie am Anfang. Bei den Azteken war das ein großer Moment: Alle Feuer wurden gelöscht und neu entzündet.</p><p><b>Wer bestimmt die Zeit?</b> Heute rechnet fast die ganze Welt mit unserem Kalender, auch weil Europa ihn in die Welt getragen hat.</p><p>1562 ließ der Mönch Diego de Landa in Maní auf der Halbinsel Yukatan Bücher der Maya verbrennen, nach eigenen Angaben 27 Stück. Nur vier Maya-Bücher sind bis heute erhalten. Eines liegt in Dresden.</p><p>Und dann die Ironie: Landas eigene Aufzeichnungen halfen Jahrhunderte später dabei, die Maya-Schrift zu entziffern.</p><p><b>Der Weltuntergang, der nicht kam.</b> Am 21. Dezember 2012 sprang die lange Zahl auf 13.0.0.0.0, wie ein Kilometerzähler, der rundgeht. Daraus wurde weltweit das Gerücht, die Maya hätten den Weltuntergang vorhergesagt. Haben sie nicht.</p></div>'+rdFig("fox","Wie wird aus einer runden Zahl ein Weltuntergang? Jemand erzählt es, andere erzählen es weiter, und keiner fragt die Maya. Das kennst du vielleicht auch von heute.")+((typeof rfRoom==="function"&&rfRoom("fakt"))?'<div class="bgweiter"><button class="rhlnk" '+rfRoom("fakt").go+'>Fakt oder Fake? ›</button></div>':'')
++rdFig("fox","Und jetzt du: Warum zählen wir eigentlich in Zehnern und die Maya in Zwanzigern? Ein Tipp: Schau auf deine Hände. Und auf deine Füße.");}
+ h+='<div class="bgweiter"><button class="rhlnk" data-my="neu">🎆 Neujahr 2027 als Maya-Datum ›</button><button class="rhlnk" data-my="humb">Probe: Alexander von Humboldts 250. Geburtstag ›</button></div></div>';
+ h+='<div class="bgsec"><p class="bgk">🎆 Wann fängt das neue Jahr an?</p><p>Bei uns am 1. Januar. Aber nicht überall. Ungefähr so sieht das Jahr 2027 aus:</p><ul class="dilist"><li><b>1. Januar:</b> Neujahr nach dem Kalender, der heute in fast allen Ländern gilt.</li><li><b>Anfang Februar:</b> Chinesisches Neujahr, das Frühlingsfest. Es richtet sich nach dem Mond, deshalb wandert es jedes Jahr.</li><li><b>Um den 21. März:</b> Nouruz, das Neujahr zum Frühlingsanfang, zum Beispiel in Iran, Afghanistan, bei Kurdinnen und Kurden und in Zentralasien.</li><li><b>Anfang Juni:</b> das islamische Neujahr. Der islamische Kalender folgt dem Mond, das Fest rückt jedes Jahr etwa elf Tage nach vorn.</li><li><b>Im September:</b> Neujahr in Äthiopien. Dort beginnt dann erst das Jahr 2020.</li><li><b>Im Herbst:</b> Rosch ha-Schana, das jüdische Neujahr.</li></ul><p class="small muted">Die genauen Tage hängen bei manchen Festen vom Mond ab und werden jedes Jahr neu festgelegt.</p>'+rdFig("fox","In Berlin leben Menschen mit all diesen Kalendern. Frag mal herum: Wer feiert wann Neujahr, und wie? Vielleicht gibt es in deiner Straße mehr als ein Silvester.")+'</div>';
+ h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du weißt, dass es mehr als eine Art gibt, Zeit zu zählen, und dass auch unser Kalender eine Entscheidung ist. Du kannst eine Zahl im Zwanzigersystem lesen. Und du fragst nach, wenn aus einer runden Zahl plötzlich ein Weltuntergang wird.</p><div class="bgweiter"><button class="rhlnk" data-go="dinge">Weiter: Wem gehören die Dinge im Museum? ›</button></div></div>';
  h+='<p class="small bgquelle">Nach der Tafel „Sonnenjahr und Ritualzyklus“ im Humboldt Forum (sinngemäß). Umrechnung nach der üblichen Korrelation der Forschung. Fachleute streiten über ein paar Tage Unterschied.</p>';
  return h+'</div>';}
 viewInfo=(function(old){return function(){if(ST.tab==="maya")return viewMaya();return old.apply(this,arguments);};})(viewInfo);
 window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-my]");if(!t||ST.tab!=="maya")return;e.preventDefault();e.stopImmediatePropagation();
- var a=t.getAttribute("data-my");if(a==="humb")MY.d="2019-09-14";else{var T=document.getElementById("myt"),M=document.getElementById("mym"),J=document.getElementById("myj"),t=T?parseInt(T.value,10):NaN,m=M?parseInt(M.value,10):NaN,j=J?parseInt(J.value,10):NaN;
+ var a=t.getAttribute("data-my");if(a==="humb")MY.d="2019-09-14";else if(a==="neu")MY.d="2027-01-01";else{var T=document.getElementById("myt"),M=document.getElementById("mym"),J=document.getElementById("myj"),t=T?parseInt(T.value,10):NaN,m=M?parseInt(M.value,10):NaN,j=J?parseInt(J.value,10):NaN;
   if(isNaN(t)||isNaN(m)||isNaN(j)||t<1||t>31||j<1||j>2100)MY.d="x";else{var dt=new Date(Date.UTC(j,m-1,t));if(dt.getUTCDate()!==t)MY.d="x";else MY.d=(j<1000?("000"+j).slice(-4):String(j))+"-"+("0"+m).slice(-2)+"-"+("0"+t).slice(-2);}}
  var y=window.scrollY;render();window.scrollTo(0,y);},true);
 /* Querverweise: Spiele in Mitmischen, Museumsraum */
