@@ -25335,7 +25335,7 @@ hmItems=(function(old){
  var sub=function(t){return '<p class="drmsub">'+t+'</p>';};
  var mischen=[sub("Spielen"),drMB('data-go="voraus"',"Tagesquiz: Schneller als der Fuchs?"),drMB('data-sp="uez"',"Überzeug die anderen"),drMB('data-go="maya"',"Dein Geburtstag als Maya-Datum"),drMB('data-go="himmel"',"Wer ordnet den Himmel?")].concat(pick(R,/SPIELE/),[sub("Zu mehreren"),drMB('data-go="ehrlich"',"Heikle Momente")],[sub("Draußen"),drMB('data-go="freiheit"',"Freiheit in deiner Stadt"),drMB('data-go="fragen" data-frziel="1"',"Im Theater und im Rathaus fragen")],pick(R,/DRAUSSEN|DRAUEN/));
  var seen={};function uniq(L){return L.filter(function(h){if(/class="drmsub"/.test(h))return true;var k=h.replace(/<[^>]+>/g,"").trim();if(!k||seen[k])return false;seen[k]=1;return true;});}
- return '<div class="hmsec"><button class="hmb" data-suopen="1"><span></span>Raum oder Thema suchen</button><button class="hmb" data-hfopen="1"><span></span>Mein Heft</button><button class="hmb" data-go="anlass"><span></span>Fuchsbibliothek</button><button class="hmb" data-drei="start"><span></span>Start</button></div>'
+ return '<div class="hmsec"><button class="hmb" data-suopen="1"><span></span>Raum oder Thema suchen</button><button class="hmb" data-hfopen="1"><span></span>Mein Heft</button><button class="hmb" data-go="anlass"><span></span>Fuchsbibliothek</button><button class="hmb" data-drei="start"><span></span>Start</button>'+(typeof pwaBtn==="function"?pwaBtn():"")+'</div>'
  +drMSec("drdenken","Mitdenken: lernen",uniq(Z.concat([drMB('data-drei="drraeume"',"Alle Räume"),drMB('data-go="welten"',"Die Welten"),drMB('data-go="begleiter"',"Deine Trainer"),drMB('data-stbk="1"',"Bücherkiste")])))
  +drMSec("drreden","Mitreden: was gerade passiert",uniq(reden))
  +drMSec("drmischen","Mitmischen: spielen, draußen",uniq(mischen))
@@ -26522,6 +26522,22 @@ window.addEventListener("click",function(e){if(!coRoom())return;var t=e.target.c
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="codr")CO.dr=e.target.value;},true);
 try{RA_LIST.push({f:"k",q:"Darf man sich selbst loben? Cicero schrieb ein Gedicht über seinen eigenen Sieg, und schon die Römer spotteten darüber.",r:"cic",a:["Frage: Wann wirkt Selbstlob stark, und wann lächerlich?","Szene: Rom, kurz nach 63 vor Christus. Cicero sucht jemanden, der seinen Sieg feiert, und findet niemanden …","Satz: „Wer sich selbst lobt, muss es so tun, dass andere es gern wiederholen.“"]});}catch(e){}
 try{RA_LIST.push({f:"e",q:"Erkläre in 60 Sekunden, was eine Dreierreihe ist, und bau gleich selbst eine.",r:"cic",a:["Beispiel: „Veni, vidi, vici.“ Ich kam, ich sah, ich siegte.","Frage: Warum bleibt ausgerechnet die Drei im Kopf?"]});}catch(e){}
+
+/* 29.12.2026 (Doreen): „Der Fuchs muss in eine App umgewandelt werden.“ Installierbar als Web-App (PWA): eigenes Symbol auf dem Startbildschirm, öffnet ohne Browserleiste.
+   Nur auf rhetorikfuchs.com aktiv. Keine Daten an Dritte, kein App-Store. */
+var PWA={ev:null,on:/(^|\.)rhetorikfuchs\.com$/.test(location.hostname)&&location.protocol==="https:"};
+(function(){if(!PWA.on)return;try{var h=document.head;
+ [["link",{rel:"manifest",href:"/manifest.webmanifest"}],["meta",{name:"theme-color",content:"#E0742A"}],["link",{rel:"apple-touch-icon",href:"/icon-180.png"}],["meta",{name:"apple-mobile-web-app-capable",content:"yes"}],["meta",{name:"apple-mobile-web-app-title",content:"Rhetorikfuchs"}]].forEach(function(x){var e=document.createElement(x[0]);for(var k in x[1])e.setAttribute(k,x[1][k]);h.appendChild(e);});
+ if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();PWA.ev=e;});
+ window.addEventListener("appinstalled",function(){PWA.ev=null;});}catch(e){}})();
+function pwaStandalone(){try{return window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;}catch(e){return false;}}
+function pwaIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent||"");}
+function pwaBtn(){if(!PWA.on||pwaStandalone())return "";return '<button class="hmb" data-pwa="1"><span></span>Als App installieren</button>';}
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-pwa]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();
+ if(PWA.ev){PWA.ev.prompt();PWA.ev.userChoice.then(function(){PWA.ev=null;});return;}
+ var m=pwaIOS()?"Tipp in Safari unten auf das Teilen-Symbol und dann auf „Zum Home-Bildschirm“.":"Tipp im Browser oben rechts auf die drei Punkte und dann auf „App installieren“ oder „Zum Startbildschirm hinzufügen“.";
+ try{if(typeof toast==="function"){toast(m);return;}}catch(x){}alert(m);},true);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
