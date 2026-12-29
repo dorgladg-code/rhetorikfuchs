@@ -9742,6 +9742,7 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .rpcic{background:#F3E6F0;border-left:5px solid #7A3E6B;border-radius:12px;padding:10px 12px;margin:0 0 12px}.rpcic b{color:#7A3E6B}.rpcic p{margin:4px 0 0}
 .rpextra{background:#F3E6F0;border-radius:14px;padding:12px 14px;margin:8px 0 14px;display:flex;flex-direction:column;gap:4px}.rpextra span{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#7A3E6B}.rpextra small{color:#5D5870}.rpextra .btn{align-self:flex-start;margin-top:6px}
 .rnfig img{display:block;width:100%;max-width:320px;margin:0 auto;border-radius:12px}.rnfig figcaption{text-align:center;font-size:.8rem;color:#5f566b}.rnbtns{display:flex;gap:8px;flex-wrap:wrap}.rnbtns .btn{margin-top:6px}
+.ztl{list-style:none;padding:0;margin:.5rem 0;border-left:3px solid #C8902A}.ztl li{margin:0 0 .6rem;padding-left:12px}.ztl b{display:block;color:#8C5A12}.ztl span{display:block}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -27520,6 +27521,28 @@ fbStimmeExtra=function(){var v=document.querySelector("#app .view");if(!v||v.que
  else if(ST.tab==="treff")d.innerHTML='<span>Extra zu diesem Schritt</span><b>Isokrates, der Ghostwriter von Athen</b><small>Er schrieb Reden für andere. Probier es selbst: drei Sätze im Ton einer anderen Person.</small><button class="btn sm" data-go="isokrates">Zu Isokrates ›</button>';
  else return;
  var h1=v.querySelector("h1");if(h1&&h1.offsetParent&&h1.parentNode)h1.parentNode.insertBefore(d,h1.nextSibling);else v.insertBefore(d,v.firstChild);};
+
+/* 29.12.2026 abends (Doreen): Verlinkungen zum Himmelsraum: Zeitstrahl „Von der Sonnenuhr zum Handy“ (Station 4), Planetarium als Fuchsort, Hawking in der Bücherkiste.
+   Planetarium: Stiftung Planetarium Berlin (gegr. 1.7.2016), Zeiss-Großplanetarium Prenzlauer Allee 80, Archenhold-Sternwarte Alt-Treptow 1; „Sternstunde“ fast täglich; Jahresvorschau 2027 am 16.01.2027 19–20:30 (planetarium.berlin, museumsportal-berlin.de). Nur Link auf planetarium.berlin. */
+try{for(var zi=0;zi<ORTE.length;zi++)if(ORTE[zi][1]==="Schauen und deuten"){ORTE[zi][2].push(["Zeiss-Großplanetarium, Prenzlauer Berg","Unter der Kuppel zeigen Moderatorinnen und Moderatoren fast täglich in der „Sternstunde“ live den Himmel über Berlin, und man darf fragen. Fuchs-Aufgabe nach dem Himmelsraum: Frag, welches Tierkreis-Sternbild heute Nacht zu sehen ist. Erkennst du darin wirklich ein Tier, oder musst du es dir dazudenken? Tipp im Januar: die „Astronomische Jahresvorschau 2027“, berechnete Finsternisse und Planetenstände wie einst in Babylon, nur ohne Horoskop. Termine und Preise auf der Website.","https://www.planetarium.berlin","planetarium.berlin"]);break;}}catch(e){}
+try{BKX.push({t:"Eine kurze Geschichte der Zeit",u:"Vom Urknall zu den Schwarzen Löchern",a:"Stephen Hawking",j:"1988",c:"#22304A",r:"himmel",g:"sach",
+ k:["Das Weltall dehnt sich aus. Spult man den Film zurück, landet man bei einem Anfang: dem Urknall. Hatte die Zeit selbst einen Anfang, und ist die Frage „Was war davor?“ überhaupt sinnvoll?",
+  "Zeit vergeht nicht überall gleich schnell. Nach Einstein läuft sie bei hoher Geschwindigkeit und in der Nähe großer Massen langsamer. Deshalb müssen sogar die Uhren der GPS-Satelliten korrigiert werden. Wie kann etwas so Alltägliches so seltsam sein?",
+  "Schwarze Löcher verschlucken sogar Licht. Hawking sagte voraus, dass sie trotzdem ganz schwach strahlen, man nennt das heute Hawking-Strahlung. Gemessen hat sie noch niemand. Wie viel darf eine Wissenschaft behaupten, die man nicht direkt sehen kann?"],
+ f:"Lässt sich am Ende alles erklären, oder gibt es Fragen, auf die niemand je eine Antwort findet?",w:["ZEITPFEIL","Warum die Zeit nur vorwärts läuft"]});}catch(e){}
+var ZT_S=[["Ägypten","12 Stunden für den hellen Tag, gemessen mit Sonnenuhren, und 12 für die Nacht, abgelesen an Sternen. Zusammen: unsere 24 Stunden. Aber im Sommer waren die Tagstunden länger als im Winter."],
+ ["Babylon","Das Rechnen mit der 60 schenkt uns 60 Minuten und 60 Sekunden. Griechische Astronomen rechneten damit und mit gleich langen Stunden, vorerst nur auf dem Papier."],
+ ["Spätmittelalter","Mechanische Turmuhren schlagen gleich lange Stunden, im Sommer wie im Winter. Die Uhr richtet sich nicht mehr nach der Sonne."],
+ ["1893","Die Eisenbahn braucht eine Zeit für alle Orte. Vorher hatte jede Stadt ihre eigene Sonnenzeit. Seitdem gilt in Deutschland die Mitteleuropäische Zeit."],
+ ["Heute","Die Sekunde ist über Schwingungen von Cäsium-Atomen festgelegt. Atomuhren in Braunschweig geben die offizielle Zeit vor, ein Sender bei Frankfurt funkt sie an jede Funkuhr."]];
+function ztHTML(){var h='<p class="bgk2">Von der Sonnenuhr zum Handy</p><ol class="ztl">';ZT_S.forEach(function(s){h+='<li><b>'+s[0]+'</b><span>'+esc(s[1])+'</span></li>';});
+ h+='</ol><div class="himbox"><p><b>Und was macht man heute damit?</b> Dein Navi im Handy funktioniert nur, weil GPS-Satelliten extrem genaue Uhren an Bord haben. Liegt eine Uhr eine millionstel Sekunde daneben, zeigt dir die Karte einen Ort rund 300 Meter neben dir. Wer die Zeit genau kennt, weiß, wo er ist.</p></div>'
+ +rdFig("fox","Von der Sonnenuhr bis zum Satelliten: Immer ging es darum, sich zu einigen, wann es ist. Und wer bestimmt eigentlich, wie spät es ist?")
+ +'<p class="small"><b>Lesetipp für die ganz großen Fragen:</b> Stephen Hawking, „Eine kurze Geschichte der Zeit“. Hatte die Zeit einen Anfang? <button class="rhlnk" data-go="buecher">In die Bücherkiste ›</button></p>';
+ return h;}
+try{himSechzig=(function(old){return function(){return old.apply(this,arguments)+ztHTML();};})(himSechzig);}catch(e){}
+viewHimmel=(function(old){return function(){var h=old.apply(this,arguments);return h.replace('<p class="small"><b>Das Original steht hier:</b>','<p class="small"><b>Den echten Himmel sehen:</b> im Zeiss-Großplanetarium, fast täglich live moderiert in der „Sternstunde“. <a href="https://www.planetarium.berlin" target="_blank" rel="noopener">planetarium.berlin ›</a></p><p class="small"><b>Das Original steht hier:</b>');};})(viewHimmel);
+try{SU_KW.himmel+=" zeitmessung uhr atomuhr gps planetarium sternstunde hawking";}catch(e){}
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
