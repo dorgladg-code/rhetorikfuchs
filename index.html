@@ -25256,13 +25256,9 @@ function drStart(){var d=drTmp(),h='<div class="drw drstart">';
 /* 27.12. abends (Doreen): Mitreden ist der Fokus. Reihenfolge: Mitreden (Debatte der Woche, Aus dem Bundestag), Mitdenken (Impuls, Raum der Stunde), Mitmischen (klein, mit Foto), deine Räume, ganz unten die drei Wege. Schlagzeile neutral als Frage, nicht als These. */
  var A=null;try{A=typeof aufsCur==="function"?aufsCur():null;}catch(e){}
  var DQ={"afd-pruefgruppe":"Braucht es eine Bund-Länder-Arbeitsgruppe zum AfD-Verbot?"},fq=A?(DQ[A.id]||A.these):"";
- h+='<section class="drsk drsk-r"><p class="drskk">Mitreden</p>';
- if(fq){var PK="drpos_"+(A.id||""),PS=null;try{PS=ld(PK,null);}catch(e){}
-  h+='<p class="drimpk">Debatte der Woche</p><p class="drimpq">'+esc(fq)+'</p>';
-  if(PS==null)h+='<p class="drimps">Was sagst du? Tipp an, ganz spontan.</p><div class="drpos"><button data-drpos="0">Ja</button><button data-drpos="1">Nein</button><button data-drpos="2">Weiß nicht</button></div>';
-  else{var FR=["Du sagst Ja. Und was würde jemand antworten, der Nein sagt? Kennst du sein bestes Argument?","Du sagst Nein. Und was würde jemand antworten, der Ja sagt? Kennst du sein bestes Argument?","Ehrlich, das ist ein guter Anfang. Wer nicht sofort urteilt, hört besser zu. Was müsstest du wissen, um dich zu entscheiden?"];
-   h+='<div class="drposfx">'+(typeof rdFig==="function"?rdFig("fox",FR[PS]||FR[2]):'<p>'+esc(FR[PS]||FR[2])+'</p>')+'</div><button class="drimpb" data-drei="drreden">Beide Seiten ansehen →</button><button class="drposneu" data-drpos="x">Antwort ändern</button>';}
- }
+ h+='<section class="drsk drsk-r"><p class="drskk">Außerdem zum Mitreden</p>';
+ /* 29.12. (Rückmeldung): Oben nur noch ein großer Kasten (Thema der Woche). Die Debatte der Woche ist hier eine ruhige Zeile. */
+ if(fq)h+='<button class="drskrow" data-go="aufreger"><span class="drskic" aria-hidden="true"><svg viewBox="0 0 48 36" width="52" height="40"><path d="M6 6h28v18H16l-8 7v-7H6z" fill="#fff" stroke="#2B2540" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 13h14M13 18h9" stroke="#E0742A" stroke-width="2.5" stroke-linecap="round"/></svg></span><span><small>Debatte der Woche</small><b>'+esc(fq)+'</b></span><i>›</i></button>';
  if(typeof KI!=="undefined")h+='<button class="drskrow" data-go="kiosk" data-kdafd="1"><span class="drskic"><svg viewBox="0 0 48 36" width="52" height="40" aria-hidden="true"><rect x="3" y="3" width="36" height="30" rx="3" fill="#fff" stroke="#2B2540" stroke-width="2.5"/><path d="M39 10h5v19a4 4 0 0 1-4 4" fill="none" stroke="#2B2540" stroke-width="2.5"/><rect x="9" y="9" width="12" height="9" fill="#E0742A"/><path d="M25 10h9M25 15h9M9 23h25M9 28h25" stroke="#2B2540" stroke-width="2.2"/></svg></span><span><small>Zeitungskiosk</small><b>'+(typeof kdPasst==="function"&&kdPasst()?'Dieselbe Frage in vier Zeitungen':'Ein Thema, vier Zeitungen: Wer schreibt was?')+'</b></span><i>›</i></button>';
  try{if(typeof DR_PARL!=="undefined"&&DR_PARL.frage)h+='<button class="drskrow" data-drei="drparl">'+(typeof HERO_IMG!=="undefined"?'<img src="'+HERO_IMG+'" alt="">':'')+'<span><small>Aus dem Bundestag · '+esc(DR_PARL.datum)+'</small><b>'+esc(DR_PARL.frage)+'</b></span><i>›</i></button>';}catch(e){}
  try{if(typeof GER!=="undefined")h+='<button class="drskrow" data-drei="drgericht"><span class="drskic"><svg viewBox="0 0 48 40" width="46" height="38" aria-hidden="true"><path d="M24 4v30M10 34h28" stroke="#2B2540" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M8 10h32" stroke="#2B2540" stroke-width="2.6" stroke-linecap="round"/><path d="M12 10l-6 12h12zM36 10l-6 12h12z" fill="#E0742A" stroke="#2B2540" stroke-width="2" stroke-linejoin="round"/></svg></span><span><small>Aus den Gerichten · Menschenrechtsgerichtshof · '+esc(GER.datum)+'</small><b>'+esc(GER.frage)+'</b></span><i>›</i></button>';}catch(e){}
@@ -27073,6 +27069,37 @@ function rpStilExtra(){if(ST.tab!=="stil")return;var v=document.querySelector("#
  d.innerHTML='<span>Extra zu diesem Schritt</span><b>Erkennst du Cicero bei Obama?</b><small>Dreierreihe, Anapher, Antithese: dieselben Baupläne nach 2000 Jahren</small><button class="btn sm" data-raum="cic">Zu Ciceros Bühne ›</button>';
  var h1=v.querySelector("h1");if(h1&&h1.parentNode)h1.parentNode.insertBefore(d,h1.nextSibling);else v.insertBefore(d,v.firstChild);}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{rpStilExtra();}catch(e){}return r;};})(render);
+
+/* 29.12.2026 (Doreen): Filibuster als Extra zum Schritt „Stimme“ im Lernweg Redeprofi: erst staunen, dann selbst lange reden, ohne leer zu werden.
+   Fakten: NPR 01.04.2025, The Week, TIME (Booker 25 Std. 5 Min., kein klassischer Filibuster; Thurmond 1957, 24 Std. 18 Min.). */
+var FB_TH=["Warum Brot das beste Essen der Welt ist","Mein Weg zur Arbeit, zur Schule oder zum Bäcker","Der beste Ort in meinem Kiez","Warum man Regen mögen kann","Was ich mit einer Million machen würde","Warum Katzen oder Hunde die besseren Mitbewohner sind"];
+var FBS={th:null};
+function viewFilibuster(){var h='<div class="drw"><button class="back drback" data-go="stimme">‹ Stimme</button>';
+ h+='<div class="twkopf" style="background:#7A3E6B"><p class="twk" style="color:#F3D6EA">Extra zum Schritt Stimme</p><h1 class="twh">Der Filibuster: reden, bis keiner mehr abstimmen kann</h1><p class="twt">Im US-Senat darf man das Wort behalten, solange man redet. Wer nicht aufhört, kann eine Abstimmung verhindern.</p></div>';
+ h+='<p class="bglern"><b>Hier lernst du,</b> was ein Filibuster ist, und übst, länger zu reden, ohne dass dir die Gedanken ausgehen.</p>';
+ h+='<h2 class="drsec">Die Rekorde</h2><div class="twregeln"><div><b>1957: Strom Thurmond</b><span>24 Stunden und 18 Minuten am Stück, um ein Bürgerrechtsgesetz zu verhindern. Das Gesetz kam trotzdem.</span></div><div><b>2025: Cory Booker</b><span>25 Stunden und 5 Minuten, eine Protestrede gegen die Politik der Regierung. Streng genommen kein Filibuster, weil keine Abstimmung blockiert wurde, aber die längste Rede in der Geschichte des Senats.</span></div></div>';
+ h+='<h2 class="drsec">Die Regeln sind hart</h2><ul class="twfakt"><li>Wer redet, muss <mark class="rfmk">stehen und darf seinen Platz nicht verlassen</mark>, sonst ist das Wort weg.</li><li>Also auch: kein Essen, keine Toilette. Booker hat vorher kaum getrunken und ließ sich sogar den Stuhl wegtragen, damit er nicht in Versuchung kommt.</li><li>Im Bundestag geht das nicht: Dort sind die Redezeiten fest verteilt.</li></ul>'
+  +rdFig("fox","25 Stunden ohne Toilette. Und dann heißt es nach fünf Minuten Unterricht: „Darf ich mal raus?“ Na gut, du darfst. Aber eine Minute am Stück reden, das schaffst du!");
+ h+='<h2 class="drsec">Ist das fair?</h2><div class="drpc"><div><p class="drpch">Dafür</p><ul><li>Eine Minderheit kann so eine Mehrheit bremsen und Zeit für Nachdenken erzwingen.</li></ul></div><div><p class="drpch">Dagegen</p><ul><li>Wer nur Zeit schindet, überzeugt niemanden. Die Mehrheit wird einfach blockiert.</li></ul></div></div>'
+  +'<p class="drfq"><b>Der Fuchs fragt nach:</b> Thurmond wollte Bürgerrechte verhindern, Booker gegen eine Regierung protestieren. Hängt dein Urteil über den Filibuster davon ab, wofür er benutzt wird?</p>';
+ h+='<h2 class="drsec">Dein Mini-Filibuster</h2><p class="drsub">Zwei Minuten über ein Alltagsthema, ohne Pause und ohne leer zu werden. Wähl ein Thema:</p><div class="rpchips">'+FB_TH.map(function(t,i){return '<button data-fbth="'+i+'"'+(FBS.th===i?' class="on"':'')+'>'+esc(t)+'</button>';}).join("")+'</div>';
+ if(FBS.th!=null){h+='<div class="kts">„'+esc(FB_TH[FBS.th])+'“</div><button class="ktuhr" data-fbuhr="1">Los, Uhr läuft</button> <span class="ktzeit" id="fbzeit" aria-live="polite"></span>'
+  +'<details class="rpkurz" open><summary>Wenn dir nichts mehr einfällt</summary><p><b>Zeitreise:</b> Wie war es früher, wie ist es heute, wie wird es sein?</p><p><b>Sinne:</b> Wie sieht es aus, wie riecht es, wie klingt es?</p><p><b>Eine Geschichte:</b> „Einmal, da …“</p><p><b>Die Gegenseite:</b> „Manche sagen ja …, aber …“</p><p><b>Zurück zur Frage:</b> Wiederhol dein Thema mit eigenen Worten, dann geht es weiter.</p></details>'
+  +(window.MediaRecorder&&navigator.mediaDevices?'<div class="ktrec"><button class="ktrecb" data-ktrec="fb">Aufnehmen und anhören</button><span class="ktrecs" aria-live="polite"></span><audio class="ktreca" controls hidden></audio><small>Die Aufnahme bleibt nur auf deinem Gerät.</small></div>':'');}
+ h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du weißt, was ein Filibuster ist und warum er umstritten ist, und du hast Tricks, um auch länger zu reden, ohne den Faden zu verlieren.</p><div class="bgweiter"><button class="rhlnk" data-go="stimme">Zurück zum Schritt Stimme ›</button></div></div>';
+ h+='<p class="uzsrc">Quellen: NPR (01.04.2025), The Week, TIME, Senate Historical Office laut NPR.</p>';
+ return h+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="filibuster")return viewFilibuster();return old.apply(this,arguments);};})(viewInfo);
+var FB_UHR=null;
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-fbth],[data-fbuhr]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();
+ if(t.hasAttribute("data-fbuhr")){var z=document.getElementById("fbzeit"),n=0;clearInterval(FB_UHR);t.disabled=true;FB_UHR=setInterval(function(){n++;if(!document.body.contains(z)){clearInterval(FB_UHR);return;}var m=Math.floor(n/60),s=n%60;z.textContent=m+":"+(s<10?"0":"")+s+(n>=120?"  Geschafft! Weiter, wenn du kannst.":"");},1000);return;}
+ FBS.th=+t.getAttribute("data-fbth");var y=window.scrollY;render();window.scrollTo(0,y);},true);
+try{RFR.push({id:"filibuster",ic:"⏳",n:"Der Filibuster: reden, bis keiner mehr abstimmen kann",reg:"G",d:1,go:'data-go="filibuster"',e:"Die längsten Reden im US-Senat, und dein eigener Mini-Filibuster.",t:"Länger reden, ohne den Faden zu verlieren.",w:"Wenn dir beim Reden schnell die Worte ausgehen."});}catch(e){}
+/* Extra-Karte im Schritt Stimme */
+function fbStimmeExtra(){if(ST.tab!=="stimme")return;var v=document.querySelector("#app .view");if(!v||v.querySelector(".rpextra"))return;var d=document.createElement("div");d.className="rpextra";
+ d.innerHTML='<span>Extra zu diesem Schritt</span><b>Der Filibuster</b><small>25 Stunden reden, ohne Pause und ohne Toilette. Und dein eigener Mini-Filibuster.</small><button class="btn sm" data-go="filibuster">Zum Filibuster ›</button>';
+ var h1=v.querySelector("h1");if(h1&&h1.offsetParent&&h1.parentNode)h1.parentNode.insertBefore(d,h1.nextSibling);else v.insertBefore(d,v.firstChild);}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{fbStimmeExtra();}catch(e){}return r;};})(render);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
