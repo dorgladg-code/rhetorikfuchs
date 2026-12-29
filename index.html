@@ -9585,6 +9585,17 @@ nav.bar button.on b{color:#C8642A}
 .bkmeine{background:#fff;border:1px solid #F0E2D2;border-radius:10px;padding:8px 10px;margin:.2rem 0 .6rem}
 .wgwege{display:grid;gap:10px;margin:12px 0}
 .wgwege .rvcard{margin:0}
+.coob,.coweg{background:#FFF8EE;border:1px solid #F0E2D2}
+.cok{font-size:.75rem;font-weight:800;color:#B5531C;text-transform:uppercase;letter-spacing:.04em;margin:0}
+.cofig{display:grid;gap:4px;font-size:.88rem;margin:.5rem 0;color:#4a4257}
+.colist{display:grid;gap:10px;margin:.6rem 0}
+.cobsp{background:#fff;border:1px solid #E6D6C3;border-radius:12px;padding:2px}
+.cobsp.sel{border:2px solid #E0742A}.cobsp.ok{background:#EEF6EA;border-color:#9CC98A}.cobsp.no{background:#FFF4E8}
+.cobtn{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;background:transparent;border:0;font:inherit;color:#2B2540;padding:10px 12px;cursor:pointer}
+.cobtn small{color:#B5531C;font-weight:700}.coo{font-style:italic;font-weight:700}.cod{font-size:.9rem;color:#5f566b}
+.cowahl{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 10px}.cowahl button{font:inherit;font-size:.9rem;padding:6px 10px;border-radius:10px;border:2px solid #2B2540;background:#fff;color:#2B2540;cursor:pointer}
+.coerg{margin:0;padding:0 12px 10px;font-weight:700;color:#4a4257}
+.costep{border-left:4px solid #E0742A;padding:4px 0 4px 10px;margin:.5rem 0}.costep p{margin:.2rem 0}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -26454,6 +26465,63 @@ rvNextAdd=function(){try{if(ST.tab==="start")return;var M=document.querySelector
  if(box)box.insertAdjacentHTML("afterend",h+'</div>');else V.insertAdjacentHTML("beforeend",h+'</div>');}catch(e){}};
 
 try{RV_NEXT.akt="fakt";RV_NEXT.aufreger="fakt";}catch(e){}
+
+/* 29.12.2026 nachts (Doreen, beim Lesen von Mary Beards „SPQR“): Ciceros Bühne bekommt zwei Stationen.
+   1. „Erkennst du Cicero bei Obama?“ Belegt: Charlotte Higgins, The Guardian, 26.11.2008 („The new Cicero“: Trikolon, Anapher, Epipher; „Yes we can“ auch Ruf und Antwort der Kirche);
+      Catherine Steel (Ahnenreihe Crassus/Scipio/Cato – Lincoln/Roosevelt/King). Obama-Wortlaut: Wahlabend 4.11.2008 (Miller Center), Amtseinführung 20.1.2009 (Obama Library). Nur kurze Wendungen.
+      Cicero: In Catilinam I 1 und II 25, lateinisch (gemeinfrei), Übersetzung eigen.
+   2. „Wie überlebt eine Rede 2000 Jahre?“ sinngemäß nach Mary Beard, SPQR (Abschriften durch Sklaven, Papyri 4./5. Jh. mit griechischer Übersetzung, Klöster, Renaissance, Schule, Blair/Obama). */
+var CO={a:{},sel:null,st:0,dr:"",fb:""};
+var CO_F={tri:["Dreierreihe","Drei gleich gebaute Teile, oft gesteigert. Drei bleibt im Kopf."],ana:["Anapher","Mehrere Sätze beginnen gleich."],epi:["Epipher","Mehrere Sätze oder Absätze enden gleich."],ant:["Antithese","Zwei Gegensätze werden gegeneinandergestellt."],ahn:["Ahnenreihe","Man stellt sich in eine Reihe großer Vorbilder."]};
+var CO_B=[
+ {w:"Cicero, 63 v. Chr., erste Rede gegen Catilina",o:"Quo usque tandem abutere, Catilina, patientia nostra? Quam diu etiam furor iste tuus nos eludet? Quem ad finem sese effrenata iactabit audacia?",d:"Wie lange noch, Catilina, missbrauchst du unsere Geduld? Wie lange noch verhöhnt uns deine Raserei? Wie weit noch treibt es deine zügellose Frechheit?",r:"tri"},
+ {w:"Obama, Wahlabend in Chicago, 4.11.2008",o:"… who still doubts … who still wonders … who still questions …",d:"… wer noch zweifelt … wer sich noch fragt … wer noch infrage stellt …",r:"ana"},
+ {w:"Obama, Wahlabend in Chicago, 4.11.2008",o:"„Yes we can.“ am Ende mehrerer Absätze hintereinander",d:"„Ja, wir können es.“ Das Publikum ruft es mit.",r:"epi"},
+ {w:"Cicero, 63 v. Chr., zweite Rede gegen Catilina",o:"hinc pudicitia, illinc stuprum; hinc fides, illinc fraudatio",d:"hier der Anstand, dort die Schande; hier die Treue, dort der Betrug",r:"ant"},
+ {w:"Obama, Amtseinführung, 20.1.2009",o:"we have chosen hope over fear",d:"Wir haben die Hoffnung gewählt, nicht die Angst.",r:"ant"},
+ {w:"Obama, Amtseinführung, 20.1.2009",o:"For us, they … For us, they … For us, they …",d:"Für uns haben sie … Für uns haben sie … Für uns haben sie …",r:"ana"},
+ {w:"Cicero und Obama im Vergleich",o:"Cicero beruft sich auf Crassus, Scipio und Cato. Obama beruft sich auf Lincoln, Roosevelt und Martin Luther King.",d:"Beide kamen ohne berühmte Familie in die Politik.",r:"ahn"}];
+var CO_W=[["63 v. Chr.","Cicero lässt seine Reden bald nach dem Halten abschreiben, von Sklaven, Kopie für Kopie. So kommen sie in Umlauf."],
+ ["Rund 400 Jahre später","Im römischen Ägypten liest man sie immer noch. Die ältesten erhaltenen Abschriften sind Papyri aus dem 4. oder 5. Jahrhundert. Neben dem Latein steht eine wörtliche griechische Übersetzung, eine Lesehilfe."],
+ ["Mittelalter","Klöster schreiben die Reden ab und geben sie weiter. Generationen von Schülern lernen mit ihnen Latein."],
+ ["Renaissance","Gelehrte zerlegen sie als Meisterwerke der Redekunst und machen sie zum Vorbild."],
+ ["Heute","Sie stehen im Lateinunterricht. Ihre Techniken stecken in modernen Reden, etwa von Tony Blair oder Barack Obama."]];
+function coHTML(){var h='<div class="panel coob" id="coob"><p class="cok">Neu auf Ciceros Bühne</p><h3>Erkennst du Cicero bei Obama?</h3>';
+ h+='<p>Cicero hielt seine Reden gegen Catilina im Jahr 63 vor Christus. Über 2000 Jahre später hören Fachleute in den Reden von Barack Obama dieselben Baupläne. Tipp ein Beispiel an und wähl den Bauplan.</p>';
+ h+='<div class="cofig">';for(var k in CO_F)h+='<span><b>'+CO_F[k][0]+':</b> '+esc(CO_F[k][1])+'</span>';h+='</div><div class="colist">';
+ CO_B.forEach(function(x,i){var a=CO.a[i];h+='<div class="cobsp'+(a?(a===x.r?' ok':' no'):'')+(CO.sel===i?' sel':'')+'"><button class="cobtn" data-coi="'+i+'"'+(a?' disabled':'')+'><small>'+esc(x.w)+'</small><span class="coo">'+esc(x.o)+'</span><span class="cod">'+esc(x.d)+'</span></button>';
+  if(a)h+='<p class="coerg">'+(a===x.r?'✓ ':'Eher: ')+CO_F[x.r][0]+'</p>';
+  else if(CO.sel===i){h+='<div class="cowahl">';for(var k2 in CO_F)h+='<button data-cof="'+k2+'">'+CO_F[k2][0]+'</button>';h+='</div>';}
+  h+='</div>';});
+ h+='</div>';var n=Object.keys(CO.a).length;
+ if(n===CO_B.length)h+=rdFig("fox","Geschafft! Ob Obama Cicero bewusst nachgeahmt hat, weiß man nicht genau. Fachleute sehen dieselben Baupläne. Das „Yes we can“ erinnert aber auch an Ruf und Antwort in amerikanischen Gottesdiensten. Gute Rhetorik hat oft mehrere Vorbilder.");
+ h+='<p class="bgk2">Jetzt du</p><p>Bau eine Dreierreihe zu einem Thema, das dir wichtig ist, gern mit gleichem Anfang.</p><textarea id="codr" class="bgta" rows="2" placeholder="Wir brauchen …, wir brauchen …, wir brauchen …"></textarea><button class="btn alt sm" data-co="pruef">Fuchs, prüf meine Dreierreihe</button>'+(CO.fb?rdFig("fox",CO.fb):'');
+ h+='<p class="small muted">Quellen: Charlotte Higgins, „The new Cicero“, The Guardian, 26.11.2008; Vergleich der Ahnenreihen nach der Althistorikerin Catherine Steel. Obama-Wendungen nach den Redetexten (Miller Center, Obama Presidential Library), Cicero im lateinischen Original, Übersetzung eigen.</p></div>';
+ h+='<div class="panel coweg"><h3>Wie überlebt eine Rede 2000 Jahre?</h3>';
+ for(var s=0;s<=CO.st&&s<CO_W.length;s++)h+='<div class="costep"><b>'+CO_W[s][0]+'</b><p>'+esc(CO_W[s][1])+'</p></div>';
+ if(CO.st<CO_W.length-1)h+='<button class="btn sm" data-co="weiter">Und dann?</button>';
+ else h+=rdFig("fox","Eine Rede überlebt nur, wenn jemand sie abschreibt, liest und weitergibt. Wer gibt heute Reden weiter, und welche wird man in 2000 Jahren noch kennen?")+'<div class="bgweiter"><button class="rhlnk" data-bkopen="SPQR">Mehr bei Mary Beard: „SPQR“ in der Bücherkiste ›</button></div>';
+ h+='<p class="small muted">Sinngemäß nach Mary Beard, „SPQR“.</p></div>';
+ return h;}
+function coRoom(){return ST.tab==="raum"&&ST.raum==="cic";}
+function coIns(){try{if(!coRoom())return;var V=document.querySelector("#app .view");if(!V)return;var old=document.getElementById("coob");if(old){var w=old.nextElementSibling;if(w&&w.classList.contains("coweg"))w.remove();old.remove();}
+ var wg=V.querySelector(".wgwege"),html=coHTML();if(wg)wg.insertAdjacentHTML("beforebegin",html);else V.insertAdjacentHTML("beforeend",html);
+ var ta=document.getElementById("codr");if(ta&&CO.dr)ta.value=CO.dr;}catch(e){}}
+render=(function(old){return function(){var r=old.apply(this,arguments);coIns();return r;};})(render);
+function coDr(t){var p=t.split(/[,;.!?]|\sund\s/).map(function(x){return x.trim();}).filter(function(x){return x.length>1;});
+ if(p.length<3)return "Ich zähle erst "+p.length+" Teil"+(p.length===1?"":"e")+". Eine Dreierreihe braucht drei gleich gebaute Teile.";
+ var f=p.map(function(x){return x.split(/\s+/)[0].toLowerCase();}),same=f[0]===f[1]&&f[1]===f[2];
+ var l=p.slice(0,3).map(function(x){return x.split(/\s+/).length;}),steig=l[2]>=l[0];
+ return "Drei Teile, gut. "+(same?"Alle drei beginnen gleich, das ist zusätzlich eine Anapher. ":"Probier, ob ein gleicher Anfang die Reihe noch stärker macht. ")+(steig?"Der letzte Teil ist der längste oder gleich lang, so steigert sich die Reihe.":"Tipp: Stell den stärksten Teil ans Ende, dann steigert sich die Reihe.");}
+window.addEventListener("click",function(e){if(!coRoom())return;var t=e.target.closest&&e.target.closest("[data-coi],[data-cof],[data-co]");if(!t||!t.closest("#coob,.coweg"))return;e.preventDefault();e.stopImmediatePropagation();
+ var ta=document.getElementById("codr");if(ta)CO.dr=ta.value;
+ if(t.hasAttribute("data-coi"))CO.sel=+t.getAttribute("data-coi");
+ else if(t.hasAttribute("data-cof")){if(CO.sel!=null){CO.a[CO.sel]=t.getAttribute("data-cof");CO.sel=null;}}
+ else{var k=t.getAttribute("data-co");if(k==="weiter")CO.st++;else if(k==="pruef")CO.fb=coDr(CO.dr||"");}
+ var y=window.scrollY;coIns();window.scrollTo(0,y);},true);
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="codr")CO.dr=e.target.value;},true);
+try{RA_LIST.push({f:"k",q:"Darf man sich selbst loben? Cicero schrieb ein Gedicht über seinen eigenen Sieg, und schon die Römer spotteten darüber.",r:"cic",a:["Frage: Wann wirkt Selbstlob stark, und wann lächerlich?","Szene: Rom, kurz nach 63 vor Christus. Cicero sucht jemanden, der seinen Sieg feiert, und findet niemanden …","Satz: „Wer sich selbst lobt, muss es so tun, dass andere es gern wiederholen.“"]});}catch(e){}
+try{RA_LIST.push({f:"e",q:"Erkläre in 60 Sekunden, was eine Dreierreihe ist, und bau gleich selbst eine.",r:"cic",a:["Beispiel: „Veni, vidi, vici.“ Ich kam, ich sah, ich siegte.","Frage: Warum bleibt ausgerechnet die Drei im Kopf?"]});}catch(e){}
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
