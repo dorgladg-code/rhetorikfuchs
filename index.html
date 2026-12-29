@@ -9569,6 +9569,7 @@ mark.rfmk{background:linear-gradient(transparent 52%,#FFDDA6 52%);color:inherit;
 .himtab{display:grid;gap:8px;margin:.6rem 0}.himtab>div{display:flex;align-items:center;gap:10px;border:1px solid #E6D6C3;border-radius:10px;padding:6px 10px;background:#fff}
 .himtab p{margin:0}.himtab small{color:#5f566b;margin-left:6px}.himtab span{display:block;font-size:.9rem}
 .himfig img{width:100%;border-radius:10px}.himfig figcaption{font-size:.8rem;color:#5f566b}
+.himrad{display:block;width:100%;max-width:360px;margin:.4rem auto}.himweg{background:#F4EEF8;border-radius:10px;padding:8px 12px}
 
 
 
@@ -25417,7 +25418,7 @@ hmItems=(function(old){
  try{Z=ZIELE.map(function(z){return drMB('data-zl="'+z.id+'"',esc(z.n));});}catch(e){}
  var reden=[drMB('data-go="aufreger"',"Debatte der Woche"),drMB('data-go="kiosk"',"Zeitungskiosk"),drMB('data-drei="drparl"',"Aus dem Bundestag"),drMB('data-go="anlass"',"Die Fuchsbibliothek: Jeder Raum ein Buch")].concat(pick(R,/MITREDEN/).filter(function(h){return !/Tagesquiz/.test(h)&&!/data-go="aufreger"/.test(h)&&!/data-go="kiosk"/.test(h);}));
  var sub=function(t){return '<p class="drmsub">'+t+'</p>';};
- var mischen=[sub("Vor Ort einbringen"),drMB('data-go="dinge"',"Im Humboldt Forum: Wem gehören die Dinge?"),drMB('data-go="freiheit"',"Freiheit in deiner Stadt"),drMB('data-go="fragen" data-frziel="1"',"Im Theater und im Rathaus fragen")].concat(pick(R,/DRAUSSEN|DRAUEN/),[sub("Gemeinsam"),drMB('data-sp="uez"',"Überzeug die anderen"),drMB('data-go="ehrlich"',"Heikle Momente")],[sub("Im Museum: Die Welt spielt"),drMB('data-go="maya"',"Dein Geburtstag als Maya-Datum"),drMB('data-go="himmel"',"Wer ordnet den Himmel?")],[sub("Für zwischendurch"),drMB('data-go="voraus"',"Tagesquiz: Schneller als der Fuchs?"),drMB('data-go="himmel" data-himst="7"',"Münzspiel: Wer trägt was?")],pick(R,/SPIELE/));
+ var mischen=[sub("Vor Ort einbringen"),drMB('data-go="dinge"',"Im Humboldt Forum: Wem gehören die Dinge?"),drMB('data-go="freiheit"',"Freiheit in deiner Stadt"),drMB('data-go="fragen" data-frziel="1"',"Im Theater und im Rathaus fragen")].concat(pick(R,/DRAUSSEN|DRAUEN/),[sub("Gemeinsam"),drMB('data-sp="uez"',"Überzeug die anderen"),drMB('data-go="ehrlich"',"Heikle Momente")],[sub("Im Museum: Die Welt spielt"),drMB('data-go="maya"',"Dein Geburtstag als Maya-Datum"),drMB('data-go="himmel"',"Wer ordnet den Himmel?")],[sub("Für zwischendurch"),drMB('data-go="voraus"',"Tagesquiz: Schneller als der Fuchs?"),drMB('data-go="himmel" data-himst="7"',"Sternzeichen auf Münzen: ein Rätsel")],pick(R,/SPIELE/));
  var seen={};function uniq(L){return L.filter(function(h){if(/class="drmsub"/.test(h))return true;var k=h.replace(/<[^>]+>/g,"").trim();if(!k||seen[k])return false;seen[k]=1;return true;});}
  return '<div class="hmsec"><button class="hmb" data-suopen="1"><span></span>Raum oder Thema suchen</button><button class="hmb" data-hfopen="1"><span></span>Mein Heft</button><button class="hmb" data-go="anlass"><span></span>Fuchsbibliothek</button><button class="hmb" data-go="neu"><span></span>Neu im Fuchs</button><button class="hmb" data-drei="start"><span></span>Start</button>'+(typeof pwaBtn==="function"?pwaBtn():"")+'</div>'
  +drMSec("drdenken","Mitdenken: lernen",uniq(Z.concat([drMB('data-drei="drraeume"',"Alle Räume"),drMB('data-go="welten"',"Die Welten"),drMB('data-go="begleiter"',"Deine Trainer"),drMB('data-stbk="1"',"Bücherkiste")])))
@@ -26599,7 +26600,7 @@ var HIM_P=[["Sonne","Strahlenkrone",["Löwe"],"Die Strahlen verraten es: Wer leu
  ["Saturn","Sichel",["Steinbock","Wassermann"],"Er war auch ein Gott der Saat und der Ernte. Womit schnitt man Getreide?"]];
 var HIM_ORD=[4,1,6,0,3,5,2];
 var HIM_Z=["Steinbock","Wassermann","Fische","Widder","Stier","Zwillinge","Krebs","Löwe","Jungfrau","Waage","Skorpion","Schütze"];
-HI.mi=0;HI.mw=null;HI.mdone=false;HI.h=8;HI.sx="";HI.sq=null;HI.su=null;HI.sr=null;
+HI.mi=0;HI.mw=null;HI.mdone=false;HI.mr=0;HI.mq=null;HI.h=8;HI.sx="";HI.sq=null;HI.su=null;HI.sr=null;
 function himSym(i){var s='<svg class="himsym" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#E6D8BC" stroke="#8C7A5B" stroke-width="2"/><g stroke="#2B2540" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">';
  if(i===0){s+='<circle cx="30" cy="32" r="8"/>';for(var k=0;k<9;k++){var a=(-160+k*17.5)*Math.PI/180;s+='<path d="M'+(30+11*Math.cos(a)).toFixed(1)+' '+(32+11*Math.sin(a)).toFixed(1)+'L'+(30+19*Math.cos(a)).toFixed(1)+' '+(32+19*Math.sin(a)).toFixed(1)+'"/>';}}
  else if(i===1)s+='<path d="M35 14A16 16 0 1 0 35 46A12.5 12.5 0 1 1 35 14Z" fill="#2B2540"/>';
@@ -26636,15 +26637,39 @@ function himSechzig(){var h='<p>In Babylonien rechnete man nicht in Zehnern, son
 function himSxText(){var n=parseInt(HI.sx,10);if(isNaN(n)||n<0)return 'Gib eine Zahl ein.';if(n>215999)return 'Bitte eine kleinere Zahl.';var d=[],m=n;do{d.unshift(m%60);m=Math.floor(m/60);}while(m>0);
  var t=d.map(function(x,i){var p=d.length-1-i;return x+(p===2?' × 3600':p===1?' × 60':'');}).join(' + ');
  return 'Babylonisch: <b>'+d.join(',')+'</b>'+(d.length>1?' &nbsp;·&nbsp; '+t+' = '+n:'');}
-function himMuenz(){var h='<figure class="frfig himfig"><img src="'+IMG_MUENZEN+'" alt="Elf runde, dunkle Bronzemünzen in zwei Reihen in einer Vitrine, auf jeder ein Tierkreiszeichen mit einer Götterfigur"><figcaption>Münzen aus Alexandria, um 144 n. Chr., Münzkabinett Berlin, gezeigt im Neuen Museum · Foto: privat</figcaption></figure>'
- +'<p>Kaiser Antoninus Pius ließ in Ägypten eine ganze Münzserie zum Tierkreis prägen. Auf jeder Münze steht ein Zeichen zusammen mit dem Planeten, der nach der Lehre der Astrologen darüber „herrscht“. Erkennen kann man die Planeten an ihren Zeichen. <b>Wer trägt was?</b></p>';
+var HIM_RAD=[["Krebs",-105],["Löwe",-75],["Jungfrau",-45],["Waage",-15],["Skorpion",15],["Schütze",45],["Steinbock",75],["Wassermann",105],["Fische",135],["Widder",165],["Stier",195],["Zwillinge",225]];
+var HIM_RS=[[["Mond","Krebs"],["Sonne","Löwe"]],[["Merkur","Zwillinge"],["Merkur","Jungfrau"]],[["Venus","Stier"],["Venus","Waage"]],[["Mars","Widder"],["Mars","Skorpion"]],[["Jupiter","Fische"],["Jupiter","Schütze"]],[["Saturn","Wassermann"],["Saturn","Steinbock"]]];
+var HIM_RT=["<b>Sonne und Mond</b> sind die beiden großen Lichter. Sie bekommen die zwei Sommerzeichen ganz oben: die Sonne den <b>Löwen</b>, der Mond den <b>Krebs</b>. Im Sommer steht die Sonne am höchsten.",
+ "Jetzt geht es wie in einem Spiegel nach links und rechts weiter. <b>Merkur</b> bekommt die beiden Nachbarn: <b>Zwillinge</b> und <b>Jungfrau</b>.",
+ "Eins weiter: <b>Venus</b> bekommt <b>Stier</b> und <b>Waage</b>.",
+ "Eins weiter: <b>Mars</b> bekommt <b>Widder</b> und <b>Skorpion</b>.",
+ "Eins weiter: <b>Jupiter</b> bekommt <b>Fische</b> und <b>Schütze</b>.",
+ "Zuletzt <b>Saturn</b>. Er galt als der fernste und kälteste Planet. Er landet ganz unten, genau gegenüber der Sonne, bei den Winterzeichen <b>Wassermann</b> und <b>Steinbock</b>."];
+var HIM_RF=["#C8902A","#5B6C8F","#7A5C99","#B5531C","#3B7A57","#5B4A3A"];
+function himRad(){var n=HI.mr,cx=160,cy=160,s='<svg class="himrad" viewBox="-24 0 368 330" role="img" aria-label="Kreis mit den zwölf Tierkreiszeichen, Planeten paarweise gespiegelt"><circle cx="160" cy="160" r="140" fill="#FFFCF7" stroke="#E6D6C3" stroke-width="2"/><path d="M160 8V312" stroke="#C9B8A0" stroke-dasharray="5 5"/><text x="160" y="6" text-anchor="middle" font-size="10" fill="#8C7A5B">Sommer</text><text x="160" y="326" text-anchor="middle" font-size="10" fill="#8C7A5B">Winter</text>';
+ var pos={};HIM_RAD.forEach(function(z){var a=z[1]*Math.PI/180;pos[z[0]]=[cx+122*Math.cos(a),cy+122*Math.sin(a),cx+84*Math.cos(a),cy+84*Math.sin(a)];});
+ for(var i=0;i<=n&&i<6;i++){var L=pos[HIM_RS[i][0][1]],R=pos[HIM_RS[i][1][1]];s+='<path d="M'+L[2].toFixed(1)+' '+L[3].toFixed(1)+'H'+R[2].toFixed(1)+'" stroke="'+HIM_RF[i]+'" stroke-width="'+(i===n?3:1.5)+'" opacity="'+(i===n?1:.45)+'"/>';
+  HIM_RS[i].forEach(function(pz){var q=pos[pz[1]];s+='<circle cx="'+q[2].toFixed(1)+'" cy="'+q[3].toFixed(1)+'" r="19" fill="'+HIM_RF[i]+'" opacity="'+(i===n?1:.75)+'"/><text x="'+q[2].toFixed(1)+'" y="'+(q[3]+3.5).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">'+pz[0]+'</text>';});}
+ HIM_RAD.forEach(function(z){var q=pos[z[0]];s+='<text x="'+q[0].toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#2B2540">'+z[0]+'</text>';});
+ return s+'</svg>';}
+function himMuenz(){var h='<div class="himbox"><p class="bgk2">Stell dir vor, auf dem Euro wären Sternzeichen.</p><p>Genau das ließ der römische Kaiser Antoninus Pius um 144 n. Chr. in Alexandria in Ägypten prägen: zwölf Münzen, auf jeder ein Sternzeichen. Und zu jedem Zeichen ein Planet als Gott, denn die Astrologen lehrten: <b>Jedes Sternzeichen hat einen Planeten, der über es „herrscht“.</b></p></div>'
+ +'<figure class="frfig himfig"><img src="'+IMG_MUENZEN+'" alt="Elf runde, dunkle Bronzemünzen in zwei Reihen in einer Vitrine, auf jeder ein Tierkreiszeichen mit einer Götterfigur"><figcaption>Die Münzen, heute im Münzkabinett Berlin, gezeigt im Neuen Museum · Foto: privat</figcaption></figure>'
+ +'<p class="himweg"><b>In drei Schritten:</b> 1 · Erkenne die Planeten auf den Münzen. 2 · Versteh, nach welcher Ordnung sie verteilt wurden. 3 · Urteile: Hat man das am Himmel gesehen?</p>';
+ h+='<p class="bgk2">Schritt 1 · Wer ist wer?</p><p>Auf den Münzen erkennt man die Planeten-Götter an dem, was sie tragen.</p>';
  if(!HI.mdone){var p=HIM_ORD[HI.mi];
-  h+='<div class="himcoin">'+himSym(p)+'<p><b>'+esc(HIM_P[p][1])+'</b><small>Münze '+(HI.mi+1)+' von 7</small></p></div><div class="hiopt">';
+  h+='<div class="himcoin">'+himSym(p)+'<p><b>'+esc(HIM_P[p][1])+'</b><small>Münze '+(HI.mi+1)+' von 7 · Wer trägt das?</small></p></div><div class="hiopt">';
   HIM_P.forEach(function(q,i){h+='<button data-himp="'+i+'"'+(HI.mw===i?' class="no"':'')+'>'+q[0]+'</button>';});h+='</div>';
-  if(HI.mw!=null)h+=rdFig("fox","Noch nicht. "+HIM_P[p][3]);}
- else{h+='<div class="himtab">';HIM_P.forEach(function(q,i){h+='<div>'+himSym(i)+'<p><b>'+q[0]+'</b><small>'+esc(q[1])+'</small><span>'+q[2].join(' und ')+'</span></p></div>';});h+='</div>'
-  +rdFig("fox","Fällt dir etwas auf? Sonne und Mond haben je ein Zeichen, die anderen fünf Planeten je zwei. Von Krebs und Löwe aus geht es nach beiden Seiten in derselben Reihenfolge weiter: Merkur, Venus, Mars, Jupiter, Saturn. So ordnete man sich die Planeten damals von der Erde aus gedacht an.")
-  +'<p>Eine schöne Ordnung, aber ausgedacht. Am Himmel trägt Mars keinen Helm. In welchen Korb aus Station 5 gehört diese Zuordnung also?</p><div class="bgweiter"><button class="btn sm alt" data-himp="neu">Noch einmal spielen</button></div>';}
+  if(HI.mw!=null)h+=rdFig("fox","Noch nicht. "+HIM_P[p][3]);
+  return h;}
+ h+='<div class="himtab">';HIM_P.forEach(function(q,i){h+='<div>'+himSym(i)+'<p><b>'+q[0]+'</b><small>'+esc(q[1])+'</small></p></div>';});h+='</div>';
+ h+='<p class="bgk2">Schritt 2 · Die Ordnung dahinter</p><p>Warum herrscht Saturn ausgerechnet über den Steinbock? Der Astronom Ptolemäus, der zur selben Zeit in Alexandria lebte, erklärt die Ordnung. Tipp dich durch:</p>'
+  +himRad()+'<p class="himout">'+HIM_RT[Math.min(HI.mr,5)]+'</p><div class="bgweiter">'+(HI.mr<5?'<button class="btn sm" data-himr="+">Weiter ›</button>':'<button class="btn sm alt" data-himr="0">Noch einmal von vorn</button>')+'</div>';
+ if(HI.mr<5)return h;
+ h+=rdFig("fox","Siehst du den Spiegel? Links und rechts dieselbe Reihenfolge, oben die Sonne, unten der kalte Saturn. Ziemlich elegant ausgedacht.");
+ h+='<p class="bgk2">Schritt 3 · Dein Urteil</p><p><b>Diese Zuordnung: Ist sie beobachtet, berechnet oder gedeutet?</b></p><div class="hiopt">';
+ [["b","beobachtet"],["r","berechnet"],["d","gedeutet"]].forEach(function(o){h+='<button data-himmq="'+o[0]+'"'+(HI.mq===o[0]?' class="on"':'')+'>'+o[1]+'</button>';});h+='</div>';
+ if(HI.mq)h+=rdFig("fox",{b:"Nein. Am Himmel trägt kein Planet einen Helm, und keiner „wohnt“ in einem Zeichen. Gesehen hat das niemand.",r:"Fast. Es steckt ein System dahinter, der Spiegel. Aber da wird nichts gemessen oder gerechnet: Die Ordnung ist ausgedacht.",d:"Genau. Die Ordnung ist klug gebaut, aber sie ist eine Deutung. Am Himmel sieht man sie nicht."}[HI.mq])
+  +'<p class="drfq"><b>Der Fuchs fragt nach:</b> Warum lässt ein Kaiser so etwas auf Geld prägen, das jeden Tag durch tausend Hände geht?</p><textarea class="bgta" rows="2" placeholder="Ich glaube, er wollte …"></textarea><div class="bgweiter"><button class="btn sm alt" data-himp="neu">Noch einmal spielen</button></div>';
  return h;}
 HI_RA={1:"Erklär jemandem in drei Sätzen, was auf der Stier-Tafel beobachtet ist und was Menschen hineingelegt haben.",
  2:"Ist 360 plus 5 eine gute Lösung? Sag einen Satz dafür und einen dagegen.",
@@ -26673,16 +26698,18 @@ viewHimmel=function(){var h='<div class="bgw hiw"><button class="back" data-go="
  h+=hiSec(4,"Rechne wie in Babylon","Die 60 in deiner Uhr",himSechzig());
  h+=hiSec(5,"Teile den Himmel, dann sortiere","Zwölf Zeichen, drei Körbe",hiTeil()+hiSort());
  h+=hiSec(6,"Ein Geburtstag vor 2274 Jahren","Anu-bēlšunu und der Aszendent",himGeb());
- h+=hiSec(7,"Wer trägt was?","Das Münzspiel des Kaisers",himMuenz());
+ h+=hiSec(7,"Sternzeichen auf Münzen","Wer herrscht über welches Zeichen?",himMuenz());
  h+=hiSec(8,"Erklär es in 60 Sekunden","Beobachtung, Schluss, Beleg",hiErkl());
  h+=hiSec(9,"Ein Himmel, viele Ordnungen","Die Streitfrage",hiStreit());
  h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du weißt, wie aus Sonne, Mond und Sternen Kalender wurden und warum ein Jahr ohne Schalttag wandert. Du kannst Zahlen wie in Babylon schreiben, erklären, warum ein Sternzeichen von der Rechnung abhängt, und Beobachtung, Berechnung und Deutung auseinanderhalten.</p><div class="bgweiter"><button class="rhlnk" data-go="maya">Zum Maya-Datum ›</button><button class="rhlnk" data-go="bao">Mehr aus „Die Welt spielt“: Bao ›</button><button class="rhlnk" data-go="anlass">Zur Fuchsbibliothek ›</button></div></div>';
  return h+'</div>';};
-window.addEventListener("click",function(e){if(ST.tab!=="himmel")return;var t=e.target.closest&&e.target.closest("[data-himq],[data-himsu],[data-himsr],[data-himp]");if(!t)return;
+window.addEventListener("click",function(e){if(ST.tab!=="himmel")return;var t=e.target.closest&&e.target.closest("[data-himq],[data-himsu],[data-himsr],[data-himp],[data-himr],[data-himmq]");if(!t)return;
  if(t.hasAttribute("data-himq"))HI.sq=+t.getAttribute("data-himq");
  else if(t.hasAttribute("data-himsu"))HI.su=t.getAttribute("data-himsu");
  else if(t.hasAttribute("data-himsr"))HI.sr=t.getAttribute("data-himsr");
- else{var v=t.getAttribute("data-himp");if(v==="neu"){HI.mi=0;HI.mw=null;HI.mdone=false;}else{v=+v;if(v===HIM_ORD[HI.mi]){HI.mw=null;HI.mi++;if(HI.mi>=7)HI.mdone=true;}else HI.mw=v;}}
+ else if(t.hasAttribute("data-himr")){var r=t.getAttribute("data-himr");HI.mr=r==="+"?Math.min(5,HI.mr+1):0;}
+ else if(t.hasAttribute("data-himmq"))HI.mq=t.getAttribute("data-himmq");
+ else{var v=t.getAttribute("data-himp");if(v==="neu"){HI.mi=0;HI.mw=null;HI.mdone=false;HI.mr=0;HI.mq=null;}else{v=+v;if(v===HIM_ORD[HI.mi]){HI.mw=null;HI.mi++;if(HI.mi>=7)HI.mdone=true;}else HI.mw=v;}}
  hiRe();},true);
 document.addEventListener("input",function(e){if(ST.tab!=="himmel"||!e.target)return;if(e.target.id==="himhr"){HI.h=+e.target.value;var b=document.getElementById("himh");if(b)b.textContent=HI.h;var a=document.getElementById("himasz");if(a)a.innerHTML=himAsz();}else if(e.target.id==="himsx"){HI.sx=e.target.value;var o=document.getElementById("himout");if(o)o.innerHTML=himSxText();}},true);
 try{SU_KW.himmel+=" aszendent sechzig sexagesimal minuten sonnenuhr stunde münzen planeten antoninus anu-bēlšunu skorpion dendera";}catch(e){}
