@@ -79,22 +79,22 @@
   },
   {
    "ic": "📱",
-   "t": "Verbraucherschützer mahnen Metas KI-Assistenten ab",
-   "x": "Die Verbraucherzentrale Niedersachsen hat Meta wegen des KI-Assistenten „Muse“ abgemahnt. Sie kritisiert die Nutzungsbedingungen und ein fehlendes Impressum, unter anderem dass Meta das Alter der Nutzer schätzen und persönliche Inhalte fürs KI-Training nutzen darf.",
-   "f": "Darf eine KI-App persönliche Inhalte ihrer Nutzer fürs Training verwenden?",
+   "t": "Muse in WhatsApp: Verbraucherschützer mahnen Meta ab",
+   "x": "Seit dem 7. Dezember steht Metas KI-Agent Muse als kleines Yeti-Symbol in der WhatsApp-Chatliste. Entfernen oder ausblenden lässt sich das Symbol derzeit nicht. Die Verbraucherzentrale Niedersachsen hat Meta wegen der Nutzungsbedingungen und eines fehlenden Impressums abgemahnt.",
+   "f": "Darf eine App etwas einbauen, das man nicht abschalten kann?",
    "go": "deb",
    "gl": "Zum Debattenraum",
-   "src": "ZDFheute, 28.12.2026",
+   "src": "ZDFheute, 28.12.2026; web.de, 26.12.2026",
    "o": [
-    "Ja, mit Zustimmung",
+    "Ja, ihre App",
     "Teils",
-    "Nein, nie"
+    "Nein, ich will wählen"
    ],
    "g": [
-    "Kaum jemand liest Nutzungsbedingungen ganz. Eine Zustimmung, die im Kleingedruckten steckt, ist dann keine echte Entscheidung.",
-    "Wer eine App freiwillig nutzt und zustimmt, trifft eine eigene Entscheidung. Ein ausnahmsloses Verbot nähme Erwachsenen diese Wahl ab."
+    "Wer eine App nutzt, kann sich nicht aussuchen, was darin steckt, vor allem wenn fast alle anderen sie auch nutzen. Ein Symbol, das man nicht loswird, nimmt den Nutzern eine Entscheidung ab.",
+    "Eine Firma entscheidet selbst, wie ihre App aussieht, und niemand muss sie nutzen. Solange Muse erst nach einer eigenen Anmeldung aktiv wird, verliert man durch das Symbol keine Wahl."
    ],
-   "a": "Dieses Haus würde KI-Firmen verbieten, persönliche Inhalte ihrer Nutzer fürs Training zu verwenden."
+   "a": "Dieses Haus würde Apps verpflichten, neue KI-Funktionen abschaltbar zu machen."
   }
  ]
 }
