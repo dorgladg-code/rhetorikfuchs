@@ -9574,6 +9574,17 @@ nav.bar button.on b{color:#C8642A}
 .raein{margin:.5rem 0 .2rem;padding:8px 10px;background:#fff;border-radius:10px;border:1px dashed #E0742A}
 .raein ul{margin:.2rem 0;padding-left:1.1rem}.raein li{margin:.3rem 0;line-height:1.4}
 .raeink{font-size:.78rem;font-weight:800;color:#B5531C;text-transform:uppercase;letter-spacing:.04em;margin:0}
+.fbhero{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:#2B2540;background:#FFF1E3;border:2px solid #E0742A;border-radius:16px;padding:14px 14px 12px;margin:12px 0 4px;cursor:pointer}
+.fbregal{display:flex;align-items:flex-end;gap:3px;padding-bottom:4px;border-bottom:5px solid #A9774A;flex:none}
+.fbregal i{display:block;width:9px;height:var(--h);background:var(--b);border-radius:2px 2px 0 0}
+.fbtxt{display:flex;flex-direction:column;gap:2px;flex:1}.fbtxt small{color:#B5531C;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.72rem}
+.fbtxt b{font-size:1.15rem}.fbtxt span{font-size:.92rem;color:#5f566b}
+.fbhero em{font-style:normal;color:#E0742A;font-weight:800;font-size:1.3rem}
+.fbhin{font-size:.85rem;color:#6B5A4B;margin:2px 4px 10px}
+.bkfrei{margin:.6rem 0}.bkfrei .rhgo{margin-top:.5rem}
+.bkmeine{background:#fff;border:1px solid #F0E2D2;border-radius:10px;padding:8px 10px;margin:.2rem 0 .6rem}
+.wgwege{display:grid;gap:10px;margin:12px 0}
+.wgwege .rvcard{margin:0}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -25230,8 +25241,10 @@ function drRoomList(L){return '<div class="drlist">'+L.map(function(x){var r=rfR
 function drDenken(){var d=drTmp(),h='<div class="drw">'+drKopf("drdenken");
  var stf="";try{stf=ld("stufe",null)===null?drPick(d,".stfwahl"):drPick(d,".stfline");}catch(e){}h+=stf;
  h+=drPick(d,".stweiter");
+ /* 29.12. (Doreen): Fuchsbibliothek prominent als Einstieg unter Mitdenken, klar getrennt von der Bücherkiste. */
+ h+='<button class="fbhero" data-go="anlass"><span class="fbregal" aria-hidden="true"><i style="--b:#8C3B2E;--h:44px"></i><i style="--b:#2F5D50;--h:52px"></i><i style="--b:#E0742A;--h:40px"></i><i style="--b:#3D4E7A;--h:56px"></i><i style="--b:#7A5C2E;--h:46px"></i><i style="--b:#5B3D6B;--h:50px"></i></span><span class="fbtxt"><small>Die Welt des Fuchses</small><b>Die Fuchsbibliothek</b><span>Jeder Raum ein Buch. Greif dir eins und mach daraus eine kleine Rede.</span></span><em>›</em></button><p class="fbhin">Echte Bücher zum Lesen findest du in der <button class="rhlnk" data-stbk="1">Bücherkiste ›</button></p>';
  h+='<h2 class="drsec">Allein lernen</h2><p class="drsub">Wähl einen Lernweg. Der Fuchs führt dich Level für Level, am Ende wartet das Diplom.</p>';try{h+='<div class="drlist">'+ZIELE.map(function(Z){return '<button class="drli" data-zl="'+Z.id+'"><b>'+esc(Z.n)+'<small>'+esc(Z.kurz||"")+'</small></b><i>›</i></button>';}).join("")+'</div>';}catch(e){var t=d.querySelector(".sttop .sttuer:not(.stzwei)");if(t)h+=t.outerHTML;}
-  h+='<h2 class="drsec">Stöbern</h2>'+drList([['data-go="anlass"',"","Die Fuchsbibliothek","Jeder Raum ein Buch: greif dir eins für deine Rede"],['data-drei="drraeume"',"","Alle Räume","Nach Themen sortiert"],['data-go="welten"',"","Die Welten","Trickkiste, Arena, Bühne, Gedankenlabor und mehr"],['data-go="begleiter"',"","Deine Trainer","Sokrates, Cicero, Hannah Arendt, Simone de Beauvoir und andere"],['data-stbk="1"',"","Bücherkiste","Bücher, die mitdenken lassen"]]);
+  h+='<h2 class="drsec">Stöbern</h2>'+drList([['data-drei="drraeume"',"","Alle Räume","Nach Themen sortiert"],['data-go="welten"',"","Die Welten","Trickkiste, Arena, Bühne, Gedankenlabor und mehr"],['data-go="begleiter"',"","Deine Trainer","Sokrates, Cicero, Hannah Arendt, Simone de Beauvoir und andere"],['data-stbk="1"',"","Bücherkiste","Echte Bücher zum Lesen, die mitdenken lassen"]]);
  h+=drPick(d,".rvcard");
  h+=drPick(d,".straeume")+drPick(d,".stdip");
  return h+'</div>';}
@@ -26345,7 +26358,7 @@ function raBuch(id){var R=raRoom(id),A=raAnl(id),k=id==="akt",h='<div class="rab
 function viewAnlass(){var h='<div class="bgw raw"><button class="back" data-go="start">‹ Start</button><h1>🗨️ Die Fuchsbibliothek</h1>';
  h+='<p class="bglern"><b>Hier lernst du,</b> aus jedem Raum Stoff für eine kleine Rede zu holen: einen Kommentar, eine Erklärung, einen Rollenwechsel oder eine Position im Streit.</p>';
  h+=rdFig("fox","Jedes Buch in diesen Regalen ist ein Raum, der hier im Fuchs entstanden ist. Nimm dir daraus gern Stoff für deinen Redeanfang: Greif dir ein Buch, schlag es auf, und du hast deinen Redeanlass. Für die Rede hast du eine Minute.");
- h+='<div class="bgweiter"><button class="btn alt sm" data-ra="zufall">Greif mir ein Buch</button></div>';
+ h+='<p class="small muted">Hier stehen keine gedruckten Bücher, sondern die Räume des Fuchses. Echte Bücher zum Lesen findest du in der <button class="rhlnk" data-stbk="1">Bücherkiste ›</button></p>'+'<div class="bgweiter"><button class="btn alt sm" data-ra="zufall">Greif mir ein Buch</button></div>';
  var n=0;raRegale().forEach(function(g){h+='<div class="raregal"><p class="rark">'+esc(g[0])+'</p><div class="rabrett">';
   g[1].forEach(function(id){var R=raRoom(id),c=RA_FARB[(n++)%RA_FARB.length],nm=id==="akt"?"Aktuelle Runde: Kuba":R.n,hat=raAnl(id).length;
    h+='<button class="rabk2'+(RA.b===id?' on':'')+'" data-rab="'+id+'" style="--bc:'+c+'"><span class="raic">'+(R.ic||"")+'</span><span class="rant">'+esc(nm)+'</span>'+(hat?'<span class="rahat" title="Mit fertigen Redeanlässen">●</span>':'')+'</button>';});
@@ -26374,7 +26387,7 @@ try{RV_NEXT.anlass="einstieg";}catch(e){}
 BKX.push(
  {t:"Afrikanische Tragödie",u:"Roman",a:"Doris Lessing",j:"1950",c:"#7A4A2B",r:"dinge",g:"roman",
   k:["Der Roman beginnt mit einer kurzen Zeitungsmeldung: Eine weiße Farmersfrau ist tot. Dann erzählt er, wie es dazu kam. Wir sind in Südrhodesien, dem heutigen Simbabwe, in der britischen Kolonialzeit.","Mary ist arm aufgewachsen und heiratet einen Farmer. Die beiden haben sich wenig zu sagen, das Geld wird jedes Jahr knapper. Die schwarzen Arbeiter behandelt Mary hart und von oben herab, so wie es die weißen Siedler erwarten.","Dann wird Moses, ein Farmarbeiter, als Diener ins Haus geholt. Die Ordnung, auf der die Kolonie beruht, bekommt Risse. Der Roman zeigt, wie eng diese Ordnung alle einschnürt."],
-  f:"Was erfährt man über eine Kolonie, wenn ein Roman sie aus einem einzigen Haus heraus erzählt?",w:["SIEDLER","Menschen aus Europa, die sich in einer Kolonie Land aneigneten"]});
+  frei:1,f:"Was erfährt man über eine Kolonie, wenn ein Roman sie aus einem einzigen Haus heraus erzählt?",w:["SIEDLER","Menschen aus Europa, die sich in einer Kolonie Land aneigneten"]});
 viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try{var B=BKX[BKS.b];
  if(B&&B.t==="Afrikanische Tragödie"&&BKS.c>=B.k.length&&BKS["m"+BKS.b]&&h.indexOf("bkles")<0){
   var x='<div class="bkmq bkles">'+rdFig("fox","Doris Lessing wuchs selbst auf einer Farm in Südrhodesien auf. Weil sie die Herrschaft der weißen Minderheit kritisierte, durfte sie ab 1956 viele Jahre nicht mehr nach Südafrika und Südrhodesien einreisen. 2007 bekam sie den Literaturnobelpreis. Wer erzählt hier eigentlich, und wessen Geschichte fehlt noch?")+'</div>';
@@ -26385,6 +26398,62 @@ window.addEventListener("click",function(e){var t=e.target.closest&&e.target.clo
 /* Brücke aus dem Museumsraum: „Dazu gibt es einen Roman“ */
 viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{if(ST.tab==="dinge"&&h.indexOf('data-bkopen="Afrikanische Tragödie"')<0){var i=h.indexOf('<div class="bgsec bgtrans">');if(i>=0)h=h.slice(0,i)+'<div class="bgweiter"><button class="rhlnk" data-bkopen="Afrikanische Tragödie">Dazu gibt es einen Roman: Doris Lessing, „Afrikanische Tragödie“ ›</button></div>'+h.slice(i);}}catch(e){}return h;};})(viewInfo);
 try{RA_LIST.push({f:"k",q:"Was erfährt man über eine Kolonie, wenn ein Roman sie aus einem einzigen Haus heraus erzählt? Denk an Doris Lessings „Afrikanische Tragödie“.",r:"buecher",a:["Szene: Eine kurze Zeitungsmeldung: Eine weiße Farmersfrau ist tot …","Frage: Wer erzählt hier, und wessen Geschichte fehlt?","Satz: „Ein Roman kann zeigen, wie eine Ordnung sich anfühlt, nicht nur, wie sie funktioniert.“"]});}catch(e){}
+
+/* 29.12. (Doreen): Offene Fragen brauchen eine eigene kurze Antwort statt „Stimme zu / Teils / Sehe ich anders“. Karten mit frei:1 bekommen ein Textfeld. Nichts wird gespeichert. */
+var BK_FREI={};
+viewBuecher=(function(old){return function(){var h=old.apply(this,arguments);try{var B=BKX[BKS.b];if(!B||!B.frei||BKS.c<B.k.length)return h;
+ var m=BKS["m"+BKS.b];
+ if(!m)h=h.replace(/<div class="bkmein">[\s\S]*?<\/div>/,'<div class="bkfrei"><textarea id="bkfreit" class="bgta" rows="3" placeholder="Meine kurze Antwort: …"></textarea><button class="rhgo" data-bkfrei="1">Antwort abgeben</button></div>');
+ else{var t=BK_FREI[BKS.b]||"";h=h.replace(/<p class="bkfx">🦊 [^<]*<\/p>/,'<div class="bkfx bkfreia">'+(t?'<p class="small muted">Deine Antwort</p><p class="bkmeine">'+esc(t)+'</p>':'')+rdFig("fox","Danke. Prüf noch einmal: Wen siehst du in diesem Haus, und wen hörst du kaum? Genau da beginnt der Perspektivwechsel.")+'</div>');}
+}catch(e){}return h;};})(viewBuecher);
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-bkfrei]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();var x=document.getElementById("bkfreit"),v=x?x.value.trim():"";if(!v){if(x){x.focus();x.placeholder="Schreib erst ein, zwei Sätze …";}return;}BK_FREI[BKS.b]=v;BKS["m"+BKS.b]="frei";try{addPts&&addPts("buch",2);}catch(z){}var y=window.scrollY;render();window.scrollTo(0,y);},true);
+
+/* 29.12.2026 (Doreen): Leitstruktur durchziehen.
+   1. PC-Leiste links wie Startseite und Handy: Start · Mitdenken · Mitreden · Mitmischen · Bücherkiste · Ich (statt „Lernen“ und „Entdecken“).
+   2. Am Ende jedes Raums genau zwei Weiterwege: „Das kannst du jetzt vertiefen“ und „Das kannst du damit draußen machen“. */
+if(typeof pcsNav==="function")pcsNav=function(){var t=ST.tab||"start",k=t==="start"?"start":/^(drdenken|drraeume|spur)$/.test(t)?"spur":/^(drreden|drparl|zeitung|akt)$/.test(t)?"mit":/^(drmischen|fwelten|fwelt|orte)$/.test(t)?"bau":t==="buecher"?"buch":(t==="profil"||(t==="sthub"&&ST.sthub===4))?"ich":(ST.nvlast||"");
+ var it=[["start","start","Start",'data-go="start"'],["spur","spur","Mitdenken",'data-drei="drdenken"'],["mit","mit","Mitreden",'data-drei="drreden"'],["bau","bau","Mitmischen",'data-drei="drmischen"'],["buch","buch","Bücherkiste",'data-stbk="1"'],["ich","ich","Ich",'data-stich="1"']];
+ return it.map(function(x){return '<button class="pcsb pcsnv'+(x[0]===k?' on':'')+'" '+x[3]+'><span>'+nvSvg(x[1])+'</span>'+x[2]+'</button>';}).join("");};
+
+/* Draußen: wohin führt ein Raum ins echte Leben? Erst raumgenau, sonst nach Themengruppe. */
+var WG_OUT={
+ dinge:["ermittl","Geh mit dem Lupenblick ins Museum und frag bei jedem Stück: Woher kommt es?"],
+ bao:["dinge","Sieh dir den Bao-Spieltisch im Humboldt Forum an und frag: Wie kam er hierher?"],
+ maya:["dinge","Im Humboldt Forum stehen Maya-Stelen. Schau, was du jetzt darauf erkennst."],
+ himmel:["ermittl","Im Neuen Museum zeigt die Ausstellung „Schicksal in den Sternen“ die Anfänge des Tierkreises."],
+ freiheit:["orte","Such in deiner Stadt einen Ort, an dem um Freiheit gestritten wurde."],
+ bdeut:["ermittl","Nimm den Lupenblick mit ins Museum: erst sehen, dann deuten."],
+ fakt:["aufreger","Frag eine Abgeordnete öffentlich nach Belegen und prüf ihre Antwort."],
+ akt:["kiosk","Schreib einen Leserbrief zu dem, was gerade passiert."],
+ aufreger:["deb","Mach bei einer offenen Debatte mit und vertritt deine Position vor anderen."],
+ kiosk:["aufreger","Frag eine Abgeordnete auf abgeordnetenwatch.de, was sie dazu denkt."],
+ redew:["deb","Mach selbst bei einer Debatte mit, zum Beispiel bei Jugend debattiert."],
+ deb:["redew","Hör im Bundestag oder im Abgeordnetenhaus zu, wie dort debattiert wird."]};
+var WG_GRP={"Argumentieren":["aufreger","Frag eine Abgeordnete auf abgeordnetenwatch.de und prüf, ob ihre Gründe tragen."],
+ "Reden halten":["redew","Hör eine echte Rede im Bundestag oder im Abgeordnetenhaus und achte darauf, wie sie gebaut ist."],
+ "Debattieren":["deb","Mach bei einer offenen Debatte oder bei Jugend debattiert mit."],
+ "Texte, Bilder, Quellen":["fakt","Prüf mit einer Faktencheck-Gruppe selbst eine Behauptung aus den Nachrichten."],
+ "Philosophie, Staat, Gesellschaft":["orte","Besuch einen Ort zum Mitdenken in Berlin und sprich dort mit anderen darüber."],
+ "Was gerade passiert":["kiosk","Schreib einen Leserbrief an eine Zeitung."],
+ "Spiele":["drmischen","Spiel es mit anderen: im Team-Duell oder zu zweit auf einem großen Bildschirm."],
+ "Die Welt spielt: aus der Vitrine":["ermittl","Geh ins Museum und sieh dir das Original an."]};
+var WG_NM={ermittl:"Fuchs ermittelt: erst sehen, dann deuten",kiosk:"Zeitungskiosk"};
+function wgGrp(id){try{for(var i=0;i<DR_THEMEN.length;i++)if(DR_THEMEN[i][2].indexOf(id)>=0)return DR_THEMEN[i][0];}catch(e){}return "";}
+function wgOut(id){var o=WG_OUT[id]||WG_GRP[wgGrp(id)];if(!o||o[0]===id)o=["orte","Such dir einen Ort zum Mitdenken in Berlin und bring mit, was du hier geübt hast."];return o;}
+function wgCard(kopf,attr,ic,n,t){return '<div class="rvcard wgcard"><p class="rvk">'+kopf+'</p><button class="rvroom" '+attr+'><span>'+(ic||"")+'</span><span class="rvt"><b>'+esc(n)+'</b><small>'+esc(t)+'</small></span><i>›</i></button></div>';}
+rvNextAdd=function(){try{if(ST.tab==="start")return;var M=document.querySelector("main")||document.body;if(!M||M.querySelector(".rvnext"))return;
+ var els=M.querySelectorAll("p,h2,h3,b,strong"),hd=null;for(var i=0;i<els.length;i++){var t=(els[i].textContent||"").trim();if(/^(🎓\s*)?Das kannst du jetzt/.test(t)){hd=els[i];break;}}
+ var cur=null;try{cur=rfCurRoom();}catch(e){}var cid=cur&&cur.id;
+ if(!hd&&(!cid||/^(start|anlass|drdenken|drreden|drmischen|drraeume|profil|sthub|buecher)$/.test(ST.tab)))return;if(!cid&&ST.tab)cid=ST.tab;
+ var V=M.querySelector(".view")||M,box=hd?(hd.closest(".bgsec,.panel,section,div")||hd.parentNode):null;
+ var h='<div class="rvnext wgwege">';
+ var nid=(cid&&RV_NEXT[cid]&&rfRoom(RV_NEXT[cid]))?RV_NEXT[cid]:rvToday(cid);
+ if(nid&&nid!==cid){var r=rfRoom(nid);if(r)h+=wgCard("Das kannst du jetzt vertiefen",r.go,r.ic,r.n,RV_T[nid]||r.e||"");}
+ var o=wgOut(cid),R=null;if(o[0]===nid)o=o[0]==="orte"?["ermittl","Geh mit dem Lupenblick ins Museum: erst sehen, dann deuten."]:["orte","Such dir einen Ort zum Mitdenken in Berlin und bring mit, was du hier geübt hast."];try{R=rfRoom(o[0]);}catch(e){}var at=R?R.go:(o[0]==="drmischen"?'data-drei="drmischen"':'data-go="'+o[0]+'"'),nm=R?R.n:(o[0]==="drmischen"?"Mitmischen: zu mehreren":(WG_NM[o[0]]||o[0]));
+ h+=wgCard("Das kannst du damit draußen machen",at,R?R.ic:"",nm,o[1]);
+ if(box)box.insertAdjacentHTML("afterend",h+'</div>');else V.insertAdjacentHTML("beforeend",h+'</div>');}catch(e){}};
+
+try{RV_NEXT.akt="fakt";RV_NEXT.aufreger="fakt";}catch(e){}
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
