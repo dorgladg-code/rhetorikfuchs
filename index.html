@@ -9613,6 +9613,39 @@ nav.bar button.on b{color:#C8642A}
 .neuit small{color:#B5531C;font-weight:700}.neuit b{font-size:1rem}.neuit span{font-size:.9rem;color:#5f566b}
 .neubt{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}.neubt .btn{margin-left:auto}
 .neuliste{display:grid;gap:8px;margin:.8rem 0}
+.mftop{padding-bottom:6px!important}
+.hmb.mfheute{background:#FFF3E6;border:1px solid #F3C9A4;border-radius:14px;padding:12px 14px;margin:2px 0 12px;gap:12px}
+.mfheute .mfhi{width:auto;color:#B5531C;display:flex}.mfheute .mfht{flex:1;display:flex;flex-direction:column;width:auto;text-align:left;font-size:16px}
+.mfheute .mfht small{font-weight:400;font-size:.85rem;color:#6B6380}.mfheute i{font-style:normal;color:#B5531C;font-weight:800}
+.mftools{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.hmb.mftool{flex-direction:column;gap:4px;padding:10px 2px;border-radius:12px;background:#fff;border:1px solid #EFE4D6;color:#2B2A4C;justify-content:flex-start}
+.mftool small{font-size:.72rem;font-weight:700;line-height:1.15;text-align:center;hyphens:manual}
+.mfweg{border-radius:16px;margin:10px 0!important;padding:0!important;border:0!important;overflow:hidden}
+.mfweg>summary{display:flex!important;align-items:center;gap:12px;padding:14px!important;list-style:none;cursor:pointer}
+.mfweg>summary::-webkit-details-marker{display:none}
+.mfweg>summary::after{content:"›";margin-left:auto;font-weight:800;font-size:1.3rem;transition:transform .2s}
+.mfweg[open]>summary::after{transform:rotate(90deg)}
+.mfwi{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;flex:none}
+.mfwt{display:flex;flex-direction:column}.mfwt b{font-size:1.1rem}.mfwt small{font-weight:400;font-size:.85rem;color:#5D5870}
+.mfweg .drmb{padding-left:70px!important}
+.mfd{background:#EAF0F7}.mfd .mfwi,.mfd>summary::after{color:#3B5C86}
+.mfr{background:#FBE9DC}.mfr .mfwi,.mfr>summary::after{color:#B5531C}
+.mfm{background:#E7F1E3}.mfm .mfwi,.mfm>summary::after{color:#4F7A43}
+.mfweg[open]{padding-bottom:8px!important}
+.mfueber{opacity:.85;margin-top:8px}
+.mfweg .hmb{padding:9px 14px 9px 22px!important;font-weight:600!important;font-size:15.5px!important;display:flex!important;gap:10px;align-items:center}
+.mfweg .hmb>span{width:24px!important;display:inline-block!important;text-align:center}
+.mfweg .hmb b{font-weight:600!important}
+.mfweg .drmb:first-of-type{font-weight:800!important}
+.mfweg .drmsub{margin:10px 0 2px 22px;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:#6B6380}
+.mfkopf{display:flex;gap:14px;align-items:flex-start;border-radius:18px;padding:16px;margin:6px 0 18px}
+.mfkopf .mfwi{width:52px;height:52px}.mfkopf .mfwi svg{width:28px;height:28px}
+.mfkopf .drh1{margin:4px 0 4px!important}.mfkopf .drlead{margin:0!important}
+body[data-weg] .drsec{border-left:5px solid var(--wegc,#B5531C);padding-left:10px}
+body[data-weg="mfd"]{--wegc:#3B5C86}body[data-weg="mfr"]{--wegc:#B5531C}body[data-weg="mfm"]{--wegc:#4F7A43}
+body[data-weg="mfd"] .drli i,body[data-weg="mfm"] .drli i{color:var(--wegc)!important}
+body[data-weg="mfd"] .drback,body[data-weg="mfm"] .drback{color:var(--wegc)!important}
+body[data-weg] .drback{color:var(--wegc)!important}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -26613,6 +26646,31 @@ function viewNeu(){var h='<div class="bgw"><button class="back" data-go="start">
  NEU.forEach(function(x){h+='<button class="neuit" '+x.go+'><small>'+esc(x.d)+'</small><b>'+esc(x.t)+'</b><span>'+esc(x.x)+'</span></button>';});
  return h+'</div></div>';}
 viewInfo=(function(old){return function(){if(ST.tab==="neu"){neuMark();return viewNeu();}return old.apply(this,arguments);};})(viewInfo);
+
+/* 29.12.2026 (Doreen): Das Menü wirkt vereinzelt, ohne Fokus. Neu: oben „Heute im Fuchs“, dann eine Reihe kleiner Werkzeuge,
+   dann die drei Wege als drei gleich starke, farbige Karten mit denselben Zeichen wie unten in der Leiste. Inhalte bleiben gleich. */
+var MF_IC={such:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',heft:'<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M10 8h5M10 12h5"/>',neu:'<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',sonne:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'};
+function mfSvg(k){var p=MF_IC[k]||(typeof NV_IC!=="undefined"?NV_IC[k]:"");return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
+var MF_WEG={drdenken:["spur","Mitdenken","Lernen, üben, verstehen","mfd"],drreden:["mit","Mitreden","Was gerade passiert","mfr"],drmischen:["bau","Mitmischen","Vor Ort, gemeinsam, im Museum","mfm"]};
+hmItems=(function(old){return function(){var h=old.apply(this,arguments);try{var d=document.createElement("div");d.innerHTML=h;
+ var secs=d.querySelectorAll(".hmsec"),erst=secs[0];
+ if(erst&&erst.querySelector("[data-suopen]")){var pwa=erst.querySelector("[data-pwa]");
+  var T=[['data-drei="start"',"start","Start"],['data-suopen="1"',"such","Suchen"],['data-hfopen="1"',"heft","Mein Heft"],['data-go="anlass"',"buch","Fuchs­bibliothek"],['data-go="neu"',"neu","Neu"]];
+  var x='<button class="hmb mfheute" data-heuteauf="1"><span class="mfhi">'+mfSvg("sonne")+'</span><span class="mfht"><b>Heute im Fuchs</b><small>mitdenken, mitreden, mitmischen</small></span><i>›</i></button>'
+   +'<div class="mftools">'+T.map(function(t){return '<button class="hmb mftool" '+t[0]+'>'+mfSvg(t[1])+'<small>'+t[2]+'</small></button>';}).join("")+'</div>';
+  erst.innerHTML=x+(pwa?pwa.outerHTML:"");erst.classList.add("mftop");}
+ [].forEach.call(d.querySelectorAll(".drmsec"),function(sec){var b=sec.querySelector('[data-drei]');var k=b&&b.getAttribute("data-drei");var W=MF_WEG[k];if(!W)return;
+  sec.classList.add("mfweg",W[3]);var sm=sec.querySelector("summary");if(sm)sm.innerHTML='<span class="mfwi">'+mfSvg(W[0])+'</span><span class="mfwt"><b>'+W[1]+'</b><small>'+W[2]+'</small></span>';});
+ var last=secs[secs.length-1];if(last&&/Über den Fuchs/.test(last.textContent))last.classList.add("mfueber");
+ return d.innerHTML;}catch(e){return h;}};})(hmItems);
+/* 29.12. (Doreen): „Wir brauchen mehr Akzente, sonst geht alles unter in einem Brei.“ Die drei Seiten bekommen die Farbe ihres Weges:
+   farbiger Kopf mit Zeichen, farbige Abschnittsmarken. Mitdenken blau, Mitreden orange, Mitmischen grün. */
+var MF_TAB={drdenken:"drdenken",drreden:"drreden",drmischen:"drmischen"};
+function mfAkzent(){var v=document.querySelector("#app .view .drw");var k=MF_TAB[ST.tab];document.body.setAttribute("data-weg",k?MF_WEG[k][3]:"");
+ if(!v||!k||v.querySelector(".mfkopf"))return;var W=MF_WEG[k],h1=v.querySelector(".drh1"),ld=v.querySelector(".drlead");if(!h1)return;
+ var d=document.createElement("div");d.className="mfkopf "+W[3];d.innerHTML='<span class="mfwi">'+mfSvg(W[0])+'</span><div class="mfkt"></div>';
+ h1.parentNode.insertBefore(d,h1);var kt=d.querySelector(".mfkt");kt.appendChild(h1);if(ld)kt.appendChild(ld);}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{mfAkzent();}catch(e){}return r;};})(render);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
