@@ -9674,6 +9674,15 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .bszb b{color:#C8102E;min-width:86px;font-size:.88rem}.bszb span{flex:1;line-height:1.4}
 .bswort{display:grid;gap:8px}.bswort details{background:#fff;border:1.5px solid #EADCCB;border-radius:12px;padding:10px 12px}.bswort summary{font-weight:800;cursor:pointer}.bswort p{margin:6px 0 0}
 .babez{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.babez a{background:#fff;border:1.5px solid #EADCCB;border-radius:10px;padding:6px 10px;text-decoration:none;color:#2B2A4C;font-size:.88rem;font-weight:700}
+.fsg{display:grid;gap:10px;margin:6px 0 18px}
+.fss{background:var(--fb);border-radius:16px;overflow:hidden;border-left:6px solid var(--fc)}
+.fss>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;flex-direction:column;gap:4px}.fss>summary::-webkit-details-marker{display:none}
+.fss>summary b{font-size:1.15rem;color:#2B2540}.fss>summary small{color:#5D5870}
+.fsbar{display:block;height:8px;border-radius:6px;background:rgba(255,255,255,.8);margin-top:6px;overflow:hidden}.fsbar i{display:block;height:100%;background:var(--fc);border-radius:6px}
+.fsst{font-size:.82rem;font-weight:700;color:var(--fc)}
+.fss ol{list-style:none;margin:0;padding:0 10px 10px}.fss li button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:0;border-radius:12px;padding:10px 12px;margin:0 0 6px;font:inherit;color:#2B2A4C;cursor:pointer}
+.fsck{width:26px;height:26px;border-radius:50%;background:var(--fb);color:var(--fc);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-size:.85rem}
+.fss li button span:nth-child(2){flex:1;font-weight:700}.fss li button small{color:#6B6380;white-space:nowrap}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -26860,6 +26869,54 @@ hmItems=(function(old){return function(){var h=old.apply(this,arguments);try{if(
 
 /* Unter Mitmischen, Vor Ort einbringen: Fragen im eigenen Bezirk */
 drMischen=(function(old){return function(){var h=old.apply(this,arguments);try{if(h.indexOf('data-go="berlin"')<0){var a='<h2 class="drsec">Gemeinsam</h2>';var i=h.indexOf(a);var x='<div class="drlist"><button class="drli" data-go="berlin"><b>In deinem Bezirk<small>Fragen an die Politik in der Bezirksverordnetenversammlung</small></b><i>›</i></button></div>';if(i>0)h=h.slice(0,i)+x+h.slice(i);}}catch(e){}return h;};})(drMischen);
+
+/* 29.12.2026 (Doreen, angeregt durch Blinkist): Fragen-Sammlungen in der Fuchsbibliothek. Statt Regalen nach Formaten zuerst vier große Fragen,
+   die Räume quer verbinden, mit Minuten und Fortschritt („2 von 5“). Nur vier, die alten Regale bleiben darunter. Fortschritt nur auf dem Gerät. */
+var FS_SAMM=[
+ {id:"welt",f:"Wem gehört die Welt?",u:"Dinge, Spiele und Länder, über die andere bestimmt haben",c:"#4F7A43",bg:"#E7F1E3",r:[
+  ['data-go="dinge"',"Wem gehören die Dinge im Museum?",20],['data-go="bao"',"Bao und der preußische Spieltisch",15],['data-dikuba="1"',"USA und Kuba: Wer bestimmt Lateinamerikas Weg?",15],['data-bkopen="Afrikanische Tragödie"',"Doris Lessing: Afrikanische Tragödie",10],['data-go="maya"',"Dein Geburtstag als Maya-Datum",10]]},
+ {id:"macht",f:"Wer darf entscheiden?",u:"Präsidenten, Parlamente, Gerichte und du in deinem Bezirk",c:"#C8102E",bg:"#FCE8EB",r:[
+  ['data-go="thema"',"Darf ein Präsident allein in den Krieg ziehen?",15],['data-drei="drparl"',"Aus dem Bundestag: Darf der Staat Schulden machen?",15],['data-go="berlinfs"',"Berlin streitet: die Friedrichstraße",15],['data-go="berlin"',"Fragen stellen in deinem Bezirk",5]]},
+ {id:"wahr",f:"Was ist wahr?",u:"Erst sehen, dann deuten, dann urteilen",c:"#3B5C86",bg:"#E3EDF6",r:[
+  ['data-go="fakt"',"Fakt oder Fake?",10],['data-go="ermittl"',"Fuchs ermittelt: erst sehen, dann deuten",10],['data-go="bdeut"',"Bilder lesen und deuten",15],['data-go="zitate"',"Zitat der Woche",5]]},
+ {id:"reden",f:"Wie überzeugt man?",u:"Von Cicero bis zum Konter im Gespräch",c:"#7A3E6B",bg:"#F3E6F0",r:[
+  ['data-raum="cic"',"Erkennst du Cicero bei Obama?",15],['data-go="redew"',"Rede der Woche",15],['data-diopen="7"',"Konter-Training: Sollen Museen kostenlos sein?",10],['data-go="aufreger"',"Aufreger der Woche",5]]}];
+var FSS=(function(){try{var s=ld("fsamm",null);return s&&typeof s==="object"?s:{};}catch(e){return {};}})();
+function fsHTML(){var h='<h2 class="drsec fsh">Große Fragen</h2><p class="small muted">Jede Frage führt durch mehrere Räume. Was du geöffnet hast, wird abgehakt, nur auf deinem Gerät.</p><div class="fsg">';
+ FS_SAMM.forEach(function(S){var d=S.r.filter(function(r,i){return FSS[S.id+i];}).length,rest=S.r.reduce(function(a,r,i){return a+(FSS[S.id+i]?0:r[2]);},0),open=FSS["o"+S.id];
+  h+='<details class="fss" data-fsid="'+S.id+'" style="--fc:'+S.c+';--fb:'+S.bg+'"'+(open?' open':'')+'><summary><b>'+esc(S.f)+'</b><small>'+esc(S.u)+'</small><span class="fsbar"><i style="width:'+Math.round(d/S.r.length*100)+'%"></i></span><span class="fsst">'+d+' von '+S.r.length+(rest?' · noch etwa '+rest+' Min.':' · geschafft!')+'</span></summary><ol>';
+  S.r.forEach(function(r,i){var ok=FSS[S.id+i];h+='<li><button '+r[0]+' data-fsmark="'+S.id+i+'"><span class="fsck">'+(ok?'✓':(i+1))+'</span><span>'+esc(r[1])+'</span><small>'+r[2]+' Min.</small></button></li>';});
+  h+='</ol></details>';});
+ return h+'</div><h2 class="drsec">Alle Bücher im Regal</h2>';}
+viewAnlass=(function(old){return function(){var h=old.apply(this,arguments);try{if(h.indexOf('class="fsg"')<0){var a='<div class="bgweiter"><button class="btn alt sm" data-ra="zufall">';var i=h.indexOf(a);if(i>0)h=h.slice(0,i)+fsHTML()+h.slice(i);}}catch(e){}return h;};})(viewAnlass);
+/* Abhaken vor dem eigentlichen Sprung (Capture, ohne den Klick zu stoppen) */
+window.addEventListener("pointerdown",function(e){var t=e.target.closest&&e.target.closest("[data-fsmark]");if(!t)return;FSS[t.getAttribute("data-fsmark")]=1;try{sv("fsamm",FSS);}catch(x){}},true);
+document.addEventListener("toggle",function(e){var d=e.target;if(!d||!d.getAttribute||!d.hasAttribute("data-fsid"))return;FSS["o"+d.getAttribute("data-fsid")]=d.open?1:0;try{sv("fsamm",FSS);}catch(x){}},true);
+
+/* 29.12.2026 (Doreen): „Diese Frage debattieren“ bei der Meldung des Tages führte in den allgemeinen Debattenraum (Jugend debattiert, Social Media).
+   Jetzt öffnet sich eine Kurzdebatte genau zu dieser Meldung: Seite wählen, eine Minute reden, Gegenargument kontern. */
+var MDD={s:null,t:"",k:""};
+function viewMdDeb(){var M=null;try{M=mdCur();}catch(e){}var h='<div class="drw"><button class="back drback" data-drei="drreden">‹ Mitreden</button>';
+ if(!M||!M.a){return h+'<p>Heute gibt es keine Meldung zum Debattieren.</p></div>';}
+ var G=M.g||[],L=M.o||["Ja","Teils","Nein"];
+ h+='<div class="twkopf"><p class="twk">Kurzdebatte zur Meldung des Tages</p><h1 class="twh">„'+esc(M.a)+'“</h1><p class="twt">'+esc(M.t)+'</p></div>';
+ h+='<p class="bglern"><b>Hier lernst du,</b> zu einer aktuellen Meldung in drei Schritten Stellung zu beziehen: Seite wählen, eine Minute begründen, das stärkste Gegenargument kontern.</p>';
+ h+='<h2 class="drsec"><span class="twn">1</span> Deine Seite</h2><div class="drpos">'+[["pro","Dafür"],["kon","Dagegen"]].map(function(x){return '<button data-mdd="'+x[0]+'"'+(MDD.s===x[0]?' class="on"':'')+'>'+x[1]+'</button>';}).join("")+'</div>';
+ if(MDD.s){var geg=MDD.s==="pro"?G[0]:G[1];
+  h+='<h2 class="drsec"><span class="twn">2</span> Eine Minute für deine Rede</h2><p class="drsub">Behauptung, Begründung, Beispiel. Sprich laut oder schreib mit.</p><button class="ktuhr" data-mduhr="1">Uhr starten: 60 Sekunden</button> <span class="ktzeit" id="mdzeit" aria-live="polite"></span><textarea id="mddt" class="bgta" rows="4" placeholder="Ich bin '+(MDD.s==="pro"?"dafür":"dagegen")+', weil … Zum Beispiel …">'+esc(MDD.t)+'</textarea>';
+  h+='<h2 class="drsec"><span class="twn">3</span> Jetzt kommt die Gegenseite</h2><p class="kts">„'+esc(geg||"Wer sieht das anders? Überleg dir die stärkste Gegenstimme.")+'“</p><p class="drsub">Wie konterst du? Eine Rückfrage, ein Beispiel oder ein „Stimmt, aber“.</p><textarea id="mddk" class="bgta" rows="3" placeholder="Mein Konter: …">'+esc(MDD.k)+'</textarea>'
+   +rdFig("fox","Gute Debatten gewinnt nicht, wer am lautesten widerspricht, sondern wer das stärkste Argument der Gegenseite ernst nimmt und trotzdem überzeugt.");}
+ h+='<h2 class="drsec">Hintergrund</h2><div class="bgsec"><p>'+esc(M.x)+'</p>'+(M.hg?'<p>'+esc(M.hg)+'</p>':'')+'<p class="uzsrc">Quelle: '+esc(M.src||"")+'</p></div>';
+ h+='<div class="drlist"><button class="drli" data-go="deb"><b>Ganze Debatte üben<small>Im Debattenraum mit Rollen, Runden und Jury</small></b><i>›</i></button><button class="drli" data-go="zeitung"><b>Fuchspost<small>Die Meldungen der Woche</small></b><i>›</i></button></div>';
+ return h+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="mddeb")return viewMdDeb();return old.apply(this,arguments);};})(viewInfo);
+var MD_UHR=null;
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".fpbbr .btn,[data-mdd],[data-mduhr]");if(!t)return;
+ if(t.closest(".fpbbr")){if(!/debattieren/.test(t.textContent))return;e.preventDefault();e.stopImmediatePropagation();MDD={s:null,t:"",k:""};ST.tab="mddeb";render();window.scrollTo(0,0);return;}
+ e.preventDefault();e.stopImmediatePropagation();
+ if(t.hasAttribute("data-mduhr")){var z=document.getElementById("mdzeit"),n=60;clearInterval(MD_UHR);t.disabled=true;z.textContent=n+" s";MD_UHR=setInterval(function(){n--;if(!document.body.contains(z)){clearInterval(MD_UHR);return;}if(n<=0){clearInterval(MD_UHR);z.textContent="Zeit! Letzter Satz.";}else z.textContent=n+" s";},1000);return;}
+ MDD.s=t.getAttribute("data-mdd");var y=window.scrollY;render();window.scrollTo(0,y);},true);
+document.addEventListener("input",function(e){var t=e.target;if(!t)return;if(t.id==="mddt")MDD.t=t.value;else if(t.id==="mddk")MDD.k=t.value;},true);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
