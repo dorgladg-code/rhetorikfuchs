@@ -9596,6 +9596,12 @@ nav.bar button.on b{color:#C8642A}
 .cowahl{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 10px}.cowahl button{font:inherit;font-size:.9rem;padding:6px 10px;border-radius:10px;border:2px solid #2B2540;background:#fff;color:#2B2540;cursor:pointer}
 .coerg{margin:0;padding:0 12px 10px;font-weight:700;color:#4a4257}
 .costep{border-left:4px solid #E0742A;padding:4px 0 4px 10px;margin:.5rem 0}.costep p{margin:.2rem 0}
+.heute{background:#FFF1E3;border:1.5px solid #E0742A;border-radius:16px;padding:10px 12px 6px;margin:12px 0}
+.heutekk{font-size:.75rem;font-weight:800;color:#B5531C;text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px}
+.heutez{display:grid;grid-template-columns:1fr auto;grid-template-areas:"k i" "t i" "x i";width:100%;text-align:left;font:inherit;color:#2B2540;background:transparent;border:0;border-top:1px solid #F0D9C2;padding:8px 2px;cursor:pointer}
+.heutez:first-of-type{border-top:0}
+.heutez small{grid-area:k;color:#B5531C;font-weight:700;font-size:.78rem}.heutez b{grid-area:t;font-size:.98rem}.heutez span{grid-area:x;font-size:.88rem;color:#5f566b}.heutez i{grid-area:i;align-self:center;font-style:normal;color:#E0742A;font-weight:800;padding-left:8px}
+.heutek{margin:0 0 12px}
 .neuov{position:fixed;inset:0;background:rgba(43,37,64,.35);z-index:9999;display:flex;align-items:flex-end;justify-content:center;animation:neuin .25s ease-out}
 @keyframes neuin{from{opacity:0}to{opacity:1}}
 .neush{background:#FFF8EE;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px 16px 22px;box-shadow:0 -6px 24px rgba(0,0,0,.15);max-height:80vh;overflow:auto}
@@ -25320,7 +25326,7 @@ function drOhneEmoji(){var r=document.querySelector("#app .drw");if(!r)return;va
 /* Andere Module hängen per DOM Karten an die Startseite; auf der neuen Startseite bleibt nur, was hierher gehört. */
 function drAufr(){if(ST.tab!=="start")return;var st=document.querySelector("#app .drstart");if(!st)return;var v=st.parentNode;
  [].slice.call(v.children).forEach(function(c){if(c!==st)c.remove();});
- [].slice.call(st.children).forEach(function(c){if(!c.matches(".stfox,.drimp,.drtueren,.stweiter,.drsuche,.stres,.drfav,.drsk,.drskk"))c.remove();});}
+ [].slice.call(st.children).forEach(function(c){if(!c.matches(".stfox,.drimp,.drtueren,.stweiter,.drsuche,.stres,.drfav,.drsk,.drskk,.heute"))c.remove();});}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{drAufr();drOhneEmoji();drNav();}catch(e){}return r;};})(render);
 /* 27.12. (Doreen): „Es soll übersichtlich sein, nichts soll sich doppeln.“ Kurse, Kursweg, Bauten und Missionen haben keinen Eingang mehr
    (nichts gelöscht, alte Links funktionieren). Das Menü spiegelt nur noch die drei Wege. */
@@ -26547,6 +26553,27 @@ window.addEventListener("click",function(e){var t=e.target.closest&&e.target.clo
  var m=pwaIOS()?"Tipp in Safari unten auf das Teilen-Symbol und dann auf „Zum Home-Bildschirm“.":"Tipp im Browser oben rechts auf die drei Punkte und dann auf „App installieren“ oder „Zum Startbildschirm hinzufügen“.";
  try{if(typeof toast==="function"){toast(m);return;}}catch(x){}alert(m);},true);
 
+/* 29.12.2026 (Doreen): kleine Leiste „Heute im Fuchs“, höchstens drei Zeilen: Fokus oder Raum des Tages, Meldung des Tages, Rede der Woche.
+   Fokus nach Datum (Doreen bestimmt), sonst wechselt der Raum des Tages von selbst. */
+/* Ein Tag kann eine ganze Liste bekommen (ersetzt dann alle drei Zeilen) oder nur einen Fokus (ersetzt den Raum des Tages). */
+var HEUTE_FOKUS={
+ "2026-12-29":[{k:"Heute im Fokus",t:"Cicero und Obama: dieselben Baupläne",x:"Zwischen zwei Reden liegen 2000 Jahre, und doch stecken dieselben Dreierreihen und Wiederholungen darin. Erkennst du sie?",go:'data-raum="cic"'},
+  {k:"Zum neuen Jahr",t:"Neujahr 2027 als Maya-Datum",x:"Wie die Maya den 1. Januar zählen würden, und warum nicht überall am selben Tag Silvester ist.",go:'data-go="maya"'},
+  {k:"Aus dem Museum",t:"Wem gehören die Dinge im Museum?",x:"Sieben Stationen aus dem Humboldt Forum: bewundern, fragen, mitreden.",go:'data-go="dinge"'}]};
+function heuteTag(){var d=new Date(Date.now()+3600000);return d.toISOString().slice(0,10);}
+function heuteRaum(){try{var L=RFR.filter(function(r){return r&&r.go&&r.n&&!/^boss_/.test(r.id)&&r.e;});if(!L.length)return null;var n=Math.floor((Date.now()+3600000)/864e5);return L[(n*7)%L.length];}catch(e){return null;}}
+function heuteZeilen(){var Z=[],f=HEUTE_FOKUS[heuteTag()];
+ if(f&&f.length)return f.slice(0,3).map(function(x){return [x.k,x.t,x.x,x.go];});
+ if(f)Z.push([f.k,f.t,f.x,f.go]);else{var r=heuteRaum();if(r)Z.push(["Raum des Tages",r.n,r.t||r.e,r.go]);}
+ try{var m=WO&&WO.h&&WO.h[0];if(m)Z.push(["Meldung des Tages",m.t,"",m.go?'data-go="'+m.go+'"':'data-go="zeitung"']);}catch(e){}
+ try{if(typeof REDEW==="object"&&REDEW)Z.push(["Rede der Woche",REDEW.wer+": "+REDEW.was,REDEW.wann||"",'data-go="redew"']);}catch(e){}
+ return Z.slice(0,3);}
+function heuteHTML(kompakt){var Z=heuteZeilen();if(!Z.length)return "";var h='<div class="heute'+(kompakt?' heutek':'')+'"><p class="heutekk">Heute im Fuchs</p>';
+ Z.forEach(function(z){h+='<button class="heutez" '+z[3]+(kompakt?' data-neuzu="1"':'')+'><small>'+esc(z[0])+'</small><b>'+esc(z[1])+'</b>'+(z[2]&&!kompakt?'<span>'+esc(z[2])+'</span>':'')+'<i>›</i></button>';});
+ return h+'</div>';}
+/* Startseite: Leiste direkt unter dem Fuchs */
+drStart=(function(old){return function(){var h=old.apply(this,arguments);try{if(h.indexOf('class="heute')<0){var i=h.indexOf('<section class="drsk');var x=heuteHTML(false);h=i>=0?h.slice(0,i)+x+h.slice(i):h;}}catch(e){}return h;};})(drStart);
+
 /* 29.12.2026 (Doreen): „Neu im Fuchs“ – beim Öffnen kurz zeigen, was sich seit dem letzten Besuch geändert hat. Gemerkt wird nur auf dem eigenen Gerät (ld/sv). */
 var NEU=[ /* neueste zuerst; n = laufende Nummer, nur hochzählen */
  {n:9,d:"29.12.",t:"Der Fuchs als App",x:"Im Menü: „Als App installieren“. Dann liegt der Fuchs mit eigenem Symbol auf deinem Startbildschirm.",go:'data-pwa="1"'},
@@ -26560,8 +26587,9 @@ var NEU=[ /* neueste zuerst; n = laufende Nummer, nur hochzählen */
  {n:1,d:"28.12.",t:"Wem gehören die Dinge im Museum?",x:"Sieben Stationen aus dem Humboldt Forum.",go:'data-go="dinge"'}];
 function neuSeen(){try{return +ld("neuSeen",0)||0;}catch(e){return 0;}}
 function neuMark(){try{sv("neuSeen",NEU[0].n);}catch(e){}}
-function neuSheet(){var s=neuSeen(),L=NEU.filter(function(x){return x.n>s;});if(!L.length)return;var mehr=L.length>3;L=L.slice(0,3);
- var h='<div class="neuov" id="neuov" role="dialog" aria-label="Neu im Fuchs"><div class="neush"><p class="neuk">Neu im Fuchs</p>';
+function neuSheet(){var s=neuSeen(),L=NEU.filter(function(x){return x.n>s;}),tag=(typeof heuteTag==="function")?heuteTag():"",hz="";try{hz=ld("heuteSeen","")!==tag&&typeof heuteHTML==="function"?heuteHTML(true):"";}catch(e){}
+ if(!L.length&&!hz)return;try{sv("heuteSeen",tag);}catch(e){}var mehr=L.length>3;L=L.slice(0,3);
+ var h='<div class="neuov" id="neuov" role="dialog" aria-label="Heute und neu im Fuchs"><div class="neush">'+hz+(L.length?'<p class="neuk">Neu im Fuchs</p>':'');
  L.forEach(function(x){h+='<button class="neuit" '+x.go+' data-neuzu="1"><small>'+esc(x.d)+'</small><b>'+esc(x.t)+'</b><span>'+esc(x.x)+'</span></button>';});
  h+='<div class="neubt">'+(mehr?'<button class="rhlnk" data-go="neu" data-neuzu="1">Alles Neue ansehen ›</button>':'')+'<button class="btn sm" data-neuzu="1">Alles klar</button></div></div></div>';
  document.body.insertAdjacentHTML("beforeend",h);}
