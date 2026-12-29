@@ -9598,10 +9598,13 @@ nav.bar button.on b{color:#C8642A}
 .costep{border-left:4px solid #E0742A;padding:4px 0 4px 10px;margin:.5rem 0}.costep p{margin:.2rem 0}
 .heute{background:#FFF1E3;border:1.5px solid #E0742A;border-radius:16px;padding:10px 12px 6px;margin:12px 0}
 .heutekk{font-size:.75rem;font-weight:800;color:#B5531C;text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px}
-.heutez{display:grid;grid-template-columns:1fr auto;grid-template-areas:"k i" "t i" "x i";width:100%;text-align:left;font:inherit;color:#2B2540;background:transparent;border:0;border-top:1px solid #F0D9C2;padding:8px 2px;cursor:pointer}
+.heutez{display:grid;grid-template-columns:34px 1fr auto;grid-template-areas:"c k i" "c t i" "c x i";width:100%;text-align:left;font:inherit;color:#2B2540;background:transparent;border:0;border-top:1px solid #F0D9C2;padding:8px 2px;cursor:pointer}
 .heutez:first-of-type{border-top:0}
 .heutez small{grid-area:k;color:#B5531C;font-weight:700;font-size:.78rem}.heutez b{grid-area:t;font-size:.98rem}.heutez span{grid-area:x;font-size:.88rem;color:#5f566b}.heutez i{grid-area:i;align-self:center;font-style:normal;color:#E0742A;font-weight:800;padding-left:8px}
 .heutek{margin:0 0 12px}
+.heuteic{grid-area:c;align-self:start;margin-top:2px;width:26px;height:26px;color:#B5531C;font-style:normal}.heuteic svg{width:24px;height:24px}
+.heutemini{display:flex;align-items:center;justify-content:space-between;width:100%;font:inherit;font-weight:700;color:#B5531C;text-align:left;padding:10px 14px;cursor:pointer}
+.heutemini i{font-style:normal;font-weight:800}
 .neuov{position:fixed;inset:0;background:rgba(43,37,64,.35);z-index:9999;display:flex;align-items:flex-end;justify-content:center;animation:neuin .25s ease-out}
 @keyframes neuin{from{opacity:0}to{opacity:1}}
 .neush{background:#FFF8EE;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px 16px 22px;box-shadow:0 -6px 24px rgba(0,0,0,.15);max-height:80vh;overflow:auto}
@@ -25211,7 +25214,7 @@ var DR_FQ=["Wer sagt das, und woher weiß er es?","Was fehlt in beiden Spalten?"
 var DR_IMP=[["Muss man tolerant gegenüber Intoleranten sein?","urteil"],["Darf man lügen, um jemanden zu schützen?","gedanken"],["Sollte die Schule erst um neun beginnen?","begr"],["Sollten Handys an Schulen ganz verboten werden?","deb"],["Kann ein Bild lügen?","bdeut"],["Zählt eine gute Absicht mehr als das Ergebnis?","urteil"],["Darf ein Witz alles?","esprit"],["Ist eine Statistik schon ein Beweis?","stat"],["Muss ein guter Redner auch ein guter Mensch sein?","reden"],["Ist Schweigen Zustimmung?","fehl"],["Sollte man schon ab 16 wählen dürfen?","begr"],["Woher weißt du, dass ein Zitat echt ist?","zitate"],["Will man im Streit recht haben oder die Wahrheit finden?","sch"],["Was ist gerechter: allen das Gleiche oder jedem das Seine?","insel"],["Woher kommen unsere Ideen?","box"],["Wann ist ein Grund wirklich ein Grund?","begr"]];
 var DR_T={drdenken:["💡","Mitdenken","Lernen, Schritt für Schritt","Auf einem Lernweg, Schritt für Schritt, oder einfach stöbern."],
  drreden:["💬","Mitreden","Was gerade passiert","Eine Debatte der Woche, die Meldung von heute und die Nachrichten im Original. Sag deine Meinung und streite fair."],
- drmischen:["🤝","Mitmischen","Gemeinsam, im Museum, vor Ort","Mit anderen spielen und streiten, Dinge aus der Vitrine ausprobieren und dich draußen einbringen. Für zwischendurch gibt es unten kleine Spiele."]};
+ drmischen:["🤝","Mitmischen","Vor Ort, gemeinsam, im Museum","Dich draußen einbringen, mit anderen spielen und streiten, Dinge aus der Vitrine ausprobieren. Für zwischendurch gibt es unten kleine Spiele."]};
 function drTmp(){var d=document.createElement("div");try{d.innerHTML=DR_ALT?DR_ALT():"";}catch(e){}return d;}
 function drPick(d,sel){var e=d.querySelector(sel);return e?e.outerHTML:"";}
 function drKopf(k){var T=DR_T[k];return '<button class="back drback" data-drei="start">‹ Start</button><h1 class="drh1">'+T[1]+'</h1><p class="drlead">'+T[3]+'</p>';}
@@ -25303,12 +25306,12 @@ function drReden(){var d=drTmp(),h='<div class="drw">'+drKopf("drreden");
  var m=d.querySelector("details.stmehr");if(m){var s=m.querySelector("summary small");if(s)s.textContent="Fuchspost, Zitat der Woche, Bücherfuchs";h+=m.outerHTML;}
  return h+'</div>';}
 function drMischen(){var d=drTmp(),h='<div class="drw">'+drKopf("drmischen");/* 27.12. abends (Doreen): Foto oben bei Mitmischen wieder raus, sonst wirkt es wie eine Rausgeh-App. */
+ h+='<h2 class="drsec">Vor Ort einbringen</h2><p class="drsub">Raus aus der App: zuhören, nachfragen, mitreden, wo Politik und Kultur passieren.</p>'+drList([['data-go="redew"',"","Am Bundestag","Reden, wo Politik gemacht wird"],['data-go="bdeut"',"","Im Museum","Bilder lesen und deuten"],['data-go="dinge"',"","Im Humboldt Forum","Wem gehören die Dinge im Museum?"],['data-go="freiheit"',"","Freiheit in deiner Stadt","Ein Freiheitsdenkmal finden und befragen"],['data-go="fragen" data-frziel="1"',"","Im Theater und im Rathaus","Fragen stellen, die eine Antwort verdienen"],['data-go="orte"',"","Wildtiere in deiner Stadt","Mit dem Wildtierexperten auf Spurensuche"],['data-go="orte"',"","In der Bibliothek","Zeitungen vergleichen, in Kreuzberg oder Pankow"],['data-go="orte" data-ortziel="kiez"',"","Im Kiez","Mitreden, wo du wohnst"],['data-go="orte"',"","Alle Orte","Echte Orte zum Mitdenken"]]);
  /* 27.12. (Doreen): Nur was wirklich mehrere Leute braucht, steht unter „Zu mehreren“. */
  h+='<h2 class="drsec">Gemeinsam</h2><p class="drsub">Mit anderen spielen und streiten, am besten auf einem großen Bildschirm.</p>'+drList([['data-sp="tduell"',"","Team-Duell","Wortspiele, Teams gegeneinander"]])+drRoomList([["ehrlich","Eine Person entscheidet verdeckt, die anderen schätzen ein, dann wird verteidigt"]]).replace('<div class="drlist">','<div class="drlist" style="margin-top:10px">');
  /* 29.12. (Doreen): „Die Welt spielt“ als eigener Bereich unter Mitmischen. */
  var W=[['data-go="bao"',"","Bao aus Tansania","Denk zwei Züge voraus, gegen den Fuchs. Mit dem Spieltisch vom preußischen Hof"],['data-go="maya"',"","Dein Geburtstag als Maya-Datum","Zählen in Zwanzigern, ein Kalender ohne Kontakt zu Europa"]];if(typeof viewHimmel==="function")W.push(['data-go="himmel"',"","Wer ordnet den Himmel?","Ägyptisches Jahr bauen, Tierkreis teilen, Deutung prüfen"]);W.push(['data-go="dinge"',"","Wem gehören die Dinge im Museum?","Woher die Stücke kommen, und wer erzählt"]);
  h+='<h2 class="drsec">Im Museum: Die Welt spielt</h2><p class="drsub">Aus der Vitrine ins Spiel: ausprobieren, verstehen, darüber reden. Unter jedem Stück steht, wo das Original zu sehen ist.</p>'+drList(W);
- h+='<h2 class="drsec">Vor Ort einbringen</h2><p class="drsub">Raus aus der App: zuhören, nachfragen, mitreden, wo Politik und Kultur passieren.</p>'+drList([['data-go="redew"',"","Am Bundestag","Reden, wo Politik gemacht wird"],['data-go="bdeut"',"","Im Museum","Bilder lesen und deuten"],['data-go="dinge"',"","Im Humboldt Forum","Wem gehören die Dinge im Museum?"],['data-go="freiheit"',"","Freiheit in deiner Stadt","Ein Freiheitsdenkmal finden und befragen"],['data-go="fragen" data-frziel="1"',"","Im Theater und im Rathaus","Fragen stellen, die eine Antwort verdienen"],['data-go="orte"',"","Wildtiere in deiner Stadt","Mit dem Wildtierexperten auf Spurensuche"],['data-go="orte"',"","In der Bibliothek","Zeitungen vergleichen, in Kreuzberg oder Pankow"],['data-go="orte" data-ortziel="kiez"',"","Im Kiez","Mitreden, wo du wohnst"],['data-go="orte"',"","Alle Orte","Echte Orte zum Mitdenken"]]);
  h+='<h2 class="drsec">Für zwischendurch</h2><p class="drsub">Kleine Spiele allein, gegen die Uhr oder gegen den Fuchs.</p>';
  var L=[['data-go="voraus"',"🏃","Tagesquiz","Schneller als der Fuchs?"]];try{SP_LIST.forEach(function(s){if(s[0]!=="tduell")L.push(['data-sp="'+s[0]+'"',s[1],s[2],s[3]]);});}catch(e){}
  h+=drList(L);
@@ -26555,24 +26558,30 @@ window.addEventListener("click",function(e){var t=e.target.closest&&e.target.clo
 
 /* 29.12.2026 (Doreen): kleine Leiste „Heute im Fuchs“, höchstens drei Zeilen: Fokus oder Raum des Tages, Meldung des Tages, Rede der Woche.
    Fokus nach Datum (Doreen bestimmt), sonst wechselt der Raum des Tages von selbst. */
-/* Ein Tag kann eine ganze Liste bekommen (ersetzt dann alle drei Zeilen) oder nur einen Fokus (ersetzt den Raum des Tages). */
+/* 29.12. (Doreen): Die Leiste zeigt immer die drei Wege gleich stark: Heute mitdenken, Heute mitreden, Heute mitmischen.
+   Für einen Tag kann Doreen jede der drei Zeilen festlegen; sonst wählt der Fuchs selbst. */
 var HEUTE_FOKUS={
- "2026-12-29":[{k:"Heute im Fokus",t:"Cicero und Obama: dieselben Baupläne",x:"Zwischen zwei Reden liegen 2000 Jahre, und doch stecken dieselben Dreierreihen und Wiederholungen darin. Erkennst du sie?",go:'data-raum="cic"'},
-  {k:"Zum neuen Jahr",t:"Neujahr 2027 als Maya-Datum",x:"Wie die Maya den 1. Januar zählen würden, und warum nicht überall am selben Tag Silvester ist.",go:'data-go="maya"'},
-  {k:"Aus dem Museum",t:"Wem gehören die Dinge im Museum?",x:"Sieben Stationen aus dem Humboldt Forum: bewundern, fragen, mitreden.",go:'data-go="dinge"'}]};
+ "2026-12-29":{denk:{t:"Cicero und Obama: dieselben Baupläne",x:"Zwischen zwei Reden liegen 2000 Jahre, und doch stecken dieselben Dreierreihen und Wiederholungen darin. Erkennst du sie?",go:'data-raum="cic"'},
+  red:{t:"Sollen Museen für alle kostenlos sein?",x:"Die Debatte aus dem Humboldt-Forum-Raum: 14 Euro Eintritt oder freier Zugang für alle?",go:'data-go="dinge"'},
+  misch:{t:"Neujahr 2027 als Maya-Datum",x:"Wie die Maya den 1. Januar zählen würden, und warum nicht überall am selben Tag Silvester ist.",go:'data-go="maya"'}}};
 function heuteTag(){var d=new Date(Date.now()+3600000);return d.toISOString().slice(0,10);}
-function heuteRaum(){try{var L=RFR.filter(function(r){return r&&r.go&&r.n&&!/^boss_/.test(r.id)&&r.e;});if(!L.length)return null;var n=Math.floor((Date.now()+3600000)/864e5);return L[(n*7)%L.length];}catch(e){return null;}}
-function heuteZeilen(){var Z=[],f=HEUTE_FOKUS[heuteTag()];
- if(f&&f.length)return f.slice(0,3).map(function(x){return [x.k,x.t,x.x,x.go];});
- if(f)Z.push([f.k,f.t,f.x,f.go]);else{var r=heuteRaum();if(r)Z.push(["Raum des Tages",r.n,r.t||r.e,r.go]);}
- try{var m=WO&&WO.h&&WO.h[0];if(m)Z.push(["Meldung des Tages",m.t,"",m.go?'data-go="'+m.go+'"':'data-go="zeitung"']);}catch(e){}
- try{if(typeof REDEW==="object"&&REDEW)Z.push(["Rede der Woche",REDEW.wer+": "+REDEW.was,REDEW.wann||"",'data-go="redew"']);}catch(e){}
- return Z.slice(0,3);}
+function heuteN(){return Math.floor((Date.now()+3600000)/864e5);}
+function heutePick(ids){var L=[];ids.forEach(function(id){var r=null;try{r=rfRoom(id);}catch(e){}if(r&&!/^Endgegner/.test(r.n||"")&&!/^boss/.test(r.id||""))L.push(r);});return L.length?L[heuteN()%L.length]:null;}
+function heuteAuto(k){
+ if(k==="denk"){var g=[];try{DR_THEMEN.forEach(function(t){if(/Argumentieren|Reden halten|Texte|Philosophie/.test(t[0]))g=g.concat(t[2]);});}catch(e){}var r=heutePick(g);return r?{t:r.n,x:r.t||r.e||"",go:r.go}:null;}
+ if(k==="red"){try{var m=WO&&WO.h&&WO.h[0];if(m)return {t:m.t,x:m.f||"",go:m.go?'data-go="'+m.go+'"':'data-go="zeitung"'};}catch(e){}return {t:"Was gerade passiert",x:"Aktuelle Runde, Aufreger und Rede der Woche",go:'data-drei="drreden"'};}
+ var r2=heutePick(["bao","maya","dinge","orte","tduell","ehrlich"]);return r2?{t:r2.n,x:r2.t||r2.e||"",go:r2.go}:null;}
+var HEUTE_K=[["denk","Heute mitdenken","spur"],["red","Heute mitreden","mit"],["misch","Heute mitmischen","bau"]];
+function heuteZeilen(){var f=HEUTE_FOKUS[heuteTag()]||{},Z=[];HEUTE_K.forEach(function(k){var z=f[k[0]]||heuteAuto(k[0]);if(z)Z.push([k[1],z.t,z.x,z.go,k[2]]);});return Z;}
 function heuteHTML(kompakt){var Z=heuteZeilen();if(!Z.length)return "";var h='<div class="heute'+(kompakt?' heutek':'')+'"><p class="heutekk">Heute im Fuchs</p>';
- Z.forEach(function(z){h+='<button class="heutez" '+z[3]+(kompakt?' data-neuzu="1"':'')+'><small>'+esc(z[0])+'</small><b>'+esc(z[1])+'</b>'+(z[2]&&!kompakt?'<span>'+esc(z[2])+'</span>':'')+'<i>›</i></button>';});
+ Z.forEach(function(z){var ic="";try{ic=typeof nvSvg==="function"?nvSvg(z[4]):"";}catch(e){}h+='<button class="heutez" '+z[3]+(kompakt?' data-neuzu="1"':'')+'><em class="heuteic">'+ic+'</em><small>'+esc(z[0])+'</small><b>'+esc(z[1])+'</b>'+(z[2]&&!kompakt?'<span>'+esc(z[2])+'</span>':'')+'<i>›</i></button>';});
  return h+'</div>';}
 /* Startseite: Leiste direkt unter dem Fuchs */
-drStart=(function(old){return function(){var h=old.apply(this,arguments);try{if(h.indexOf('class="heute')<0){var i=h.indexOf('<section class="drsk');var x=heuteHTML(false);h=i>=0?h.slice(0,i)+x+h.slice(i):h;}}catch(e){}return h;};})(drStart);
+/* 29.12. (Doreen): Die Leiste soll nicht dauerhaft auf der Startseite liegen. Sie erscheint einmal am Tag beim Öffnen (mit „Alles klar“ weg).
+   Auf der Startseite bleibt nur eine schmale Zeile, die sie wieder aufruft. */
+function heuteOeffnen(){if(document.getElementById("neuov"))return;var h='<div class="neuov" id="neuov" role="dialog" aria-label="Heute im Fuchs"><div class="neush">'+heuteHTML(true)+'<div class="neubt"><button class="btn sm" data-neuzu="1">Alles klar</button></div></div></div>';document.body.insertAdjacentHTML("beforeend",h);}
+drStart=(function(old){return function(){var h=old.apply(this,arguments);try{if(h.indexOf('data-heuteauf')<0){var i=h.indexOf('<section class="drsk');var x='<button class="heute heutemini" data-heuteauf="1"><span>Heute im Fuchs: mitdenken, mitreden, mitmischen</span><i>›</i></button>';h=i>=0?h.slice(0,i)+x+h.slice(i):h;}}catch(e){}return h;};})(drStart);
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-heuteauf]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();heuteOeffnen();},true);
 
 /* 29.12.2026 (Doreen): „Neu im Fuchs“ – beim Öffnen kurz zeigen, was sich seit dem letzten Besuch geändert hat. Gemerkt wird nur auf dem eigenen Gerät (ld/sv). */
 var NEU=[ /* neueste zuerst; n = laufende Nummer, nur hochzählen */
