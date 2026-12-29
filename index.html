@@ -7793,49 +7793,16 @@ body.onstart #subtn{display:none!important}
 .inhalt{background:#F6EADB}
 .inbig{font-family:Fredoka,Nunito,sans-serif;font-size:24px;color:#C4561D;margin:0 0 6px}
 .innav{margin-top:14px}
-.kbhead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:8px}
-.kbhead h1{margin:0}
-.kbscore{margin:0;color:#5d5c7c;font-weight:700;font-size:15px;flex:1;text-align:right}
-#kbhall{display:block;width:100%;border-radius:18px}
-.kbclaim{background:#fff;border-radius:18px;padding:14px 18px;margin:12px 0 18px;font:500 20px/1.3 Fredoka,Nunito,sans-serif;border:2px solid #FF8A3D;color:#2B2A4C}
-.kbclaim small{font:400 15px Nunito,sans-serif;color:#5d5c7c}
-.kbbig{font-size:26px}
-.kbwrap h2{font:600 22px/1.2 Fredoka,Nunito,sans-serif;margin:0 0 2px}
-.kbwrap .hint{margin:0 0 12px;color:#5d5c7c}
-.kbopts{display:grid;gap:10px}
-.kbopts.chips{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.kbopt{font:600 17px/1.35 Nunito,sans-serif;color:#2B2A4C;background:#fff;border:2px solid #EADFCF;border-radius:14px;padding:12px 16px;min-height:48px;text-align:left;cursor:pointer}
-.kbopts.chips .kbopt{padding:10px 12px;line-height:1.25;hyphens:auto}
-.kbopt span{display:block;font-weight:400;font-size:14px;color:#5d5c7c;margin-top:2px}
-.kbopt:hover{border-color:#FF8A3D}.kbopt:disabled{opacity:.55;cursor:default}.kbopt.sel{border-color:#FF8A3D;opacity:1}
-.kbsay{margin:14px 0}.kbsay b{display:block;font:600 20px/1.2 Fredoka,Nunito,sans-serif}
-.kbsay .ok{color:#0d6b61}.kbsay .no{color:#a8323f}.kbsay p{margin:4px 0 12px}
-.kbwhole{background:#fff;border-radius:14px;padding:12px 16px;font-weight:600}.kbwhole i{display:block;font-style:normal;font-weight:400;color:#5d5c7c;font-size:15px}
-.kbgo{width:100%}
-.kbgriffe{display:grid;gap:10px}
-.kbende li{margin-bottom:10px}
-@keyframes kbhit{25%{transform:rotate(-9deg)}60%{transform:rotate(7deg)}}
-.kbhit{animation:kbhit .5s;transform-origin:170px 40px}
-@media(prefers-reduced-motion:reduce){.kbhit{animation:none}}
-
-/* 17.12. kompakt fürs Handy: Ball und Antworten auf einen Blick */
-@media(max-width:700px){#kbhall{max-height:130px;scroll-margin-top:70px}
-.kbclaim{font-size:17px;padding:10px 14px;margin:8px 0 10px}
-.kbwrap h2{font-size:19px}.kbwrap .hint{margin:0 0 8px;padding:4px 10px}
-.kbopts{gap:7px}.kbopt{font-size:15px;line-height:1.3;padding:9px 12px;min-height:44px}
-.kbopts.chips{grid-template-columns:1fr 1fr}.kbopts.chips .kbopt{padding:8px 10px;text-align:center}}
-/* 24.12. lebendiger Fuchs und Ball */
-@media(max-width:700px){#kbhall{max-height:none}}
-#kbfox{transform-box:fill-box;transform-origin:50% 100%}
-.kbwurf{animation:kbwurf .55s ease-in-out}@keyframes kbwurf{0%{transform:none}45%{transform:rotate(-12deg) translateX(-6px)}70%{transform:rotate(10deg) translateX(8px)}100%{transform:none}}
-.kbwackel{animation:kbwackel .9s ease-in-out}@keyframes kbwackel{15%{transform:rotate(-10deg)}35%{transform:rotate(9deg)}55%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}100%{transform:none}}
-.kbhuepf{animation:kbhuepf .7s ease-out}@keyframes kbhuepf{30%{transform:translateY(-16px)}55%{transform:none}75%{transform:translateY(-6px)}100%{transform:none}}
-.kbautsch{animation:kbautsch .6s}@keyframes kbautsch{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-.kbpop{animation:kbpop 1.5s ease-out forwards}@keyframes kbpop{0%{opacity:0;transform-box:fill-box}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
-.kbpop text,.kbpop path{animation:kbpopin .35s cubic-bezier(.3,1.6,.5,1)}@keyframes kbpopin{from{transform:scale(.2)}to{transform:scale(1)}}
-.kbstars{animation:kbstars 1.4s ease-out forwards}@keyframes kbstars{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-14px)}}
-#kbhall.kbglow{animation:kbglow .8s}@keyframes kbglow{30%{box-shadow:0 0 0 5px #8ee6b0}100%{box-shadow:none}}
-@media(prefers-reduced-motion:reduce){.kbwurf,.kbwackel,.kbhuepf,.kbautsch,.kbpop,.kbstars,#kbhall.kbglow{animation:none}}
+.kt{background:#fff;border:1.5px solid #EADCCB;border-radius:16px;padding:14px;margin:8px 0 14px}
+.ktk{font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#B5531C;margin:0 0 6px}
+.kts{font-size:1.15rem;font-weight:800;line-height:1.3;margin:0 0 10px;color:#2B2540;background:#FBE9DC;border-radius:12px;padding:12px 14px}
+.kth{font-size:.92rem;color:#5D5870}.ktuhr{border:1.5px solid #2B2540;background:#fff;border-radius:10px;padding:4px 10px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;margin-top:4px}
+.ktzeit{font-weight:800;color:#B5531C;margin-left:6px}.ktzeit.aus{color:#A8461A}
+.ktdein{background:#F6F3EE;border-radius:10px;padding:8px 10px}
+.ktm{display:grid;gap:8px;margin:8px 0 10px}.ktm div{background:#EEF1DE;border-radius:12px;padding:10px 12px}.ktm b{color:#4F6B2A}.ktm p{margin:4px 0}.ktm small{color:#5D5870}
+.ktaudio{background:#2B2540;color:#fff;border-radius:12px;padding:10px 12px;margin:0 0 10px}.ktaudio span{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px}.ktaudio audio{width:100%;height:36px}
+.ktrec{background:#F6F3EE;border-radius:12px;padding:10px 12px;margin:8px 0}.ktrecb{border:0;background:#2B2540;color:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+.ktrecs{margin-left:8px;font-weight:700;color:#B5531C;font-size:.9rem}.ktreca{width:100%;margin-top:8px}.ktrec small{display:block;color:#6B6380;margin-top:6px}
 .rkt{font-size:18px;line-height:1.55;font-style:italic}
 .rkantw{background:#F6EADB}
 .rktime{font-family:Fredoka,Nunito,sans-serif;font-size:44px;color:#C4561D;text-align:center;margin:4px 0}
@@ -9687,6 +9654,26 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .twz>b{display:block;font-size:1.1rem}.twz p{margin:6px 0;line-height:1.4}.twzm{font-weight:700}.twzm small{font-weight:400;color:#8A7B6C}.twz i{font-style:normal;color:#B5531C;font-weight:700;font-size:.9rem}
 .twgegen{background:#EEF1DE;border-radius:14px;padding:12px 14px;margin:12px 0}
 .twpos{flex-direction:column}.twpos button{text-align:left}
+.kt{background:#fff;border:1.5px solid #EADCCB;border-radius:16px;padding:14px;margin:8px 0 14px}
+.ktk{font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#B5531C;margin:0 0 6px}
+.kts{font-size:1.15rem;font-weight:800;line-height:1.3;margin:0 0 10px;color:#2B2540;background:#FBE9DC;border-radius:12px;padding:12px 14px}
+.kth{font-size:.92rem;color:#5D5870}.ktuhr{border:1.5px solid #2B2540;background:#fff;border-radius:10px;padding:4px 10px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;margin-top:4px}
+.ktzeit{font-weight:800;color:#B5531C;margin-left:6px}.ktzeit.aus{color:#A8461A}
+.ktdein{background:#F6F3EE;border-radius:10px;padding:8px 10px}
+.ktm{display:grid;gap:8px;margin:8px 0 10px}.ktm div{background:#EEF1DE;border-radius:12px;padding:10px 12px}.ktm b{color:#4F6B2A}.ktm p{margin:4px 0}.ktm small{color:#5D5870}
+.ktaudio{background:#2B2540;color:#fff;border-radius:12px;padding:10px 12px;margin:0 0 10px}.ktaudio span{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px}.ktaudio audio{width:100%;height:36px}
+.ktrec{background:#F6F3EE;border-radius:12px;padding:10px 12px;margin:8px 0}.ktrecb{border:0;background:#2B2540;color:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+.ktrecs{margin-left:8px;font-weight:700;color:#B5531C;font-size:.9rem}.ktreca{width:100%;margin-top:8px}.ktrec small{display:block;color:#6B6380;margin-top:6px}
+.bskopf{background:linear-gradient(135deg,#C8102E 0%,#8E0B21 100%);color:#fff;border-radius:20px;padding:18px;margin:6px 0 14px}
+.bskopf h1{color:#fff;font-size:1.5rem;line-height:1.2;margin:4px 0 8px}.bskopf p{margin:0;color:#FBE3E7}
+.bskk{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#FFD6DD}
+.bscard{display:block;width:100%;text-align:left;border:0;border-radius:16px;padding:14px 16px;margin:0 0 14px;background:#FCE8EB;color:#2B2A4C;font:inherit;cursor:pointer;position:relative;border-left:6px solid #C8102E}
+.bscard .bskk{color:#C8102E}.bscard b{display:block;font-size:1.05rem;margin:2px 0}.bscard small{color:#5D5870}.bscard i{position:absolute;right:14px;top:50%;font-style:normal;font-weight:800;color:#C8102E}
+.bszeit ol{border-left-color:#F2B8C1}.bszb{display:flex;gap:10px;align-items:baseline;padding:6px 4px 6px 8px;position:relative}
+.bszb::before{content:"";position:absolute;left:-17px;top:12px;width:11px;height:11px;border-radius:50%;background:#C8102E;border:2px solid #fff}
+.bszb b{color:#C8102E;min-width:86px;font-size:.88rem}.bszb span{flex:1;line-height:1.4}
+.bswort{display:grid;gap:8px}.bswort details{background:#fff;border:1.5px solid #EADCCB;border-radius:12px;padding:10px 12px}.bswort summary{font-weight:800;cursor:pointer}.bswort p{margin:6px 0 0}
+.babez{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.babez a{background:#fff;border:1.5px solid #EADCCB;border-radius:10px;padding:6px 10px;text-decoration:none;color:#2B2A4C;font-size:.88rem;font-weight:700}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -19254,168 +19241,52 @@ try{FF.insel={q:"Die Insel: Wer soll bestimmen, und warum?",ty:[
 try{RFR.forEach(function(r){if(r.id==="insel"){r.n="Die Insel: In welcher Gesellschaft wollen wir leben?";r.e="Gestrandet mit 99 anderen: Gründe euren Staat. Hobbes, Locke, Rousseau, Fraenkel, Montesquieu und Platon reden mit, dazu der aktuelle Streit um das britische Oberhaus.";r.t="Staats- und Demokratietheorien verstehen, vergleichen und beurteilen.";r.w="Im PW-Unterricht, mit zwei Haltepunkten zum Gespräch.";}});if(typeof RFDO!=="undefined")delete RFDO.insel;}catch(e){}
 try{SU_KW.insel=(SU_KW.insel||"")+" staat staatstheorie demokratie gesellschaft hobbes locke rousseau montesquieu fraenkel platon gewaltenteilung oberhaus house of lords lords burnham bundesrat verfassung pluralismus gemeinwille";}catch(e){}
 
-/* 🏐 KONTERRAUM MIT BALL (17.12.2026): Fangen – Drehen – Werfen.
-   Übernommen aus dem Probespiel „Konterraum mit Ball“ (Übergabe vom 17.12.2026): Bälle B, Kategorien K, Fuchs-Sätze V. ES5-Fassung.
-   Allein: Fuchs voll präsent. Gruppe: echter Ball, am Board nur Behauptung und drei Griffe, der Fuchs tritt zurück.
-   Behauptungen und Zahlen sind erfunden. Nichts wird gespeichert außer dem Spielstand auf dem Gerät. */
-var KB_K={unklar:["Begriff unklar","Was ist genau gemeint?"],misch:["Themen vermischt","Geht es noch um dasselbe?"],beleg:["Beleg fehlt","Woher weißt du das?"],pauschal:["Zu pauschal","Wirklich alle, immer, nie?"],zahl:["Zahl täuscht","Verglichen womit?"],folge:["Folgerung hinkt","Folgt das wirklich daraus?"],oder:["Falsches Entweder-oder","Gibt es nur zwei Wege?"],umsetz:["Umsetzung offen","Wie soll das gehen?"],einwand:["Einwand vergessen","Was spricht dagegen?"],eigentor:["Eigentor","Schlägt es das eigene Argument?"]};
-var KB_B=[
-{c:"Hausaufgaben gehören abgeschafft, die machen doch eh alle mit ChatGPT!",
- f:["Dir geht es also darum, dass Hausaufgaben nur etwas bringen, wenn man selbst denkt.","Du gibst also zu, dass du schummelst.","Du hast gesagt, Hausaufgaben gehören abgeschafft, weil alle sie mit ChatGPT machen."],
- w:"pauschal",wt:"„Eh alle“ ist schnell gesagt. Schon eine einzige Ausnahme reicht, und der Satz wackelt.",a:{beleg:"Auch richtig: Woher ich das weiß, habe ich nicht gesagt. Am leichtesten greifst du das Wort „alle“ an.",folge:"Auch richtig: Man könnte die Aufgaben ändern, statt sie abzuschaffen. Am schnellsten triffst du aber das Wort „alle“."},
- t:["Aber machen das wirklich alle? Was ist mit denen, die zu Hause tatsächlich üben?","Hausaufgaben gab es schon immer.","Du bist doch nur zu faul."],
- b:"„Alle“ war übertrieben. Dann sag mir: Welche Hausaufgabe würdest du behalten?"},
-{c:"Wir brauchen mehr Sportunterricht, denn alle hängen nur noch am Handy, und überhaupt ist die Turnhalle viel zu alt!",
- f:["Wenn ich dich richtig verstehe, willst du, dass sich Jugendliche mehr bewegen.","Du hältst also alle Jugendlichen für unsportlich.","Du sagst, wir brauchen mehr Sportunterricht, wegen der Handys und weil die Turnhalle zu alt ist."],
- w:"misch",wt:"Sportunterricht, Handy, Turnhalle: Das sind drei Themen in einem Satz.",a:{folge:"Auch richtig: Aus einer alten Turnhalle folgt nicht mehr Unterricht. Das liegt daran, dass ich drei Themen vermische.",pauschal:"Auch richtig: „Alle“ und „nur noch“ sind zu groß. Noch mehr verwirrt, dass ich drei Themen vermische."},
- t:["Jetzt sind es aber drei Themen: Unterricht, Handy und Turnhalle. Über welches wollen wir zuerst reden?","Ich finde Schwimmen besser als Fußball.","Du kannst dich ja nicht einmal konzentrieren."],
- b:"Stimmt, ich habe mich verhaspelt. Ich bleibe beim Unterricht: eine Stunde mehr pro Woche."},
-{c:"Das mit der Mensa, also wegen der Umwelt und so, das geht ja gar nicht, da muss man doch mal was machen!",
- f:["Da komme ich noch nicht mit: Geht es dir um den Müll oder um das Essen?","Du willst also die Mensa schließen.","Du hast gesagt, das mit der Mensa geht gar nicht."],
- ok:"Gute Frage! Da habe ich wirklich genuschelt. Ich sage es noch einmal klarer.",c2:"Um den Müll! Ab morgen sollen alle Einwegbecher aus der Mensa verschwinden.",k:"Jetzt verstehe ich dich: Dir geht es um weniger Müll.",
- w:"umsetz",wt:"Ab morgen? Wie das gehen soll, habe ich nicht gesagt.",a:{einwand:"Auch richtig: Den Einwand habe ich übergangen. Er betrifft die Umsetzung."},
- t:["Aber woraus trinken dann morgen alle, und wer spült?","Das Essen dort schmeckt auch nicht.","Du redest echt wirr."],
- b:"Morgen ist zu schnell, stimmt. Und wenn alle ihren eigenen Becher mitbringen?"},
-{c:"Stadt A hat 300 Fälle, Stadt B nur 120. A hat das viel größere Problem!",x:"A hat 1,9 Millionen Einwohner, B hat 600.000.",
- f:["Du schließt also aus der Zahl der Fälle, wo die Lage schlimmer ist.","Du findest also, in B ist alles in Ordnung.","Du hast gesagt, A hat 300 Fälle und B nur 120."],
- w:"zahl",wt:"Die Städte sind verschieden groß. Verglichen wird trotzdem nur die Summe.",a:{folge:"Stimmt, der Schluss hinkt. Und zwar wegen der Zahl: Es fehlen die Einwohner."},
- t:["A hat aber dreimal so viele Einwohner und nur zweieinhalbmal so viele Fälle. Wie sieht es pro Kopf aus?","300 sind doch gar nicht so viel.","Rechnen war wohl nicht dein Fach."],
- b:"Stimmt, pro Kopf liegt B vorn. Dann frage ich andersherum: Was macht A besser?"},
-{c:"Früher gab es keine Handys, und alle waren höflicher. Also: Handys weg!",
- f:["Ich verstehe dich so: Dir fehlt Höflichkeit, und du machst das Handy dafür verantwortlich.","Du willst also zurück in die Steinzeit.","Du hast gesagt, früher gab es keine Handys und alle waren höflicher."],
- w:"folge",wt:"Danach heißt nicht deswegen. Seit früher hat sich mehr geändert als das Handy.",a:{beleg:"Auch richtig: Ob früher alle höflicher waren, ist nicht belegt. Noch mehr wackelt der Schluss daraus.",pauschal:"Auch richtig: „Alle“ ist zu groß. Noch mehr wackelt der Schluss daraus."},
- t:["Seit früher hat sich aber vieles verändert, nicht nur das Handy. Woran erkennst du, dass es daran liegt?","Handys sind aber total praktisch.","Du kommst nur mit der Technik nicht klar."],
- b:"Erwischt. Dann fordere ich weniger: kein Handy beim Essen. Gehst du da mit?"},
-{c:"Wir wollen nur die großen Autos aus der Innenstadt verbannen, die normalen natürlich nicht!",
- f:["Wenn ich dich richtig verstehe, willst du mehr Platz in der Stadt, ohne allen das Auto zu nehmen.","Du hast also etwas gegen Autofahrer.","Du hast gesagt, ihr wollt nur die großen Autos verbannen, nicht die normalen."],
- w:"unklar",wt:"Groß, normal: Das klingt klar, aber ich sage nicht, wo die Grenze liegt.",a:{umsetz:"Auch richtig: Ohne Grenze kann das niemand umsetzen. Und die fehlt, weil „groß“ unklar ist.",einwand:"Auch richtig, den verschweige ich. Vorher brauchst du aber eine Antwort: Welche Autos meine ich überhaupt?"},
- t:["Aber ab wann ist ein Auto groß: nach Länge, Gewicht oder Motor?","Fahrräder nerven viel mehr.","Du kannst dir nur selbst keins leisten."],
- b:"Erwischt, das hatte ich nicht festgelegt. Ich sage: nach der Länge. Wo würdest du die Grenze ziehen?"},
-{c:"Entweder wir senken die Steuern, oder niemand gründet hier noch eine Firma!",
- f:["Dir ist also wichtig, dass es sich lohnt, eine Firma zu gründen.","Du findest also, der Staat soll gar kein Geld bekommen.","Du hast gesagt, entweder sinken die Steuern, oder niemand gründet mehr."],
- w:"oder",wt:"Ich tue so, als gäbe es nur zwei Wege. Dazwischen liegen viele.",a:{pauschal:"Auch richtig: „Niemand“ ist zu groß. Noch besser triffst du mein Entweder-oder.",beleg:"Auch richtig: Einen Beleg habe ich nicht. Noch besser triffst du mein Entweder-oder."},
- t:["Aber gibt es nur diese zwei Wege? Was ist zum Beispiel mit weniger Papierkram oder leichteren Krediten?","Steuern zahlt doch niemand gern.","Du willst nur selbst weniger zahlen."],
- b:"Zwei Wege waren zu wenig. Welcher würde deiner Meinung nach am meisten bringen?"},
-{c:"Ein kostenloses Schulessen für alle hat nur Vorteile!",
- f:["Dir geht es also darum, dass niemand in der Schule hungrig bleibt, egal wie viel Geld zu Hause da ist.","Du meinst also, Eltern können nicht kochen.","Du sagst, ein kostenloses Schulessen für alle hat nur Vorteile."],
- w:"einwand",wt:"„Nur Vorteile“ heißt meist: Den Einwand habe ich weggelassen.",a:{umsetz:"Auch richtig: Wer kocht und wer zahlt, bleibt offen. Genau diesen Einwand habe ich verschwiegen.",pauschal:"Auch richtig: „Nur“ ist ein großes Wort. Dahinter steckt ein Einwand, den ich verschweige.",beleg:"Auch richtig, belegt ist es nicht. Noch schneller triffst du mit dem Einwand, den ich verschwiegen habe."},
- t:["Das leuchtet mir ein. Aber wer bezahlt es, und was fällt dafür weg?","Das Essen schmeckt doch eh nicht.","Du willst nur selbst nichts bezahlen."],
- b:"Es kostet, ja. Ich finde trotzdem, dass es sich lohnt. Willst du wissen, warum?"},
-{c:"Wer ein teures Gemälde erbt, soll die Hälfte davon als Steuer zahlen. Wer so etwas erbt, hat das Geld ja!",
- f:["Dir geht es also um Fairness: Wer ohne eigene Arbeit viel bekommt, soll etwas abgeben.","Du gönnst also niemandem etwas.","Du hast gesagt, wer ein teures Gemälde erbt, soll die Hälfte als Steuer zahlen."],
- w:"umsetz",wt:"In einem Gemälde steckt Wert, aber kein Bargeld. Wie das Zahlen gehen soll, sage ich nicht.",a:{folge:"Auch richtig: Wer ein Gemälde hat, hat nicht automatisch Geld. Darum ist offen, wie das Zahlen gehen soll.",einwand:"Auch richtig: Den Einwand habe ich übergangen. Er betrifft die Umsetzung, also wie das Zahlen gehen soll.",pauschal:"Auch richtig: Das gilt nicht für jeden. Der Kern ist die Umsetzung, also wie das Zahlen gehen soll."},
- t:["In einem Gemälde steckt aber Wert, kein Bargeld. Wovon soll jemand zahlen, der es behalten will?","Moderne Kunst versteht doch sowieso keiner.","Du bist nur neidisch."],
- b:"Guter Punkt. Was wäre, wenn man in Raten zahlen darf?"},
-{c:"Handyverbot für die ganze Schule! Auf der Klassenfahrt ohne Netz ging es doch auch. Nur handyfreie Zonen bringen nichts, das kann ja keiner kontrollieren.",
- f:["Dir ist also wichtig, dass ein Verbot wirklich wirkt und keine Schlupflöcher hat.","Du willst also alle überwachen.","Du hast gesagt, Handyverbot für die ganze Schule, weil Zonen keiner kontrollieren kann."],
- w:"eigentor",wt:"Wenn schon kleine Zonen niemand kontrollieren kann, dann die ganze Schule erst recht nicht. Mein Grund trifft mich selbst.",a:{folge:"Auch richtig: Auf der Klassenfahrt lag es am fehlenden Netz, nicht am Verbot. Noch schöner: Mein zweiter Satz schlägt meinen ersten.",umsetz:"Auch richtig: Die Kontrolle ist offen. Und das Schönste ist, dass ich es selbst gesagt habe."},
- t:["Aber wenn schon kleine Zonen niemand kontrollieren kann: Wer kontrolliert dann die ganze Schule?","Viele brauchen das Handy für die Fahrkarte.","Du hängst doch selbst ständig am Handy."],
- b:"Autsch, Eigentor. Dann sage ich: Handys werden morgens abgegeben. Überzeugt dich das mehr?"}];
-var KB_V={dreh:["Das habe ich nicht gesagt. Du bewertest oder verdrehst, statt mich zu verstehen.","Moment, den Satz kenne ich gar nicht. Und der soll von mir sein?","So klinge ich nur, wenn man mich nicht leiden kann. Was meine ich wirklich?"],
- echo:["Das sind nur meine eigenen Wörter. Das kann auch ein Echo. Worum geht es mir dahinter?","Ja, das habe ich gesagt. Ich war dabei. Aber was will ich damit?","Wort für Wort richtig. Und jetzt ohne meine Wörter?"],
- vorbei:["Das mag stimmen, aber es antwortet nicht auf meinen Satz.","Kann sein. Nur habe ich darüber gar nicht geredet.","Schöner Wurf, nur stand da niemand. Zurück zu meinem Satz?"],
- foul:["Du triffst mich und nicht mein Argument.","Autsch. Mein Argument steht übrigens noch.","Angenommen, das stimmt: Ist mein Argument dann falsch?"]};
-var KB_VI={},KB_ORD=[[1,0,2],[2,1,0],[0,2,1],[2,0,1],[1,2,0]],KB_HAND=[342,172],KB_PAW=[100,112];
-function kbV(k){KB_VI[k]=(KB_VI[k]===undefined?-1:KB_VI[k])+1;return KB_V[k][KB_VI[k]%KB_V[k].length];}
-var KB={mode:"",n:0,ph:"fang",got:0,hit:0,e1:0,e3:0,off:{},say:null,pose:"melden",ball:KB_PAW,anim:null,c2:0,wk:"",gn:0,gs:-1};
-function kbLoad(){var s=ld("konter",null);if(s&&typeof s==="object"){KB.n=s.n||0;KB.got=s.got||0;KB.hit=s.hit||0;KB.best=s.best||0;}}
-function kbSave(){sv("konter",{n:KB.n,got:KB.got,hit:KB.hit,best:KB.best||0});}
-kbLoad();
-function kbStart(){var b=KB_B[KB.n];KB.ph="fang";KB.lock=0;KB.e1=0;KB.e3=0;KB.off={};KB.say=null;KB.c2=0;KB.wk="";KB.pose="melden";KB.ball=KB_PAW;KB.anim={to:KB_HAND,h:62,ms:900,pose:"neutral"};}
-function kbFox(p){return typeof foxSVG==="function"?foxSVG(p).replace("<svg ",'<svg x="4" y="78" width="112" height="120" '):"";}
-function kbHall(){var b=KB.ball;return '<svg id="kbhall" viewBox="0 0 400 220" role="img" aria-label="Turnhalle: links der Fuchs, in der Mitte die Zielscheibe, rechts deine Hände">'
- +'<rect width="400" height="220" fill="#19B5A5"/><path d="M0 0h400v38H0z" fill="#5fd0c4"/><path d="M232 60h112v56H232zM288 60v56" fill="none" stroke="#5fd0c4" stroke-width="5"/>'
- +'<path d="M0 166h400v54H0z" fill="#f2b66d"/><path d="M0 166h400" stroke="#2B1D12" stroke-opacity=".35" stroke-width="3"/><path d="M0 196Q200 172 400 196" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4"/>'
- +'<ellipse cx="58" cy="196" rx="48" ry="7" fill="#2B1D12" opacity=".22"/><ellipse cx="342" cy="200" rx="38" ry="6" fill="#2B1D12" opacity=".2"/>'
- +'<g id="kbtarget"><path d="M170 0v50" stroke="#2B1D12" stroke-width="3"/><circle cx="170" cy="84" r="36" fill="#fff" stroke="#2B1D12" stroke-width="2"/><circle cx="170" cy="84" r="25" fill="#FF6B9A"/><circle cx="170" cy="84" r="14" fill="#fff"/><circle cx="170" cy="84" r="6" fill="#FF6B9A"/></g>'
- +'<g id="kbfox">'+kbFox(KB.pose)+'</g>'
- +'<g id="kbball" transform="translate('+b[0]+' '+b[1]+')"><circle r="13" fill="#FFD23F" stroke="#2B1D12" stroke-width="2"/><path d="M-12-4Q0 3 12-4M-4 12Q3 0-4-12" fill="none" stroke="#2B1D12" stroke-width="1.6"/></g>'
- +'<g stroke="#2B1D12" stroke-width="2" fill="#c98b62" stroke-linejoin="round"><path d="M310 220c-4-22-8-34-2-46 3-5 9-3 9 3l2 12 8 6 4 25zM376 220c4-22 8-34 2-46-3-5-9-3-9 3l-2 12-8 6-4 25z"/></g></svg>';}
-function kbFly(){var A=KB.anim;KB.anim=null;if(!A)return;var el=document.getElementById("kbball");if(!el)return;var a=KB.ball,b=A.to,still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
- var fin=function(){KB.ball=b;el.setAttribute("transform","translate("+b[0]+" "+b[1]+")");if(A.pose){KB.pose=A.pose;var f=document.getElementById("kbfox");if(f)f.innerHTML=kbFox(A.pose);}if(A.hit){var t=document.getElementById("kbtarget");if(t){t.classList.remove("kbhit");void t.getBoundingClientRect();t.classList.add("kbhit");}}if(A.back){setTimeout(function(){KB.ball=KB_HAND;var e2=document.getElementById("kbball");if(e2)e2.setAttribute("transform","translate("+KB_HAND[0]+" "+KB_HAND[1]+")");},still?0:600);}};
- if(still){fin();return;}var t0=null,ms=A.ms||700,h=A.h||40;
- var step=function(t){if(t0===null)t0=t;var k=Math.min(1,Math.max(0,(t-t0)/ms));el.setAttribute("transform","translate("+(a[0]+(b[0]-a[0])*k)+" "+(a[1]+(b[1]-a[1])*k-h*4*k*(1-k))+")");if(k<1)requestAnimationFrame(step);else fin();};requestAnimationFrame(step);}
-function kbBtns(list,chips){return '<div class="kbopts'+(chips?' chips':'')+'">'+list.map(function(x){var off=KB.off[x[0]];return '<button class="kbopt'+(off?' off':'')+(KB.wk===x[0]?' sel':'')+'" data-kb="p:'+x[0]+'"'+(Array.isArray(x[1])?' title="'+esc(x[1][1])+'"':'')+(off||KB.lock?' disabled':'')+'>'+(Array.isArray(x[1])?esc(x[1][0]):esc(x[1]))+'</button>';}).join("")+'</div>';}
-function kbSay(){var s=KB.say;if(!s)return "";return '<div class="kbsay"><b class="'+s.cls+'">'+esc(s.head)+'</b>'+(s.whole?'<p class="kbwhole"><i>So klingt dein ganzer Wurf:</i>„'+esc(s.whole)+'“</p>':'')+'<p>'+esc(s.txt)+'</p>'+(s.btn?'<button class="btn kbgo" data-kb="'+s.act+'">'+esc(s.btn)+'</button>':'')+'</div>';}
-function viewKonter(){var h='<div class="kbwrap"><div class="kbhead"><h1>🏐 Konterraum</h1>';
- if(!KB.mode){return h+'</div><p class="lead">Fang das Argument, finde die Schwachstelle und wirf den Konter zurück. Erst verstehen, dann kontern.</p>'
-  +(typeof rdFig==="function"?rdFig("fox","Ich werfe dir Behauptungen zu. Manche sind schief, manche genuschelt, manche schießen sich selbst ins Knie. Du fängst, drehst, wirfst. Bereit?"):'')
-  +'<div class="sxcol"><button class="btn" data-kb="mode:solo">🦊 Allein gegen den Fuchs</button><button class="btn alt" data-kb="mode:grp">🏐 In der Gruppe, mit echtem Ball</button></div>'
-  +'<details class="panel ewbsp"><summary>So geht es</summary><ol><li><b>Fangen:</b> Gib den Kern wieder: „Wenn ich dich richtig verstehe, geht es dir um …“ Ein Echo prallt ab, eine Wertung fällt herunter. Ist kein Kern zu erkennen, ist die Nachfrage der richtige Fang.</li><li><b>Drehen:</b> Finde die Schwachstelle. Manchmal passt mehr als eine.</li><li><b>Werfen:</b> Konter plus Frage. Er trifft, geht vorbei (anderes Thema) oder ist ein Foul (gegen die Person).</li></ol></details>'
-  +'<p class="small muted">Die Behauptungen und Zahlen sind erfunden.</p></div>';}
- if(KB.mode==="grp")return h+'<button class="ewsm" data-kb="mode:">⚙</button></div>'+kbGroup()+'</div>';
- var b=KB_B[KB.n];
- if(KB.ph==="ende"){h+='<p class="kbscore">'+KB.hit+' von '+KB_B.length+' Treffern</p><button class="ewsm" data-kb="mode:">⚙</button></div>'+kbHall()+'<div class="kbclaim">Sofort gefangen: '+KB.got+' von '+KB_B.length+'. Sofort getroffen: '+KB.hit+' von '+KB_B.length+'.</div>'
-  +'<h2>Diese Würfe sitzen</h2><p class="hint">Erst der Kern, dann der Konter, am Ende eine Frage. Lies sie einmal laut.</p><ol class="kbende">'+KB_B.map(function(x){return '<li>'+esc((x.k||x.f[0])+" "+x.t[0])+'</li>';}).join("")+'</ol>'
-  +'<div class="sxcol"><button class="btn" data-kb="neu">Noch einmal spielen</button></div></div>';return h;}
- h+='<p class="kbscore">Ball '+(KB.n+1)+' von '+KB_B.length+' · '+KB.hit+' Treffer</p><button class="ewsm" data-kb="mode:">⚙</button></div>'+kbHall();
- h+='<div class="kbclaim">„'+esc(KB.c2&&b.c2?b.c2:b.c)+'“'+(b.x?' <small>('+esc(b.x)+')</small>':'')+'</div>';
- if(KB.ph==="fang")h+='<h2>Fangen</h2><p class="hint">Was will der Fuchs wirklich?</p>'+kbBtns(KB_ORD[KB.n%5].map(function(i){return [String(i),b.f[i]];}));
- if(KB.ph==="dreh")h+='<h2>Drehen</h2><p class="hint">Wo wackelt der Satz?</p>'+kbBtns(Object.keys(KB_K).map(function(k){return [k,KB_K[k]];}),1);
- if(KB.ph==="wurf")h+='<h2>Werfen</h2><p class="hint">Welcher Konter trifft?</p>'+kbBtns(KB_ORD[(KB.n+2)%5].map(function(i){return [String(i),b.t[i]];}));
- return h+kbSay()+'<p class="small muted">Die Behauptungen und Zahlen sind erfunden.</p></div>';}
-/* Gruppe: echter Ball. Am Board nur die Behauptung und drei Griffe. */
-function kbGroup(){var b=KB_B[KB.gn],h='<p class="kbscore">Ball '+(KB.gn+1)+' von '+KB_B.length+'</p>';
- h+='<div class="kbclaim kbbig">„'+esc(b.c)+'“'+(b.x?' <small>('+esc(b.x)+')</small>':'')+'</div>';
- h+='<div class="kbgriffe"><div class="panel"><b>1 · Fangen</b><p>Wer den Ball fängt, gibt den Kern wieder: „Wenn ich dich richtig verstehe, geht es dir um …“ Wer geworfen hat, sagt: getroffen oder nicht. Unklar? Dann nachfragen.</p></div>'
-  +'<div class="panel"><b>2 · Drehen</b><p>Wo wackelt der Satz? Begriff unklar, zu pauschal, Beleg fehlt, Folgerung hinkt, Entweder-oder …</p></div>'
-  +'<div class="panel"><b>3 · Werfen</b><p>Konter plus Frage, zurück zum Werfer. Kein Foul gegen die Person, nicht am Thema vorbei.</p></div></div>';
- h+='<details class="panel ewbsp"><summary>Für die Lehrkraft: Schwachstelle und ein möglicher Konter</summary><p><b>'+esc(KB_K[b.w][0])+':</b> '+esc(b.wt)+'</p><p><b>Ein möglicher Wurf:</b> „'+esc((b.k||b.f[0])+" "+b.t[0])+'“</p></details>';
- h+='<div class="sxcol">'+(KB.gn>0?'<button class="btn alt" data-kb="g:-1">‹ Voriger Ball</button>':'')+(KB.gn<KB_B.length-1?'<button class="btn" data-kb="g:1">Nächster Ball ›</button>':'')+'</div>';
- return h+'<p class="small muted">Im Gruppenmodus tritt der Fuchs zurück. Die Behauptungen und Zahlen sind erfunden.</p>';}
-function kbPick(id){var b=KB_B[KB.n];
- if(KB.ph==="fang"){var i=+id;
-  if(i===0){if(!KB.e1)KB.got++;KB.off[id]=1;KB.lock=1;KB.pose="sieg";KB.ball=KB_HAND;if(b.c2)KB.c2=1;KB.say={cls:"ok",head:b.k?"Nachgefragt und gefangen!":"Gefangen!",txt:b.ok||"Ja, darum geht es mir. Du hast den Kern, nicht nur meine Wörter.",btn:"Jetzt drehen",act:"ph:dreh"};}
-  else{KB.e1=1;KB.off[id]=1;KB.pose="verlegen";KB.anim={to:i===1?[290,204]:[225,200],h:i===1?14:60,ms:i===1?450:700};KB.say=i===1?{cls:"no",head:"Fallen gelassen.",txt:kbV("dreh")}:{cls:"no",head:"Abgeprallt.",txt:b.k?"Wort für Wort richtig. Aber hast du verstanden, was ich will? Wenn nicht, frag mich.":kbV("echo")};}}
- else if(KB.ph==="dreh"){if(id===b.w||b.a[id]){KB.lock=1;KB.wk=id;KB.pose="ueber";KB.say={cls:"ok",head:id===b.w?"Das ist die Stelle.":"Geht auch.",txt:id===b.w?b.wt:b.a[id],btn:"Jetzt werfen",act:"ph:wurf"};}
-  else{KB.off[id]=1;KB.say={cls:"no",head:"Da sitzt der Ball noch fest.",txt:"Dort wackelt es kaum. Lies den Satz noch einmal."};}}
- else if(KB.ph==="wurf"){var j=+id;
-  if(j===0){KB.lock=1;if(!KB.e3)KB.hit++;KB.anim={to:[170,84],h:46,ms:650,pose:"ueber",hit:1};KB.say={cls:"ok",head:KB.e3?"Getroffen, im zweiten Anlauf.":"Getroffen!",whole:(b.k||b.f[0])+" "+b.t[0],txt:"🦊 "+b.b,btn:KB.n<KB_B.length-1?"Nächster Ball":"Zur Auswertung",act:"next"};try{addPts("konter_"+KB.n,2);}catch(x){}}
-  else if(j===1){KB.e3=1;KB.off[id]=1;KB.anim={to:[-30,20],h:70,ms:800,pose:"sieg",back:1};KB.say={cls:"no",head:"Vorbei!",txt:kbV("vorbei")+" Hier ist der Ball wieder."};}
-  else{KB.e3=1;KB.off[id]=1;KB.anim={to:[66,118],h:40,ms:600,pose:"verlegen",back:1};KB.say={cls:"no",head:"Foul!",txt:kbV("foul")+" Hier ist der Ball wieder."};}}}
-viewInfo=(function(old){return function(){if(ST.tab==="konter")return viewKonter();return old.apply(this,arguments);};})(viewInfo);
-render=(function(old){return function(){var r=old.apply(this,arguments);if(ST.tab==="konter"&&KB.anim){try{kbFly();}catch(x){}}return r;};})(render);
-document.addEventListener("click",function(e){var bt=e.target.closest&&e.target.closest("[data-kb]");if(!bt||ST.tab!=="konter")return;e.preventDefault();e.stopPropagation();
- var p=bt.getAttribute("data-kb").split(":"),k=p[0],top=0;
- if(k==="mode"){KB.mode=p[1]||"";if(KB.mode==="solo"){if(KB.n>=KB_B.length)KB.n=0;kbStart();}top=1;}
- else if(k==="p"){kbPick(p[1]);}
- else if(k==="ph"){KB.ph=p[1];KB.off={};KB.lock=0;KB.say=null;KB.pose=p[1]==="dreh"?"denk":"neutral";KB.ball=KB_HAND;}
- else if(k==="next"){KB.n++;if(KB.n>=KB_B.length){KB.ph="ende";KB.pose="sieg";KB.ball=KB_HAND;KB.say=null;KB.best=Math.max(KB.best||0,KB.hit);try{addPts("konter_ende",5);}catch(x){}KB.n=KB_B.length-1;}else{kbStart();KB.lock=0;}kbSave();top=1;}
- else if(k==="neu"){KB.n=0;KB.got=0;KB.hit=0;KB.lock=0;kbStart();kbSave();top=1;}
- else if(k==="g"){KB.gn=Math.max(0,Math.min(KB_B.length-1,KB.gn+(+p[1])));top=1;}
- var y=window.scrollY;render();if(top)window.scrollTo(0,0);else window.scrollTo(0,y);
- if(k==="ph"||k==="next"){var hl=document.getElementById("kbhall");if(hl)hl.scrollIntoView({block:"start"});}
- if(k==="p"){var s=document.querySelector(".kbsay");if(s)s.scrollIntoView({block:"nearest",behavior:"smooth"});}},true);
-try{RFR.push({id:"konter",ic:"🏐",n:"Konterraum: Fangen, Drehen, Werfen",reg:"D",d:2,go:'data-go="konter"',tab:"konter",e:"Der Fuchs wirft dir Behauptungen zu wie einen Ball. Du fängst den Kern, findest die Schwachstelle und wirfst einen Konter zurück, der trifft, vorbeigeht oder ein Foul ist.",t:"Verstehen, nachfragen, kontern: erst den anderen wirklich erfassen, dann treffen.",w:"Allein als Spiel oder in der Gruppe mit echtem Ball."});}catch(e){}
-try{RFG.forEach(function(g){if(g.id==="sch"){g.n="Kontern";g.m=["konter","sch"];g.kn={konter:"Konterraum mit Ball",sch:"Schopenhauers Tricks"};}});}catch(e){}
-try{SU_KW.konter="konter kontern konterraum ball fangen drehen werfen schwachstelle nachfragen kern wiedergeben schlagfertig debatte argument widerlegen foul echo";}catch(e){}
-/* 24.12. (Doreen): Der Fuchs spielt richtig mit dem Ball. Ausholen und Werfen, Ball dreht sich, Schatten auf dem Boden, deutliche Treffer-, Vorbei- und Foul-Effekte, Ball kommt im Bogen zurück. */
-kbHall=(function(old){return function(){var s=old.apply(this,arguments),b=KB.ball;
- s=s.replace('<g id="kbball"','<ellipse id="kbshadow" cx="'+b[0]+'" cy="200" rx="14" ry="4" fill="#2B1D12" opacity=".25"/><g id="kbball"');
- s=s.replace('<circle r="13" fill="#FFD23F"','<g id="kbspin"><circle r="16" fill="#FFD23F"').replace('stroke-width="1.6"/></g>','stroke-width="1.8" transform="scale(1.25)"/></g></g>');
- var i=s.lastIndexOf('</svg>');return s.slice(0,i)+'<g id="kbfx" pointer-events="none"></g>'+s.slice(i);};})(kbHall);
-function kbPop(x,y,txt,col,big){var g=document.getElementById("kbfx");if(!g)return;var n=document.createElementNS("http://www.w3.org/2000/svg","g");n.setAttribute("class","kbpop");n.setAttribute("transform","translate("+x+" "+y+")");
- n.innerHTML=(big?'<path d="M0-34L9-12 32-16 15 2 26 24 0 12-26 24-15 2-32-16-9-12Z" fill="#FFD23F" stroke="#2B1D12" stroke-width="2"/>':'')+'<text y="'+(big?44:0)+'" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="'+(big?24:20)+'" fill="'+col+'" stroke="#fff" stroke-width="5" paint-order="stroke">'+txt+'</text>';g.appendChild(n);setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n);},1600);}
-function kbFoxAnim(c){var f=document.getElementById("kbfox");if(!f)return;f.classList.remove("kbwurf","kbwackel","kbhuepf","kbautsch");void f.getBoundingClientRect();f.classList.add(c);}
-function kbStars(){var g=document.getElementById("kbfx");if(!g)return;var n=document.createElementNS("http://www.w3.org/2000/svg","g");n.setAttribute("class","kbstars");n.innerHTML='<g transform="translate(60 86)"><text x="-26" y="0" font-size="16">⭐</text><text x="6" y="-10" font-size="14">✨</text><text x="22" y="6" font-size="15">⭐</text></g>';g.appendChild(n);setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n);},1500);}
-kbFly=function(){var A=KB.anim;KB.anim=null;if(!A)return;var el=document.getElementById("kbball"),sp=document.getElementById("kbspin"),sh=document.getElementById("kbshadow");if(!el)return;
- var a=KB.ball,b=A.to,still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,head=(KB.say&&KB.say.head)||"";
- var throwFromFox=a[0]===KB_PAW[0]&&a[1]===KB_PAW[1];
- var setPos=function(x,y,rot,hgt){el.setAttribute("transform","translate("+x+" "+y+")");if(sp)sp.setAttribute("transform","rotate("+rot+")");if(sh){sh.setAttribute("cx",x);var s=Math.max(.45,1-hgt/140);sh.setAttribute("rx",14*s);sh.setAttribute("opacity",.25*s);}};
- var fin=function(){KB.ball=b;setPos(b[0],b[1],0,0);
-  if(A.pose){KB.pose=A.pose;var f=document.getElementById("kbfox");if(f)f.innerHTML=kbFox(A.pose);}
-  if(A.hit){var t=document.getElementById("kbtarget");if(t){t.classList.remove("kbhit");void t.getBoundingClientRect();t.classList.add("kbhit");}kbPop(170,70,"Treffer!","#0d6b61",1);kbFoxAnim("kbwackel");kbStars();}
-  else if(/Vorbei/.test(head)){kbPop(150,40,"Vorbei!","#a8323f");kbFoxAnim("kbhuepf");}
-  else if(/Foul/.test(head)){kbPop(74,74,"Foul!","#C0392B",0);kbFoxAnim("kbautsch");}
-  else if(/Fallen|Abgeprallt/.test(head)){kbPop(b[0],b[1]-30,head.indexOf("Fallen")>=0?"Plopp!":"Abgeprallt!","#a8323f");}
-  else if(b[0]===KB_HAND[0]&&throwFromFox){kbPop(342,128,"Fang!","#2B2A4C");}
-  if(A.back){setTimeout(function(){var start=b.slice(),dest=KB_HAND,t1=null,ms2=still?1:650;
-    var st=function(t){if(t1===null)t1=t;var k=Math.min(1,(t-t1)/ms2),hh=70*4*k*(1-k);setPos(start[0]+(dest[0]-start[0])*k,start[1]+(dest[1]-start[1])*k-hh,k*540,hh);if(k<1)requestAnimationFrame(st);else{KB.ball=KB_HAND;}};requestAnimationFrame(st);},still?0:700);}};
- if(still){fin();return;}
- var go=function(){var t0=null,ms=A.ms||700,h=A.h||40,dir=b[0]>=a[0]?1:-1;
-  var step=function(t){if(t0===null)t0=t;var k=Math.min(1,Math.max(0,(t-t0)/ms)),hh=h*4*k*(1-k);setPos(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k-hh,dir*k*720,hh);if(k<1)requestAnimationFrame(step);else fin();};requestAnimationFrame(step);};
- if(throwFromFox){kbFoxAnim("kbwurf");setTimeout(go,380);}else go();};
-render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="konter"&&KB.say&&/gefangen/i.test(KB.say.head||"")&&KB._fx!==KB.n+"|"+KB.say.head){KB._fx=KB.n+"|"+KB.say.head;setTimeout(function(){kbPop(342,128,"Gefangen!","#0d6b61");var h=document.querySelector("#kbhall");if(h){h.classList.remove("kbglow");void h.getBoundingClientRect();h.classList.add("kbglow");}},30);}}catch(e){}return r;};})(render);
+/* 29.12.2026 (Doreen): Konter-Training. Eine zugespitzte Behauptung, Pause, eigener Konter (wer will mit Uhr), dann erkennt der Fuchs grob den Zug
+   und zeigt Musterkonter mit Erklärung. Erst zur Museumsfrage, später je Thema der Woche. Zahlen wie im Museumsraum belegt (SMB, Museums Association, Museumssonntag). */
+var KT={museum:{t:"Sollen Museen kostenlos sein?",b:[
+ {s:"Was nichts kostet, ist nichts wert. Wer für ein Museum nicht zahlt, schlendert durch und schaut nicht richtig hin.",
+  m:[["Rückfrage","„Gilt das auch für Bibliotheken? Die sind kostenlos, und trotzdem lesen Leute dort sehr genau.“","Der andere muss seine eigene Regel prüfen."],
+     ["Gegenbeispiel","„In Großbritannien sind die großen Nationalmuseen seit 2001 frei, und die Besuche haben sich fast verdoppelt.“","Eine Zahl wiegt mehr als ein Gefühl. Aber Vorsicht: Mehr Besuche heißt noch nicht genaueres Hinschauen."]]},
+ {s:"Kultur gehört allen. Also darf ein Museum keinen Eintritt kosten.",
+  m:[["Rückfrage","„Wer bezahlt dann das Haus, die Pflege der Dinge und die Forschung?“","Die Behauptung klingt edel, verschweigt aber die Kosten. Eine Rückfrage holt sie ans Licht, ohne den Wert der Kultur zu bestreiten."],
+     ["Stimmt, aber","„Stimmt, das Erbe gehört allen. Aber dann zahlen alle über Steuern, auch die, die nie hingehen. Ist das gerechter als ein Ticket?“","Erst zustimmen, dann zeigen, dass auch die andere Lösung jemanden belastet."]]},
+ {bonus:1,s:"Freier Eintritt ist ungerecht. Dann zahlen alle über ihre Steuern, auch die, die nie ins Museum gehen.",
+  m:[["Vergleich","„Das gilt auch für Spielplätze und Schwimmbäder. Wir zahlen gemeinsam für Dinge, die nicht jeder nutzt, weil alle sie nutzen könnten.“","Ein vertrauter Fall macht das Prinzip sichtbar."],
+     ["Stimmt, aber","„Stimmt, wer nie hingeht, zahlt mit. Aber vielleicht geht er nie hin, weil es Geld kostet.“","Erst recht geben, dann umdrehen. Das nimmt dem anderen den Wind aus den Segeln."]]},
+ {bonus:1,s:"Für Jugendliche ist doch längst alles kostenlos. Problem gelöst.",
+  m:[["Genauer hinsehen","„Unter 18 ist es in den Staatlichen Museen frei. Aber wer nimmt die Kinder mit? Die Eltern, und die zahlen im Humboldt Forum 14 Euro.“","Die Behauptung stimmt nur halb. Wer das Detail kennt, gewinnt."],
+     ["Mit Zahlen nachfragen","„Beim Berliner Museumssonntag sagten drei Viertel der Gäste, der freie Eintritt habe sie ins Museum gebracht. Wen erreicht man so, den man sonst nicht erreicht?“","Eine Zahl plus eine offene Frage: Der andere muss antworten, nicht nur widersprechen."]]}]}};
+var KTS={};
+function ktZug(t){var Z=[];t=String(t||"");if(/\?/.test(t))Z.push("eine Rückfrage");if(/\d|zum Beispiel|z\. ?B\.|etwa in|in Großbritannien|in England|in London/i.test(t))Z.push("ein Beispiel oder eine Zahl");
+ if(/(stimmt|richtig|zugegeben|klar|schon|einverstanden)/i.test(t)&&/(aber|doch|nur|trotzdem)/i.test(t))Z.push("ein „Stimmt, aber“");if(/(wie bei|genauso|auch bei|gilt das auch|wie ein|vergleich)/i.test(t))Z.push("einen Vergleich");return Z;}
+function ktHTML(id){var K=KT[id],S=KTS[id]||(KTS[id]={i:0,t:{},z:{}}),i=S.i,B=K.b[i];if(!B)return "";
+ var h='<div class="kt" data-ktid="'+id+'"><p class="ktk">'+(B.bonus?'Konter-Training · Bonus':'Konter-Training · Runde '+(i+1)+' von '+K.b.filter(function(x){return !x.bonus;}).length)+'</p><p class="kts">„'+esc(B.s)+'“</p>';
+ if(!S.z[i]){h+='<p class="kth">Wie konterst du? Antworte so, wie du es im Gespräch sagen würdest. <button class="ktuhr" data-ktuhr="'+id+'">Mit Uhr: 20 Sekunden</button> <span class="ktzeit" aria-live="polite"></span></p>'
+  +'<textarea class="bgta ktta" data-ktta="'+id+'" rows="3" placeholder="Mein Konter: …">'+esc(S.t[i]||"")+'</textarea>'+(window.MediaRecorder&&navigator.mediaDevices?'<div class="ktrec"><button class="ktrecb" data-ktrec="'+id+'">Meinen Konter einsprechen</button><span class="ktrecs" aria-live="polite"></span><audio class="ktreca" controls hidden></audio><small>Die Aufnahme bleibt nur auf deinem Gerät und verschwindet, wenn du weitergehst.</small></div>':'')+'<button class="btn sm" data-ktok="'+id+'">Fertig, zeig mir Konter</button>';}
+ else{var Z=ktZug(S.t[i]);h+=(S.t[i]?'<p class="ktdein"><b>Dein Konter:</b> '+esc(S.t[i])+'</p>':'')+rdFig("fox",S.t[i]?(Z.length?"Ich sehe darin "+(Z.length>1?Z.slice(0,-1).join(", ")+" und "+Z[Z.length-1]:Z[0])+". Gut, das sind echte Konterzüge und keine bloße Gegenbehauptung.":"Du hast vor allem widersprochen. Das ist ehrlich, überzeugt aber selten. Probier einen dieser Züge:"):"Kein Konter? Auch gut. So hätte man es machen können:");
+  h+=(B.a?'<div class="ktaudio"><span>Fuchsfunk: Hör den Konter</span><audio controls preload="none" src="'+B.a+'"></audio></div>':'');h+='<div class="ktm">'+B.m.map(function(m){return '<div><b>'+esc(m[0])+'</b><p>'+esc(m[1])+'</p><small>'+esc(m[2])+'</small></div>';}).join("")+'</div>';
+  var nb=K.b[i+1];h+=nb?(!nb.bonus||B.bonus?'<button class="btn sm" data-ktnext="'+id+'">'+(nb.bonus?'Noch eine Bonus-Runde ›':'Nächste Behauptung ›')+'</button>':rdFig("fox","Zwei Runden, zwei Seiten: Du hast gegen und für freien Eintritt gekontert. Genau so übt man fair.")+'<button class="btn sm alt" data-ktnext="'+id+'">Bonus: noch mehr Behauptungen ›</button>'):rdFig("fox","Geschafft! Gemerkt? Die besten Konter sind selten Gegenbehauptungen, sondern Rückfragen, Beispiele und ein „Stimmt, aber“.")+'<button class="rhlnk" data-ktneu="'+id+'">Noch einmal von vorn</button>';}
+ return h+'</div>';}
+var KT_UHR=null;
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ktuhr],[data-ktok],[data-ktnext],[data-ktneu]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();
+ var id=t.getAttribute("data-ktuhr")||t.getAttribute("data-ktok")||t.getAttribute("data-ktnext")||t.getAttribute("data-ktneu"),S=KTS[id]||(KTS[id]={i:0,t:{},z:{}});
+ if(t.hasAttribute("data-ktuhr")){var box=t.closest(".kt"),z=box.querySelector(".ktzeit"),ta=box.querySelector(".ktta"),n=20;clearInterval(KT_UHR);t.disabled=true;if(ta)ta.focus();z.textContent=n+" s";
+  KT_UHR=setInterval(function(){n--;if(!document.body.contains(z)){clearInterval(KT_UHR);return;}if(n<=0){clearInterval(KT_UHR);z.textContent="Zeit! Schreib den Satz noch zu Ende.";z.classList.add("aus");}else z.textContent=n+" s";},1000);return;}
+ clearInterval(KT_UHR);var y=window.scrollY;
+ if(t.hasAttribute("data-ktok"))S.z[S.i]=1;else if(t.hasAttribute("data-ktnext"))S.i++;else KTS[id]={i:0,t:{},z:{}};
+ render();window.scrollTo(0,y);var k=document.querySelector('.kt[data-ktid="'+id+'"]');if(k&&t.hasAttribute("data-ktnext"))window.scrollTo(0,k.getBoundingClientRect().top+window.scrollY-90);},true);
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.hasAttribute||!t.hasAttribute("data-ktta"))return;var id=t.getAttribute("data-ktta"),S=KTS[id]||(KTS[id]={i:0,t:{},z:{}});S.t[S.i]=t.value;},true);
+/* Einbau: Station 7 im Museumsraum, nach den Positionsknöpfen. */
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);if(ST.tab!=="dinge")return h;try{var a='<p class="small"><a href="https://www.smb.museum/besuch-planen/ermaessigungen-freier-eintritt/';var i=h.indexOf(a);
+ if(i>0&&h.indexOf('class="kt"')<0)h=h.slice(0,i)+'<p class="bgk2">Jetzt kontern</p>'+ktHTML("museum")+h.slice(i);}catch(e){}return h;};})(viewInfo);
+
+/* Eigenen Konter einsprechen: nur lokal (MediaRecorder), nichts wird gespeichert oder gesendet. */
+var KT_REC=null;
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ktrec]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();var box=t.closest(".ktrec"),st=box.querySelector(".ktrecs"),au=box.querySelector(".ktreca");
+ if(KT_REC&&KT_REC.state==="recording"){KT_REC.stop();return;}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){var ch=[];KT_REC=new MediaRecorder(stream);KT_REC.ondataavailable=function(ev){if(ev.data&&ev.data.size)ch.push(ev.data);};
+  KT_REC.onstop=function(){stream.getTracks().forEach(function(x){x.stop();});try{if(au.src)URL.revokeObjectURL(au.src);}catch(x){}au.src=URL.createObjectURL(new Blob(ch,{type:KT_REC.mimeType||"audio/webm"}));au.hidden=false;t.textContent="Noch einmal einsprechen";st.textContent="Hör dich an, dann vergleiche mit den Kontern.";};
+  KT_REC.start();t.textContent="Stopp";st.textContent="Aufnahme läuft …";}).catch(function(){st.textContent="Das Mikrofon ist nicht freigegeben. Du kannst deinen Konter auch tippen.";});},true);
 
 /* 💬 RÜCKMELDUNG GEBEN (17.12.2026): ersetzt den alten Pitchraum.
    Vier erfundene Kurzauftritte. Die Rückmeldung in drei Schritten: Stärke mit den Worten des anderen, eine kleine Übung, ein Mut-Satz.
@@ -25383,7 +25254,7 @@ function drStart(){var d=drTmp(),h='<div class="drw drstart">';
  if(rv||bk)h+='<div class="drlauf">'+(rv?'<div class="drlaufi">'+rv+'</div>':'')+(bk?'<div class="drlaufi">'+bk+'</div>':'')+'</div>'+(rv&&bk?'<p class="drlaufh">← wischen →</p>':'');
  h+='</section>';
  var MB=null;try{MB=drMBild();}catch(e){}
- h+='<section class="drsk drsk-m"><p class="drskk">Mitmischen</p><button class="drskrow" data-drei="drmischen">'+(MB?'<img src="'+MB[0]+'" alt="'+esc(MB[1])+'">':'')+'<span><small>Spielen, draußen, gemeinsam</small><b>Tagesquiz, Wortspiele und echte Orte in Berlin</b></span><i>›</i></button></section>';
+ h+='<section class="drsk drsk-m"><p class="drskk">Mitmischen</p><button class="drskrow" data-drei="drmischen">'+(MB?'<img src="'+MB[0]+'" alt="'+esc(MB[1])+'">':'')+'<span><small>Vor Ort, gemeinsam, im Museum</small><b>Echte Orte in Berlin, Debatten zu mehreren und Spiele aus aller Welt</b></span><i>›</i></button></section>';
  var T0=[];try{T0=favTop()||[];}catch(e){}
  h+='<div class="drfav"><p class="drfavk">Deine Räume <small>· die du am häufigsten besuchst</small></p>'+(T0.length?'<div class="drfavl">'+T0.slice(0,6).map(function(r){return '<button class="drfavb" '+r.go+'>'+esc(r.n.replace(/:.*$/,""))+'</button>';}).join("")+'</div>':'<p class="drfavleer">Noch leer. Sobald du Räume besuchst, stehen deine liebsten hier, damit du schnell wieder hinfindest.</p>')+'</div>';
  h+='<input class="stsuche drsuche" type="search" placeholder="Raum oder Thema suchen, z. B. EU" autocomplete="off" aria-label="Raum oder Thema suchen" value="'+esc(window.ST_Q||"")+'"><div class="stres">'+((window.ST_Q&&typeof favRes==="function")?favRes(window.ST_Q):"")+'</div>';
@@ -25483,7 +25354,7 @@ hmItems=(function(old){
  try{Z=ZIELE.map(function(z){return drMB('data-zl="'+z.id+'"',esc(z.n));});}catch(e){}
  var reden=[drMB('data-go="aufreger"',"Debatte der Woche"),drMB('data-go="kiosk"',"Zeitungskiosk"),drMB('data-drei="drparl"',"Aus dem Bundestag"),drMB('data-go="anlass"',"Die Fuchsbibliothek: Jeder Raum ein Buch")].concat(pick(R,/MITREDEN/).filter(function(h){return !/Tagesquiz/.test(h)&&!/data-go="aufreger"/.test(h)&&!/data-go="kiosk"/.test(h);}));
  var sub=function(t){return '<p class="drmsub">'+t+'</p>';};
- var mischen=[sub("Spielen"),drMB('data-go="voraus"',"Tagesquiz: Schneller als der Fuchs?"),drMB('data-sp="uez"',"Überzeug die anderen"),drMB('data-go="maya"',"Dein Geburtstag als Maya-Datum"),drMB('data-go="himmel"',"Wer ordnet den Himmel?")].concat(pick(R,/SPIELE/),[sub("Zu mehreren"),drMB('data-go="ehrlich"',"Heikle Momente")],[sub("Draußen"),drMB('data-go="freiheit"',"Freiheit in deiner Stadt"),drMB('data-go="fragen" data-frziel="1"',"Im Theater und im Rathaus fragen")],pick(R,/DRAUSSEN|DRAUEN/));
+ var mischen=[sub("Vor Ort einbringen"),drMB('data-go="dinge"',"Im Humboldt Forum: Wem gehören die Dinge?"),drMB('data-go="freiheit"',"Freiheit in deiner Stadt"),drMB('data-go="fragen" data-frziel="1"',"Im Theater und im Rathaus fragen")].concat(pick(R,/DRAUSSEN|DRAUEN/),[sub("Gemeinsam"),drMB('data-sp="uez"',"Überzeug die anderen"),drMB('data-go="ehrlich"',"Heikle Momente")],[sub("Im Museum: Die Welt spielt"),drMB('data-go="maya"',"Dein Geburtstag als Maya-Datum"),drMB('data-go="himmel"',"Wer ordnet den Himmel?")],[sub("Für zwischendurch"),drMB('data-go="voraus"',"Tagesquiz: Schneller als der Fuchs?")],pick(R,/SPIELE/));
  var seen={};function uniq(L){return L.filter(function(h){if(/class="drmsub"/.test(h))return true;var k=h.replace(/<[^>]+>/g,"").trim();if(!k||seen[k])return false;seen[k]=1;return true;});}
  return '<div class="hmsec"><button class="hmb" data-suopen="1"><span></span>Raum oder Thema suchen</button><button class="hmb" data-hfopen="1"><span></span>Mein Heft</button><button class="hmb" data-go="anlass"><span></span>Fuchsbibliothek</button><button class="hmb" data-go="neu"><span></span>Neu im Fuchs</button><button class="hmb" data-drei="start"><span></span>Start</button>'+(typeof pwaBtn==="function"?pwaBtn():"")+'</div>'
  +drMSec("drdenken","Mitdenken: lernen",uniq(Z.concat([drMB('data-drei="drraeume"',"Alle Räume"),drMB('data-go="welten"',"Die Welten"),drMB('data-go="begleiter"',"Deine Trainer"),drMB('data-stbk="1"',"Bücherkiste")])))
@@ -26854,6 +26725,141 @@ drStart=(function(old){return function(){var h=old.apply(this,arguments);try{if(
 window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-twpos]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();var P=TWS[TW.id]||{};P.p=t.getAttribute("data-twpos");TWS[TW.id]=P;twSv();var y=window.scrollY;render();window.scrollTo(0,y);},true);
 document.addEventListener("input",function(e){if(!e.target||e.target.id!=="twta")return;var P=TWS[TW.id]||{};P.t=e.target.value;TWS[TW.id]=P;twSv();},true);
 try{RFR.push({id:"thema",ic:"🔥",n:"Thema der Woche: "+TW.schlag,reg:"G",d:1,go:'data-go="thema"',e:TW.teaser,t:"Eine aktuelle Streitfrage in vier Schritten durchdenken.",w:"Jede Woche neu."});}catch(e){}
+
+/* 29.12.2026 (Doreen): Konter-Training. Eine zugespitzte Behauptung, Pause, eigener Konter (wer will mit Uhr), dann erkennt der Fuchs grob den Zug
+   und zeigt Musterkonter mit Erklärung. Erst zur Museumsfrage, später je Thema der Woche. Zahlen wie im Museumsraum belegt (SMB, Museums Association, Museumssonntag). */
+var KT={museum:{t:"Sollen Museen kostenlos sein?",b:[
+ {s:"Was nichts kostet, ist nichts wert. Wer für ein Museum nicht zahlt, schlendert durch und schaut nicht richtig hin.",
+  m:[["Rückfrage","„Gilt das auch für Bibliotheken? Die sind kostenlos, und trotzdem lesen Leute dort sehr genau.“","Der andere muss seine eigene Regel prüfen."],
+     ["Gegenbeispiel","„In Großbritannien sind die großen Nationalmuseen seit 2001 frei, und die Besuche haben sich fast verdoppelt.“","Eine Zahl wiegt mehr als ein Gefühl. Aber Vorsicht: Mehr Besuche heißt noch nicht genaueres Hinschauen."]]},
+ {s:"Kultur gehört allen. Also darf ein Museum keinen Eintritt kosten.",
+  m:[["Rückfrage","„Wer bezahlt dann das Haus, die Pflege der Dinge und die Forschung?“","Die Behauptung klingt edel, verschweigt aber die Kosten. Eine Rückfrage holt sie ans Licht, ohne den Wert der Kultur zu bestreiten."],
+     ["Stimmt, aber","„Stimmt, das Erbe gehört allen. Aber dann zahlen alle über Steuern, auch die, die nie hingehen. Ist das gerechter als ein Ticket?“","Erst zustimmen, dann zeigen, dass auch die andere Lösung jemanden belastet."]]},
+ {bonus:1,s:"Freier Eintritt ist ungerecht. Dann zahlen alle über ihre Steuern, auch die, die nie ins Museum gehen.",
+  m:[["Vergleich","„Das gilt auch für Spielplätze und Schwimmbäder. Wir zahlen gemeinsam für Dinge, die nicht jeder nutzt, weil alle sie nutzen könnten.“","Ein vertrauter Fall macht das Prinzip sichtbar."],
+     ["Stimmt, aber","„Stimmt, wer nie hingeht, zahlt mit. Aber vielleicht geht er nie hin, weil es Geld kostet.“","Erst recht geben, dann umdrehen. Das nimmt dem anderen den Wind aus den Segeln."]]},
+ {bonus:1,s:"Für Jugendliche ist doch längst alles kostenlos. Problem gelöst.",
+  m:[["Genauer hinsehen","„Unter 18 ist es in den Staatlichen Museen frei. Aber wer nimmt die Kinder mit? Die Eltern, und die zahlen im Humboldt Forum 14 Euro.“","Die Behauptung stimmt nur halb. Wer das Detail kennt, gewinnt."],
+     ["Mit Zahlen nachfragen","„Beim Berliner Museumssonntag sagten drei Viertel der Gäste, der freie Eintritt habe sie ins Museum gebracht. Wen erreicht man so, den man sonst nicht erreicht?“","Eine Zahl plus eine offene Frage: Der andere muss antworten, nicht nur widersprechen."]]}]}};
+var KTS={};
+function ktZug(t){var Z=[];t=String(t||"");if(/\?/.test(t))Z.push("eine Rückfrage");if(/\d|zum Beispiel|z\. ?B\.|etwa in|in Großbritannien|in England|in London/i.test(t))Z.push("ein Beispiel oder eine Zahl");
+ if(/(stimmt|richtig|zugegeben|klar|schon|einverstanden)/i.test(t)&&/(aber|doch|nur|trotzdem)/i.test(t))Z.push("ein „Stimmt, aber“");if(/(wie bei|genauso|auch bei|gilt das auch|wie ein|vergleich)/i.test(t))Z.push("einen Vergleich");return Z;}
+function ktHTML(id){var K=KT[id],S=KTS[id]||(KTS[id]={i:0,t:{},z:{}}),i=S.i,B=K.b[i];if(!B)return "";
+ var h='<div class="kt" data-ktid="'+id+'"><p class="ktk">'+(B.bonus?'Konter-Training · Bonus':'Konter-Training · Runde '+(i+1)+' von '+K.b.filter(function(x){return !x.bonus;}).length)+'</p><p class="kts">„'+esc(B.s)+'“</p>';
+ if(!S.z[i]){h+='<p class="kth">Wie konterst du? Antworte so, wie du es im Gespräch sagen würdest. <button class="ktuhr" data-ktuhr="'+id+'">Mit Uhr: 20 Sekunden</button> <span class="ktzeit" aria-live="polite"></span></p>'
+  +'<textarea class="bgta ktta" data-ktta="'+id+'" rows="3" placeholder="Mein Konter: …">'+esc(S.t[i]||"")+'</textarea>'+(window.MediaRecorder&&navigator.mediaDevices?'<div class="ktrec"><button class="ktrecb" data-ktrec="'+id+'">Meinen Konter einsprechen</button><span class="ktrecs" aria-live="polite"></span><audio class="ktreca" controls hidden></audio><small>Die Aufnahme bleibt nur auf deinem Gerät und verschwindet, wenn du weitergehst.</small></div>':'')+'<button class="btn sm" data-ktok="'+id+'">Fertig, zeig mir Konter</button>';}
+ else{var Z=ktZug(S.t[i]);h+=(S.t[i]?'<p class="ktdein"><b>Dein Konter:</b> '+esc(S.t[i])+'</p>':'')+rdFig("fox",S.t[i]?(Z.length?"Ich sehe darin "+(Z.length>1?Z.slice(0,-1).join(", ")+" und "+Z[Z.length-1]:Z[0])+". Gut, das sind echte Konterzüge und keine bloße Gegenbehauptung.":"Du hast vor allem widersprochen. Das ist ehrlich, überzeugt aber selten. Probier einen dieser Züge:"):"Kein Konter? Auch gut. So hätte man es machen können:");
+  h+=(B.a?'<div class="ktaudio"><span>Fuchsfunk: Hör den Konter</span><audio controls preload="none" src="'+B.a+'"></audio></div>':'');h+='<div class="ktm">'+B.m.map(function(m){return '<div><b>'+esc(m[0])+'</b><p>'+esc(m[1])+'</p><small>'+esc(m[2])+'</small></div>';}).join("")+'</div>';
+  var nb=K.b[i+1];h+=nb?(!nb.bonus||B.bonus?'<button class="btn sm" data-ktnext="'+id+'">'+(nb.bonus?'Noch eine Bonus-Runde ›':'Nächste Behauptung ›')+'</button>':rdFig("fox","Zwei Runden, zwei Seiten: Du hast gegen und für freien Eintritt gekontert. Genau so übt man fair.")+'<button class="btn sm alt" data-ktnext="'+id+'">Bonus: noch mehr Behauptungen ›</button>'):rdFig("fox","Geschafft! Gemerkt? Die besten Konter sind selten Gegenbehauptungen, sondern Rückfragen, Beispiele und ein „Stimmt, aber“.")+'<button class="rhlnk" data-ktneu="'+id+'">Noch einmal von vorn</button>';}
+ return h+'</div>';}
+var KT_UHR=null;
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ktuhr],[data-ktok],[data-ktnext],[data-ktneu]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();
+ var id=t.getAttribute("data-ktuhr")||t.getAttribute("data-ktok")||t.getAttribute("data-ktnext")||t.getAttribute("data-ktneu"),S=KTS[id]||(KTS[id]={i:0,t:{},z:{}});
+ if(t.hasAttribute("data-ktuhr")){var box=t.closest(".kt"),z=box.querySelector(".ktzeit"),ta=box.querySelector(".ktta"),n=20;clearInterval(KT_UHR);t.disabled=true;if(ta)ta.focus();z.textContent=n+" s";
+  KT_UHR=setInterval(function(){n--;if(!document.body.contains(z)){clearInterval(KT_UHR);return;}if(n<=0){clearInterval(KT_UHR);z.textContent="Zeit! Schreib den Satz noch zu Ende.";z.classList.add("aus");}else z.textContent=n+" s";},1000);return;}
+ clearInterval(KT_UHR);var y=window.scrollY;
+ if(t.hasAttribute("data-ktok"))S.z[S.i]=1;else if(t.hasAttribute("data-ktnext"))S.i++;else KTS[id]={i:0,t:{},z:{}};
+ render();window.scrollTo(0,y);var k=document.querySelector('.kt[data-ktid="'+id+'"]');if(k&&t.hasAttribute("data-ktnext"))window.scrollTo(0,k.getBoundingClientRect().top+window.scrollY-90);},true);
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.hasAttribute||!t.hasAttribute("data-ktta"))return;var id=t.getAttribute("data-ktta"),S=KTS[id]||(KTS[id]={i:0,t:{},z:{}});S.t[S.i]=t.value;},true);
+/* Einbau: Station 7 im Museumsraum, nach den Positionsknöpfen. */
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);if(ST.tab!=="dinge")return h;try{var a='<p class="small"><a href="https://www.smb.museum/besuch-planen/ermaessigungen-freier-eintritt/';var i=h.indexOf(a);
+ if(i>0&&h.indexOf('class="kt"')<0)h=h.slice(0,i)+'<p class="bgk2">Jetzt kontern</p>'+ktHTML("museum")+h.slice(i);}catch(e){}return h;};})(viewInfo);
+
+/* Eigenen Konter einsprechen: nur lokal (MediaRecorder), nichts wird gespeichert oder gesendet. */
+var KT_REC=null;
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ktrec]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();var box=t.closest(".ktrec"),st=box.querySelector(".ktrecs"),au=box.querySelector(".ktreca");
+ if(KT_REC&&KT_REC.state==="recording"){KT_REC.stop();return;}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){var ch=[];KT_REC=new MediaRecorder(stream);KT_REC.ondataavailable=function(ev){if(ev.data&&ev.data.size)ch.push(ev.data);};
+  KT_REC.onstop=function(){stream.getTracks().forEach(function(x){x.stop();});try{if(au.src)URL.revokeObjectURL(au.src);}catch(x){}au.src=URL.createObjectURL(new Blob(ch,{type:KT_REC.mimeType||"audio/webm"}));au.hidden=false;t.textContent="Noch einmal einsprechen";st.textContent="Hör dich an, dann vergleiche mit den Kontern.";};
+  KT_REC.start();t.textContent="Stopp";st.textContent="Aufnahme läuft …";}).catch(function(){st.textContent="Das Mikrofon ist nicht freigegeben. Du kannst deinen Konter auch tippen.";});},true);
+
+/* 29.12.2026 (Doreen): Raum „Berlin streitet“ – Berliner Kontroversen, erster Fall: die Friedrichstraße (Jarasch gegen Giffey).
+   Titel in BZ-Manier („Berlin schwitzt, Berlin streitet“). Quellen: taz 2022, Tagesspiegel 30.01. und 23.05.2023, Berliner Kurier 25.01.2023,
+   Berliner Zeitung (Befragung zum Verkehrsversuch), berlin.de 17./18.11.2025, Abgeordnetenhaus Drs. 19/25341 (März 2026). Positionen sinngemäß. */
+var BS_ZEIT=[["Aug. 2020","Verkehrsversuch: Ein Abschnitt zwischen Französischer und Leipziger Straße wird für Autos gesperrt."],
+ ["Bilanz","Bei einer Befragung zum Versuch sagen 73 Prozent, ihnen gefalle die Flaniermeile. Anwohner bleiben skeptisch."],
+ ["Okt. 2022","Nach Klagen von Anrainern erklärt ein Gericht die Sperrung für rechtswidrig. Im November fahren wieder Autos."],
+ ["30. Jan. 2023","Verkehrssenatorin Jarasch macht den Abschnitt zur Fußgängerzone, mitten im Wahlkampf. Die Regierende Bürgermeisterin Giffey ist verärgert."],
+ ["Juli 2023","Nach der Wiederholungswahl gibt die neue Verkehrssenatorin Schreiner (CDU) die Straße wieder für Autos frei."],
+ ["Nov. 2025","Der Regierende Bürgermeister Wegner (CDU) kündigt einen Boulevard an: breitere Gehwege, weniger Parkplätze, Autos bleiben. Zeitplan und Kosten offen."],
+ ["Jetzt","Linke, Grüne und SPD verhandeln über eine neue Koalition. Kommt der Streit um die Friedrichstraße zurück?"]];
+var BS_WER=[["Bettina Jarasch","Grüne, Verkehrssenatorin bis 2023","Die Straße soll Menschen gehören, nicht Autos: mehr Platz zum Flanieren, Sitzen und Radfahren. Dafür sperrt sie den Abschnitt erneut.","Wer entscheidet, wie viel Aufenthaltsqualität es braucht?"],
+ ["Franziska Giffey","SPD, Regierende Bürgermeisterin bis 2023","Die erneute Sperrung sei nicht abgesprochen gewesen. Sie ist verärgert über das Vorgehen der eigenen Koalitionspartnerin.","Geht es hier um die Straße oder um den Stil in einer Regierung?"],
+ ["Anrainer und Händler","Klagen gegen die Sperrung","Viele beklagen weniger Kundschaft und Umwege. Ihre Klage hat 2022 vor Gericht Erfolg.","Liegt der Leerstand an der Sperrung oder gab es ihn schon vorher?"],
+ ["FDP Berlin","damals Opposition","Das Experiment Flaniermeile sei gescheitert, also sollen alle wieder durch die Straße fahren dürfen.","Wann darf man ein Experiment gescheitert nennen, nach welchem Maßstab?"],
+ ["Kai Wegner","CDU, Regierender Bürgermeister","Ein urbaner Boulevard, aber gemeinsam mit Anwohnern und Gewerbe: breitere Gehwege, weniger Parkplätze, Autos dürfen weiter fahren.","Ist das ein Kompromiss oder nur ein schöneres Wort?"]];
+var BS_WORT=[["Flaniermeile","Klingt nach Sonntag, Eis und Schaufenstern. Wer es sagt, zeigt die Straße als Ort zum Bleiben."],
+ ["Verkehrsversuch","Nüchtern, wie im Labor. Ein Versuch darf scheitern und darf auch enden."],
+ ["Nacht-und-Nebel-Aktion","So nannte eine Zeitung die erneute Sperrung. Das Wort unterstellt Heimlichkeit, bevor ein Argument fällt."],
+ ["Experiment gescheitert","Ein Urteil im Gewand einer Feststellung. Gescheitert woran? Das sagt das Wort nicht."],
+ ["Boulevard","Klingt nach Paris und Größe. Es verbindet Flanieren mit Verkehr, darum passt es gut zu einem Kompromiss."]];
+var BS_POS=[["frei","Autofrei, ganz für Menschen"],["mitte","Boulevard mit wenig Verkehr"],["auto","Offen für alle, auch für Autos"]];
+var BS_FX={frei:"Viele Städte haben Fußgängerzonen. Aber was ist mit Lieferverkehr, Taxis und Menschen, die nicht gut laufen können? Und wenn Läden trotzdem leer bleiben, woran liegt es dann?",
+ mitte:"Der Kompromiss klingt vernünftig. Aber wird eine Straße schöner, wenn sich nichts Grundsätzliches ändert? Wer hat am Ende wirklich gewonnen?",
+ auto:"Erreichbarkeit ist ein echtes Argument. Aber 73 Prozent mochten die Flaniermeile in der Befragung. Zählt die Meinung der Besucher weniger als die der Anrainer?"};
+try{KT.fried={t:"Friedrichstraße: autofrei oder nicht?",b:[
+ {s:"Ohne Autos sterben die Läden. Wer nicht vor der Tür parken kann, kauft woanders.",
+  m:[["Rückfrage","„Wie war der Leerstand, bevor die Straße gesperrt wurde?“","Wer behauptet, die Sperrung sei schuld, muss zeigen, dass es vorher besser war."],
+     ["Gegenbeispiel","„Die bekanntesten Einkaufsstraßen Europas sind Fußgängerzonen, und dort ist es voll.“","Ein Beispiel stellt die Regel infrage. Aber Vorsicht: Was in einer Stadt klappt, klappt nicht überall."]]},
+ {s:"Autos haben in der Innenstadt nichts verloren.",
+  m:[["Rückfrage","„Und wie kommen Lieferungen, Taxis und Menschen hin, die nicht gut laufen können?“","Die Behauptung ist absolut. Eine Rückfrage zeigt die Fälle, an die sie nicht gedacht hat."],
+     ["Stimmt, aber","„Stimmt, weniger Autos machen die Straße angenehmer. Aber ganz ohne wird es für manche unerreichbar.“","Erst recht geben, dann die Grenze zeigen. So wird aus einem Ja-Nein-Streit eine Frage nach dem Wie viel."]]}]};}catch(e){}
+var BSS=(function(){try{var s=ld("berlin",null);return s&&typeof s==="object"?s:{};}catch(e){return {};}})();
+function viewBerlinFS(){var h='<div class="drw bsw"><button class="back drback" data-go="berlin">‹ Berlin aktuell</button>';
+ h+='<div class="bskopf"><p class="bskk">Berlin streitet</p><h1>Die Friedrichstraße: Flaniermeile oder Durchfahrt?</h1><p>Zwei Frauen in einer Regierung, ein Gericht, drei Senatorinnen und eine Straße, die seit Jahren nicht zur Ruhe kommt.</p></div>';
+ h+='<p class="bglern"><b>Hier lernst du,</b> einen Berliner Streit zu entwirren: wer was will, welche Wörter Meinung machen, wie man kontert und was am Ende wirklich entschieden hat.</p>';
+ h+='<h2 class="drsec">Wie es kam</h2><div class="dizeit bszeit"><ol>'+BS_ZEIT.map(function(z){return '<li><span class="bszb"><b>'+esc(z[0])+'</b><span>'+esc(z[1])+'</span></span></li>';}).join("")+'</ol></div>';
+ h+='<h2 class="drsec">Wer will was?</h2><p class="drsub">Sinngemäß, nach Berichten von taz, Tagesspiegel, Berliner Kurier und Senat.</p><div class="drparl">'+BS_WER.map(function(r){return '<div class="drpr"><p class="drprf">'+esc(r[0])+' <small>'+esc(r[1])+'</small></p><p>'+esc(r[2])+'</p><p class="drprq"><b>Der Fuchs fragt:</b> '+esc(r[3])+'</p></div>';}).join("")+'</div>';
+ h+='<h2 class="drsec">Wörter machen Meinung</h2><p class="drsub">Tipp ein Wort an: Was macht es mit dem Streit?</p><div class="bswort">'+BS_WORT.map(function(w){return '<details><summary>„'+esc(w[0])+'“</summary><p>'+esc(w[1])+'</p></details>';}).join("")+'</div>';
+ h+='<h2 class="drsec">Jetzt kontern</h2>'+(typeof ktHTML==="function"?ktHTML("fried"):"");
+ h+='<h2 class="drsec">Und du?</h2><p class="drimps">Wie soll die Friedrichstraße werden?</p><div class="drpos twpos">'+BS_POS.map(function(p){return '<button data-bspos="'+p[0]+'"'+(BSS.p===p[0]?' class="on"':'')+'>'+esc(p[1])+'</button>';}).join("")+'</div>';
+ if(BSS.p)h+=rdFig("fox",BS_FX[BSS.p])+'<textarea id="bsta" class="bgta" rows="3" placeholder="Ich bleibe dabei, weil … / Ich sehe es jetzt anders, weil …">'+esc(BSS.t||"")+'</textarea>';
+ h+='<h2 class="drsec">Was hat entschieden?</h2><div class="bgsec"><p>Spannend: <mark class="rfmk">Vor Gericht hat 2022 kein Argument über schöne oder tote Straßen gewonnen.</mark> Das Gericht bemängelte, dass die Verkehrsverwaltung den Versuch vor allem mit mehr Aufenthaltsqualität begründet hatte. Für eine Sperrung nach Verkehrsrecht reichte das nicht.</p><p>Danach entschied die Wahl: Mit dem neuen Senat kam die neue Richtung. Nach der Wahl 2026 verhandeln nun Linke, Grüne und SPD, und die Frage könnte wieder aufkommen.</p></div>'
+  +rdFig("fox","Merk dir das für jede Debatte: Manchmal gewinnt nicht das beste Argument, sondern die richtige Begründung am richtigen Ort. Und in der Demokratie entscheidet am Ende oft die nächste Wahl.");
+ h+='<h2 class="drsec">Draußen</h2><div class="bgsec"><p>Geh zehn Minuten in die Friedrichstraße zwischen Französischer und Leipziger Straße. Zähl: Wie viele Menschen gehen, wie viele fahren Rad, wie viele Autos kommen vorbei? Wo kann man sitzen? Welche Läden stehen leer?</p><textarea id="bsdr" class="bgta" rows="3" placeholder="Ich habe gesehen … Mich hat überrascht …">'+esc(BSS.d||"")+'</textarea></div>';
+ h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du ordnest einen Berliner Streit nach Personen, Interessen und Zeit, erkennst Wörter, die schon eine Meinung enthalten, konterst beide Seiten und weißt, dass Recht und Wahlen oft mehr entscheiden als Argumente.</p></div>';
+ h+='<div class="drlist"><a class="drli" href="https://www.berlin.de/rbmskzl/aktuelles/pressemitteilungen/2025/pressemitteilung.1617246.php" target="_blank" rel="noopener"><b>Senat: Pläne für die Friedrichstraße (2025)</b><i>↗</i></a><a class="drli" href="https://taz.de/Berliner-Verkehrspolitik/!5887123/" target="_blank" rel="noopener"><b>taz: Das Gerichtsurteil von 2022</b><i>↗</i></a></div>';
+ h+='<p class="uzsrc">Quellen: taz (2022), Tagesspiegel (30.01. und 23.05.2023), Berliner Kurier (25.01.2023), Berliner Zeitung (Befragung zum Verkehrsversuch), berlin.de (17./18.11.2025), Abgeordnetenhaus Drs. 19/25341 (2026). Positionen sinngemäß.</p>';
+ return h+'</div>';}
+
+/* Doreen 29.12.: „Berlin aktuell“ als eigener Bereich: was gerade diskutiert wird, auch in den Bezirken, mit Wegen zum Mitmischen. */
+var BA_NEU=[["Neuer Senat","Linke, Grüne und SPD verhandeln nach der Wahl vom September über eine Koalition. Den Vertrag wollen sie Anfang Januar vorstellen. Die Linke Elif Eralp will Regierende Bürgermeisterin werden.","dpa, 27.12.2026","Was sollte im Koalitionsvertrag für junge Leute stehen?"],
+ ["Weltausstellung 2035","Alle Fraktionen im Abgeordnetenhaus unterstützen grundsätzlich eine Berliner Bewerbung um die EXPO 2035. Als Standort ist Buchholz Nord in Pankow im Gespräch.","entwicklungsstadt.de, 11/2026","Wenn alle Fraktionen dafür sind: Wer ist dagegen, und warum?"]];
+var BA_BEZ=[["Charlottenburg-Wilmersdorf","https://www.berlin.de/ba-charlottenburg-wilmersdorf/bvv/buergeranfragen/formular_buergeranfragen.php"],
+ ["Friedrichshain-Kreuzberg","https://www.berlin.de/ba-friedrichshain-kreuzberg/politik-und-verwaltung/bezirksverordnetenversammlung/"],
+ ["Lichtenberg","https://www.berlin.de/ba-lichtenberg/politik-und-verwaltung/bezirksverordnetenversammlung/"],
+ ["Marzahn-Hellersdorf","https://www.berlin.de/ba-marzahn-hellersdorf/politik-und-verwaltung/bezirksverordnetenversammlung/einwohneranfragen/"],
+ ["Mitte","https://www.berlin.de/ba-mitte/politik-und-verwaltung/bezirksverordnetenversammlung/"],
+ ["Neukölln","https://www.berlin.de/ba-neukoelln/politik-und-verwaltung/bezirksverordnetenversammlung/einwohnerfragestunde/"],
+ ["Pankow","https://www.berlin.de/ba-pankow/politik-und-verwaltung/bezirksverordnetenversammlung/formular.159711.php"],
+ ["Reinickendorf","https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/bezirksverordnetentreffen/buergeranfragen/formular.104864.php"],
+ ["Spandau","https://www.berlin.de/ba-spandau/politik-und-verwaltung/bezirksverordnetenversammlung/artikel.277836.php"],
+ ["Steglitz-Zehlendorf","https://www.berlin.de/ba-steglitz-zehlendorf/politik-und-verwaltung/bezirksverordnetenversammlung/einwohnerfrage-stunde/"],
+ ["Tempelhof-Schöneberg","https://www.berlin.de/ba-tempelhof-schoeneberg/politik-und-verwaltung/bezirksverordnetenversammlung/einwohnerfragen/"],
+ ["Treptow-Köpenick","https://www.berlin.de/ba-treptow-koepenick/politik-und-verwaltung/bezirksverordnetenversammlung/buergerbeteiligung/buergerfragestunde/artikel.141721.php"]];
+function viewBerlin(){var h='<div class="drw bsw"><button class="back drback" data-drei="drreden">‹ Mitreden</button>';
+ h+='<div class="bskopf"><p class="bskk">Berlin aktuell</p><h1>Was wird in Berlin gerade diskutiert?</h1><p>In der Stadt, im Abgeordnetenhaus und in deinem Bezirk. Und wo du selbst mitreden kannst.</p></div>';
+ h+='<p class="bglern"><b>Hier lernst du,</b> was in Berlin gerade verhandelt wird, wie ein Berliner Streit läuft und wie du in deinem Bezirk selbst eine Frage an die Politik stellst.</p>';
+ h+='<h2 class="drsec">Was gerade los ist</h2><div class="drparl">'+BA_NEU.map(function(n){return '<div class="drpr"><p class="drprf">'+esc(n[0])+' <small>'+esc(n[2])+'</small></p><p>'+esc(n[1])+'</p><p class="drprq"><b>Der Fuchs fragt:</b> '+esc(n[3])+'</p></div>';}).join("")+'</div>';
+ h+='<h2 class="drsec">Berlin streitet</h2><button class="bscard" data-go="berlinfs"><span class="bskk">Fall 1</span><b>Die Friedrichstraße: Flaniermeile oder Durchfahrt?</b><small>Jarasch gegen Giffey, ein Gericht und eine Straße, die nicht zur Ruhe kommt. Mit Konter-Training.</small><i>›</i></button>';
+ h+='<h2 class="drsec">Mitmischen in deinem Bezirk</h2><div class="bgsec"><p><mark class="rfmk">Zu Beginn der Sitzungen der Bezirksverordnetenversammlung können Einwohnerinnen und Einwohner Fragen an das Bezirksamt stellen.</mark> Die Fragen reicht man vorher ein, sie müssen den Bezirk betreffen. Zuschauen darf jeder, auch ohne eigene Frage.</p>'
+  +rdFig("fox","Eine gute Frage ist kurz, konkret und lässt sich nicht mit Ja oder Nein abtun. Üb sie vorher im Raum „Wie stellt man eine gute Frage?“.")
+  +'<p class="bgk2">Dein Bezirk</p><div class="babez">'+BA_BEZ.map(function(b){return '<a href="'+b[1]+'" target="_blank" rel="noopener">'+esc(b[0])+' ↗</a>';}).join("")+'</div>'
+  +'<div class="bgweiter"><button class="rhlnk" data-go="fragen">Eine gute Frage vorbereiten ›</button></div></div>';
+ h+='<h2 class="drsec">Mitmischen in der ganzen Stadt</h2><div class="drlist"><a class="drli" href="https://mein.berlin.de" target="_blank" rel="noopener"><b>mein.berlin.de<small>Die Beteiligungsplattform des Landes: Pläne kommentieren, Ideen einbringen</small></b><i>↗</i></a><a class="drli" href="https://www.parlament-berlin.de" target="_blank" rel="noopener"><b>Abgeordnetenhaus<small>Plenarsitzungen, Tagesordnungen, Besuch im Parlament</small></b><i>↗</i></a></div>';
+ h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du weißt, worüber Berlin gerade verhandelt, kannst einen Berliner Streit entwirren und weißt, wo du in deinem Bezirk eine Frage an die Politik stellst.</p></div>';
+ h+='<p class="uzsrc">Quellen: dpa (27.12.2026), entwicklungsstadt.de (11/2026), Seiten der Bezirksverordnetenversammlungen auf berlin.de. Stand: 29.12.2026.</p>';
+ return h+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="berlin")return viewBerlin();if(ST.tab==="berlinfs")return viewBerlinFS();return old.apply(this,arguments);};})(viewInfo);
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-bspos]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();BSS.p=t.getAttribute("data-bspos");try{sv("berlin",BSS);}catch(x){}var y=window.scrollY;render();window.scrollTo(0,y);},true);
+document.addEventListener("input",function(e){var t=e.target;if(!t||(t.id!=="bsta"&&t.id!=="bsdr"))return;BSS[t.id==="bsta"?"t":"d"]=t.value;try{sv("berlin",BSS);}catch(x){}},true);
+try{RFR.push({id:"berlin",ic:"🐻",n:"Berlin aktuell: was die Stadt gerade diskutiert",reg:"G",d:1,go:'data-go="berlin"',e:"Ein Berliner Streit, entwirrt: wer was will, welche Wörter Meinung machen, wie man kontert.",t:"Einen Berliner Streit entwirren und beide Seiten kontern.",w:"Wenn du wissen willst, worüber Berlin streitet."});}catch(e){}
+/* Eingang unter Mitreden und im Menü */
+drReden=(function(old){return function(){var h=old.apply(this,arguments);try{if(h.indexOf('data-go="berlin"')<0){var i=h.indexOf('<h2 class="drsec">');var x='<button class="bscard" data-go="berlin"><span class="bskk">Berlin aktuell</span><b>Was wird in Berlin gerade diskutiert?</b><small>Neuer Senat, Berlin streitet, Fragen in deinem Bezirk</small><i>›</i></button>';h=i>=0?h.slice(0,i)+x+h.slice(i):h;}}catch(e){}return h;};})(drReden);
+hmItems=(function(old){return function(){var h=old.apply(this,arguments);try{if(h.indexOf('data-go="berlin"')<0)h=h.replace('<p class="drmsub">','<p class="drmsub">');var k=h.indexOf('data-go="kiosk"');if(k>0&&h.indexOf('data-go="berlin"')<0){var s=h.lastIndexOf('<button',k);h=h.slice(0,s)+'<button class="hmb drmb" data-go="berlin"><span></span>Berlin aktuell</button>'+h.slice(s);}}catch(e){}return h;};})(hmItems);
+
+/* Unter Mitmischen, Vor Ort einbringen: Fragen im eigenen Bezirk */
+drMischen=(function(old){return function(){var h=old.apply(this,arguments);try{if(h.indexOf('data-go="berlin"')<0){var a='<h2 class="drsec">Gemeinsam</h2>';var i=h.indexOf(a);var x='<div class="drlist"><button class="drli" data-go="berlin"><b>In deinem Bezirk<small>Fragen an die Politik in der Bezirksverordnetenversammlung</small></b><i>›</i></button></div>';if(i>0)h=h.slice(0,i)+x+h.slice(i);}}catch(e){}return h;};})(drMischen);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
