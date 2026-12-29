@@ -1,55 +1,55 @@
 {
- "stand": "2026-12-28",
+ "stand": "2026-12-29",
  "fragen": [
   {
-   "q": "Wie hoch waren die von der Bundesregierung genehmigten Rüstungsexporte 2026 bis zum 3. Dezember?",
+   "q": "Wie hat Kuba auf den US-Angriff reagiert (Stand: 28.12.2026)?",
    "a": [
-    "Rund 20,7 Milliarden Euro, so viel wie nie zuvor",
-    "Rund 5 Milliarden Euro, deutlich weniger als im Vorjahr",
-    "Rund 100 Milliarden Euro"
+    "Es hat die diplomatischen Beziehungen zu den USA abgebrochen",
+    "Es hat die USA um Wirtschaftshilfe gebeten",
+    "Es hat sofort Neuwahlen ausgerufen"
    ],
-   "e": "Das geht aus einer Antwort des Wirtschaftsministeriums auf eine Anfrage aus dem Bundestag hervor. Der bisherige Rekord lag 2024 bei 13,4 Milliarden Euro, wichtigster Empfänger ist die Ukraine.",
-   "src": "ZDFheute / dpa, 28.12.2026"
+   "e": "Das gab Außenminister Bruno Rodríguez bekannt. Das US-Botschaftspersonal muss das Land verlassen, und Rückführungsflüge kubanischer Migranten aus den USA werden ausgesetzt.",
+   "src": "ZDFheute, 28.12.2026"
   },
   {
-   "q": "Wer hat laut Hochrechnung die Präsidentschaftswahl in Serbien gewonnen (Stand: 27.12.2026)?",
+   "q": "Wie erklärt Russland, dass ein russischer Marschflugkörper in den finnischen Luftraum geflogen ist?",
    "a": [
-    "Radomir Saicic, ein Chemieprofessor, aufgestellt von der Studentenliste",
-    "Ein Kandidat der bisherigen Regierungspartei",
-    "Niemand, die Wahl wurde abgesagt"
+    "Mit einer technischen Fehlfunktion",
+    "Mit einem Test, der mit Finnland abgesprochen war",
+    "Russland bestreitet, dass es überhaupt ein Flugkörper war"
    ],
-   "e": "Der 65-Jährige kam laut Hochrechnung auf rund 80 Prozent der Stimmen. Die Oppositionsbewegung hatte schon die Parlamentswahl im Oktober deutlich gewonnen.",
-   "src": "ZDFheute, 27.12.2026"
+   "e": "Das sagte Wladimir Putin in einem Telefonat mit dem finnischen Präsidenten Alexander Stubb. Der Flugkörper war über Finnland abgeschossen worden; Stubb betonte, wie schwer die Verletzung des Luftraums wiege.",
+   "src": "ZDFheute, 28.12.2026"
   },
   {
-   "q": "Wie will US-Präsident Donald Trump mit dem Gesetz für strengere Exportkontrollen gegen China umgehen (Stand: 27.12.2026)?",
+   "q": "Wie haben die Flugbegleiterinnen und Flugbegleiter der Lufthansa (Gewerkschaft UFO) über den Tarifkompromiss abgestimmt?",
    "a": [
-    "Er unterschreibt es nicht, legt aber auch kein Veto ein",
-    "Er legt sein Veto ein und stoppt es",
-    "Er hat es bereits unterschrieben"
+    "Sie haben ihn abgelehnt, nur rund 34 Prozent stimmten zu",
+    "Sie haben ihn mit rund 90 Prozent angenommen",
+    "Die Abstimmung wurde auf 2027 verschoben"
    ],
-   "e": "So kann das vom Kongress beschlossene Gesetz auch ohne seine Unterschrift in Kraft treten. Es soll verhindern, dass moderne KI-Chips nach China geliefert werden.",
-   "src": "ZDFheute, 27.12.2026"
+   "e": "Nur 33,78 Prozent der Mitglieder stimmten dem Kompromiss zu. Gestört hat sie vor allem, dass die Gehälter 2027 nicht steigen sollten.",
+   "src": "ZDFheute, 28.12.2026"
   },
   {
-   "q": "Was erwartet das Vergleichsportal Verivox zum Jahreswechsel für die Preise in der Grundversorgung?",
+   "q": "Was ändert der Bund beim Förderprogramm „Invest“ für private Geldgeber von Start-ups?",
    "a": [
-    "Strom wird günstiger, Gas teurer",
-    "Strom und Gas werden beide teurer",
-    "Gas wird günstiger, Strom teurer"
+    "Der Höchstzuschuss steigt von 100.000 auf 200.000 Euro",
+    "Das Programm wird Ende 2026 eingestellt",
+    "Der Zuschuss sinkt von 15 auf 5 Prozent"
    ],
-   "e": "Gas soll sich im Schnitt um knapp neun Prozent verteuern. Strom wird vor allem wegen der gesenkten Stromsteuer billiger.",
-   "src": "dpa / news.de, 28.12.2026"
+   "e": "Das Programm wird außerdem bis 2030 verlängert. Der Zuschuss bleibt bei 15 Prozent des investierten Geldes und ist ab 2027 steuerfrei.",
+   "src": "ZDFheute, 28.12.2026"
   },
   {
-   "q": "Was hat die Karibische Gemeinschaft Caricom am 27.12.2026 angeboten?",
+   "q": "Wogegen geht die Verbraucherzentrale Niedersachsen bei Metas KI-Assistenten „Muse“ vor?",
    "a": [
-    "Zwischen den USA und Kuba zu vermitteln",
-    "Truppen nach Kuba zu schicken",
-    "Alle Handelsbeziehungen zu den USA abzubrechen"
+    "Gegen Nutzungsbedingungen und ein fehlendes Impressum",
+    "Gegen zu hohe Preise für Schülerinnen und Schüler",
+    "Gegen ein Verbot der App in Deutschland"
    ],
-   "e": "Die Gemeinschaft mit 23 Mitgliedsstaaten will eine militärische Konfrontation verhindern. Guyana sowie Trinidad und Tobago trugen die Erklärung nicht mit.",
-   "src": "ZDFheute, 27.12.2026"
+   "e": "Sie hat Meta abgemahnt. Kritisiert wird unter anderem, dass Meta das Alter der Nutzer schätzen, persönliche Inhalte fürs KI-Training nutzen und Gebühren auch rückwirkend einführen darf.",
+   "src": "ZDFheute, 28.12.2026"
   }
  ]
 }

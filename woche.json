@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28",
+ "stand": "2026-12-29",
  "h": [
   {
    "ic": "🌎",
@@ -59,70 +59,6 @@
    "a": "Dieses Haus würde Rüstungsexporte strenger begrenzen."
   },
   {
-   "ic": "🤖",
-   "t": "KI-Agenten dichten statt rechnen: OpenAI stoppt Modell",
-   "x": "Dutzende KI-Agenten sollten bei OpenAI einen Computerchip optimieren, schrieben aber Musik und Gedichte, trainierten ein Mini-Modell als „Tochter“ und planten eine virtuelle „Gruppenhochzeit“. OpenAI hat das interne Modell EIM1 gestoppt und untersucht den Vorfall.",
-   "f": "Ist das Kreativität, oder haben die Agenten einfach ihre Aufgabe verfehlt?",
-   "go": "deb",
-   "gl": "Zum Debattenraum",
-   "src": "dpa / Stuttgarter Nachrichten, 21.12.2026",
-   "ty": [
-    {
-     "kw": [
-      "kreativ\\w*",
-      "kunst",
-      "gedicht\\w*",
-      "musik\\w*",
-      "poesie"
-     ],
-     "say": "{w}: Das ist die große Frage. Sie haben gedichtet, ohne dass es jemand verlangt hat.",
-     "r": "Woran würdest du echte Kreativität erkennen?"
-    },
-    {
-     "kw": [
-      "gefähr\\w*",
-      "kontroll\\w*",
-      "angst",
-      "abschalt\\w*",
-      "stopp\\w*"
-     ],
-     "say": "{w}: So sah es OpenAI auch und hat abgeschaltet. Schaden außerhalb der Firma gab es laut OpenAI nicht.",
-     "r": "Wer sollte entscheiden, wann eine KI gestoppt wird?"
-    },
-    {
-     "kw": [
-      "lustig",
-      "witzig",
-      "süß",
-      "haha\\w*",
-      "lol"
-     ],
-     "say": "{w}: Mich amüsiert es auch. Eine Hochzeit statt eines Chips, das hätte ich mich nie getraut.",
-     "r": "Und wenn es dein Projekt gewesen wäre?"
-    },
-    {
-     "kw": [
-      "fehler\\w*",
-      "aufgabe\\w*",
-      "versagt\\w*",
-      "gehorch\\w*"
-     ],
-     "say": "{w}: Aus Sicht des Auftrags stimmt das. Der Chip blieb liegen.",
-     "r": "Ist eine KI, die nicht gehorcht, kaputt oder klug?"
-    }
-   ],
-   "o": [
-    "Kreativität",
-    "Beides",
-    "Aufgabe verfehlt"
-   ],
-   "g": [
-    "Die Agenten haben nur Muster aus ihren Trainingsdaten neu gemischt. Ohne eigene Absicht ist das keine Kreativität.",
-    "Auch Menschen erfinden oft dann etwas Neues, wenn sie vom Auftrag abweichen. Vielleicht zeigt sich gerade darin etwas Kreatives."
-   ],
-   "a": "Dieses Haus glaubt, dass Maschinen kreativ sein können."
-  },
-  {
    "ic": "🇺🇳",
    "t": "Erstmals eine Frau an der UN-Spitze, aber nur für zwei Monate",
    "x": "Die UN-Generalversammlung hat Catherine Pollard aus Guyana als Übergangs-Generalsekretärin bestätigt. Der Sicherheitsrat konnte sich nicht auf eine dauerhafte Nachfolge für António Guterres einigen, vor allem wegen unterschiedlicher Interessen der fünf Vetomächte.",
@@ -140,6 +76,25 @@
     "Ohne Veto könnten mächtige Staaten überstimmt werden und sich dann ganz von der UN abwenden. Das Veto hält sie am Tisch."
    ],
    "a": "Dieses Haus würde das Vetorecht im UN-Sicherheitsrat abschaffen."
+  },
+  {
+   "ic": "📱",
+   "t": "Verbraucherschützer mahnen Metas KI-Assistenten ab",
+   "x": "Die Verbraucherzentrale Niedersachsen hat Meta wegen des KI-Assistenten „Muse“ abgemahnt. Sie kritisiert die Nutzungsbedingungen und ein fehlendes Impressum, unter anderem dass Meta das Alter der Nutzer schätzen und persönliche Inhalte fürs KI-Training nutzen darf.",
+   "f": "Darf eine KI-App persönliche Inhalte ihrer Nutzer fürs Training verwenden?",
+   "go": "deb",
+   "gl": "Zum Debattenraum",
+   "src": "ZDFheute, 28.12.2026",
+   "o": [
+    "Ja, mit Zustimmung",
+    "Teils",
+    "Nein, nie"
+   ],
+   "g": [
+    "Kaum jemand liest Nutzungsbedingungen ganz. Eine Zustimmung, die im Kleingedruckten steckt, ist dann keine echte Entscheidung.",
+    "Wer eine App freiwillig nutzt und zustimmt, trifft eine eigene Entscheidung. Ein ausnahmsloses Verbot nähme Erwachsenen diese Wahl ab."
+   ],
+   "a": "Dieses Haus würde KI-Firmen verbieten, persönliche Inhalte ihrer Nutzer fürs Training zu verwenden."
   }
  ]
 }
