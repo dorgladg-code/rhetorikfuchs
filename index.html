@@ -3033,7 +3033,7 @@ function t2These(){var T=t2Thema();return ST.t2.i===-1?{t:ST.t2.eigen,ang:"",h:n
 function t2Start(th,i,side,eigen){ST.tab="thesen";ST.th=null;ST.t2={ret:th.indexOf("akt_")===0?"akt":th.indexOf("w_")===0?"welt":null,th:th,i:i,side:side,eigen:eigen||"",r:1,ans:[],typ:[],q:[],help:{},maxh:0,ph:"write"};jump();render();}
 function t2Gegner(X){return ST.t2.side==="def"?(X.ang||"Ihre These klingt gut, aber sie hält einer Prüfung nicht stand. Begründen Sie sie!"):X.t;}
 function t2HelpHTML(X){var s=ST.t2,k=s.help.k,lvl=s.help.l||0;
-  var h='<div class="hilfe"><p class="hh"><b>🎭 Hilfe direkt am Eingabefeld</b> <span class="muted">Freiwillig, drei Stufen, ohne fertige Antwort.</span></p><div class="hrow">'+TRK.map(function(x){return '<button class="hbtn2'+(k===x?' on':'')+'" data-t2h="'+x+'">'+trSVG(x,k===x?"interv":"neutral")+'<small>'+TRN[x].n+'</small></button>';}).join("")+'</div>';
+  var h='<div class="hilfe"><p class="hh"><b>🎭 Hilfe direkt am Eingabefeld</b> <span class="muted">Drei Stufen, ohne fertige Antwort.</span></p><div class="hrow">'+TRK.map(function(x){return '<button class="hbtn2'+(k===x?' on':'')+'" data-t2h="'+x+'">'+trSVG(x,k===x?"interv":"neutral")+'<small>'+TRN[x].n+'</small></button>';}).join("")+'</div>';
   if(k){var pk=t2Thema().pk,spec=X.h&&s.side!=="def"&&X.h[k],imp=pk?((X.h&&X.h[k])||PKH[k][0]):(spec?(typeof spec==="string"?spec:spec[0]):GERUEST[k][0]);
     var lab=["💭 Denkanstoß","🧭 Methode","📘 Beispiel an einem anderen Fall"],txt=[imp,LBMETH[k]+(pk?" Struktur: "+PKH[k][1]:" Satzanfang: "+GERUEST[k].slice(1).join(" oder ")),LBEX[k]];
     h+='<div class="trsay '+k+'"><div class="trmini">'+trSVG(k,"interv")+'</div><div class="trbub"><span class="wer">'+TRN[k].n+'</span>';
@@ -3368,7 +3368,7 @@ function swRec(id){PRF.sw=PRF.sw||{};return PRF.sw[id]=PRF.sw[id]||{};}
 function swSrc(src){return src?'<small class="swsrc">📌 Quelle: '+esc(src)+'</small>':'<small class="swsrc">✏️ Trainingsbeispiel der App</small>';}
 function swTA(id,val,rows,ph){return '<textarea id="'+id+'" rows="'+(rows||3)+'" placeholder="'+esc(ph||"Deine Antwort")+'">'+esc(val||"")+'</textarea>';}
 function swHelp(P,hl,labs){labs=labs||["💭 Denkimpuls","🧱 Gerüst","🏆 Meisterstück"];
-  var t=[P.imp,P.ger,P.mu],h='<div class="hilfe"><p class="hh"><b>🎭 Cicero hilft, wenn du willst</b> <span class="muted">Freiwillig, zählt nicht gegen dich.</span></p>';
+  var t=[P.imp,P.ger,P.mu],h='<div class="hilfe"><p class="hh"><b>🎭 Cicero hilft, wenn du willst</b> <span class="muted">Zählt nicht gegen dich.</span></p>';
   for(var j=0;j<hl&&j<3;j++)h+='<p><b>'+labs[j]+':</b> '+esc(t[j])+'</p>'+(j===2?'<p class="muted">Warum das wirkt: '+esc(P.wir)+' Übernimm es nicht, sag es mit deinen Worten.</p>':'');
   if(hl<3)h+='<button class="lnk" data-swh="1">'+labs[hl]+' zeigen</button>';
   return h+'</div>';}
@@ -3419,7 +3419,7 @@ function swStil(X,S){var d=S.d,st=S.st,r=swRec(X.id),h='';
   if(st===0||st===1){var E=st===0?X.ent:X.ver;
     if(st===0)h+='<blockquote class="swq">'+esc(X.ent.t)+swSrc(X.ent.src)+'</blockquote>';
     else h+='<blockquote class="swq small">'+esc(X.ent.t)+'</blockquote>';
-    h+=azTrBub("cic","interv",E.q)+swTA("sw1",d["e"+st],2,"Deine Vermutung (freiwillig)");
+    h+=azTrBub("cic","interv",E.q)+swTA("sw1",d["e"+st],2,"Deine Vermutung");
     h+=d["r"+st]?azTrBub(st===0?"cic":"sok","anerk",E.a):'<p><button class="btn" data-swr="1">'+(st===0?'🔍 Auflösung':'💡 Wirkung aufdecken')+'</button></p>';}
   else if(st===2){var o=X.ent&&STIL.indexOf(X)%2?["s","g"]:["g","s"];
     h+=azTrBub("cic","interv","Zwei Versuche, ein Stilmittel. Welcher wirkt besser, und warum?");
@@ -3530,12 +3530,12 @@ function cicReqBox(c,note){return '<div class="cicreq"><div class="trmini">'+trS
 var _vT2=viewThesen2;
 viewThesen2=function(){var s=ST.t2,h=_vT2();if(!s)return h;
   if(s.r===2&&s.cq===undefined){var X=t2These(),n=(PRF.duels||[]).length,seed=Math.abs(s.i)+n;s.cq=X.cq?X.cq:(seed%2===0?CICREQ[seed%CICREQ.length]:null);}
-  if(s.ph==="write"&&s.r===2&&s.cq)h=h.replace('<textarea id="t2ans"',cicReqBox(s.cq,"Freiwillige Zusatzaufgabe, sie zählt nicht ins Ergebnis.")+'<textarea id="t2ans"');
+  if(s.ph==="write"&&s.r===2&&s.cq)h=h.replace('<textarea id="t2ans"',cicReqBox(s.cq,"Zusatzaufgabe, sie zählt nicht ins Ergebnis.")+'<textarea id="t2ans"');
   if(s.ph==="res"&&s.cq){var b='<div class="cicreq"><div class="trmini">'+trSVG("cic",s.cqok===1?"begeist":"denk")+'</div><div><b>Cicero fragt: Hast du die '+esc(s.cq.n)+' eingebaut?</b> <span class="muted">Prüf selbst, die App kann es nicht erkennen.</span><div class="chips"><button class="chip'+(s.cqok===1?' on':'')+'" data-cqok="1">Ja</button><button class="chip'+(s.cqok===0?' on':'')+'" data-cqok="0">Nein</button></div>'+(s.cqok===1?'<p>Dann lies den Satz laut. Klingt er? Dann hast du etwas gewonnen, das kein Ergebnis misst.</p>':s.cqok===0?'<p>Kein Drama. Probier es unten in der Überarbeitung, oder hol dir die Station.</p>':'')+'</div></div>';
     h=h.replace('<p><button class="btn big" data-t2r="1">',b+'<p><button class="btn big" data-t2r="1">');}
   return h;};
 var _vSt2=viewStamm2;
-viewStamm2=function(){var h=_vSt2(),S=ST.st2;if(S&&!S.txt&&S.pick[1]%3===0)h=h.replace('<textarea id="st2ans"',cicReqBox(CICREQ[(S.pick[1]+2)%CICREQ.length],"Freiwillig. Schopenhauer findet das übertrieben.")+'<textarea id="st2ans"');return h;};
+viewStamm2=function(){var h=_vSt2(),S=ST.st2;if(S&&!S.txt&&S.pick[1]%3===0)h=h.replace('<textarea id="st2ans"',cicReqBox(CICREQ[(S.pick[1]+2)%CICREQ.length],"Schopenhauer findet das übertrieben.")+'<textarea id="st2ans"');return h;};
 /* ---------- Aktuelle Runde: Thesen statt Einzelkommentar ---------- */
 function aktThesenPanel(id){var T=AKTTH.filter(function(x){return x.id===id;})[0];
   return '<div class="panel"><h3>⚡ Jetzt streiten: Thesen zum Diskutieren</h3><p class="muted">Erst orientiert, jetzt gestritten. Tipp auf eine These: Du landest direkt im Streitgespräch. 📌 = Originalaussage mit Quelle, ✏️ = redaktionelle Trainingsthese.</p><p><b>Deine Seite:</b> <button class="chip'+(ST.t2pick!=="def"?' on':'')+'" data-t2side="att">⚔️ angreifen</button><button class="chip'+(ST.t2pick==="def"?' on':'')+'" data-t2side="def">🛡️ verteidigen</button></p>'
@@ -5272,7 +5272,7 @@ function viewAufreger(){var S=ST.auf||{},a=aufFind(S.id)||aufNeu();
     if(M.n){var d=Math.abs(+M.v.slice(1)-(+M.n.slice(1))),k=d===0?"gleich":d===1?"nah":"weit",lab=function(s){return AUFSTR.filter(function(x){return x[0]===s;})[0][1].replace('&shy;','');};
       h+='<p class="aufvn">Vorher: <b>'+lab(M.v)+'</b> → Jetzt: <b>'+lab(M.n)+'</b></p><div class="trsay fuchs"><div class="trmini">'+foxSVG(d?"sieg":"neutral")+'</div><div class="trbub"><span class="wer">Der Fuchs</span><p>'+esc(AUFVER[k][(a.id.length+d)%AUFVER[k].length])+' Eine Veränderung ist weder besser noch schlechter.</p></div></div>';
       /* Berechtigter Aufreger? */
-      h+='<p class="aufask"><b>Zum Schluss, freiwillig: Ist das überhaupt ein berechtigter Aufreger?</b></p><div class="aufpos">'+AUFBER.map(function(b){return '<button class="chip'+(M.ber===b[0]?' on':'')+'" data-auf="ber:'+b[0]+'">'+esc(b[1])+'</button>';}).join("")+'</div>';
+      h+='<p class="aufask"><b>Zum Schluss: Ist das überhaupt ein berechtigter Aufreger?</b></p><div class="aufpos">'+AUFBER.map(function(b){return '<button class="chip'+(M.ber===b[0]?' on':'')+'" data-auf="ber:'+b[0]+'">'+esc(b[1])+'</button>';}).join("")+'</div>';
       if(M.ber)h+='<p class="muted">🦊 '+esc(AUFBERF[M.ber])+'</p>';}
   }
   h+='<p class="muted aufnote">🔒 Deine Positionen werden nicht gespeichert und verlassen dein Gerät nicht.</p>';
@@ -13182,10 +13182,10 @@ try{render();}catch(e){}
    Man kann nur rechnen oder nur auswählen und trotzdem weiterkommen.
    ===================================================================== */
 function lwSkip(S,n,lab){var nx=S.i<n-1?'<button class="btn alt" data-sws="'+(S.i+1)+'">'+lab+' ›</button>':'<button class="btn alt" data-go="training">Fertig ›</button>';
-  return '<div class="lwskip"><p class="muted small">🪶 Schreiben ist freiwillig. Du kannst auch einfach weitergehen.</p><p class="nextrow">'+nx+'</p></div>';}
+  return '<div class="lwskip"><p class="muted small">🪶 Du kannst auch ohne Schreiben weitergehen.</p><p class="nextrow">'+nx+'</p></div>';}
 swZahl=(function(old){return function(Z,S){var h=old.apply(this,arguments);
   if(S.st===0||(S.st===1&&!S.d.txt))h=h.replace(/<\/div>$/,lwSkip(S,ZAHL.length,"Ohne Formulieren zur nächsten Station")+'</div>');
-  return h.replace('<p class="nextrow"><button class="btn big" data-swst="1">Weiter: Formulieren ›</button></p>','<p class="nextrow"><button class="btn big" data-swst="1">Weiter: Formulieren (freiwillig) ›</button></p>');};})(swZahl);
+  return h.replace('<p class="nextrow"><button class="btn big" data-swst="1">Weiter: Formulieren ›</button></p>','<p class="nextrow"><button class="btn big" data-swst="1">Weiter: Formulieren ›</button></p>');};})(swZahl);
 swZit=(function(old){return function(Z,S){var h=old.apply(this,arguments),d=S.d;
   var open=!(Z.typ==="wahl"||Z.typ==="klass")&&!(d.txt&&swAll(d.ck||{},(Z.chk||[]).length));
   if(open)h=h.replace(/<\/div>$/,lwSkip(S,swZL().length,"Überspringen, nächste Übung")+'</div>');
@@ -15680,7 +15680,7 @@ document.addEventListener("input",function(e){if(!DZ.id||!e.target.classList)ret
 /* AUTORENDUELL HOYER (29.12.2026, Wunsch von Doreen): „Sachsen-Anhalt ist nicht Weimar“, Berliner Zeitung, 19.12.2026.
    Einstieg „Fakt oder Fake?“ zu 1932/33, dann das Duell. Alles, was die Autorin hier sagt, ist sinngemäß nachgebaut;
    wörtlich sind nur die zwei markierten Kurzzitate. Der Fuchs bewertet weder die AfD noch die Autorin. */
-try{NEWS.push({id:"hoy",ressort:"Politik & Sicherheit",ic:"🏛️",art:"Meinungsbeitrag",titel:"Sachsen-Anhalt ist nicht Weimar",autor:"Katja Hoyer",rolle:"Historikerin (King’s College London)",medium:"Berliner Zeitung, S. 10 (Volltext mit VÖBB-Ausweis)",datum:"19.12.2026",datumNote:"Volltext über die Onlinebibliothek des VÖBB, Anmeldung mit Bibliotheksausweis",url:"https://bib-voebb.genios.de/document/BEZE__70f0a7378313e0109f2e21cef717bb00587ee42a",
+try{NEWS.unshift({id:"hoy",ressort:"Politik & Sicherheit",ic:"🏛️",art:"Meinungsbeitrag",titel:"Sachsen-Anhalt ist nicht Weimar",autor:"Katja Hoyer",rolle:"Historikerin (King’s College London)",medium:"Berliner Zeitung, S. 10 (Volltext mit VÖBB-Ausweis)",datum:"19.12.2026",datumNote:"Volltext über die Onlinebibliothek des VÖBB, Anmeldung mit Bibliotheksausweis",url:"https://bib-voebb.genios.de/document/BEZE__70f0a7378313e0109f2e21cef717bb00587ee42a",
  kurz:"Die Historikerin meint: Nazi-Vergleiche mit der ersten AfD-Landesregierung verkürzen die Geschichte. Die Demokratie solle man mit demokratischen Mitteln verteidigen: genau hinschauen, kritisieren, Alternativen anbieten, aber legitime Abläufe nicht stören. Ihr Merksatz: „Die Vergangenheit ist keine Ramschkiste, aus der sich jeder Dinge herausgreifen kann, die ihm gerade passen.“",
  thesen:["Nazi-Vergleiche mit der AfD-Regierung in Sachsen-Anhalt führen in die Irre, weil sie die Geschichte verkürzen.","Hitler kam nicht durch eine Wahl an die Macht, sondern durch Ernennung, Gewalt und Notverordnungen. Über März 1933 schreibt sie: „Das Ganze war das Gegenteil einer demokratischen Wahl.“","Die Demokratie ist heute viel stabiler als die Weimarer Republik 1932.","Die Demokratie muss mit demokratischen Mitteln verteidigt werden: kontrollieren, kritisieren, Alternativen anbieten."],
  belege:["Bei der für sie erfolgreichsten freien Wahl im Juli 1932 kam die NSDAP auf 37,4 Prozent, also keine Mehrheit.","Schon 1931 wurden mehr Gesetze per Notverordnung des Reichspräsidenten erlassen als vom Parlament beschlossen."],
@@ -23213,6 +23213,8 @@ asHub=(function(old){return function(){var h=old.apply(this,arguments),L=ahList(
  h=h.replace(/<div class="gtcard asbald">[\s\S]*?<\/div>/,"");
  return h.replace('<p class="gtalt">',g+'<p class="gtalt">').replace("Für den Unterricht: alle Gegner im ausführlichen Duell ›","Ausführliche Version ›");};})(asHub);
 viewDuel=(function(old){return function(){try{if(!ST.duel&&!AS.alt&&AH.id)return ahView();}catch(e){}return old.apply(this,arguments);};})(viewDuel);
+/* Hoyer (29.12.2026): aus der Spurensuche direkt ins große Duell mit Fakt-oder-Fake-Einstieg */
+ahView=(function(old){return function(){var h=old.apply(this,arguments);if(AH.id!=="hoy")return h;return h.replace('<h2 class="ahh">1 · ','<div class="lscard"><p><b>🥊 Das große Duell gegen Katja Hoyer</b><br>Erst prüfen, was 1932/33 wirklich geschah, dann in drei Runden kontern.</p><button class="btn" data-duel="hoy" data-force="1">Zum Duell mit Fakt oder Fake? ›</button></div><h2 class="ahh">1 · ');};})(ahView);
 window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ah]");if(!b)return;e.preventDefault();e.stopPropagation();var p=b.getAttribute("data-ah").split(":"),y=window.scrollY,top=false;
  if(p[0]==="hub"){AH.id=null;top=true;}else if(p[0]==="go"){AH={id:p[1],f:{},t:{},pos:null};AS.id=null;top=true;}
  else if(p[0]==="f"){AH.f[+p[1]]=p[2];var n=ahN();try{addPts("duel",ahTyp(n.fakten[+p[1]].t)===p[2]?1:0);}catch(x){}}
@@ -23737,7 +23739,7 @@ render=(function(old){return function(){var r=old.apply(this,arguments);try{if(S
  if(sub&&sub!==v.querySelector("h2.ahh + p.rhsub"))sub.textContent="Hier fragst du Texte aus. Wähl einen Text, und los geht’s.";
  var shelf=document.createElement("h2");shelf.className="ahh tgregal";shelf.textContent="Das Regal: Klassiker";var g0=grids[0];if(g0)g0.parentNode.insertBefore(shelf,g0);
  if(ahh)ahh.textContent="Das Regal: Stimmen von heute";
- if(ns||ei){var d=document.createElement("details");d.className="tgwarm";d.innerHTML='<summary>🔥 Zum Aufwärmen: kleine Spiele (freiwillig)</summary>';if(ns)d.appendChild(ns);if(ei)d.appendChild(ei);v.appendChild(d);}
+ if(ns||ei){var d=document.createElement("details");d.className="tgwarm";d.innerHTML='<summary>🔥 Zum Aufwärmen: kleine Spiele</summary>';if(ns)d.appendChild(ns);if(ei)d.appendChild(ei);v.appendChild(d);}
  var kb=document.querySelector(".kapbar .kapb.on");if(kb)kb.textContent="Autorenraum";
 }catch(e){}return r;};})(render);
 
