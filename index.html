@@ -9596,6 +9596,14 @@ nav.bar button.on b{color:#C8642A}
 .cowahl{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 10px}.cowahl button{font:inherit;font-size:.9rem;padding:6px 10px;border-radius:10px;border:2px solid #2B2540;background:#fff;color:#2B2540;cursor:pointer}
 .coerg{margin:0;padding:0 12px 10px;font-weight:700;color:#4a4257}
 .costep{border-left:4px solid #E0742A;padding:4px 0 4px 10px;margin:.5rem 0}.costep p{margin:.2rem 0}
+.neuov{position:fixed;inset:0;background:rgba(43,37,64,.35);z-index:9999;display:flex;align-items:flex-end;justify-content:center;animation:neuin .25s ease-out}
+@keyframes neuin{from{opacity:0}to{opacity:1}}
+.neush{background:#FFF8EE;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px 16px 22px;box-shadow:0 -6px 24px rgba(0,0,0,.15);max-height:80vh;overflow:auto}
+.neuk{font-size:.8rem;font-weight:800;color:#B5531C;text-transform:uppercase;letter-spacing:.05em;margin:0 0 8px}
+.neuit{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;font:inherit;color:#2B2540;background:#fff;border:1px solid #F0E2D2;border-radius:12px;padding:10px 12px;margin:0 0 8px;cursor:pointer}
+.neuit small{color:#B5531C;font-weight:700}.neuit b{font-size:1rem}.neuit span{font-size:.9rem;color:#5f566b}
+.neubt{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}.neubt .btn{margin-left:auto}
+.neuliste{display:grid;gap:8px;margin:.8rem 0}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -25335,7 +25343,7 @@ hmItems=(function(old){
  var sub=function(t){return '<p class="drmsub">'+t+'</p>';};
  var mischen=[sub("Spielen"),drMB('data-go="voraus"',"Tagesquiz: Schneller als der Fuchs?"),drMB('data-sp="uez"',"Überzeug die anderen"),drMB('data-go="maya"',"Dein Geburtstag als Maya-Datum"),drMB('data-go="himmel"',"Wer ordnet den Himmel?")].concat(pick(R,/SPIELE/),[sub("Zu mehreren"),drMB('data-go="ehrlich"',"Heikle Momente")],[sub("Draußen"),drMB('data-go="freiheit"',"Freiheit in deiner Stadt"),drMB('data-go="fragen" data-frziel="1"',"Im Theater und im Rathaus fragen")],pick(R,/DRAUSSEN|DRAUEN/));
  var seen={};function uniq(L){return L.filter(function(h){if(/class="drmsub"/.test(h))return true;var k=h.replace(/<[^>]+>/g,"").trim();if(!k||seen[k])return false;seen[k]=1;return true;});}
- return '<div class="hmsec"><button class="hmb" data-suopen="1"><span></span>Raum oder Thema suchen</button><button class="hmb" data-hfopen="1"><span></span>Mein Heft</button><button class="hmb" data-go="anlass"><span></span>Fuchsbibliothek</button><button class="hmb" data-drei="start"><span></span>Start</button>'+(typeof pwaBtn==="function"?pwaBtn():"")+'</div>'
+ return '<div class="hmsec"><button class="hmb" data-suopen="1"><span></span>Raum oder Thema suchen</button><button class="hmb" data-hfopen="1"><span></span>Mein Heft</button><button class="hmb" data-go="anlass"><span></span>Fuchsbibliothek</button><button class="hmb" data-go="neu"><span></span>Neu im Fuchs</button><button class="hmb" data-drei="start"><span></span>Start</button>'+(typeof pwaBtn==="function"?pwaBtn():"")+'</div>'
  +drMSec("drdenken","Mitdenken: lernen",uniq(Z.concat([drMB('data-drei="drraeume"',"Alle Räume"),drMB('data-go="welten"',"Die Welten"),drMB('data-go="begleiter"',"Deine Trainer"),drMB('data-stbk="1"',"Bücherkiste")])))
  +drMSec("drreden","Mitreden: was gerade passiert",uniq(reden))
  +drMSec("drmischen","Mitmischen: spielen, draußen",uniq(mischen))
@@ -26538,6 +26546,36 @@ window.addEventListener("click",function(e){var t=e.target.closest&&e.target.clo
  if(PWA.ev){PWA.ev.prompt();PWA.ev.userChoice.then(function(){PWA.ev=null;});return;}
  var m=pwaIOS()?"Tipp in Safari unten auf das Teilen-Symbol und dann auf „Zum Home-Bildschirm“.":"Tipp im Browser oben rechts auf die drei Punkte und dann auf „App installieren“ oder „Zum Startbildschirm hinzufügen“.";
  try{if(typeof toast==="function"){toast(m);return;}}catch(x){}alert(m);},true);
+
+/* 29.12.2026 (Doreen): „Neu im Fuchs“ – beim Öffnen kurz zeigen, was sich seit dem letzten Besuch geändert hat. Gemerkt wird nur auf dem eigenen Gerät (ld/sv). */
+var NEU=[ /* neueste zuerst; n = laufende Nummer, nur hochzählen */
+ {n:9,d:"29.12.",t:"Der Fuchs als App",x:"Im Menü: „Als App installieren“. Dann liegt der Fuchs mit eigenem Symbol auf deinem Startbildschirm.",go:'data-pwa="1"'},
+ {n:8,d:"29.12.",t:"Mitmischen neu geordnet",x:"Gemeinsam, im Museum, vor Ort einbringen und kleine Spiele für zwischendurch.",go:'data-drei="drmischen"'},
+ {n:7,d:"29.12.",t:"Erkennst du Cicero bei Obama?",x:"Auf Ciceros Bühne: dieselben Baupläne in 2000 Jahre alten und heutigen Reden.",go:'data-raum="cic"'},
+ {n:6,d:"29.12.",t:"Die Fuchsbibliothek",x:"Jeder Raum ein Buch. Greif dir eins und mach daraus eine kleine Rede.",go:'data-go="anlass"'},
+ {n:5,d:"29.12.",t:"Doris Lessing in der Bücherkiste",x:"„Afrikanische Tragödie“: Kolonialgeschichte aus einem einzigen Haus erzählt.",go:'data-bkopen="Afrikanische Tragödie"'},
+ {n:4,d:"28.12.",t:"Aktuelle Runde: USA greifen Kuba an",x:"Was ist passiert, wer entscheidet, wie reagiert die Welt?",go:'data-go="akt"'},
+ {n:3,d:"28.12.",t:"Bao aus Tansania",x:"Denk zwei Züge voraus, gegen den Fuchs. Schritt für Schritt erklärt.",go:'data-go="bao"'},
+ {n:2,d:"28.12.",t:"Dein Geburtstag als Maya-Datum",x:"Zählen in Zwanzigern, und wie die Welt rechnet.",go:'data-go="maya"'},
+ {n:1,d:"28.12.",t:"Wem gehören die Dinge im Museum?",x:"Sieben Stationen aus dem Humboldt Forum.",go:'data-go="dinge"'}];
+function neuSeen(){try{return +ld("neuSeen",0)||0;}catch(e){return 0;}}
+function neuMark(){try{sv("neuSeen",NEU[0].n);}catch(e){}}
+function neuSheet(){var s=neuSeen(),L=NEU.filter(function(x){return x.n>s;});if(!L.length)return;var mehr=L.length>3;L=L.slice(0,3);
+ var h='<div class="neuov" id="neuov" role="dialog" aria-label="Neu im Fuchs"><div class="neush"><p class="neuk">Neu im Fuchs</p>';
+ L.forEach(function(x){h+='<button class="neuit" '+x.go+' data-neuzu="1"><small>'+esc(x.d)+'</small><b>'+esc(x.t)+'</b><span>'+esc(x.x)+'</span></button>';});
+ h+='<div class="neubt">'+(mehr?'<button class="rhlnk" data-go="neu" data-neuzu="1">Alles Neue ansehen ›</button>':'')+'<button class="btn sm" data-neuzu="1">Alles klar</button></div></div></div>';
+ document.body.insertAdjacentHTML("beforeend",h);}
+function neuZu(){neuMark();var o=document.getElementById("neuov");if(o)setTimeout(function(){if(o.parentNode)o.remove();},250);}
+window.addEventListener("pointerup",function(e){var t=e.target.closest&&e.target.closest("[data-neuzu]");if(t)neuZu();},true);
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-neuzu]");if(t){neuZu();return;}
+ var ov=e.target.id==="neuov"?e.target:null;if(ov){neuMark();ov.remove();}},true);
+/* Erst nach der Startbühne zeigen, und nur einmal pro Öffnen. */
+window.addEventListener("load",function(){setTimeout(function(){try{if(!document.getElementById("neuov"))neuSheet();}catch(e){}},4800);});
+/* Alles Neue als eigene Seite, auch über das Menü erreichbar */
+function viewNeu(){var h='<div class="bgw"><button class="back" data-go="start">‹ Start</button><h1>Neu im Fuchs</h1><p class="bglern">Was sich zuletzt im Rhetorikfuchs getan hat. Tipp an, was dich interessiert.</p><div class="neuliste">';
+ NEU.forEach(function(x){h+='<button class="neuit" '+x.go+'><small>'+esc(x.d)+'</small><b>'+esc(x.t)+'</b><span>'+esc(x.x)+'</span></button>';});
+ return h+'</div></div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="neu"){neuMark();return viewNeu();}return old.apply(this,arguments);};})(viewInfo);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
