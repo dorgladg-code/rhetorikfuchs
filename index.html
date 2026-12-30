@@ -9833,6 +9833,23 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 #kleeregen{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
 #kleeregen .kleeb{position:absolute;top:-60px;display:block;opacity:0;animation-name:kleefall;animation-timing-function:ease-in;animation-fill-mode:forwards}
 @keyframes kleefall{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.95}85%{opacity:.9}100%{transform:translateY(105vh) rotate(var(--dr,40deg));opacity:0}}
+.sbk{margin:16px 0;padding:14px;border:1px solid #e3cfc9;border-radius:16px;background:#fdf6f3}
+.sbkk{margin:0;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8E2F2B}
+.sbkt{margin:4px 0 10px;color:#5D5870}
+.sbkq{border-top:1px solid #eedfd8;padding:10px 0}
+.sbkf{margin:0 0 8px}
+.sbkw{display:flex;flex-wrap:wrap;gap:6px}
+.sbkw button{border:1px solid #d9c3bb;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+.sbkw button.on{background:#8E2F2B;color:#fff;border-color:#8E2F2B}
+.sbkb,.sbkg{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff}
+.sbkg{background:#F2EEE6}
+.sbkb span,.sbkg span{display:block;font-size:.72rem;font-weight:800;color:#8E2F2B;margin-bottom:2px}
+.sbkg span{color:#5b4a2e}
+.sbkx{margin:10px 0 0}
+.sbkl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sbkl small{color:#5D5870}
+.sbkq2{margin:8px 0 0;font-size:.78rem;color:#6b5e52}
+.sbkh{margin:10px 0 0;padding:10px 12px;border-left:3px solid #3E6B8E;background:#EEF3F7;border-radius:0 12px 12px 0}.sbkh span{display:block;font-size:.72rem;font-weight:800;color:#3E6B8E;margin-bottom:2px}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -27778,7 +27795,8 @@ function gzWeg(id){var red=["deb","opd","daen","disput","ehrlich","mc","stamm2",
 var GZS={i:-1,q:"",w:"",on:1};
 function gzZeig(){var n=GZ.length,i;do{i=Math.floor(Math.random()*n);}while(n>1&&i===GZS.i);GZS.i=i;}
 function gzKomp(id){var r=null;try{r=rfRoom(id);}catch(e){}return r&&r.t?'<p class="gzkomp"><b>Danach kannst du:</b> '+esc(r.t)+'</p>':'';}
-function gzKarte(){if(GZS.i<0)gzZeig();var z=GZ[GZS.i];return '<div class="gzk"><div class="gzf">'+(typeof foxSVG==="function"?foxSVG("freude"):"")+'</div><div class="gzs"><p class="gzq">'+esc(z[0])+'</p>'+gzKomp(z[3])+'<div class="gzbt"><button class="gzgo" '+z[2]+'>'+esc(z[1])+' ›</button><button class="gzneu" data-gz="neu">Was anderes</button></div></div></div>';}
+function gzKarte(){if(GZS.i<0)gzZeig();var z=GZ[GZS.i];return '<div class="gzk"><div class="gzs"><p class="gzq">'+esc(z[0])+'</p>'+gzKomp(z[3])+'<div class="gzbt"><button class="gzgo" '+z[2]+'>'+esc(z[1])+' ›</button><button class="gzneu" data-gz="neu">Was anderes</button></div></div></div>';}
+/* 30.12. spät (Doreen): Auf der Startseite steht nur noch ein Fuchs als Gastgeber; die Vorschlagskarte kommt ohne eigenes Fuchsbild aus. */
 /* Startseite: zwei Knöpfe über dem Entdecken-Streifen */
 drStart=(function(old){return function(){var h=old.apply(this,arguments);try{if(h.indexOf('class="gzstart"')<0){var k='<section class="entd">';var i=h.indexOf(k);if(i>=0)h=h.slice(0,i)+'<section class="gzstart"><div class="gzbtns"><button class="gzmain" data-gz="zeig">Fuchs, zeig mir etwas!</button><button class="gzall" data-go="galerie">Alle Räume entdecken ›</button></div><div id="gzslot">'+(GZS.on?gzKarte():'')+'</div></section>'+h.slice(i);}}catch(e){}return h;};})(drStart);
 /* Galerie */
@@ -28296,6 +28314,49 @@ function kleeRegen(){try{var d=SAISON_TEST||new Date();if(!(d.getMonth()===0&&d.
   s.innerHTML=blatt;box.appendChild(s);}
  document.body.appendChild(box);setTimeout(function(){box.parentNode&&box.parentNode.removeChild(box);},7500);}catch(e){}}
 setTimeout(kleeRegen,700);
+
+/* 30.12.2026 spät (Doreen): „Streit mit dem Buch“. Die wichtigsten Thesen eines Buchs als Streitfragen, direkt an der Buchkarte.
+   Regel: Thesen nur sinngemäß, kurz, mit Kapitelangabe; dazu eine Gegenstimme; keine Textstellen. Was es im Fuchs schon gibt, wird nur verlinkt.
+   SPQR, Kap. 1, geprüft an: Salon-Interview mit Beard (28.11.2015, Sicherheit vs. Bürgerrechte); Guardian-Rezension (C. Edwards, 2015: kaum zu klären, was geschah);
+   Dallas Morning News (7.11.2015: Bürgerzwist als Grundmuster seit Romulus und Remus).
+   These 4 (Einleitung/Schluss): New-Republic-Rezension (keine einfachen Lehren, kein römisches Modell), WEF-Auszug Prolog (Dialog mit Rom lohnt).
+   Gegenstimmen: Cicero, De oratore II,36 (historia magistra vitae); Cato nach Sallust, Catil. 52 (sinngemäß); Sallust als zweite, Cicero nicht freundliche Quelle; Polybios VI (gemischte Verfassung, sinngemäß). */
+var SBK_SPQR=[
+ {q:"Darf ein Staat in höchster Gefahr Verdächtige ohne Prozess bestrafen?",
+  b:"Für Mary Beard ist der Fall von 63 v. Chr. eine Vorlage für Streits bis heute: Wie weit darf die Sicherheit des Staates gehen, und welche Rechte hat der Einzelne gegen ihn?",
+  g:"Cato hielt im Senat dagegen, so erzählt es Sallust: Wer beim Umsturz ertappt sei, verdiene die Strafe sofort. Zögern gefährde alle.",
+  f:"Gibt es für dich eine Lage, in der ein Prozess zu lange dauert? Und wer entscheidet, dass diese Lage da ist?",
+  l:[["Der Streit danach","Der Streit danach"],["Wem gehört die Freiheit?","go:freiheit"]],
+  h:"Nach Terroranschlägen streiten viele Länder darüber, wie lange man Verdächtige festhalten darf, bevor ein Richter entscheidet. Mary Beard selbst zieht diese Linie."},
+ {q:"Können wir überhaupt wissen, was 63 v. Chr. geschah?",
+  b:"Mary Beard betont, wie schwer das herauszufinden ist: Fast alles, was wir wissen, stammt von Cicero, Catilinas Gegner.",
+  g:"Viele Historiker halten dagegen: Auch Sallust, kein Bewunderer Ciceros, beschreibt eine echte Verschwörung. Zwei Quellen mit verschiedenen Interessen sagen im Kern dasselbe.",
+  f:"Wie viele Quellen brauchst du, bis du etwas glaubst? Und reicht es, wenn sie aus demselben Lager kommen?",
+  l:[["Wer erzählt hier?","Wer erzählt hier?"],["Ein Satz macht Karriere","go:karriere"]],
+  h:"Was weißt du über eine Politikerin oder einen Politiker, den du nicht magst? Und von wem weißt du es: aus eigenen Reden oder aus den Berichten der Gegner?"},
+ {q:"War Bürgerkrieg in Rom die Ausnahme oder das Grundmuster?",
+  b:"Mary Beard sieht im Streit um Catilina etwas, das sich durch die ganze römische Geschichte zieht: Bürger gegen Bürger, schon seit der Sage, in der Romulus seinen Bruder Remus tötet.",
+  g:"Der griechische Geschichtsschreiber Polybios sah es um 150 v. Chr. anders: Roms Verfassung verteile die Macht so klug, dass sie besonders stabil sei.",
+  f:"Wenn eine Stadt mit einem Brudermord beginnt: Ist das eine Warnung, die sie sich selbst erzählt, oder eine Entschuldigung?",
+  l:[["Die Gründung Roms steht in Kapitel 2","x"]],
+  h:"Heute heißt es oft, eine Gesellschaft sei gespalten. Ist sie das, oder streitet sie nur laut? Woran würdest du den Unterschied erkennen?"},
+ {q:"Kann man aus Rom etwas für heute lernen?",k:"Einleitung und Schluss",
+  b:"Mary Beard ist da vorsichtig: Rom liefere kein Vorbild und keine fertigen Lehren. Ein Gespräch mit Rom lohne sich trotzdem, weil die Römer über Fragen stritten, die wir bis heute haben.",
+  g:"Cicero selbst sah es anders. Für ihn war die Geschichte die Lehrmeisterin des Lebens, „historia magistra vitae“ (De oratore II,36).",
+  f:"Nimm einen Vergleich zwischen Rom und heute und prüfe ihn: Nenne eine Gemeinsamkeit und einen Unterschied. Hält der Vergleich dann noch?",
+  l:[["Ein Satz macht Karriere","go:karriere"]],
+  h:"„Wir sind das Volk“ rief man 1989 gegen die SED-Diktatur. Später riefen ihn Pegida und Kundgebungen der AfD. Ist das dieselbe Lage oder nur derselbe Satz? Wie Ciceros „Wie lange noch …?“ bei Sallust plötzlich Catilina gehört, siehst du in „Ein Satz macht Karriere“."}];
+var SBK_W=["Stimme zu","Teils","Widerspreche"];
+function sbkHtml(){var S=(window.BKS&&BKS.sbk)||{},h='<div class="sbk"><p class="sbkk">Streit mit dem Buch</p><p class="sbkt">Vier Thesen aus dem Buch. Erst entscheidest du, dann erfährst du, wie Mary Beard es sieht und wer ihr widerspricht.</p>';
+ SBK_SPQR.forEach(function(t,i){var v=S[i];h+='<div class="sbkq"><p class="sbkf"><b>'+(i+1)+'. '+esc(t.q)+'</b></p><div class="sbkw">'+SBK_W.map(function(w,j){return '<button class="'+(v===j?"on":"")+'" data-sbk="'+i+':'+j+'">'+w+'</button>';}).join("")+'</div>';
+  if(v!==undefined){h+='<p class="sbkb"><span>So sieht es Mary Beard (sinngemäß, '+(t.k||'Kapitel 1')+')</span>'+esc(t.b)+'</p><p class="sbkg"><span>Die Gegenstimme</span>'+esc(t.g)+'</p><p class="sbkx">🦊 '+esc(t.f)+'</p>'+(t.h?'<p class="sbkh"><span>Und heute?</span>'+esc(t.h)+'</p>':'')+'<div class="sbkl">'+t.l.map(function(l){if(l[1]==="x")return '<small>'+esc(l[0])+'. Wie Mary Beard die Sage liest, steht dort.</small>';if(l[1].indexOf("go:")===0)return '<button class="btn sm" data-go="'+l[1].slice(3)+'">'+esc(l[0])+' ›</button>';return '<button class="btn sm" data-sbkz="'+esc(l[1])+'">'+esc(l[0])+' ›</button>';}).join("")+'</div>';}
+  h+='</div>';});
+ return h+'<p class="sbkq2">Quelle der Thesen: Mary Beard, SPQR. Die tausendjährige Geschichte Roms, sinngemäß, geprüft an Rezensionen und Interviews. Wörtlich steht hier nichts aus dem Buch.</p></div>';}
+try{bkSpqr=(function(old){return function(){var h=old.apply(this,arguments),k='<div class="bksq">',i=h.indexOf(k);if(i<0)return h+sbkHtml();return h.slice(0,i)+sbkHtml()+h.slice(i);};})(bkSpqr);}catch(e){}
+window.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-sbk],[data-sbkz]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();
+ if(t.hasAttribute("data-sbkz")){var z=t.getAttribute("data-sbkz"),ks=document.querySelectorAll(".bgk"),ziel=null;for(var n=0;n<ks.length;n++)if(ks[n].textContent.indexOf(z)===0){ziel=ks[n];break;}
+  if(!ziel){var a=document.querySelectorAll(".bgk");ziel=a.length?a[0]:null;}if(ziel)window.scrollTo(0,ziel.getBoundingClientRect().top+window.scrollY-70);return;}
+ var p=t.getAttribute("data-sbk").split(":");window.BKS=window.BKS||{};BKS.sbk=BKS.sbk||{};BKS.sbk[+p[0]]=+p[1];var y=window.scrollY;render();window.scrollTo(0,y);},true);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
