@@ -1,55 +1,55 @@
 {
- "stand": "2026-12-29",
+ "stand": "2026-12-30",
  "fragen": [
   {
-   "q": "Wie hat Kuba auf den US-Angriff reagiert (Stand: 28.12.2026)?",
+   "q": "Wofür hat SpaceX bei der US-Telekomaufsicht FCC eine Genehmigung beantragt?",
    "a": [
-    "Es hat die diplomatischen Beziehungen zu den USA abgebrochen",
-    "Es hat die USA um Wirtschaftshilfe gebeten",
-    "Es hat sofort Neuwahlen ausgerufen"
+    "Für ein Satellitennetz rund um den Mond",
+    "Für eine bemannte Landung auf dem Mars",
+    "Für einen neuen Weltraumbahnhof in Europa"
    ],
-   "e": "Das gab Außenminister Bruno Rodríguez bekannt. Das US-Botschaftspersonal muss das Land verlassen, und Rückführungsflüge kubanischer Migranten aus den USA werden ausgesetzt.",
-   "src": "ZDFheute, 28.12.2026"
+   "e": "Das Netz heißt „Lunarlink“ und soll aus 605 Satelliten bestehen, ein Teil in einer Umlaufbahn um den Mond, der Rest zwischen Mond und Erde. Kosten und Starttermin nennt der Antrag nicht.",
+   "src": "ZDFheute, 29.12.2026"
   },
   {
-   "q": "Wie erklärt Russland, dass ein russischer Marschflugkörper in den finnischen Luftraum geflogen ist?",
+   "q": "Was hat der Deutsche Wetterdienst vorläufig über das Jahr 2026 festgestellt?",
    "a": [
-    "Mit einer technischen Fehlfunktion",
-    "Mit einem Test, der mit Finnland abgesprochen war",
-    "Russland bestreitet, dass es überhaupt ein Flugkörper war"
+    "Es gehört zu den zehn wärmsten Jahren seit 1881",
+    "Es war das kälteste Jahr seit 1950",
+    "Es war das regenreichste Jahr seit Beginn der Messungen"
    ],
-   "e": "Das sagte Wladimir Putin in einem Telefonat mit dem finnischen Präsidenten Alexander Stubb. Der Flugkörper war über Finnland abgeschossen worden; Stubb betonte, wie schwer die Verletzung des Luftraums wiege.",
-   "src": "ZDFheute, 28.12.2026"
+   "e": "Laut der vorläufigen Bilanz war 2026 außerdem eher trocken und überdurchschnittlich sonnig. Es dürfte zu den fünf sonnigsten Jahren seit mindestens 1951 zählen.",
+   "src": "ZDFheute, 30.12.2026"
   },
   {
-   "q": "Wie haben die Flugbegleiterinnen und Flugbegleiter der Lufthansa (Gewerkschaft UFO) über den Tarifkompromiss abgestimmt?",
+   "q": "Um wie viel könnten Diesel und Benzin laut Mineralölverband zum Jahreswechsel kurzfristig teurer werden?",
    "a": [
-    "Sie haben ihn abgelehnt, nur rund 34 Prozent stimmten zu",
-    "Sie haben ihn mit rund 90 Prozent angenommen",
-    "Die Abstimmung wurde auf 2027 verschoben"
+    "Um bis zu 30 Cent je Liter",
+    "Um bis zu 3 Cent je Liter",
+    "Um bis zu 3 Euro je Liter"
    ],
-   "e": "Nur 33,78 Prozent der Mitglieder stimmten dem Kompromiss zu. Gestört hat sie vor allem, dass die Gehälter 2027 nicht steigen sollten.",
-   "src": "ZDFheute, 28.12.2026"
+   "e": "Als Gründe nennt der Verband das Ende des Tankrabatts und mehr beigemischte Biokraftstoffe. Der ADAC rechnet mit einem kleineren Anstieg.",
+   "src": "ZDFheute, 29.12.2026"
   },
   {
-   "q": "Was ändert der Bund beim Förderprogramm „Invest“ für private Geldgeber von Start-ups?",
+   "q": "Worauf bereitet sich die Nato nach Worten ihres Generalsekretärs Mark Rutte vor (Stand: 30.12.2026)?",
    "a": [
-    "Der Höchstzuschuss steigt von 100.000 auf 200.000 Euro",
-    "Das Programm wird Ende 2026 eingestellt",
-    "Der Zuschuss sinkt von 15 auf 5 Prozent"
+    "Auf eine mögliche Stationierung russischer Atomwaffen im Weltraum",
+    "Auf den Austritt der USA aus der Nato",
+    "Auf die Aufnahme Russlands in die Nato"
    ],
-   "e": "Das Programm wird außerdem bis 2030 verlängert. Der Zuschuss bleibt bei 15 Prozent des investierten Geldes und ist ab 2027 steuerfrei.",
-   "src": "ZDFheute, 28.12.2026"
+   "e": "Rutte sagte der Nachrichtenagentur dpa, die Nato müsse Russland immer einen Schritt voraus bleiben. Ob sie eine solche Stationierung verhindern könnte, ließ er offen.",
+   "src": "ZDFheute / dpa, 30.12.2026"
   },
   {
-   "q": "Wogegen geht die Verbraucherzentrale Niedersachsen bei Metas KI-Assistenten „Muse“ vor?",
+   "q": "Wofür wirbt Bundesjustizministerin Stefanie Hubig (SPD, Stand: 29.12.2026)?",
    "a": [
-    "Gegen Nutzungsbedingungen und ein fehlendes Impressum",
-    "Gegen zu hohe Preise für Schülerinnen und Schüler",
-    "Gegen ein Verbot der App in Deutschland"
+    "Für eine rechtliche Co-Mutterschaft ab der Geburt",
+    "Für ein Wahlrecht ab 14 Jahren",
+    "Für die Abschaffung des Bundesrats"
    ],
-   "e": "Sie hat Meta abgemahnt. Kritisiert wird unter anderem, dass Meta das Alter der Nutzer schätzen, persönliche Inhalte fürs KI-Training nutzen und Gebühren auch rückwirkend einführen darf.",
-   "src": "ZDFheute, 28.12.2026"
+   "e": "Es geht um eine Reform des Abstammungsrechts, damit zwei Frauen von Geburt an rechtlich Mütter eines Kindes sein können. Im Koalitionsvertrag steht die Reform nicht, die Ministerin wirbt trotzdem dafür.",
+   "src": "ZDFheute, 29.12.2026"
   }
  ]
 }
