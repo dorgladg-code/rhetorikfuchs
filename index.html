@@ -9780,6 +9780,23 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .slwurf{display:flex;gap:12px;align-items:center;margin-top:10px;background:#fff;border:2px solid #5B3E7A;border-radius:12px;padding:10px;animation:gzin .3s ease-out}
 .slwe{font-size:2rem}.slwurf small{display:block;color:#5f566b}
 .slsinne{display:grid;gap:8px;margin:.5rem 0}.slsinne label{display:flex;flex-direction:column;font-weight:700;font-size:.9rem}.slsinne input{font:inherit;font-weight:400;padding:8px 10px;border:2px solid #E6D6C3;border-radius:10px;margin-top:3px;background:#fff}
+.g2tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:6px 0 4px;-webkit-overflow-scrolling:touch}
+.g2tabs button{flex:0 0 auto;border:1.5px solid #EADCCB;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;color:#2B2540;cursor:pointer}
+.g2tabs button.on{background:#2B2540;color:#fff;border-color:#2B2540}
+.g2tabs i{font-style:normal;font-size:.72em;background:#E8833A;color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:2px}
+.g2verw{background:#FFF8EC;border:1.5px solid #EADCCB;border-radius:14px;padding:12px 14px;margin:10px 0}
+.g2verw summary{cursor:pointer;font-weight:800;color:#A8461A}
+.g2two{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.g2two p{background:#fff;border-radius:12px;padding:10px 12px;margin:0}
+.g2two p>b{display:block}.g2two small{display:block;color:#7A6A5C;margin-bottom:4px}
+.g2st{display:flex;flex-direction:column;gap:8px}
+.g2st p{background:#fff;border:1.5px solid #EADCCB;border-radius:14px;padding:10px 14px;margin:0}
+.g2st p>b{display:block;margin-bottom:2px}
+.g2geh{background:#EEF6F0;border-radius:14px;padding:12px 14px;margin:12px 0}
+.g2kart{display:flex;flex-direction:column;gap:8px}
+.g2kart>div{background:#fff;border:1.5px solid #EADCCB;border-left:6px solid #9A8F86;border-radius:12px;padding:9px 12px}
+.g2kart>div.g2ja{border-left-color:#2E7D4F}.g2kart>div.g2nein{border-left-color:#A8461A}
+.g2kart b{display:block}.g2kart span{display:block}.g2kart small{display:block;color:#5A4A3C;margin-top:3px}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -25345,7 +25362,7 @@ function drStart(){var d=drTmp(),h='<div class="drw drstart">';
  if(fq)h+='<button class="drskrow" data-go="aufreger"><span class="drskic" aria-hidden="true"><svg viewBox="0 0 48 36" width="52" height="40"><path d="M6 6h28v18H16l-8 7v-7H6z" fill="#fff" stroke="#2B2540" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 13h14M13 18h9" stroke="#E0742A" stroke-width="2.5" stroke-linecap="round"/></svg></span><span><small>Debatte der Woche</small><b>'+esc(fq)+'</b></span><i>›</i></button>';
  if(typeof KI!=="undefined")h+='<button class="drskrow" data-go="kiosk" data-kdafd="1"><span class="drskic"><svg viewBox="0 0 48 36" width="52" height="40" aria-hidden="true"><rect x="3" y="3" width="36" height="30" rx="3" fill="#fff" stroke="#2B2540" stroke-width="2.5"/><path d="M39 10h5v19a4 4 0 0 1-4 4" fill="none" stroke="#2B2540" stroke-width="2.5"/><rect x="9" y="9" width="12" height="9" fill="#E0742A"/><path d="M25 10h9M25 15h9M9 23h25M9 28h25" stroke="#2B2540" stroke-width="2.2"/></svg></span><span><small>Zeitungskiosk</small><b>'+(typeof kdPasst==="function"&&kdPasst()?'Dieselbe Frage in vier Zeitungen':'Ein Thema, vier Zeitungen: Wer schreibt was?')+'</b></span><i>›</i></button>';
  try{if(typeof DR_PARL!=="undefined"&&DR_PARL.frage)h+='<button class="drskrow" data-drei="drparl">'+(typeof HERO_IMG!=="undefined"?'<img src="'+HERO_IMG+'" alt="">':'')+'<span><small>Aus dem Bundestag · '+esc(DR_PARL.datum)+'</small><b>'+esc(DR_PARL.frage)+'</b></span><i>›</i></button>';}catch(e){}
- try{if(typeof GER!=="undefined")h+='<button class="drskrow" data-drei="drgericht"><span class="drskic"><svg viewBox="0 0 48 40" width="46" height="38" aria-hidden="true"><path d="M24 4v30M10 34h28" stroke="#2B2540" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M8 10h32" stroke="#2B2540" stroke-width="2.6" stroke-linecap="round"/><path d="M12 10l-6 12h12zM36 10l-6 12h12z" fill="#E0742A" stroke="#2B2540" stroke-width="2" stroke-linejoin="round"/></svg></span><span><small>Aus den Gerichten · Menschenrechtsgerichtshof · '+esc(GER.datum)+'</small><b>'+esc(GER.frage)+'</b></span><i>›</i></button>';}catch(e){}
+ try{if(typeof GER!=="undefined")h+='<button class="drskrow" data-drei="drgericht"><span class="drskic"><svg viewBox="0 0 48 40" width="46" height="38" aria-hidden="true"><path d="M24 4v30M10 34h28" stroke="#2B2540" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M8 10h32" stroke="#2B2540" stroke-width="2.6" stroke-linecap="round"/><path d="M12 10l-6 12h12zM36 10l-6 12h12z" fill="#E0742A" stroke="#2B2540" stroke-width="2" stroke-linejoin="round"/></svg></span><span><small>Das gerechte Urteil · '+esc(GER.kurz||"Menschenrechtsgerichtshof")+' · '+esc(GER.datum)+'</small><b>'+esc(GER.frage)+'</b></span><i>›</i></button>';}catch(e){}
  try{if(typeof REDEW!=="undefined")h+='<button class="drskrow" data-go="redew"><span class="drskic"><svg viewBox="0 0 48 40" width="46" height="38" aria-hidden="true"><rect x="18" y="4" width="12" height="20" rx="6" fill="#E0742A" stroke="#2B2540" stroke-width="2.4"/><path d="M12 20a12 12 0 0 0 24 0M24 32v4M17 36h14" stroke="#2B2540" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><span><small>Rede der Woche · '+esc(REDEW.wer)+'</small><b>'+esc(REDEW.was)+': Was sagt die Presse, was sagst du?</b></span><i>›</i></button>';}catch(e){}
  h+='</section>';
  h+='<section class="drsk drsk-d"><p class="drskk">Mitdenken</p>';
@@ -27811,6 +27828,103 @@ try{GZ.push(["Klingt dein Vortrag wie aufgesagt? Sprich Goethes „Wandrers Nach
 try{ENTD.splice(2,0,{t:"Sprechlabor",sv:"labor",x:"Goethe als Fußballreporter, Rilkes Panther von innen",go:'data-go="sprechlabor"',e:"🎭",c:"#5B3E7A",neu:"2027-01-07"});ENTD_NEU.sprechlabor="2027-01-07";}catch(e){}
 /* Extra beim Schritt „Bevor du redest“ (redeplan hatte noch keins) */
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="redeplan"){var v=document.querySelector("#app .view");if(v&&!v.querySelector(".slextra")){var d=document.createElement("div");d.className="rpextra slextra";d.innerHTML='<span>Extra zu diesem Schritt</span><b>Sprechlabor: Erst die Situation macht den Ton</b><small>Sprich Goethes Nachtlied als Fußballreporter, als Feldwebel, flüsternd. Und merk, wie sehr die Situation den Ton macht.</small><button class="btn sm" data-go="sprechlabor">Ins Sprechlabor ›</button>';var h1=v.querySelector("h1");if(h1&&h1.parentNode)h1.parentNode.insertBefore(d,h1.nextSibling);else v.insertBefore(d,v.firstChild);}}}catch(e){}return r;};})(render);
+
+/* 30.12.2026 (Doreen): Rubrik heißt jetzt „Das gerechte Urteil“. Mehrere Fälle zur Auswahl, Kasten „Nicht verwechseln!“ (Gericht vs. Amt),
+   Fall Buchhandlungspreis mit Stimmen beider Seiten, Gedankenreise und Fallkartei; dazu drei Urteile des Bundesverwaltungsgerichts 2026.
+   Belege: VG Berlin, Eilbeschluss 2026 (Weimer / „Zur schwankenden Weltkugel“), hib 210/2026; BVerwG 7 C 6.24 (29.01.2026); BVerwG 3 C 1.25 (03.12.2026);
+   BVerwG 10 A 2.25 (04.06.2026); BVerfG 2013 (Ramelow); VG Berlin 1 K 437/21 (18.07.2024, junge Welt); VG Köln 13 L 1109/25 (26.02.2026, AfD).
+   Fuchs ergreift nicht Partei: beide Seiten, Wortlaut der Gerichte („rechtswidrig“, „keine belastbare Tatsachengrundlage“), Namen nur bei Personen des öffentlichen Lebens. */
+var GF=[GER];
+GF.push({kurz:"Verwaltungsgericht Berlin",gericht:"Verwaltungsgericht Berlin (Eilverfahren)",datum:"2026",neu:1,tab:"Buchhandlungen",
+ frage:"Darf ein Minister Menschen öffentlich „Extremisten“ nennen, wenn die Belege geheim bleiben?",
+ fall:"Den Deutschen Buchhandlungspreis vergibt der Staat. Eine unabhängige Jury aus Fachleuten wählt kleine, inhabergeführte Buchläden aus. Anfang 2026 ließ Kulturstaatsminister Wolfram Weimer die Liste beim Bundesamt für Verfassungsschutz abfragen. Das Amt meldet dabei nur, ob „Erkenntnisse“ vorliegen, nicht welche. Drei Läden in Berlin, Bremen und Göttingen wurden gestrichen, die Preisverleihung abgesagt. In einem Zeitungsinterview nannte Weimer die drei Läden „politische Extremisten“. Die Buchhändlerinnen aus Berlin wehrten sich vor Gericht.",
+ urteil:"Das Verwaltungsgericht Berlin hat Weimer vorläufig untersagt, die Berliner Buchhändlerinnen „politische Extremisten“ zu nennen. Für diese Bewertung gebe es keine belastbare Tatsachengrundlage, die Äußerung verletze ihr Persönlichkeitsrecht. Weimer hat den Beschluss akzeptiert. Noch offen: das Hauptverfahren und eine Klage in Köln gegen den Verfassungsschutz wegen der Weitergabe. Welche „Erkenntnisse“ vorliegen, ist bis heute nicht öffentlich.",
+ recht:"Das allgemeine Persönlichkeitsrecht (Grundgesetz Artikel 2 und 1) schützt auch den guten Ruf. Wer ein Amt hat, muss sich sachlich äußern.",
+ pro:[["Quellen schützen.","Ein Geheimdienst arbeitet mit Informanten. Würde er alles offenlegen, wären sie in Gefahr, und er erführe nichts mehr."],["Politiker müssen reden dürfen.","Wer eine Entscheidung trifft, muss sie öffentlich erklären und auch zuspitzen dürfen. Weimers Seite berief sich auf die Meinungsfreiheit."]],
+ con:[["Wehren kann man sich nur gegen das, was man kennt.","Wer nicht erfährt, was gegen ihn vorliegt, kann nichts richtigstellen."],["Ein Etikett bleibt hängen.","Kundschaft, Ruf, Einladungen: Der Schaden entsteht sofort, die Richtigstellung kommt Monate später und erreicht weniger Menschen."]],
+ fq:["Was müsstest du wissen, um dir selbst ein Urteil über die Buchhandlung zu bilden?","Ist es ein Unterschied, ob ein Amt etwas intern meldet oder ob ein Minister es öffentlich ausspricht?","Ein Amt ist kein Gericht. Wer sollte entscheiden, ob jemand ein Verfassungsfeind ist?"],
+ posfb:["Dann prüf den stärksten Grund der Gegenseite: Wie soll sich jemand gegen einen Vorwurf wehren, den er nicht kennt?","Wovon hängt es ab? Von der Schwere des Vorwurfs? Davon, ob ein Gericht ihn geprüft hat? Genau das wägen Gerichte ab.","Dann prüf den stärksten Grund der Gegenseite: Wie schützt ein Geheimdienst seine Quellen, wenn er alles offenlegen muss?"],
+ wend:["Stell dir vor, es ist dein Lieblingsladen um die Ecke. Morgen steht in der Zeitung, über ihn lägen „Erkenntnisse“ vor. Mehr erfährst du nicht. Gehst du noch hin?","Ich gehe hin","Ich bleibe lieber weg",
+  "Du urteilst nach dem, was du selbst kennst, nicht nach einem Etikett. Genau das ist ein eigenes Urteil.",
+  "Ehrlich, so geht es vielen, und genau so wirkt ein Etikett: Es reicht, dass „irgendetwas“ vorliegt. Frag dich: Was weißt du wirklich?"],
+ extra:function(){return '<h2 class="drsec">Drei Stimmen</h2><div class="g2st">'
+  +'<p><b>Die Buchhändlerinnen</b>Sie haben geklagt und vorerst recht bekommen. Ihr Anwalt Jasper Prigge sagte: „Die Bezeichnung als Extremisten ist stigmatisierend.“</p>'
+  +'<p><b>Ronen Steinke</b>Jurist und Journalist der Süddeutschen Zeitung. Er kennt den Berliner Laden und nannte es „völlig gaga“, den Betreiberinnen zu unterstellen, sie befürworteten eine Diktatur.</p>'
+  +'<p><b>Wolfram Weimer</b>Er hat die Abfrage im Bundestag verteidigt: Bei Kulturpreisen sei sie kein Routinewerkzeug und solle die Ausnahme bleiben. Welche Erkenntnisse vorliegen, sagte er nicht.</p></div>'
+  +'<div class="g2geh"><b>Der Fuchs rät: Geh selbst hin.</b> Dann urteilst du nicht nach einem Etikett, sondern nach dem, was du siehst. Buchladen „Zur schwankenden Weltkugel“, Kastanienallee 85, Berlin-Prenzlauer Berg.</div>'
+  +'<h2 class="drsec">Fallkartei: Amt sagt, Gericht prüft</h2><p class="drsub">Der Verfassungsschutz stuft ein, ein Gericht kann das prüfen. Manchmal gewinnt das Amt, manchmal die Betroffenen, und das quer durch alle Richtungen.</p><div class="g2kart">'
+  +[["Bodo Ramelow (Linke)","wurde jahrelang beobachtet.","Bundesverfassungsgericht 2013: Die Beobachtung hat seine Rechte als Abgeordneter verletzt.","g2ja"],
+    ["„junge Welt“ (linke Tageszeitung)","steht seit Jahren im Verfassungsschutzbericht.","Verwaltungsgericht Berlin 2024: Die Nennung ist rechtens. Die Zeitung geht in die nächste Instanz.","g2nein"],
+    ["Hans-Georg Maaßen (früherer Präsident des Verfassungsschutzes)","ist bei seiner eigenen früheren Behörde im Bereich Rechtsextremismus gespeichert.","Er klagt in Köln. Noch nicht entschieden.","g2offen"],
+    ["AfD","ist als Verdachtsfall eingestuft, 2025 hochgestuft zu „gesichert rechtsextremistisch“.","Verdachtsfall rechtskräftig bestätigt (2025). Die Hochstufung hat das Verwaltungsgericht Köln im Februar 2026 vorerst gestoppt.","g2offen"],
+    ["Drei Buchhandlungen","sollen „Erkenntnisse“ haben, niemand kennt sie.","Verwaltungsgericht Berlin 2026: Weimer darf sie vorerst nicht „Extremisten“ nennen. Der Rest ist offen.","g2ja"]].map(function(k){return '<div class="'+k[3]+'"><b>'+esc(k[0])+'</b><span>'+esc(k[1])+'</span><small>'+esc(k[2])+'</small></div>';}).join("")
+  +'</div><p class="small">Grün: Die Betroffenen bekamen recht. Rot: Das Amt bekam recht. Grau: noch offen.</p>'
+  +'<div class="rpextra"><span>Lesetipp</span><b>Ronen Steinke: „Verfassungsschutz. Wie der Geheimdienst Politik macht“</b><small>Ein Jurist fragt, ob der Inlandsgeheimdienst die Demokratie schützt oder ihr schadet. Wer anderer Meinung ist, findet darin die Argumente, an denen er sich reiben kann.</small></div>';},
+ src:"VG Berlin, Eilbeschluss 2026 (VG 6 K 231/26 u. a.), berichtet von ZDFheute, Berliner Zeitung, beck-aktuell; Ausschuss für Kultur und Medien, hib 210/2026 (18.03.2026); Interview Ronen Steinke in Jungle World; Verfassungsblog (13.03.2026)",
+ links:[["ZDFheute: Gericht untersagt Weimer den Extremisten-Vorwurf","https://www.zdfheute.de/panorama/weimer-buchladen-gericht-100.html"],["Bundestag: Weimer erklärt die Abfrage im Ausschuss","https://www.bundestag.de/presse/hib/kurzmeldungen-1156430"],["Verfassungsblog: Verfassungsschutz in der Kulturförderung","https://verfassungsblog.de/buchhandlungspreis-kunstfreiheit-extremismus"]]});
+GF.push({kurz:"Bundesverwaltungsgericht",gericht:"Bundesverwaltungsgericht, Leipzig",datum:"29. Januar 2026",tab:"Klimaschutz",
+ frage:"Darf ein Gericht die Regierung zwingen, beim Klimaschutz nachzubessern?",
+ fall:"Das Klimaschutzgesetz verpflichtet die Bundesregierung, ein Programm mit Maßnahmen vorzulegen, mit denen Deutschland seine Klimaziele für 2030 erreicht. Die Deutsche Umwelthilfe, ein Umweltverband, klagte: Das Programm von 2023 reiche dafür nicht aus.",
+ urteil:"Das Bundesverwaltungsgericht gab dem Verband recht. Umweltverbände dürfen ein solches Programm vor Gericht überprüfen lassen, und die Regierung muss das Programm ergänzen. Im März 2026 beschloss die Regierung ein neues Programm. Der Verband hält auch das für zu schwach und will das Urteil durchsetzen lassen. Der Streit geht also weiter.",
+ recht:"Grundlage ist das Bundes-Klimaschutzgesetz. Wie viel Gerichte der Politik vorschreiben dürfen, ist eine Frage der Gewaltenteilung.",
+ pro:[["Gesetz ist Gesetz.","Die Regierung hat sich die Ziele selbst gegeben. Wenn sie sie nicht einhält, muss jemand das prüfen dürfen."],["Die Zukunft hat keine Stimme.","Wer heute jung ist, lebt mit den Folgen. Ein Gericht kann ihre Rechte schützen, wenn die Politik zögert."]],
+ con:[["Gewählt ist die Regierung, nicht das Gericht.","Wie viel Klimaschutz, wie schnell und auf wessen Kosten, sollen Parlament und Regierung entscheiden, die man abwählen kann."],["Wer spricht für wen?","Ein Verband ist nicht gewählt. Darf er mit Klagen Politik machen?"]],
+ fq:["Wer sollte am Ende entscheiden: die Mehrheit im Parlament oder ein Gericht, das ein Gesetz auslegt?","Würdest du genauso urteilen, wenn ein Verband mit demselben Recht für ein Ziel klagt, das du falsch findest?","Was ist der Unterschied zwischen „Das Ziel ist falsch“ und „Die Regierung hält ihr eigenes Gesetz nicht ein“?"],
+ posfb:["Dann prüf den stärksten Grund der Gegenseite: Gewählt ist das Parlament, nicht das Gericht.","Wovon hängt es ab? Davon, ob das Ziel im Gesetz steht? Davon, wie konkret das Gericht wird? Genau da liegt die Abwägung.","Dann prüf den stärksten Grund der Gegenseite: Was nützt ein Gesetz, wenn niemand prüfen darf, ob es eingehalten wird?"],
+ wend:["Stell dir vor, ein Verband klagt mit genau demselben Recht für ein Ziel, das du falsch findest, zum Beispiel für mehr neue Straßen. Findest du das Klagerecht dann noch gut?","Ja, Recht gilt für alle","Dann eher nicht",
+  "Das ist der Kern eines Rechtsstaats: Eine Regel gilt auch dann, wenn sie der anderen Seite nützt.",
+  "Ehrlich, das geht vielen so. Frag dich aber: Findest du das Klagerecht gut, oder nur dieses eine Ziel?"],
+ src:"BVerwG, Urteil vom 29.01.2026 – 7 C 6.24 (Pressemitteilung 05/2026); berichtet von LTO, ZDFheute; Klimaschutzprogramm 2026 (25.03.2026)",
+ links:[["Pressemitteilung des Bundesverwaltungsgerichts","https://www.bverwg.de/pm/2026/05"],["LTO: Klimaschutzprogramme kann man einklagen","https://www.lto.de/recht/hintergruende/h/bverwg-7c624-klimaschutzprogramm-2030-klimaklage-duh-bundesregierung"]]});
+GF.push({kurz:"Bundesverwaltungsgericht",gericht:"Bundesverwaltungsgericht, Leipzig",datum:"3. Dezember 2026",tab:"Impf-Attest",
+ frage:"Muss ein ärztliches Attest den Grund nennen, warum ein Kind nicht geimpft werden kann?",
+ fall:"Wer zur Schule oder in die Kita geht, muss Schutz gegen Masern nachweisen: eine Impfung, eine überstandene Erkrankung oder ein ärztliches Zeugnis, dass eine Impfung aus medizinischen Gründen nicht möglich ist. Eltern in Bayern legten ein Attest vor, das keinen konkreten Grund nannte. Das Gesundheitsamt verlangte mehr.",
+ urteil:"Das Bundesverwaltungsgericht gab dem Gesundheitsamt recht. Ein Attest muss so genau sein, dass das Amt selbst prüfen kann, ob wirklich ein medizinischer Grund vorliegt. Ein Satz, der nur das Gesetz wiederholt, reicht nicht.",
+ recht:"Grundlage ist das Infektionsschutzgesetz. Abzuwägen sind der Schutz der Gesundheit aller und der Schutz privater Gesundheitsdaten.",
+ pro:[["Kontrolle schützt alle.","Manche Kinder können wirklich nicht geimpft werden. Sie sind darauf angewiesen, dass die anderen geschützt sind und Ausnahmen echt sind."],["Ein Attest ohne Grund kann jeder schreiben.","Ein Amt kann nur prüfen, was es lesen kann."]],
+ con:[["Gesundheit ist privat.","Krankheiten gehen das Amt eigentlich nichts an. Die Ärztin kennt das Kind, das Amt nicht."],["Vertrauen in Ärzte.","Wenn jedes Attest überprüft wird, sagt der Staat damit: Wir trauen euch nicht."]],
+ fq:["Wann ist Kontrolle Misstrauen, und wann Schutz?","Wer sollte entscheiden, ob ein Kind geimpft werden kann: die eigene Ärztin oder das Gesundheitsamt?","Ändert sich deine Antwort, wenn in deiner Klasse ein Kind ist, das wirklich nicht geimpft werden kann?"],
+ posfb:["Dann prüf den stärksten Grund der Gegenseite: Gesundheitsdaten sind sehr privat.","Wovon hängt es ab? Davon, wer die Angaben sieht? Davon, wie gefährlich die Krankheit ist? Genau das wägen Gerichte ab.","Dann prüf den stärksten Grund der Gegenseite: Wie soll ein Amt prüfen, was es nicht lesen darf?"],
+ wend:["Stell dir vor, es geht um deine eigene Krankheit, von der in der Schule niemand wissen soll. Bleibst du bei deiner Antwort?","Ich bleibe dabei","Ich ändere meine Meinung",
+  "Gut, dass du es auch von dir aus durchdacht hast. Übrigens: Das Attest geht an das Gesundheitsamt, nicht an die Schule.",
+  "Das ist verständlich. Wichtig zu wissen: Das Attest geht an das Gesundheitsamt, nicht an die Klasse. Ändert das wieder etwas?"],
+ src:"BVerwG, Urteil vom 03.12.2026 – 3 C 1.25 (Pressemitteilung 93/2026); berichtet von beck-aktuell und Stiftung Warentest",
+ links:[["Pressemitteilung des Bundesverwaltungsgerichts","https://www.bverwg.de/pm/2026/93"]]});
+GF.push({kurz:"Bundesverwaltungsgericht",gericht:"Bundesverwaltungsgericht, Leipzig",datum:"4. Juni 2026",tab:"Eichmann-Akten",
+ frage:"Darf der Geheimdienst Akten über einen NS-Verbrecher nach über 60 Jahren noch geheim halten?",
+ fall:"Adolf Eichmann organisierte den Massenmord an den europäischen Juden mit. 1960 wurde er in Argentinien gefasst. Eine Journalistin und Historikerin wollte Akten des Bundesnachrichtendienstes aus dieser Zeit vollständig und ohne Schwärzungen sehen.",
+ urteil:"Das Bundesverwaltungsgericht wies die Klage ab. Der Geheimdienst darf Teile weiter geheim halten. Ein Grund: Manche Informationen stammen von ausländischen Diensten, denen Vertraulichkeit zugesagt wurde.",
+ recht:"Grundlage ist das Bundesarchivgesetz. Abzuwägen sind die Aufklärung der Geschichte und Geheimhaltungsinteressen des Staates.",
+ pro:[["Zusagen halten.","Ausländische Dienste teilen nur Informationen, wenn sie sich auf Vertraulichkeit verlassen können, auch nach Jahrzehnten."],["Quellen schützen.","Auch Menschen, die damals Hinweise gaben, oder ihre Familien können noch gefährdet sein."]],
+ con:[["Geschichte gehört allen.","Gerade bei NS-Verbrechen hat die Öffentlichkeit ein Recht zu erfahren, was der Staat wusste."],["Die Zeit heilt den Geheimschutz.","Nach über 60 Jahren ist kaum vorstellbar, was eine Veröffentlichung noch gefährden soll."]],
+ fq:["Gibt es Geheimnisse, die ein Staat für immer behalten darf?","Wer sollte entscheiden, was nach 60 Jahren noch geheim sein muss: der Geheimdienst selbst oder jemand von außen?","Ist es ein Unterschied, ob die Akten Täter, Opfer oder die eigenen Behörden betreffen?"],
+ posfb:["Dann prüf den stärksten Grund der Gegenseite: Wer gibt einem Geheimdienst noch Hinweise, wenn Zusagen nicht gelten?","Wovon hängt es ab? Vom Alter der Akten? Davon, wem die Information gehört? Genau das wägen Gerichte ab.","Dann prüf den stärksten Grund der Gegenseite: Bei NS-Verbrechen geht es um ein besonderes Recht auf Aufklärung."],
+ wend:["Stell dir vor, die Akten könnten zeigen, dass deutsche Behörden damals mehr wussten, als sie zugaben. Ändert das deine Antwort?","Ich bleibe dabei","Ich ändere meine Meinung",
+  "Du bleibst bei deiner Abwägung, auch wenn es unbequem wird. Prüf trotzdem: Wer kontrolliert dann den Geheimdienst?",
+  "Verständlich. Genau deshalb ist die Frage so schwer: Ob die Akten etwas Peinliches zeigen, weiß man erst, wenn man sie sieht."],
+ src:"BVerwG, Urteil vom 04.06.2026 – 10 A 2.25 (Pressemitteilung 40/2026); berichtet von LTO, evangelisch.de, Tagesspiegel",
+ links:[["Pressemitteilung des Bundesverwaltungsgerichts","https://www.bverwg.de/pm/2026/40"]]});
+GF[0].tab="Vegan in Haft";GF[0].kurz="Menschenrechtsgerichtshof";
+var GER_I=1;
+function g2Box(){return '<details class="g2verw"><summary>Nicht verwechseln! Gericht oder Amt?</summary><div class="g2two">'
+ +'<p><b>Bundesverfassungsgericht</b><small>Karlsruhe</small>Ein <u>Gericht</u>. Unabhängige Richterinnen und Richter entscheiden nach einer Verhandlung. Ihr Urteil ist verbindlich.</p>'
+ +'<p><b>Bundesamt für Verfassungsschutz</b><small>Köln</small>Eine <u>Behörde</u> des Innenministeriums, ein Inlandsgeheimdienst. Sie sammelt Informationen und schätzt ein. Eine Einschätzung ist <b>kein Urteil</b>: Man kann vor Gericht dagegen klagen.</p></div>'
+ +'<p class="drfq"><b>Der Fuchs fragt:</b> Wer entscheidet, ob jemand ein Verfassungsfeind ist: ein Amt oder ein Gericht?</p></details>';}
+drGericht=(function(old){return function(){GER=GF[GER_I]||GF[0];var h=old.apply(this,arguments);var G=GER;
+ h=h.replace('<h1 class="drh1">Aus den Gerichten</h1><p class="drlead">Ein Fall, eine Frage. Erst verstehen, worum es geht, dann selbst urteilen.</p>',
+  '<h1 class="drh1">Das gerechte Urteil</h1><p class="drlead">Aus den Gerichten: ein Fall, eine Frage. Erst verstehen, dann selbst urteilen, dann das Urteil aufdecken.</p>'
+  +'<div class="bgsec"><p class="bgk">Hier lernst du</p><p>Einen Streit von beiden Seiten zu sehen, bevor du urteilst, und zu prüfen, wer eigentlich entscheidet und worauf.</p></div>'
+  +g2Box()+'<div class="g2tabs" role="tablist">'+GF.map(function(f,i){return '<button role="tab" data-gerfall="'+i+'" class="'+(i===GER_I?'on':'')+'">'+esc(f.tab)+(f.neu?' <i>neu</i>':'')+'</button>';}).join("")+'</div>');
+ if(G.wend){var a=h.indexOf('<div class="gerwend"'),b=h.indexOf('<details class="gerurt">');if(a>=0&&b>a)h=h.slice(0,a)+'<div class="gerwend" hidden><p><b>Der Fuchs fragt nach:</b> '+esc(G.wend[0])+'</p><div class="drpos"><button data-gerw2="1">'+esc(G.wend[1])+'</button><button data-gerw2="2">'+esc(G.wend[2])+'</button></div><p class="gerwfb" aria-live="polite"></p></div>'+h.slice(b);}
+ if(G.extra){var k='<h2 class="drsec">Selbst nachlesen</h2>',j=h.indexOf(k);if(j>=0)h=h.slice(0,j)+G.extra()+h.slice(j);}
+ var e=h.lastIndexOf('</div>');if(e>0)h=h.slice(0,e)+'<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du bildest dir erst ein eigenes Urteil, prüfst dann die Gründe der Gegenseite und unterscheidest, ob ein Gericht entschieden hat oder nur jemand etwas behauptet.</p></div>'+h.slice(e);
+ return h;};})(drGericht);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gerfall]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();GER_I=+b.getAttribute("data-gerfall");GER=GF[GER_I];render();try{var t=document.querySelector(".g2tabs");if(t)t.scrollIntoView({block:"start"});}catch(x){}},true);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gerw2]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var v=b.getAttribute("data-gerw2"),f=document.querySelector(".gerwfb");[].forEach.call(document.querySelectorAll("[data-gerw2]"),function(x){x.classList.toggle("on",x===b);});
+ if(f&&GER.wend)f.textContent=GER.wend[v==="1"?3:4]+" Jetzt kannst du das Urteil aufdecken.";},true);
+render=(function(old){return function(){if(ST.tab!=="drgericht"){GER=GF[GER_I]||GF[0];}return old.apply(this,arguments);};})(render);
+try{SU_KW.drgericht=(SU_KW.drgericht||"")+" das gerechte urteil gericht urteil buchhandlungspreis weimer verfassungsschutz inlandsgeheimdienst schwankende weltkugel steinke klimaschutz bundesverwaltungsgericht masern attest eichmann bnd akten";}catch(e){}
+try{GZ_NEXT.drgericht="werarg";}catch(e){}
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
