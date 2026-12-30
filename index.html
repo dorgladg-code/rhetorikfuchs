@@ -28052,7 +28052,7 @@ try{WG_OUT.mongol=["ermittl","Geh in die James-Simon-Galerie und frag bei jedem 
 try{GZ_NEXT.mongol="dinge";}catch(e){}
 try{DK_M.push("Dieses Haus glaubt, dass ein mit Gewalt erzwungener Frieden kein Frieden ist.","Dieses Haus würde Museen verpflichten, Fundstücke zurückzugeben, wenn das Herkunftsland es verlangt.");}catch(e){}
 
-var MO={v1:null,v2:null,bz:{},rech:null,fr:null,qc:{},pax:null,w:null,n:0,t:{s:0,z:0,k:0,p:0}};
+var MO={et:{},v1:null,v2:null,bz:{},rech:null,fr:null,qc:{},pax:null,w:null,n:0,t:{s:0,z:0,k:0,p:0}};
 var MO_OPEN={1:1};
 var MO_V=[["Eher Barbaren","Sie haben ganze Länder verwüstet."],["Eher erste Globalisierer","Sie haben Asien und Europa verbunden."],["Beides zugleich","Das eine ging nicht ohne das andere."]];
 var MO_BZ=[ /* Ware, Frage, richtige Herkunft, Auflösung */
@@ -28078,6 +28078,12 @@ var MO_TIER={s:["Schaf",0.39],z:["Ziege",0.36],k:["Kamel",0.13],p:["Pferd",0.12]
 function moSec(n,t,tz,body){return '<details class="bgsec dist hist mosec" data-most="'+n+'"'+(MO_OPEN[n]?' open':'')+'><summary><span class="bgk">'+n+' · '+t+'</span><small>'+esc(tz)+'</small></summary>'+body+'</details>';}
 function moFoto(src,alt,cap){return '<figure class="mofig"><img src="'+src+'" alt="'+esc(alt)+'" loading="lazy"><figcaption>'+esc(cap)+' · Foto: privat</figcaption></figure>';}
 
+var MO_ET=[["Wo würdest du lieber leben?",["Mit festem Wohnsitz","Nomadisch, mit Jurte und Herde"],"Nomaden sind nicht heimatlos. Ihr Zuhause zog mit: die Jurte, die Herde, die eigenen Leute. Schon das Wort „ohne festen Wohnsitz“ klingt nach Mangel. Merkst du, wie ein Wort urteilt?"],
+ ["Was ist für dich Heimat?",["Ein Ort","Die Menschen um mich herum"],"Für die Mongolen waren die Orte wechselnd, die Menschen blieben. Heimat war da, wo die eigene Familie und die Jurte standen."],
+ ["Globalisierung: Was überwiegt für dich?",["Die Chancen","Die Gefahren"],"Merk dir deine Antwort. Die Mongolen zeigen beides: Handel über Tausende Kilometer und Feldzüge, die Länder verwüsteten."]];
+function moEt(){var h='<p>Drei schnelle Fragen an dich. Es gibt kein Richtig oder Falsch.</p>';
+ MO_ET.forEach(function(q,i){var a=MO.et[i];h+='<div class="mobzk"><b>'+esc(q[0])+'</b><div class="hiopt">'+q[1].map(function(o,j){return '<button data-moet="'+i+':'+j+'"'+(a===j?' class="on"':'')+'>'+esc(o)+'</button>';}).join("")+'</div>'+(a!==undefined?rdFig("fox",esc(q[2])):'')+'</div>';});
+ return h+'<p><b>Und jetzt die große Frage:</b> Was waren die Mongolen?</p>';}
 /* Station 1: Abstimmen */
 function moVote(k){var cur=MO[k],h='<div class="hiopt hipos">';
  MO_V.forEach(function(v,i){h+='<button data-movote="'+k+':'+i+'"'+(cur===i?' class="on"':'')+'><b>'+esc(v[0])+'</b><br><small>'+esc(v[1])+'</small></button>';});return h+'</div>';}
@@ -28174,7 +28180,7 @@ function moOrakel(){var h='<p>Im Museum liegen Shagai, Knöchelchen aus dem Fuß
 function viewMongol(){var h='<div class="bgw mow"><button class="back" data-go="start">‹ Start</button><p class="hibadge">Aus dem Museum · Globalisierung</p><h1>Die Mongolen: Barbaren oder erste Globalisierer?</h1>';
  h+='<p class="bglern"><b>Hier lernst du,</b> Funde gegeneinander abzuwägen, Quellen zu prüfen und zu erkennen, wie ein Name schon ein Urteil fällt.</p>';
  h+=rdFig("fox","Vor 800 Jahren, 1227, starb Dschingis Khan. Seine Nachfolger beherrschten das größte zusammenhängende Landreich der Geschichte. Was waren die Mongolen: Zerstörer oder Brückenbauer? Leg dich jetzt fest. Am Ende fragen wir noch einmal.");
- h+=moSec(1,"Stimm ab","Deine erste Einschätzung",moVote("v1")+(MO.v1!==null?rdFig("fox","Gemerkt. Jetzt schauen wir, ob die Funde dich bestätigen oder umstimmen."):''));
+ h+=moSec(1,"Bevor du losgehst","Ein kleiner Eingangstest",moEt()+moVote("v1")+(MO.v1!==null?rdFig("fox","Gemerkt. Jetzt schauen wir, ob die Funde dich bestätigen oder umstimmen."):''));
  h+=moSec(2,"Der Basar","Woher kamen die Waren?",moBasar());
  h+=moSec(3,"Die Post des Khans","Rechnen, Pass, Schrift",moPost());
  h+=moSec(4,"Ein schönes Wort: Pax Mongolica","Frieden oder Herrschaft?",moPax());
@@ -28191,9 +28197,10 @@ function viewMongol(){var h='<div class="bgw mow"><button class="back" data-go="
 
 viewInfo=(function(old){return function(){if(ST.tab==="mongol")return viewMongol();return old.apply(this,arguments);};})(viewInfo);
 
-window.addEventListener("click",function(e){if(ST.tab!=="mongol")return;var t=e.target.closest&&e.target.closest("[data-movote],[data-mobz],[data-morech],[data-mopax],[data-moq],[data-mofr],[data-mowurf]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();
+window.addEventListener("click",function(e){if(ST.tab!=="mongol")return;var t=e.target.closest&&e.target.closest("[data-moet],[data-movote],[data-mobz],[data-morech],[data-mopax],[data-moq],[data-mofr],[data-mowurf]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();
  var y=window.scrollY,v;
- if((v=t.getAttribute("data-movote"))){var p=v.split(":");MO[p[0]]=+p[1];}
+ if((v=t.getAttribute("data-moet"))){var e2=v.split(":");MO.et[e2[0]]=+e2[1];}
+ else if((v=t.getAttribute("data-movote"))){var p=v.split(":");MO[p[0]]=+p[1];}
  else if((v=t.getAttribute("data-mobz"))){var q=v.split(":");if(!MO.bz[q[0]])MO.bz[q[0]]=q[1];}
  else if(t.hasAttribute("data-morech")){var inp=document.getElementById("morech");MO.rech=inp&&inp.value!==""?+inp.value:null;}
  else if((v=t.getAttribute("data-mopax"))!==null){MO.pax=+v;}
@@ -28202,6 +28209,19 @@ window.addEventListener("click",function(e){if(ST.tab!=="mongol")return;var t=e.
  else if((v=t.getAttribute("data-mowurf"))){var n=+v,w;for(var i=0;i<n;i++){w=[moWurf(),moWurf(),moWurf(),moWurf()];w.forEach(function(k){MO.t[k]++;});MO.n++;}MO.w=w;}
  render();window.scrollTo(0,y);},true);
 document.addEventListener("toggle",function(e){var d=e.target;if(!d||!d.getAttribute||!d.hasAttribute("data-most"))return;var n=+d.getAttribute("data-most");if(d.open)MO_OPEN[n]=1;else delete MO_OPEN[n];},true);
+/* 30.12. (Doreen): Das Knöchel-Orakel gehört auch zu den Spielen. Eintrag unter „Die Welt spielt“ und unter „Für zwischendurch“, Sprung direkt zu Station 10. */
+try{DR_THEMEN.forEach(function(T){if(/^Die Welt spielt/.test(T[0])&&T[2].indexOf("mongol")<0)T[2].push("mongol");});}catch(e){}
+try{RA_FEST.forEach(function(T){if(/^Die Welt spielt/.test(T[0])&&T[1].indexOf("mongol")<0)T[1].push("mongol");});}catch(e){}
+var MO_SPRUNG=0;
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);
+ if(ST.tab==="drmischen"&&typeof h==="string"&&h.indexOf('data-go="mongol"')<0){
+  var raum='<button class="drli" data-go="mongol"><b>Die Mongolen: Barbaren oder erste Globalisierer?<small>Basar, Post des Khans, Quellen prüfen, Knöchel werfen</small></b><i>›</i></button>';
+  var spiel='<button class="drli" data-go="mongol" data-moorakel="1"><b>Das Knöchel-Orakel<small>Wirf vier Shagai wie in der Mongolei, und prüf, ob die Knochen gerecht fallen</small></b><i>›</i></button>';
+  var a=h.indexOf('data-go="himmel"');if(a>=0){var e=h.indexOf('</button>',a);if(e>=0)h=h.slice(0,e+9)+raum+h.slice(e+9);}
+  var z=h.indexOf('Für zwischendurch</h2>');if(z>=0){var l=h.indexOf('<div class="drlist">',z);if(l>=0){l+=20;h=h.slice(0,l)+spiel+h.slice(l);}}}
+ if(ST.tab==="mongol"&&MO_SPRUNG){MO_SPRUNG=0;setTimeout(function(){var d=document.querySelector('[data-most="10"]');if(d)d.scrollIntoView({block:"start"});},60);}
+ return h;};})(viewInfo);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-moorakel]");if(!b)return;MO_OPEN[10]=1;MO_SPRUNG=1;},true);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
