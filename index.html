@@ -9797,6 +9797,14 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .g2kart>div{background:#fff;border:1.5px solid #EADCCB;border-left:6px solid #9A8F86;border-radius:12px;padding:9px 12px}
 .g2kart>div.g2ja{border-left-color:#2E7D4F}.g2kart>div.g2nein{border-left-color:#A8461A}
 .g2kart b{display:block}.g2kart span{display:block}.g2kart small{display:block;color:#5A4A3C;margin-top:3px}
+.stfsuch{width:100%;box-sizing:border-box;border:1.5px solid #EADCCB;border-radius:999px;padding:10px 16px;font:inherit;margin:8px 0 4px;background:#fff}
+.stfinfo{background:#FFF8EC;border-radius:12px;padding:8px 12px;margin:4px 0 10px}
+.stfl{display:flex;flex-direction:column;gap:10px;margin:8px 0 14px}
+.stfk{background:#fff;border:1.5px solid #EADCCB;border-left:6px solid #5B4BA0;border-radius:14px;padding:10px 14px}
+.stfk.stf-dk{border-left-color:#B3261E}.stfk.stf-opd{border-left-color:#2E7D4F}.stfk.stf-ger{border-left-color:#E0742A}
+.stfk small{display:block;color:#7A6A5C;font-weight:700;font-size:.78em;letter-spacing:.04em;text-transform:uppercase}
+.stfk b{display:block;margin:3px 0 8px}
+.stfgo{border:0;background:#2B2540;color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -27829,6 +27837,50 @@ try{ENTD.splice(2,0,{t:"Sprechlabor",sv:"labor",x:"Goethe als Fußballreporter, 
 /* Extra beim Schritt „Bevor du redest“ (redeplan hatte noch keins) */
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="redeplan"){var v=document.querySelector("#app .view");if(v&&!v.querySelector(".slextra")){var d=document.createElement("div");d.className="rpextra slextra";d.innerHTML='<span>Extra zu diesem Schritt</span><b>Sprechlabor: Erst die Situation macht den Ton</b><small>Sprich Goethes Nachtlied als Fußballreporter, als Feldwebel, flüsternd. Und merk, wie sehr die Situation den Ton macht.</small><button class="btn sm" data-go="sprechlabor">Ins Sprechlabor ›</button>';var h1=v.querySelector("h1");if(h1&&h1.parentNode)h1.parentNode.insertBefore(d,h1.nextSibling);else v.insertBefore(d,v.firstChild);}}}catch(e){}return r;};})(render);
 
+/* 30.12.2026 (Doreen, nach LTO/Christian Rath): Debatte „Darf ein Geheimdienst täuschen?“ unter Mitreden.
+   Fakten: Reform des Nachrichtendienstrechts, Bundestag 13.11.2026, tritt zum Jahreswechsel in Kraft; § 49 BVerfSchG n. F.:
+   „Bereitstellung falscher Informationen für Beteiligte“, Löschung/Verfälschung gespeicherter Informationen; Verbot, damit eine Person
+   in ihrem privaten, beruflichen oder sozialen Umfeld zu schädigen. Quellen: ZDFheute, euronews, beck-aktuell (13.11.2026), Verfassungsblog,
+   GFF-Stellungnahme (03.07.2026), Correctiv (24.07.2026). Argumente beider Seiten in eigenen Worten. */
+(function(){
+if(typeof DEB==="undefined")return;
+var K=function(a,b,c){return [[a,2,"Stark: Du gehst auf den Einwand ein und begründest."],[b,1,"Richtig gedacht, aber du antwortest nicht genau auf den Einwand."],[c,0,"Unfair oder unbelegt: Das überzeugt die Jury nicht."]];};
+function A(t,g,b,e,k){return {t:t,g:g,b:b,e:e,k:k};}
+var d={id:"vstaeusch",ic:"🔍",kurz:"Darf ein Geheimdienst täuschen?",lp:"Ja, streichen",lk:"Nein, behalten",
+ frage:"Soll die neue Befugnis des Verfassungsschutzes, an einer Bedrohung Beteiligten falsche Informationen zu geben, wieder gestrichen werden?",
+ hint:"Gemeint ist nur diese eine Befugnis aus der Geheimdienstreform. Es geht nicht darum, den Verfassungsschutz abzuschaffen.",
+ pro:[
+ A("Ein Staat, der täuschen darf, verspielt Vertrauen.","Demokratie lebt davon, dass man dem Staat glauben kann. Wenn eine Behörde lügen darf, fragt man sich bei jeder Information: Stimmt das, oder ist es eine Täuschung?","Zum Beispiel musste das Gesetz ausdrücklich verbieten, mit Falschinformationen Menschen in ihrem privaten oder beruflichen Umfeld zu schaden. Das zeigt, wie nah die Gefahr liegt.","Die Gegenseite sagt: Getäuscht werden nur Saboteure und Angreifer, nicht die Bürger.",
+  K("Ob jemand wirklich an einer Bedrohung beteiligt ist, entscheidet zunächst das Amt selbst, im Geheimen. Wer sich irrt, täuscht womöglich Unbeteiligte, und die erfahren es nie.","Lügen ist immer falsch.","Der Staat lügt sowieso schon die ganze Zeit.")),
+ A("Was geheim geschieht, lässt sich kaum kontrollieren.","Betroffene erfahren nicht, dass sie getäuscht wurden. Also können sie auch nicht vor Gericht ziehen.","Zum Beispiel ist beim Buchhandlungspreis bis heute nicht öffentlich, welche „Erkenntnisse“ der Verfassungsschutz hatte, obwohl ein Gericht den Extremisten-Vorwurf gestoppt hat.","Die Gegenseite sagt: Ein unabhängiger Kontrollrat prüft die Dienste.",
+  K("Ein Kontrollrat sieht nur, was ihm vorgelegt wird, und darf öffentlich wenig sagen. Echte Kontrolle heißt: Betroffene können sich wehren. Das geht nur, wenn sie davon erfahren.","Kontrolle ist immer zu schwach.","Der Kontrollrat steckt mit drin.")),
+ A("Geheimdienst und Polizei sollen getrennt bleiben.","In Deutschland gilt seit der Nazizeit das Trennungsgebot: Wer im Geheimen sammelt, soll nicht auch selbst eingreifen. Diese Lehre wird jetzt aufgeweicht.","Zum Beispiel warnt die Gesellschaft für Freiheitsrechte vor einer „Verpolizeilichung“ der Dienste, die Begehrlichkeiten für immer neue Befugnisse wecke.","Die Gegenseite sagt: Bis die Polizei handelt, ist ein Cyberangriff längst passiert.",
+  K("Dann muss die Polizei schneller werden, etwa mit eigenen Cyber-Einheiten und kurzen Meldewegen. Das Trennungsgebot hat gute Gründe, und Tempo allein rechtfertigt nicht, es aufzugeben.","Wir haben aus der Geschichte gelernt.","Das ist wie bei der Gestapo.")),
+ A("Falsche Informationen lassen sich nicht zurückholen.","Einmal in der Welt, verbreitet sich eine Falschmeldung weiter, auch an Menschen, für die sie nie gedacht war.","Zum Beispiel kursierte im Sommer 2026 ein KI-gefälschter Zeitungsartikel über genau diese Reform. Correctiv musste ihn als manipuliert entlarven, aber da hatten ihn schon viele geteilt.","Die Gegenseite sagt: Der Dienst gibt Informationen nur gezielt an Beteiligte, nicht an die Öffentlichkeit.",
+  K("Gezielt gestreut heißt nicht, dass es dort bleibt. Saboteure tauschen sich aus, Informationen landen in Netzwerken und im Internet. Wer täuscht, kann den Weg der Täuschung nicht steuern.","Fake News sind gefährlich.","Der Staat macht Fake News, genau wie Russland."))],
+ kon:[
+ A("Hybride Angriffe brauchen eine schnelle Antwort.","Sabotage, Spionage und Cyberangriffe passieren in Minuten. Ein Dienst, der nur zuschauen und berichten darf, kommt zu spät.","Zum Beispiel begründet die Bundesregierung die Reform mit der wachsenden Bedrohung durch hybride Angriffe, unter anderem aus Russland.","Die Gegenseite sagt: Dafür gibt es Polizei und Cyberabwehr.",
+  K("Die Polizei wird erst tätig, wenn sie den Hinweis bekommt. Wer einen Angriff gerade beobachtet, kann ihn mit einer gezielten Täuschung ins Leere laufen lassen, bevor Schaden entsteht.","Russland greift uns an.","Wer dagegen ist, hilft Putin.")),
+ A("Bisher ging durch die Weitergabe wertvolle Zeit verloren.","Wenn der Verfassungsschutz etwas bemerkte, musste er die Information erst an die zuständige Stelle geben. Bis die handelte, war es oft zu spät.","Zum Beispiel beschreiben Innenpolitiker der Koalition genau diesen Zeitverlust bei Hackerangriffen als Grund für die Reform.","Die Gegenseite sagt: Der Umweg über die Polizei ist der Preis für Kontrolle.",
+  K("Kontrolle muss nicht vorher stattfinden, sie kann auch nachträglich wirken: genaue Protokolle, Prüfung durch den Kontrollrat, Berichte an das Parlament. So hat man beides, Tempo und Aufsicht.","Schneller ist besser.","Die Polizei ist eben zu langsam.")),
+ A("Die Grenzen stehen im Gesetz.","Die Befugnis gilt nur gegen Beteiligte einer konkreten Bedrohung, und das Gesetz verbietet ausdrücklich, damit Menschen in ihrem Umfeld zu schaden.","Zum Beispiel ist die Täuschung an dieselben Voraussetzungen gebunden wie andere Schutzmaßnahmen, etwa das Lahmlegen von Tatmitteln.","Die Gegenseite sagt: Wer prüft im Geheimen, ob die Grenzen eingehalten werden?",
+  K("Der Unabhängige Kontrollrat und das Parlamentarische Kontrollgremium dürfen nachprüfen. Und wenn die Grenze überschritten wird, ist das rechtswidrig. Ein Gesetz mit klaren Grenzen ist besser als eine Grauzone ohne Regeln.","Es steht doch im Gesetz.","Geheimdienste halten sich an Regeln.")),
+ A("Andere Demokratien tun das längst.","Deutsche Dienste waren im Vergleich eingeschränkt und von Hinweisen ausländischer Partner abhängig.","Zum Beispiel sollen die deutschen Dienste mit der Reform wie Geheimdienste anderer Länder auch operativ handeln dürfen, so berichtet es ZDFheute.","Die Gegenseite sagt: Deutschland hat mit Gestapo und Stasi eine andere Geschichte.",
+  K("Gerade deshalb ist die Befugnis eng begrenzt und kontrolliert. Aus der Geschichte zu lernen heißt, Missbrauch zu verhindern, nicht, sich wehrlos zu machen.","Alle anderen machen das auch.","Die Geschichte ist lange vorbei."))]};
+DEB.push(d);
+d.wq=[{q:"Wann hat der Bundestag die Geheimdienstreform beschlossen?",o:["Am 13. November 2026","Am 1. Januar 2026","Sie ist noch nicht beschlossen"],r:0,e:"Am 13. November 2026. Sie tritt zum Jahreswechsel in Kraft."},
+ {q:"Was ist neu für den Verfassungsschutz?",o:["Er darf erstmals Informationen sammeln","Er bekommt erstmals operative Befugnisse, darf also selbst eingreifen","Er wird abgeschafft"],r:1,e:"Gesammelt hat er schon immer. Neu ist, dass er selbst eingreifen darf."},
+ {q:"Wem darf der Verfassungsschutz falsche Informationen geben?",o:["Der ganzen Öffentlichkeit","Den Beteiligten einer konkreten Bedrohung, etwa Saboteuren","Journalistinnen und Journalisten"],r:1,e:"Das Gesetz spricht von „Beteiligten“. Strittig ist, wer im Einzelfall dazugehört."},
+ {q:"Was verbietet das Gesetz ausdrücklich?",o:["Jede Lüge","Mit Falschinformationen eine Person in ihrem privaten, beruflichen oder sozialen Umfeld zu schädigen","Mit dem Ausland zusammenzuarbeiten"],r:1,e:"Damit soll so etwas wie die „Zersetzung“ der Stasi ausgeschlossen werden."},
+ {q:"Was ist das Trennungsgebot?",o:["Die Trennung von Bund und Ländern","Geheimdienste sammeln, Polizei greift ein: beides soll getrennt bleiben","Die Trennung von Kirche und Staat"],r:1,e:"Eine Lehre aus der Gestapo, die beides vereinte. Kritiker sehen es durch die Reform aufgeweicht."}];
+if(typeof DBM!=="undefined")DBM[d.id]={mass:"Wir schlagen vor: Die Befugnis des Bundesamts für Verfassungsschutz, an einer Bedrohung Beteiligten falsche Informationen bereitzustellen und gespeicherte Informationen zu verfälschen, wird aus dem Gesetz gestrichen.",
+ w:[["Wer?","Betroffen ist nur das Bundesamt für Verfassungsschutz und nur diese eine Befugnis. Die übrigen Teile der Reform bleiben."],["Was bleibt erlaubt?","Der Verfassungsschutz darf weiter beobachten, Angriffe erkennen und zum Beispiel Datenströme blockieren. Nur täuschen darf er nicht."],["Und bei Gefahr?","Bemerkt er eine Bedrohung, gibt er den Hinweis sofort an Polizei und Cyberabwehr. Dafür werden feste, schnelle Meldewege eingerichtet."],["Ab wann?","Mit der nächsten Änderung des Gesetzes, spätestens bis Ende 2027."]],
+ kon:["Hybride Angriffe sind schneller als jeder Meldeweg.","Die Grenzen stehen bereits im Gesetz und werden kontrolliert.","Andere Demokratien erlauben ihren Diensten das auch."],
+ alt:"Statt Streichen: Die Befugnis bleibt, aber jede Täuschung muss vorher ein Gericht genehmigen, und Betroffene werden im Nachhinein informiert, sobald das gefahrlos möglich ist."};
+if(typeof DBBEGR!=="undefined")DBBEGR[d.id]=[["Verfassungsschutz","Bundesamt in Köln, das dem Innenministerium untersteht. Ein Inlandsgeheimdienst, kein Gericht."],["Operative Befugnis","Das Recht, selbst einzugreifen, statt nur Informationen zu sammeln und weiterzugeben."],["Hybride Bedrohung","Angriffe ohne offenen Krieg: Sabotage, Spionage, Cyberangriffe, gezielte Falschmeldungen."],["Trennungsgebot","Grundsatz: Geheimdienste sammeln, die Polizei greift ein. Eine Lehre aus der Gestapo."],["Unabhängiger Kontrollrat","Gremium, das die Arbeit der Nachrichtendienste überprüft. Mit der Reform soll dort die Kontrolle gebündelt werden."]];
+if(typeof DBIST!=="undefined")DBIST[d.id]="Der Bundestag hat am 13. November 2026 die Reform des Nachrichtendienstrechts beschlossen; sie tritt zum Jahreswechsel in Kraft. Der Verfassungsschutz bekommt damit erstmals operative Befugnisse. Er darf unter anderem Beteiligten einer Bedrohung falsche Informationen geben und gespeicherte Informationen löschen oder verfälschen. Die Regierung spricht von einer „Jahrhundertreform“ gegen hybride Angriffe, Opposition und Bürgerrechtsorganisationen kritisieren sie scharf.";
+})();
+
 /* 30.12.2026 (Doreen): Rubrik heißt jetzt „Das gerechte Urteil“. Mehrere Fälle zur Auswahl, Kasten „Nicht verwechseln!“ (Gericht vs. Amt),
    Fall Buchhandlungspreis mit Stimmen beider Seiten, Gedankenreise und Fallkartei; dazu drei Urteile des Bundesverwaltungsgerichts 2026.
    Belege: VG Berlin, Eilbeschluss 2026 (Weimer / „Zur schwankenden Weltkugel“), hib 210/2026; BVerwG 7 C 6.24 (29.01.2026); BVerwG 3 C 1.25 (03.12.2026);
@@ -27925,6 +27977,45 @@ window.addEventListener("click",function(e){var b=e.target.closest&&e.target.clo
 render=(function(old){return function(){if(ST.tab!=="drgericht"){GER=GF[GER_I]||GF[0];}return old.apply(this,arguments);};})(render);
 try{SU_KW.drgericht=(SU_KW.drgericht||"")+" das gerechte urteil gericht urteil buchhandlungspreis weimer verfassungsschutz inlandsgeheimdienst schwankende weltkugel steinke klimaschutz bundesverwaltungsgericht masern attest eichmann bnd akten";}catch(e){}
 try{GZ_NEXT.drgericht="werarg";}catch(e){}
+
+/* 30.12.2026 (Doreen): „Streitfragen“ unter Mitreden. Alle Streitfragen der App an einem Ort, wie eine Bibliothek:
+   Jugend debattiert (DEB), Dänische Debatte (DK_M), Offene Parlamentarische Debatte (OPD), Das gerechte Urteil (GF).
+   Filter nach Format, Suche, Knopf startet die Frage direkt im passenden Format. Auch zum Stöbern nach einem Thema für eine Präsentation.
+   Dazu zwei neue Anträge für die Dänische Debatte (Kunstfreiheit und Andenken Verstorbener; Mephisto-Urteil BVerfG 1971). */
+try{DK_M.push("Dieses Haus glaubt, dass die Kunstfreiheit Vorrang vor dem Andenken der Toten hat.","Dieses Haus würde KI-Videos verbieten, in denen Verstorbene Dinge sagen, die sie nie gesagt haben.");}catch(e){}
+var STF_F={jd:["Jugend debattiert","mit Vorbereitung · 2 gegen 2 · Soll-Frage"],dk:["Dänische Debatte","spontan · 2 gegen 2 · „Dieses Haus …“"],opd:["Offene Parlamentarische Debatte","mit Vorbereitung · Regierung, Opposition, freie Redner"],ger:["Das gerechte Urteil","allein · erst urteilen, dann das Gericht"]};
+var STF_W="",STF_Q="",STF_DK=0;
+function stfListe(){var L=[];
+ try{DEB.forEach(function(d){L.push({f:"jd",t:d.frage||d.kurz,k:d.kurz,a:'data-debgo="'+d.id+'"'});});}catch(e){}
+ try{DK_M.forEach(function(m,i){L.push({f:"dk",t:m,a:'data-stfdk="'+i+'"'});});}catch(e){}
+ try{if(typeof OPD!=="undefined"&&OPD.t)L.push({f:"opd",t:OPD.t,a:'data-drei="opd"'});}catch(e){}
+ try{GF.forEach(function(g,i){L.push({f:"ger",t:g.frage,k:g.tab,a:'data-stfger="'+i+'"'});});}catch(e){}
+ return L;}
+function stfNorm(x){return (x||"").toLowerCase().replace(/[„“"!?.,:;]/g," ");}
+function stfView(){var L=stfListe(),n={};L.forEach(function(x){n[x.f]=(n[x.f]||0)+1;});
+ var h='<div class="drw"><button class="back drback" data-drei="drreden">‹ Mitreden</button><h1 class="drh1">Streitfragen</h1><p class="drlead">Alle Streitfragen der App an einem Ort. Such dir eine aus, und der Fuchs bringt dich direkt in das passende Format.</p>';
+ h+='<div class="bgsec"><p class="bgk">Hier lernst du</p><p>Eine Streitfrage zu finden, die dich packt, und zu erkennen, welches Debattenformat dazu passt.</p></div>';
+ h+='<p class="small">Du suchst ein Thema für eine Präsentation oder Prüfung? Auch dafür kannst du hier stöbern.</p>';
+ h+='<input class="stfsuch" type="search" placeholder="Stichwort, z. B. Handy, Gericht, EU" value="'+esc(STF_Q)+'" aria-label="Streitfragen durchsuchen">';
+ h+='<div class="g2tabs stfwahl"><button data-stff="" class="'+(STF_W===""?"on":"")+'">Alle '+L.length+'</button>'+Object.keys(STF_F).map(function(k){return n[k]?'<button data-stff="'+k+'" class="'+(STF_W===k?"on":"")+'">'+esc(STF_F[k][0])+' '+n[k]+'</button>':'';}).join("")+'</div>';
+ if(STF_W)h+='<p class="stfinfo"><b>'+esc(STF_F[STF_W][0])+':</b> '+esc(STF_F[STF_W][1])+'</p>';
+ var q=stfNorm(STF_Q).trim(),zeig=L.filter(function(x){return (!STF_W||x.f===STF_W)&&(!q||stfNorm(x.t+" "+(x.k||"")).indexOf(q)>=0);});
+ h+='<div class="stfl">'+(zeig.length?zeig.map(function(x){return '<div class="stfk stf-'+x.f+'"><small>'+esc(STF_F[x.f][0])+'</small><b>'+esc(x.t)+'</b><button class="stfgo" '+x.a+'>Diese Frage debattieren ›</button></div>';}).join(""):'<p>Dazu hat der Fuchs noch keine Streitfrage. Versuch ein anderes Stichwort.</p>')+'</div>';
+ h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du weißt, welche Streitfragen es gibt, und kannst sagen, ob eine Frage eher spontan im „Dieses Haus …“-Format oder gründlich vorbereitet nach Jugend debattiert funktioniert.</p></div>';
+ return h+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="drstreit")return stfView();var h=old.apply(this,arguments);
+ if(ST.tab==="drreden"&&typeof h==="string"){var row='<button class="drskrow stfrow" data-drei="drstreit"><span class="drskic"><svg viewBox="0 0 48 40" width="46" height="38" aria-hidden="true"><rect x="4" y="6" width="18" height="13" rx="5" fill="#fff" stroke="#2B2540" stroke-width="2.4"/><path d="M9 19l-2 6 7-6" fill="#fff" stroke="#2B2540" stroke-width="2.2" stroke-linejoin="round"/><rect x="24" y="15" width="20" height="13" rx="5" fill="#E0742A" stroke="#2B2540" stroke-width="2.4"/><path d="M38 28l2 6-7-6" fill="#E0742A" stroke="#2B2540" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 12.5h6M30 21.5h8" stroke="#2B2540" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><small>Alle Debattenthemen an einem Ort</small><b>Streitfragen: Such dir eine aus</b></span><i>›</i></button>';
+  var i=h.indexOf('<button class="drskrow"');if(i>=0)h=h.slice(0,i)+row+h.slice(i);}
+ if(ST.tab==="daen"&&STF_DK&&typeof h==="string"&&h.indexOf('class="dkmot"')<0&&typeof dkMot==="function"){var j=h.indexOf("</h1>");if(j>=0)h=h.slice(0,j+5)+'<p class="small">Aus den Streitfragen gewählt:</p>'+dkMot()+h.slice(j+5);}
+ if(ST.tab!=="daen")STF_DK=0;
+ return h;};})(viewInfo);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-stff],[data-stfdk],[data-stfger]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ if(b.hasAttribute("data-stff")){STF_W=b.getAttribute("data-stff");render();return;}
+ if(b.hasAttribute("data-stfdk")){try{DK.m=+b.getAttribute("data-stfdk");STF_DK=1;}catch(x){}ST.tab="daen";render();window.scrollTo(0,0);return;}
+ if(b.hasAttribute("data-stfger")){try{GER_I=+b.getAttribute("data-stfger");GER=GF[GER_I];}catch(x){}ST.tab="drgericht";render();window.scrollTo(0,0);}},true);
+window.addEventListener("input",function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains("stfsuch"))return;STF_Q=t.value;var q=stfNorm(STF_Q).trim();[].forEach.call(document.querySelectorAll(".stfk"),function(c){c.style.display=(!q||stfNorm(c.textContent).indexOf(q)>=0)?"":"none";});});
+try{SU_KW.drstreit="streitfragen streitfrage debatte debattieren thema themen präsentation prüfung antrag dieses haus";}catch(e){}
+try{GZ_NEXT.drstreit="daen";}catch(e){}
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
