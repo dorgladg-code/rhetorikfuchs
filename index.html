@@ -26913,7 +26913,7 @@ rvNextAdd=function(){try{if(ST.tab==="start")return;var M=document.querySelector
  var h='<div class="rvnext wgwege">';
  var nid=(cid&&RV_NEXT[cid]&&rfRoom(RV_NEXT[cid]))?RV_NEXT[cid]:rvToday(cid);
  if(nid&&nid!==cid){var r=rfRoom(nid);if(r)h+=wgCard("Das kannst du jetzt vertiefen",r.go,r.ic,r.n,RV_T[nid]||r.e||"");}
- var o=wgOut(cid),R=null;if(o[0]===nid)o=o[0]==="orte"?["ermittl","Geh mit dem Lupenblick ins Museum: erst sehen, dann deuten."]:["orte","Such dir einen Ort zum Mitdenken in Berlin und bring mit, was du hier geübt hast."];try{R=rfRoom(o[0]);}catch(e){}var at=R?R.go:(o[0]==="drmischen"?'data-drei="drmischen"':'data-go="'+o[0]+'"'),nm=R?R.n:(o[0]==="drmischen"?"Mitmischen: zu mehreren":(WG_NM[o[0]]||o[0]));
+ var o=wgOut(cid),R=null;if(o[0]===cid)o=["ermittl","Geh mit dem Lupenblick ins Museum: erst sehen, dann deuten."];if(o[0]===nid)o=o[0]==="orte"?["ermittl","Geh mit dem Lupenblick ins Museum: erst sehen, dann deuten."]:["orte","Such dir einen Ort zum Mitdenken in Berlin und bring mit, was du hier geübt hast."];try{R=rfRoom(o[0]);}catch(e){}var at=R?R.go:(o[0]==="drmischen"?'data-drei="drmischen"':'data-go="'+o[0]+'"'),nm=R?R.n:(o[0]==="drmischen"?"Mitmischen: zu mehreren":(WG_NM[o[0]]||o[0]));
  h+=wgCard("Das kannst du damit draußen machen",at,R?R.ic:"",nm,o[1]);
  if(box)box.insertAdjacentHTML("afterend",h+'</div>');else V.insertAdjacentHTML("beforeend",h+'</div>');}catch(e){}};
 
@@ -27748,6 +27748,9 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  if(b.hasAttribute("data-gzw")){GZS.w=b.getAttribute("data-gzw");var y=window.scrollY;render();window.scrollTo(0,y);return;}
  var k=b.getAttribute("data-gz");gzZeig();GZS.on=1;var s=document.getElementById("gzslot")||document.getElementById("gzslot2");if(s){s.innerHTML=gzKarte();}else{render();}},true);
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="gzq"){GZS.q=e.target.value;var g=document.getElementById("gzgrid");if(g)g.innerHTML=gzGrid();}},true);
+/* 30.12. (Rückmeldung Trainer-Chat): keine doppelten „Weiter“-Vorschläge. Wo der Fuchs-Begleiter steht, entfällt die ältere Karte „Das kannst du jetzt vertiefen“; die Karte „draußen machen“ bleibt. */
+function gzDoppelt(){try{if(!document.querySelector(".gzbeg"))return;[].forEach.call(document.querySelectorAll(".rvnext .wgcard"),function(c){var k=c.querySelector(".rvk");if(k&&/vertiefen/.test(k.textContent))c.remove();});}catch(e){}}
+render=(function(old){return function(){var r=old.apply(this,arguments);gzDoppelt();setTimeout(gzDoppelt,0);setTimeout(gzDoppelt,300);return r;};})(render);
 
 /* 30.12.2026 (Doreen, nach Grießbach/Lepschy „Rhetorik der Rede“, Übungsteil Sprechsituation S. 41–44, in eigenen Worten):
    Sprechlabor: 1 Ein Gedicht, zehn Situationen (Goethe, Wandrers Nachtlied, plus Groteske-Würfel), 2 Hineinversetzen (Rilke, Der Panther),
