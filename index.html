@@ -9830,6 +9830,9 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .fxappan{margin:.5rem 0 0;font-size:.92rem}
 .fxappkn{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
 .fxappweg{font:inherit;font-size:.85rem;background:none;border:0;color:#5f566b;text-decoration:underline;cursor:pointer;padding:4px 0}
+#kleeregen{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+#kleeregen .kleeb{position:absolute;top:-60px;display:block;opacity:0;animation-name:kleefall;animation-timing-function:ease-in;animation-fill-mode:forwards}
+@keyframes kleefall{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.95}85%{opacity:.9}100%{transform:translateY(105vh) rotate(var(--dr,40deg));opacity:0}}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -28274,6 +28277,25 @@ window.addEventListener("click",function(e){var b=e.target.closest&&e.target.clo
  else if(FXAPP_OFFEN){FXAPP_OFFEN=0;}
  else{try{if(typeof PWA!=="undefined"&&PWA.ev){PWA.ev.prompt();PWA.ev.userChoice.then(function(){PWA.ev=null;});return;}}catch(x){}FXAPP_OFFEN=1;}
  render();window.scrollTo(0,y);},true);
+
+/* 30.12.2026 spät (Doreen): Ab 31.12. keine Weihnachtsmütze mehr. Die rote Mütze steckt fest im Logo; sie wird jetzt entfernt, sobald nicht mehr „weih“ ist.
+   31.12. nur der Partyhut. 1. bis 4.1. Glücksklee ohne Mütze. Ab 5.1. Pudelmütze (vorher ab 1.1., jetzt passend zum Plan vom 27.12.). */
+try{saisonPudel=function(){var d=SAISON_TEST||new Date(),m=d.getMonth(),t=d.getDate();return (m===0&&t>=5)||m===1;};}catch(e){}
+function hutWechsel(){try{if(typeof saisonArt==="function"&&saisonArt()==="weih")return;
+ document.querySelectorAll("header.top svg .muetze, .lectern svg .muetze, #rfsplash svg .muetze, svg.fox .muetze, svg.hlogo .muetze").forEach(function(m){m.parentNode&&m.parentNode.removeChild(m);});}catch(e){}}
+render=(function(old){return function(){var r=old.apply(this,arguments);hutWechsel();return r;};})(render);
+setTimeout(hutWechsel,0);setTimeout(hutWechsel,80);setTimeout(hutWechsel,400);
+/* 30.12. spät (Doreen): Nur am 1. Januar beim Öffnen der App ein paar Glücksklee-Blätter, die sanft herunterschweben. Kein Pop-up, blockiert nichts, verschwindet nach wenigen Sekunden. */
+function kleeRegen(){try{var d=SAISON_TEST||new Date();if(!(d.getMonth()===0&&d.getDate()===1))return;
+ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ if(document.getElementById("kleeregen"))return;
+ var box=document.createElement("div");box.id="kleeregen";box.setAttribute("aria-hidden","true");
+ var blatt='<svg viewBox="-6 -6 12 20" width="100%" height="100%"><path d="M0 0 Q2 6 -1 10" fill="none" stroke="#2E7D32" stroke-width="1.2"/><circle cx="-2.3" cy="-2.3" r="2.6" fill="#3BB273"/><circle cx="2.3" cy="-2.3" r="2.6" fill="#3BB273"/><circle cx="-2.3" cy="2.3" r="2.6" fill="#3BB273"/><circle cx="2.3" cy="2.3" r="2.6" fill="#3BB273"/><circle cx="0" cy="0" r="1.1" fill="#2E7D32"/></svg>';
+ for(var i=0;i<14;i++){var s=document.createElement("span");s.className="kleeb";var g=18+Math.round(Math.random()*16);
+  s.style.cssText="left:"+Math.round(Math.random()*94)+"%;width:"+g+"px;height:"+Math.round(g*1.6)+"px;animation-delay:"+(Math.random()*1.6).toFixed(2)+"s;animation-duration:"+(3.2+Math.random()*1.8).toFixed(2)+"s;--dr:"+(Math.random()*120-60).toFixed(0)+"deg";
+  s.innerHTML=blatt;box.appendChild(s);}
+ document.body.appendChild(box);setTimeout(function(){box.parentNode&&box.parentNode.removeChild(box);},7500);}catch(e){}}
+setTimeout(kleeRegen,700);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
