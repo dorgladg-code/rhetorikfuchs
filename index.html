@@ -9867,6 +9867,8 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .latq{border-top:1px solid #eedfd8;padding:8px 0}.latq p{margin:0 0 6px}
 .latw2{display:flex;flex-wrap:wrap;gap:6px}
 .latw2 button.ok{background:#4F7A43;color:#fff;border-color:#4F7A43}.latw2 button.no{background:#F3D9D2;border-color:#d9a59a}
+.latf{margin:8px 0 0}
+.bsw .bgsec mark.rfmk{background:#FFF1C9}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -28381,6 +28383,7 @@ window.addEventListener("click",function(e){var t=e.target.closest&&e.target.clo
    De oratore II,36 (historia magistra vitae); In Catilinam I,1; Quintilian, Inst. or. II,15,34 (bene dicendi scientia); Cato d. Ä. bei C. Iulius Victor (rem tene, verba sequentur);
    Sueton, Divus Iulius 32 (alea iacta est), 37 (veni vidi vici), 82 (Caesars letzte Worte griechisch „kai sy, teknon“, laut Sueton umstritten); Shakespeare, Julius Caesar III,1 (1599): „Et tu, Brute?“;
    Juvenal 10,81 (panem et circenses); Horaz, carm. I,11 (carpe diem); Rechtsregeln: in dubio pro reo, audiatur et altera pars, pacta sunt servanda (mittelalterlich/neuzeitlich formuliert),
+   Nachträge 30.12. spät: Seneca ep. 27,9; Cicero, Tusc. V,92 („Nunc quidem paululum a sole“, geprüft thelatinlibrary.com), Plutarch, Alexander 14; damna damnis continuantur (Sprichwort).
    nulla poena sine lege (Feuerbach 1801; heute Art. 103 Abs. 2 GG). Vorlesen: Gerätestimme, deutsche Schulaussprache, nichts nach außen. */
 var LAT_S=[
  {g:"Reden",l:"Ab alio amentatas hastas torquere",b:"ab A-li-o · a-men-TA-tas HAS-tas · TOR-que-re",d:"Mit Speeren werfen, die ein anderer wurfbereit gemacht hat.",
@@ -28412,17 +28415,25 @@ var LAT_S=[
  {g:"Geschichte",l:"Panem et circenses",b:"PA-nem et cir-CEN-ses",d:"Brot und Spiele.",
   h:"Der Dichter Juvenal spottet um 100 n. Chr.: Das Volk wolle nur noch Essen und Unterhaltung, keine Politik.",w:"Wenn Politik mit Ablenkung statt mit Argumenten arbeitet. Prüf aber: Ist das ein Vorwurf oder ein Beleg?"},
  {g:"Geschichte",l:"Carpe diem",b:"CAR-pe DI-em",d:"Pflücke den Tag.",
-  h:"Horaz, Oden I,11. Gemeint ist eher: Genieß den Tag, statt dir Sorgen um die Zukunft zu machen. Nicht: Mach heute alles auf einmal.",w:"Wenn jemand zu viel plant und zu wenig lebt."}];
+  h:"Horaz, Oden I,11. Gemeint ist eher: Genieß den Tag, statt dir Sorgen um die Zukunft zu machen. Nicht: Mach heute alles auf einmal.",w:"Wenn jemand zu viel plant und zu wenig lebt."},
+{g:"Reden",l:"Numquam nimis dicitur, quod numquam satis discitur",b:"NUM-quam NI-mis DI-ci-tur · quod NUM-quam SA-tis DIS-ci-tur",d:"Was man nie genug lernt, kann man nie zu oft sagen.",
+  h:"Seneca in einem Brief an seinen Freund Lucilius (Epistulae 27,9). Der Klang trägt den Gedanken: dicitur und discitur unterscheiden sich nur um einen Buchstaben.",w:"Wenn jemand stöhnt: Das hast du doch schon gesagt! Wiederholen ist kein Fehler, wenn es ums Lernen geht."},
+ {g:"Geschichte",l:"Nunc quidem paululum a sole",b:"NUNC QUI-dem PAU-lu-lum a SO-le",d:"Jetzt geh mir nur ein bisschen aus der Sonne.",
+  h:"Alexander der Große bietet dem Philosophen Diogenes an, sich etwas zu wünschen. Diogenes will nur Licht. Cicero erzählt das auf Lateinisch (Tusculanae disputationes V,92), griechisch steht es bei Plutarch. Dort sagt Alexander danach sinngemäß: Wäre ich nicht Alexander, wollte ich Diogenes sein.",
+  w:"Wenn dir jemand Mächtiges etwas anbietet, das du gar nicht brauchst. Und als Beispiel für Schlagfertigkeit: kurz, frech, unvergesslich."},
+ {g:"Alltag",l:"Damna damnis continuantur",b:"DAM-na DAM-nis con-ti-nu-AN-tur",d:"Schaden reiht sich an Schaden. Ein Unglück kommt selten allein.",
+  h:"Ein lateinisches Sprichwort. Heute sagt man auch: das Gesetz der Serie.",w:"Wenn ein Pech nach dem anderen kommt.",
+  f:"Ist das wirklich eine Serie? Oder merken wir uns Pech besser als die vielen Tage, an denen nichts passiert? Gute Laune zählt keiner mit."}];
 var LAT_A=[["Veto","ich verbiete",["ich verbiete","ich wähle","ich lehne mich an"]],["Alibi","anderswo",["anderswo","ohne Schuld","ein Zeuge"]],["Bonus","gut",["gut","Geschenk","Geld"]],
  ["Video","ich sehe",["ich sehe","Bild","Film"]],["Agenda","was zu tun ist",["was zu tun ist","ein Kalender","eine Sitzung"]],["Virus","Gift, Schleim",["Gift, Schleim","klein","Krankheit"]],
  ["Status quo","der Zustand, in dem …",["der Zustand, in dem …","der Rang","die Ruhe"]],["ad hoc","hierfür, für diesen Fall",["hierfür, für diesen Fall","sofort","ohne Plan"]]];
 var LAT={g:"Reden",a:{}};
 function latKarte(z,i){return '<details class="latk"><summary><span class="latl">'+esc(z.l)+'</span>'+(typeof fxsBtn==="function"?fxsBtn(z.l,"de-DE","Vorlesen"):"")+'<small class="latb">'+esc(z.b)+'</small></summary>'
- +'<p class="latd"><b>'+esc(z.d)+'</b></p><p>'+esc(z.h)+'</p><p class="latw"><span>Wann sagt man das heute?</span>'+esc(z.w)+'</p>'+(z.go?'<button class="btn sm" data-go="'+z.go+'">'+(z.go==="karriere"?"Ein Satz macht Karriere":"Streit mit dem Buch in der Bücherkiste")+' ›</button>':'')+'</details>';}
+ +'<p class="latd"><b>'+esc(z.d)+'</b></p><p>'+esc(z.h)+'</p><p class="latw"><span>Wann sagt man das heute?</span>'+esc(z.w)+'</p>'+(z.f?'<p class="latf">🦊 '+esc(z.f)+'</p>':'')+(z.go?'<button class="btn sm" data-go="'+z.go+'">'+(z.go==="karriere"?"Ein Satz macht Karriere":"Streit mit dem Buch in der Bücherkiste")+' ›</button>':'')+'</details>';}
 function viewLatein(){var h='<div class="view lat"><button class="back" data-go="zitate">‹ Zitatraum</button><h1>Latein, das man heute noch hört</h1><p class="lead">Sätze aus Rom, die in Reden, Gerichten und Zeitungen bis heute auftauchen.</p>'
  +'<div class="lathl"><b>Hier lernst du</b><span>berühmte lateinische Sätze zu verstehen, richtig auszusprechen und passend zu benutzen. Und zu prüfen, wer sie wirklich gesagt hat.</span></div>'
  +'<div class="latg">'+["Reden","Recht","Geschichte","Alltag"].map(function(g){return '<button class="'+(LAT.g===g?"on":"")+'" data-lat="g:'+g+'">'+g+'</button>';}).join("")+'</div>';
- if(LAT.g==="Alltag"){h+='<p class="latsub">Latein steckt in Wörtern, die du jeden Tag benutzt. Was hießen sie ursprünglich?</p>';
+ if(LAT.g==="Alltag"){LAT_S.forEach(function(z,i){if(z.g==="Alltag")h+=latKarte(z,i);});h+='<p class="latsub">Latein steckt in Wörtern, die du jeden Tag benutzt. Was hießen sie ursprünglich?</p>';
   LAT_A.forEach(function(a,i){var v=LAT.a[i];h+='<div class="latq"><p><b>'+esc(a[0])+'</b> '+(typeof fxsBtn==="function"?fxsBtn(a[0],"de-DE","Vorlesen"):"")+'</p><div class="latw2">'+a[2].map(function(o,j){var c=v===undefined?"":(o===a[1]?"ok":(v===j?"no":""));return '<button class="'+c+'" data-lat="a:'+i+':'+j+'">'+esc(o)+'</button>';}).join("")+'</div></div>';});}
  else{h+='<p class="latsub">Tipp auf einen Satz. Der Lautsprecher liest vor, die Großbuchstaben zeigen die Betonung.</p>';LAT_S.forEach(function(z,i){if(z.g===LAT.g)h+=latKarte(z,i);});}
  h+='<div class="lathl latjetzt"><b>Das kannst du jetzt</b><span>Du verstehst lateinische Sätze, sprichst sie richtig aus und weißt, wann sie passen. Und du weißt: Nicht jedes berühmte Zitat hat der Berühmte auch gesagt.</span></div></div>';return h;}
@@ -28437,6 +28448,74 @@ try{EG_R.latein="zitat";}catch(e){}
 try{if(typeof GZ_NEXT==="object")GZ_NEXT.latein="karriere";}catch(e){}
 try{DR_THEMEN.forEach(function(T){if(T[2]&&T[2].indexOf("uefalle")>=0&&T[2].indexOf("latein")<0){var i=T[2].indexOf("uefalle");T[2].splice(i+1,0,"latein");}});}catch(e){}
 try{ENTD_NEU.latein="2027-01-06";ENTD.unshift({t:"Latein, das man heute noch hört",x:"Alea iacta est, et tu, Brute: Wer hat's wirklich gesagt?",go:'data-go="latein"',e:"🏛️",c:"#6B4E2E",neu:"2027-01-06"});}catch(e){}
+
+/* 30.12.2026 spät (Doreen): zwei neue Fälle für „Berlin streitet“: die Spree (Baden und Paddeln mitten in der Stadt) und das Tempelhofer Feld.
+   Ausgewogen nach Beutelsbacher Konsens: Der Fuchs fragt, er entscheidet nicht. Positionen sinngemäß.
+   Quellen Spree: ORF 2026 (Badeverbot seit 20.05.1925), Pressemitteilung SenMVKU 19.05.2026 (Baden im Spreekanal untersagt, keine Ausnahmen, Schifffahrtssicherheit, Hygiene),
+   Berliner Zeitung 2026 (Bundeswasserstraße, Baden an Brücken verboten), news.de/dpa (Stadtrat Gothe, Mitte, hält Pilotbadestelle für realistisch), entwicklungsstadt.de (Badestellen an der Vorstadtspree werden geprüft),
+   taz 12.07.2025 (Hamburg Elbe erlaubt, Paris Seine), visitBerlin „Ahoi Ostkreuz“ (bis zur Oberbaumbrücke ohne Motor erlaubt).
+   Quellen Tempelhof: Volksentscheid 25.05.2014 (Haufe: 64,3 % gegen Randbebauung), Volksstimme/dpa (rund 300 ha), taz (Koalitionsvertrag 2023 „behutsame Randbebauung“, Dialogwerkstatt mehrheitlich dagegen),
+   berlinboxx 20.05.2026 (Umfrage: fast zwei Drittel für Randbebauung), Tagesspiegel (StEP Wohnen: Potenzial 249.000 Wohnungen ohne Feld, Bedarf 272.000 bis 2040),
+   Berliner Kurier (Gesetz per Parlamentsmehrheit änderbar), The Local 19.10.2026 / Hauptstadt-Report (Sondierung Linke, Grüne, SPD: Feld bleibt unbebaut), Volksstimme/dpa 16.12.2026 (Koalitionsvertrag soll am 4.1.2027 vorgestellt werden). */
+var BW_F={
+ spree:{t:"Die Spree: Baden und Paddeln mitten in der Stadt?",k:"Fall 2",
+  x:"Seit über 100 Jahren ist Baden in der Spree in der Innenstadt verboten. Ein Verein will das ändern, der Senat bleibt hart.",
+  z:[["20. Mai 1925","Baden in der innerstädtischen Spree wird verboten. Das gilt bis heute."],
+     ["seit etwa 2014","Der Verein Flussbad Berlin will den Spreekanal an der Museumsinsel zum Schwimmen öffnen."],
+     ["2025","In Hamburg darf man in der Elbe schwimmen, in Paris wird die Seine zum Baden geöffnet. In Berlin bleibt es beim Verbot."],
+     ["19. Mai 2026","Die Umweltverwaltung erklärt: Baden im Spreekanal ist verboten, Ausnahmen kann Berlin nicht selbst erlauben. Gründe: Schiffsverkehr und Hygiene."],
+     ["Sommer 2026","Schwimm-Demos des Vereins. Der Bezirk Mitte hält eine Pilotbadestelle für realistisch, die Stadt prüft Badestellen weiter östlich an der Vorstadtspree."],
+     ["Jetzt","Eine neue Koalition aus Linken, Grünen und SPD wird gebildet. Kommt das Flussbad?"]],
+  w:[["Flussbad Berlin e. V.","Verein","Das Verbot ist nicht mehr zeitgemäß. Der Fluss gehört allen, Schwimmen in der Stadt macht sie lebenswerter, andere Städte zeigen, dass es geht.","Was müsste passieren, damit du dort wirklich schwimmen würdest?"],
+     ["Senatsverwaltung für Umwelt","bis 2026","Der Spreekanal ist eine Bundeswasserstraße mit Brücken und Schiffen. Nach Starkregen gelangt Abwasser in den Fluss. Baden wäre dort gefährlich.","Ist das ein Argument gegen das Baden oder für bessere Kanalisation?"],
+     ["Bezirk Mitte","Stadtrat","Eine kleine Pilotbadestelle wäre realistisch, um zu testen, ob es klappt.","Ist ein Test ein guter Kompromiss, oder schiebt er die Entscheidung nur auf?"]],
+  p:[["ja","Ja, Baden und Paddeln mitten in der Stadt"],["test","Erst eine Testbadestelle"],["nein","Nein, die Spree ist ein Verkehrsweg"]],
+  fx:{ja:"Dann überleg: Wer trägt das Risiko nach einem Starkregen? Und wer bezahlt Aufsicht und Messungen?",test:"Ein Test klingt vernünftig. Woran würdest du nach einem Sommer messen, ob er geklappt hat?",nein:"Dann überleg: Warum geht es in Hamburg und Paris, und was ist in Berlin anders?"},
+  e:'<p><b>Und das Paddeln?</b> Mit Kajak oder Stand-up-Board darf man auf vielen Berliner Gewässern fahren, etwa auf dem Landwehrkanal. Laut einem Bootsverleih am Ostkreuz <mark class="rfmk">ist die Spree bis zur Oberbaumbrücke auch ohne Motor erlaubt.</mark> In der Mitte teilt sich der Fluss zwischen Ausflugsschiffen und Lastverkehr auf. Welche Regeln genau wo gelten, regelt das Wasserstraßen- und Schifffahrtsamt.</p>',
+  q:"Wem gehört der Fluss: den Schiffen, den Schwimmenden, allen? Und wer entscheidet das?",
+  d:"Geh an die Spree, wo du wohnst. Was fährt auf dem Wasser, wer sitzt am Ufer, kommt man überhaupt ans Wasser heran? Wo würdest du baden, wo nicht?"},
+ thf:{t:"Das Tempelhofer Feld: Freifläche oder Bauland?",k:"Fall 3",
+  x:"Ein alter Flughafen, größer als der Tiergarten, ein Volksentscheid und eine Stadt, der Wohnungen fehlen.",
+  z:[["2008","Der Flughafen Tempelhof schließt. 2010 wird das Feld als Park geöffnet, rund 300 Hektar."],
+     ["25. Mai 2014","Volksentscheid: Rund 64 Prozent stimmen für ein Gesetz, das das Feld frei hält. Seitdem ist Bauen dort verboten."],
+     ["2023","CDU und SPD vereinbaren, eine „behutsame Randbebauung“ zu prüfen. In einer Bürgerwerkstatt ist die Mehrheit dagegen."],
+     ["Mai 2026","In einer Umfrage sind knapp zwei Drittel der Berlinerinnen und Berliner für eine Randbebauung."],
+     ["Herbst 2026","Wahlkampfthema. Nach der Wahl einigen sich Linke, Grüne und SPD in ihrem Sondierungspapier: Das Feld bleibt unbebaut."],
+     ["4. Januar 2027","Der Koalitionsvertrag soll vorgestellt werden. Dann steht es schwarz auf weiß."]],
+  w:[["Initiative „100 % Tempelhofer Feld“","Volksentscheid 2014","Die Bürger haben entschieden. Das Feld ist ein einzigartiger Freiraum, und Berlin hat genug andere Flächen.","Darf ein Parlament einen Volksentscheid ändern? Und wenn ja, nach wie vielen Jahren?"],
+     ["Befürworter einer Randbebauung","z. B. CDU, Teile der SPD, Wirtschaft","Die Welt hat sich seit 2014 verändert. Es fehlen Wohnungen, und am Rand könnte man bauen, ohne das Feld zu zerstören.","Wer würde in den neuen Wohnungen wohnen, und wer zahlt die Miete?"],
+     ["Grüne und Linke","Opposition bis 2026","Berlin hat kein Flächenproblem, sondern baut zu langsam. Der Senat lenke mit dem Feld vom eigenen Rückstand ab.","Prüf die Zahl: Wie passen 249.000 mögliche Wohnungen ohne Feld und 272.000 gebrauchte Wohnungen bis 2040 zusammen?"]],
+  p:[["frei","Das Feld bleibt ganz frei"],["rand","Am Rand bauen, die Mitte bleibt frei"],["neu","Neu abstimmen lassen"]],
+  fx:{frei:"Dann überleg: Wo sollen die fehlenden Wohnungen stattdessen entstehen, und wie schnell?",rand:"Dann überleg: Wie verhinderst du, dass aus dem Rand nach und nach mehr wird?",neu:"Ein neuer Volksentscheid ist demokratisch. Aber: Wie oft darf man fragen, bis das Ergebnis passt?"},
+  e:'<p><b>Ein Argument, das in beiden Fällen auftaucht:</b> Große Städte werden im Sommer heißer als ihr Umland. Wasser und offene Wiesen kühlen. Das sagen die, die freie Flächen erhalten wollen. Die Gegenseite sagt: Wer keine Wohnung findet, hat von kühler Luft wenig.</p>',
+  q:"Was ist wichtiger: der Raum, den alle teilen, oder die Wohnung, die einer dringend braucht? Und muss man das überhaupt gegeneinander stellen?",
+  d:"Geh aufs Feld und lauf eine Weile am Rand entlang, dort, wo gebaut werden könnte. Was ist da jetzt? Wer ist da? Was würde fehlen, was käme dazu?"}};
+var BWS={};try{BWS=JSON.parse(ld("bwS")||"{}")||{};}catch(e){BWS={};}
+function bwSave(){try{sv("bwS",JSON.stringify(BWS));}catch(e){}}
+function viewBerlinFall(id){var F=BW_F[id],S=BWS[id]||{},h='<div class="drw bsw"><button class="back drback" data-go="berlin">‹ Berlin aktuell</button>';
+ h+='<div class="bskopf"><p class="bskk">Berlin streitet · '+F.k+'</p><h1>'+esc(F.t)+'</h1><p>'+esc(F.x)+'</p></div>';
+ h+='<p class="bglern"><b>Hier lernst du,</b> einen Berliner Streit zu entwirren: was entschieden ist, wer was will und warum, und wie du dir selbst ein Urteil bildest.</p>';
+ h+='<h2 class="drsec">Wie es kam</h2><div class="dizeit bszeit"><ol>'+F.z.map(function(z){return '<li><span class="bszb"><b>'+esc(z[0])+'</b><span>'+esc(z[1])+'</span></span></li>';}).join("")+'</ol></div>';
+ h+='<h2 class="drsec">Wer will was?</h2><p class="drsub">Sinngemäß, nach Berichten von Zeitungen, Senat und Initiativen.</p><div class="drparl">'+F.w.map(function(r){return '<div class="drpr"><p class="drprf">'+esc(r[0])+' <small>'+esc(r[1])+'</small></p><p>'+esc(r[2])+'</p><p class="drprq"><b>Der Fuchs fragt:</b> '+esc(r[3])+'</p></div>';}).join("")+'</div>';
+ h+='<div class="bgsec">'+F.e+'</div>';
+ h+='<h2 class="drsec">Und du?</h2><p class="drimps">'+esc(F.q)+'</p><div class="drpos twpos">'+F.p.map(function(p){return '<button data-bwpos="'+id+':'+p[0]+'"'+(S.p===p[0]?' class="on"':'')+'>'+esc(p[1])+'</button>';}).join("")+'</div>';
+ if(S.p)h+=rdFig("fox",F.fx[S.p])+'<textarea data-bwt="'+id+':t" class="bgta" rows="3" placeholder="Ich bin dafür, weil … Die Gegenseite hat recht, wenn …">'+esc(S.t||"")+'</textarea>';
+ h+='<h2 class="drsec">Draußen</h2><div class="bgsec"><p>'+esc(F.d)+'</p><textarea data-bwt="'+id+':d" class="bgta" rows="3" placeholder="Ich habe gesehen … Mich hat überrascht …">'+esc(S.d||"")+'</textarea></div>';
+ h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du kennst die Geschichte des Streits, die wichtigsten Seiten und ihre Gründe. Du hast selbst Stellung bezogen und weißt, was die Gegenseite fragen würde. Deine Notizen bleiben nur auf diesem Gerät.</p></div></div>';
+ return h;}
+viewInfo=(function(old){return function(){if(ST.tab==="berlinspree")return viewBerlinFall("spree");if(ST.tab==="berlinthf")return viewBerlinFall("thf");return old.apply(this,arguments);};})(viewInfo);
+viewBerlin=(function(old){return function(){var h=old.apply(this,arguments),k='<h2 class="drsec">Mitmischen in deinem Bezirk</h2>',i=h.indexOf(k);
+ var c=['spree','thf'].map(function(id,n){var F=BW_F[id];return '<button class="bscard" data-go="'+(id==="spree"?"berlinspree":"berlinthf")+'"><span class="bskk">'+F.k+'</span><b>'+esc(F.t)+'</b><small>'+esc(F.x)+'</small><i>›</i></button>';}).join("");
+ return i>=0?h.slice(0,i)+c+h.slice(i):h+c;};})(viewBerlin);
+document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="berlinspree"],[data-go="berlinthf"]');if(g){e.preventDefault();e.stopImmediatePropagation();ST.tab=g.getAttribute("data-go");render();window.scrollTo(0,0);return;}
+ var b=e.target.closest&&e.target.closest("[data-bwpos]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var p=b.getAttribute("data-bwpos").split(":"),y=window.scrollY;BWS[p[0]]=BWS[p[0]]||{};BWS[p[0]].p=p[1];bwSave();render();window.scrollTo(0,y);},true);
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute)return;var a=t.getAttribute("data-bwt");if(!a)return;var p=a.split(":");BWS[p[0]]=BWS[p[0]]||{};BWS[p[0]][p[1]]=t.value;bwSave();});
+try{RFR.push({id:"berlinspree",ic:"🌊",n:"Baden in der Spree?",reg:"S",d:2,go:'data-go="berlinspree"',e:"Seit 1925 ist Baden in der Spree mitten in Berlin verboten. Soll das so bleiben?",t:"Einen Berliner Streit entwirren und selbst Stellung beziehen.",w:"Wenn du im Sommer an der Spree stehst."},
+ {id:"berlinthf",ic:"🛫",n:"Tempelhofer Feld: frei oder bauen?",reg:"S",d:2,go:'data-go="berlinthf"',e:"Volksentscheid, Wohnungsnot und ein riesiges Feld: Wer entscheidet?",t:"Einen Berliner Streit entwirren und selbst Stellung beziehen.",w:"Wenn über Wohnungen oder Freiflächen gestritten wird."});}catch(e){}
+try{SU_KW.berlinspree="spree baden flussbad schwimmen spreekanal museumsinsel paddeln kajak sup badeverbot fluss wasserstadt berlin";SU_KW.berlinthf="tempelhofer feld tempelhof thf randbebauung volksentscheid wohnungen wohnungsnot freifläche park flughafen berlin";}catch(e){}
+try{DR_THEMEN.forEach(function(T){if(T[2]&&T[2].indexOf("berlin")>=0){["berlinthf","berlinspree"].forEach(function(id){if(T[2].indexOf(id)<0)T[2].splice(T[2].indexOf("berlin")+1,0,id);});}});}catch(e){}
+try{ENTD_NEU.berlinspree="2027-01-06";ENTD_NEU.berlinthf="2027-01-06";ENTD.unshift({t:"Baden in der Spree?",x:"Seit 1925 verboten. Soll das so bleiben?",go:'data-go="berlinspree"',e:"🌊",c:"#2E6B8E",neu:"2027-01-06"},{t:"Tempelhofer Feld: frei oder bauen?",x:"Volksentscheid gegen Wohnungsnot",go:'data-go="berlinthf"',e:"🛫",c:"#4F7A43",neu:"2027-01-06"});}catch(e){}
+try{if(typeof GZ_NEXT==="object"){GZ_NEXT.berlinspree="berlinthf";GZ_NEXT.berlinthf="berlin";}}catch(e){}
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
