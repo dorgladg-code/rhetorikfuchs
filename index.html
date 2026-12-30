@@ -8864,6 +8864,8 @@ html body .hmbrb .hmbrt b{font-size:1em}
 .ortkat.ortverb{background:#EAF5EE;border-left-color:#2E7D4F;margin-top:28px}
 .orttermin{display:block;margin-top:5px;font-style:normal;font-weight:800;font-size:.86em;color:#2E7D4F}
 #ort_kiez{scroll-margin-top:90px}
+
+button.ortk.ortgo{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .wbx{display:flex;flex-direction:column;gap:12px;margin-top:16px}
 .wbk{background:#fff;border:2px solid #EADCCB;border-radius:16px;padding:14px 16px}
 .wbk p{margin:0 0 8px;line-height:1.45}.wbh{font-weight:800;font-size:1.05em}
@@ -24205,7 +24207,9 @@ var ORTE=[
   ["gutenberg.org","Ein digitaler Ort: zehntausende freie Originaltexte, von Aristoteles bis Sherlock Holmes.","https://www.gutenberg.org","gutenberg.org"]]],
  ["🏛️","Politik live erleben",[
   ["Abgeordnetenhaus von Berlin","Werktags offen, mit Ausweis. Plenarsitzungen von der Tribüne verfolgen, Ausstellungen in der Wandelhalle kostenlos ansehen.","https://parlament-berlin.de/das-haus/ausstellungen-im-parlament","parlament-berlin.de"],
-  ["Deutscher Bundestag","Eine Debatte von der Tribüne erleben, kostenlos, am besten einige Wochen vorher anmelden.","https://www.bundestag.de/besuche/besucheinerplenarsitzung","bundestag.de",'IMG_T_BT']]],
+  ["Deutscher Bundestag","Eine Debatte von der Tribüne erleben, kostenlos, am besten einige Wochen vorher anmelden.","https://www.bundestag.de/besuche/besucheinerplenarsitzung","bundestag.de",'IMG_T_BT'],
+  ["BVV, das Parlament deines Bezirks","Jeder Berliner Bezirk hat seine Bezirksverordnetenversammlung. Die Sitzungen sind öffentlich, und in der Einwohnerfragestunde dürfen Menschen aus dem Bezirk selbst Fragen stellen, meist vorher schriftlich angemeldet. Die Regeln unterscheiden sich je Bezirk. Fuchs-Aufgabe: Stell eine Frage zu deiner Straße oder deinem Park. Die Links für alle zwölf Bezirke stehen in „Berlin aktuell“.","go:berlin","Zu den zwölf Bezirken"],
+  ["Abgeordnete in deinem Kiez","Viele Abgeordnete des Berliner Abgeordnetenhauses und des Bundestags haben ein Büro im Wahlkreis und bieten Sprechstunden an. Dort kannst du ohne Termin bei der Politik vorbeischauen oder dein Anliegen persönlich vortragen. Wer deinen Wahlkreis vertritt, findest du auf den Seiten der Parlamente. Fuchs-Aufgabe: Bring eine Frage mit, auf die du eine echte Antwort willst, und frag nach, was mit deinem Anliegen passiert.","https://www.parlament-berlin.de","parlament-berlin.de"]]],
  ["🖼️","Schauen und deuten",[
   ["Staatliche Museen zu Berlin","Erst sehen, dann deuten: Nationalgalerie, Hamburger Bahnhof, Bode-Museum und viele mehr. Bis 18 ist der Eintritt frei.","https://www.smb.museum/ausstellungen/aktuell/","smb.museum",'IMG_T_BODE'],
   ["GRIPS Theater, Hansaplatz","Altonaer Straße 22, am U-Bahnhof Hansaplatz. Theater für Kinder und Jugendliche, berühmt durch „Linie 1“, oft mit Stücken über Ausgrenzung, Mut und Mitbestimmung. Fuchs-Aufgabe: Nach Vormittagsvorstellungen kann man auf Anfrage die Schauspielerinnen und Schauspieler befragen. Bereite drei gute Fragen vor: eine zum Stück, eine zur Rolle und eine, die du dir danach selbst stellst.","https://www.grips-theater.de","grips-theater.de"]]],
@@ -24221,7 +24225,7 @@ function viewOrte(){var mail=(typeof FB_MAIL!=="undefined")?FB_MAIL:"";
  h+='<div class="ortkat"><b>🔍 Vom Fuchs entdeckt</b><small>Empfehlungen des Fuchses, unabhängig ausgewählt. Keine Partnerschaft, keine Werbung.</small></div>';
  ORTE.forEach(function(g){h+='<h2 class="orth"'+(g[1]==="Im Kiez"?' id="ort_kiez"':'')+'>'+g[0]+' '+esc(g[1])+'</h2><div class="ortl">'+g[2].map(function(o){var img=o[4]&&window[o[4]]?'<img src="'+window[o[4]]+'" alt="">':'';
   var ev=o[5]&&new Date().toISOString().slice(0,10)<=o[5][0]?'<i class="orttermin">📅 '+esc(o[5][1])+'</i>':'';
-  return '<a class="ortk'+(img?' mitb':'')+'" href="'+o[2]+'" target="_blank" rel="noopener">'+img+'<span class="ortt"><b>'+esc(o[0])+'</b><small>'+esc(o[1])+'</small>'+ev+'<em>'+esc(o[3])+' ›</em></span></a>';}).join("")+'</div>';});
+  var gi=o[2].indexOf("go:")===0;return (gi?'<button type="button" class="ortk ortgo" data-go="'+o[2].slice(3)+'">':'<a class="ortk'+(img?' mitb':'')+'" href="'+o[2]+'" target="_blank" rel="noopener">')+img+'<span class="ortt"><b>'+esc(o[0])+'</b><small>'+esc(o[1])+'</small>'+ev+'<em>'+esc(o[3])+' ›</em></span>'+(gi?'</button>':'</a>');}).join("")+'</div>';});
  h+='<div class="ortkat ortverb"><b>🤝 Mit dem Fuchs verbunden</b><small>Orte, die ausdrücklich mitmachen: die Fuchsfrage aushängen, Flyer auslegen, zu Gesprächsabenden einladen. Bald hier.</small></div><div class="ortkiez"><p>Kennst du einen Ort zum Mitdenken, oder möchte dein Ort mitmachen?</p>'+(mail?'<a class="btn" href="mailto:'+mail+'?subject='+encodeURIComponent('Ein Ort zum Mitdenken')+'">✉️ Dem Fuchs schreiben</a>':'')+'</div>';
  h+='<p class="small ortq">Alle Angaben ohne Gewähr, Stand Dezember 2026. Fotos: privat.</p></div>';return h;}
 viewInfo=(function(old){return function(){if(ST.tab==="orte")return viewOrte();return old.apply(this,arguments);};})(viewInfo);
