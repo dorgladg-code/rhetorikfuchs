@@ -9870,6 +9870,7 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .latf{margin:8px 0 0}
 .bsw .bgsec mark.rfmk{background:#FFF1C9}
 
+.bgwhy{display:block;margin-top:6px;font-size:.82rem;color:#5D5870}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -28543,6 +28544,198 @@ function wrAufraeumen(){var tab=ST.tab;
 render=(function(old){return function(){var r=old.apply(this,arguments);try{wrAufraeumen();}catch(e){}return r;};})(render);
 /* Heute mitreden soll nicht dasselbe zeigen wie das Thema der Woche. */
 heuteZeilen=(function(old){return function(){var Z=old.apply(this,arguments);try{var kw=(typeof TW!=="undefined"&&TW.id&&TW.id.indexOf("kuba")===0)?"Kuba":"";if(kw)Z.forEach(function(z,i){if(z[0]==="Heute mitreden"&&String(z[1]).indexOf(kw)>=0){var alt=[["Baden in der Spree?","Seit 1925 verboten. Soll das so bleiben?",'data-go="berlinspree"'],["Tempelhofer Feld: frei oder bauen?","Volksentscheid gegen Wohnungsnot: Wer entscheidet?",'data-go="berlinthf"']][new Date().getDate()%2];Z[i]=[z[0],alt[0],alt[1],alt[2],z[4]];}});}catch(e){}return Z;};})(heuteZeilen);
+
+/* 30.12.2026 spät (Doreen: „Ja“ zur Vorschau): Fuchstraining „Nicht jedes Weil ist ein Grund“, Schritt 4, nach dem Vorschlag des Fuchstrainers vom 29.12.
+   Korrekturen an Erkennungswörtern (Wortgrenzen), Varianten b, neue Grund-Typen, Scheingründe mit Vorrang, starke Einwand-Wörter,
+   Zirkel-Regel für kurze Gründe, zweite Runde, vier Profi-Behauptungen. Fakten in Rückfragen geprüft: Wahlalter 21 bis zur
+   Grundgesetzänderung 1970; Europawahl ab 16 in Deutschland; Destatis: Autobahnen knapp 7 % der Unfälle mit Personenschaden (2023).
+   Zitat-Hinweise (Aristoteles, Schopenhauer, Kant, Leibniz, Grice) nur sinngemäß bzw. kurz mit Fundstelle. */
+(function(){if(typeof FF==="undefined"||!FF.begr0)return;
+function T(i,k){var L=FF["begr"+i].ty;for(var n=0;n<L.length;n++)if(L[n].k===k)return L[n];return null;}
+function fix(i,k,o){var t=T(i,k);if(!t)return;
+ (o.rep||[]).forEach(function(r){t.kw=t.kw.map(function(re){return re.source===r[0]?r[1]:re;}).filter(Boolean);});
+ (o.del||[]).forEach(function(s){t.kw=t.kw.filter(function(re){return re.source!==s;});});
+ if(o.add)t.kw=t.kw.concat(o.add);if(o.b)t.say=[t.say,o.b];}
+function add(i,k,kw,a,b,r){FF["begr"+i].ty.splice(FF["begr"+i].ty.length-1,0,{k:k,kw:kw,say:[a,b],r:r});}
+function stark(i,L){FF["begr"+i].stark=L;var g=T(i,"gegen");if(g)g.kw=g.kw.concat(L);}
+
+/* ── Schulgarten (begr0) ── */
+fix(0,"tun",{rep:[["erde",/\berde\b/]],add:[/gem(ü|ue|u)se\w*/,/\banbau\w*|angebaut/,/selbst (ge|an)?(zogen|pflanzt|baut|ziehen)/,/praktisch\w*/,/in echt/,/biologie|\bbio ?unterricht/,/buddel\w*/],b:"{w}: Das kenne ich. Was ich selbst gepflanzt habe, vergesse ich nicht so schnell."});
+fix(0,"essen",{rep:[["essen",/\bessen\b/]],add:[/gesunt/,/ern(ä|ae|a)hr\w*/,/lecker\w*/,/schmeck\w*/,/\bsalat\w*/,/tomate\w*/,/fast ?food|\bzucker/],b:"Du schreibst {w}. Selbst geerntet schmeckt manches anders, zumindest erzählen das alle, die es probiert haben."});
+fix(0,"bewegung",{rep:[["sport",/\bsport\w*/]],add:[/drau(ß|ss|s)en/,/bildschirm\w*/,/\bhandy\w*/,/frische?n? luft/,/\baktiv\w*/,/\brumsitzen|stillsitzen/],b:"{w}: Du holst die Schule vom Stuhl. Das ist schon mal ein Unterschied zum Klassenzimmer."});
+fix(0,"natur",{add:[/umwelt/,/nachhaltig\w*/,/biodivers\w*/,/in der stadt|gro(ß|ss)stadt|stadtkind\w*/,/lebensraum/,/(co2|klimawandel)/],b:"Du schreibst {w}. Dann ist der Garten nicht nur für euch da, sondern auch für die, die nicht mitreden können."});
+fix(0,"verantwortung",{add:[/k(ü|ue|u)mmer\w*/,/zuverl(ä|ae|a)ssig\w*/,/durchhalt\w*/,/teamwork/],b:"{w}: Ein Beet merkt sofort, wenn sich keiner kümmert. Das ist ehrlicher als manche Note."});
+fix(0,"ruhe",{add:[/chill\w*/,/runterkomm\w*|runter ?zu ?kommen|kommt (man )?runter/,/mental\w*/,/\bpsych\w*/,/abwechslung/],b:"Du schreibst {w}. Ich gieße selbst manchmal nur, um nachzudenken."});
+fix(0,"gegen",{rep:[["kost\\w*",/\bkost(en|et|spielig)\b/]],add:[/\bteuer\w*/,/ferien/]});
+stark(0,[/wer gie(ß|ss)t/,/kein interesse/,/kein\w* platz/]);
+add(0,"herkunft",[/woher\b/,/supermarkt\w*/,/herkunft/,/wie (gem(ü|ue|u)se|essen|lebensmittel) (w(ä|ae|a)chst|entsteht)/,/w(ä|ae|a)chst nicht im/],"{w}: Du willst wissen, wo das Essen herkommt. Das wissen erstaunlich wenige.","Du schreibst {w}. Ein Garten zeigt den Weg vom Samen bis zum Teller, den sieht man im Laden nie.","Der Fuchs hält dagegen: Das kann man auch auf einem Bauernhof sehen, bei einem Ausflug. Warum braucht es dafür einen Garten an jeder Schule?");
+add(0,"faecher",[/f(ä|ae|a)cher\w*/,/\bmathe\w*/,/chemie/,/projekt\w*/,/ausrechnen|vermessen/],"{w}: Du siehst den Garten als Klassenzimmer für mehrere Fächer.","Du schreibst {w}. Ein Beet ausmessen ist Mathe, die man anfassen kann.","Der Fuchs hält dagegen: Dafür reicht auch ein Ausflug in den Park. Was kann nur ein eigener Garten?");
+add(0,"stolz",[/stolz\w*/,/erfolg\w*/,/selbst ?gemacht|selber gemacht/,/eigene\w* (ernte|gem|tomat|pflanz|beet)\w*/,/ergebnis\w*/,/schlechte noten|nicht so gut in der schule|andere st(ä|ae|a)rken/],"{w}: Du denkst an das Gefühl, etwas geschafft zu haben. Das gibt es im Unterricht nicht oft zum Anfassen.","Du schreibst {w}. Im Garten zählt, was wächst, nicht, was man gut erklären kann.","Der Fuchs hält dagegen: Und wenn nichts wächst, weil die Schnecken schneller waren? Trägt dein Grund dann noch?");
+add(0,"leben",[/f(ü|ue|u)rs leben/,/\bsp(ä|ae|a)ter\b/,/selbst ?versorg\w*/,/selbst einen garten/,/(ü|ue|u)berleben/,/im alltag/,/eigene\w* garten/],"{w}: Du denkst über die Schule hinaus. Gute Gründe schauen oft in die Zukunft.","Du schreibst {w}. Ich habe auch schon Dinge gelernt, die ich erst Jahre später gebraucht habe.","Der Fuchs hält dagegen: Fürs Leben braucht man auch Steuern, Mietverträge und Kochen. Warum gerade der Garten?");
+
+/* ── Klassenfahrten (begr1) ── */
+fix(1,"gemeinschaft",{add:[/klassen ?zusammenhalt/,/lernt (sich|man) .{0,15}kennen/,/neue freund\w*/,/au(ß|ss)enseiter\w*/,/\bquatsch\w*/,/abends/,/cliquen?/],b:"{w}: Ehrlich gesagt lerne ich Leute auch erst richtig kennen, wenn wir zusammen den Bus verpasst haben."});
+fix(1,"lernen",{rep:[["lern\\w*",/\blern\w*|\bgelernt/],["sehen",/\b(an)?sehen\b|\bgesehen/]],add:[/exkursion\w*/,/muse(um|en)\w*/,/gedenkst(ä|ae|a)tte\w*/,/\bkz\b/,/ausland\w*/,/sprache\w*/,/horizont/],b:"Du schreibst {w}. Ein Ort erzählt manchmal mehr als drei Seiten im Buch."});
+fix(1,"gerecht",{rep:[["alle\\b",/\balle (fahren|kommen|sind|mit|dabei|gleich)\w*/]],add:[/chancengleich\w*/,/egal wie viel geld/,/arm\b|\barmut/],b:"{w}: Eine Pflicht kann schützen, damit niemand allein zu Hause bleibt."});
+fix(1,"selbst",{rep:[["mut\\b",/\bmut(ig\w*)?\b/]],add:[/selbst(st)?(ä|ae|a)n(d|di)?ig\w*/,/ohne (die )?eltern/,/von zu ?hause weg/,/organisier\w*/],b:"Du schreibst {w}. Ein paar Tage selbst den Koffer packen, das kann kein Unterricht."});
+fix(1,"gegen",{rep:[["kost\\w*",/\bkost(en|et|spielig)\b/]],add:[/\bteuer\w*/,/zwingen|gezwungen/,/nicht jede\w* will/]});
+add(1,"lehrkraft",[/lehrer\w*/,/lehrkr(ä|ae|a)ft\w*/,/von einer anderen seite/,/au(ß|ss)erhalb vom unterricht/],"{w}: Du denkst an das Verhältnis zu den Lehrkräften. Auf einer Fahrt sieht man sich ohne Notenbuch.","Du schreibst {w}. Nach einer Fahrt redet man oft anders miteinander, auch im Unterricht.","Der Fuchs hält dagegen: Das wäre ein Grund, gern mitzufahren. Ist es auch ein Grund für eine Pflicht?");
+add(1,"erinnerung",[/erinner\w*/,/unvergess\w*/,/noch (in |nach )?jahren/,/f(ü|ue|u)rs leben/,/erz(ä|ae|a)hl\w* (man )?(noch|sp(ä|ae|a)ter)/,/momente?\b/],"{w}: Du denkst an das, was bleibt. Von der Schulzeit erzählt man oft zuerst die Fahrten.","Du schreibst {w}. Ich erinnere mich an keine Mathestunde, aber an jede Nacht in der Jugendherberge. Fast jede.","Der Fuchs hält dagegen: Erinnerungen bleiben auch von schlechten Fahrten. Macht das die Pflicht besser oder schlechter?");
+add(1,"erstesmal",[/nie (in den )?urlaub/,/kein(en)? urlaub/,/noch nie (weg|verreist|am meer|in )/,/\bverreis\w*/,/einzige\w* (reise|urlaub)/,/\bdas meer\b/,/die berge\b/],"{w}: Du denkst an die, für die es die einzige Reise im Jahr ist.","Du schreibst {w}. Dann ist die Fahrt für manche mehr als ein Ausflug.","Der Fuchs hält dagegen: Dann müsste die Schule auch dafür sorgen, dass es bezahlbar ist. Gehört das zu deinem Grund dazu?");
+add(1,"auszeit",[/kein(en)? unterricht/,/schulfrei/,/abwechslung/,/pause vo(m|n der)/,/mal (raus|weg)/,/kein(e)? (schule|mathe|test)/],"{w}: Ehrlich, das denken viele. Mich hat eine Woche ohne Unterricht auch nie gestört.","Du schreibst {w}. Ich verstehe dich. Aber erklärt das, warum es eine Pflicht sein soll?","Ist das ein Grund für eine Pflicht, oder ein Grund, warum du gern mitfährst? Was ist der Unterschied?");
+
+/* ── Wählen ab 16 (begr2) ── */
+fix(2,"betroffen",{rep:[["folgen",/\bfolgen\b|\bauswirkung\w*/]],add:[/rente\w*/,/schulden/,/unsere generation|junge\w* (leute|menschen)/,/l(ä|ae|a)nger (davon|damit)/],b:"{w}: Wer am längsten mit einer Entscheidung lebt, will vielleicht auch mitentscheiden. Das klingt erst mal fair."});
+fix(2,"reife",{rep:[["reif\\w*",/\breif\w*/]],add:[/schlau genug/,/vern(ü|ue|u)nftig/,/k(ö|oe|o)nnen (das )?(auch|schon)/,/\bmit 16 (wei(ß|ss)|kann|ist)\w*/],b:"Du schreibst {w}. Das behaupten beide Seiten über sich selbst, darum braucht es einen Beleg."});
+fix(2,"pflichten",{add:[/arbeiten gehen|\bjob\w*/,/strafm(ü|ue|u)ndig|strafrecht\w*/],b:"{w}: Wer mitzahlt, will mitreden. Das Argument ist älter als die Bundesrepublik."});
+fix(2,"beteiligung",{rep:[["stimme\\w*",/\bstimmen?\b|\bmitstimm\w*/]],del:["interesse\\w*"],add:[/ernst genommen/,/\binteresse an\b|\binteressiert\b/,/\beinflu(ss|ß)/,/gew(ö|oe|o)hn\w*/],b:"Du schreibst {w}. Vielleicht wird Wählen zur Gewohnheit, wenn man früh damit anfängt. Vielleicht."});
+fix(2,"gegen",{add:[/unreif\w*/]});
+stark(2,[/kein\w* interesse/,/unreif\w*/,/zu jung/,/zu leicht beeinflu\w*/,/keine ahnung/]);
+add(2,"schule",[/politik ?unterricht|sozialkunde|gemeinschaftskunde|politische\w* bildung|\bpw\b/,/in der schule|im unterricht/,/juniorwahl|u ?18 ?wahl/],"{w}: Du sagst, mit 16 sitzt man ohnehin mitten in der politischen Bildung.","Du schreibst {w}. Dann wäre die Schule die Vorbereitung und die Wahl die Prüfung.","Der Fuchs hält dagegen: Politikunterricht heißt noch nicht, dass man sich eine eigene Meinung gebildet hat. Woran sieht man das?");
+add(2,"aeltere",[/(ä|ae|a)ltere\w*/,/rentner\w*/,/alte\w* (leute|menschen)/,/die mehrheit/,/boomer/,/demogra(f|ph)\w*/,/in der minderheit/],"{w}: Du schaust auf das Gewicht der Generationen. Ältere sind bei Wahlen viele.","Du schreibst {w}. Das ist ein Argument über Gerechtigkeit zwischen Jung und Alt.","Der Fuchs hält dagegen: Auch mit Wählen ab 16 blieben die Älteren in der Mehrheit. Ändert sich dann wirklich etwas?");
+add(2,"grenze",[/willk(ü|ue|u)r\w*/,/warum (gerade |ausgerechnet )?18/,/einfach eine zahl|nur eine zahl/,/an einem tag/,/geburtstag/],"{w}: Du stellst die Grenze selbst in Frage. Jede Altersgrenze ist ein bisschen willkürlich.","Du schreibst {w}. Das stimmt für jede Grenze, auch für 16.","Der Fuchs hält dagegen: Wenn jede Grenze willkürlich ist, warum dann 16 und nicht 14?");
+add(2,"medien",[/nachrichten/,/social media|tiktok|insta\w*|youtube/,/online/,/informier\w* (sich|uns|mich)/],"{w}: Du sagst, Jugendliche bekommen heute viel mit.","Du schreibst {w}. Informationen sind wirklich nur einen Daumen entfernt.","Der Fuchs hält dagegen: Online landet man auch schnell in einer Blase. Woran erkennst du, ob deine Infos stimmen?");
+
+/* ── Wählen ab 18 (begr3) ── */
+fix(3,"reife",{add:[/lebenserfahr\w*/,/\b(ä|ae)lter\w*/,/mehr erfahr\w*/],b:"Du schreibst {w}. Erfahrung lässt sich schlecht abkürzen, das stimmt."});
+fix(3,"volljaehrig",{add:[/\bvolljährig|volljaehrig|volljahrig/,/18 (ist|gilt)/,/f(ü|ue|u)r alles andere/],b:"{w}: Eine Grenze für alles. Das ist wenigstens leicht zu merken."});
+fix(3,"einfluss",{del:["eltern"],add:[/fake ?news/,/algorithm\w*/,/influencer\w*/],b:"Du schreibst {w}. Ich lasse mich auch beeinflussen, ehrlich gesagt nicht nur online."});
+fix(3,"schutz",{rep:[["druck",/\bdruck\b|\bunter druck/],["schutz",/\bschutz\b/]],add:[/jugend genie(ß|ss)\w*/,/kindheit/],b:"{w}: Ein Recht als Last. Darüber habe ich noch nie nachgedacht."});
+fix(3,"wissen",{rep:[["politik\\w*",/ahnung von politik|\bpolitisch\w* (wissen|bildung)/],["wissen",/\bwissen\b/]],add:[/parteien?/,/wahlprogramm\w*/],b:"Du schreibst {w}. Wählen setzt etwas Wissen voraus, da sind sich beide Seiten einig. Wie viel, ist der Streit."});
+fix(3,"gegen",{add:[/landtag\w*/]});
+stark(3,[/schon mit 16|ab 16 (auch|schon)/]);
+add(3,"recht",[/strafrecht\w*|jugendstraf\w*|strafm(ü|ue|u)ndig/,/gesetz\w*/,/minderj(ä|ae|a)hrig\w*/,/jugendschutz/],"{w}: Du argumentierst mit dem Recht. An vielen Stellen behandelt das Gesetz Menschen unter 18 als Jugendliche.","Du schreibst {w}. Das Gesetz zieht die Linie oft bei 18, da hast du recht.","Der Fuchs hält dagegen: Bei der Europawahl und in manchen Bundesländern darf man schon mit 16 wählen. Ist die Grenze wirklich so einheitlich?");
+add(3,"abhaengig",[/bei (den|ihren|seinen|meinen) eltern/,/abh(ä|ae|a)ngig\w*/,/taschengeld/,/noch zu ?hause/,/eltern (bestimmen|sagen|entscheiden)/],"{w}: Du sagst, mit 16 ist man noch nicht unabhängig.","Du schreibst {w}. Wer abhängig ist, entscheidet vielleicht nicht ganz frei.","Der Fuchs hält dagegen: Auch viele Studierende mit 20 hängen am Geld der Eltern und wählen trotzdem. Ist Abhängigkeit der richtige Maßstab?");
+add(3,"bewaehrt",[/bew(ä|ae|a)hrt\w*/,/(hat|klappt) (doch )?(immer|bisher|gut)/,/warum (was |etwas )?(ä|ae|a)ndern/,/tradition\w*/,/schon immer so/],"{w}: Du setzt auf das, was sich bewährt hat. Änderungen brauchen einen Grund, das ist fair.","Du schreibst {w}. Die Beweislast liegt dann bei denen, die etwas ändern wollen.","Der Fuchs hält dagegen: Bis zur Grundgesetzänderung 1970 lag das Wahlalter bei 21, und auch das wurde geändert. Warum soll es ausgerechnet jetzt bleiben?");
+add(3,"interesse",[/wahlbeteiligung/,/interessier\w* sich (eh |gar |doch )?nicht/,/kein interesse/,/gehen (eh |sowieso )?nicht w(ä|ae|a)hlen|nicht w(ä|ae|a)hlen gehen/,/\b(ist|sind) .{0,25}\begal\b/],"{w}: Du bezweifelst, dass viele das Recht nutzen würden.","Du schreibst {w}. Das ist eine Vermutung über viele. Ob sie stimmt, müsste man prüfen.","Der Fuchs hält dagegen: Auch viele Ältere gehen nicht wählen. Darf man ein Recht vorenthalten, weil manche es nicht nutzen?");
+
+/* ── Profi-Behauptungen (begr4 bis begr7) ── */
+var G={k:"gegen",kw:[],say:"Du schreibst {w}: Das klingt eher nach einem Einwand. Einwände sind wichtig, aber hier suchst du einen Grund dafür."};
+function P(i,q,th,ty,gk,gr,st){var g={};for(var x in G)g[x]=G[x];g.kw=gk;g.r=gr;FF["begr"+i]={q:"Nicht jedes Weil: „"+q+"“",th:th,ty:ty.map(function(t){return {k:t[0],kw:t[1],say:[t[2],t[3]],r:t[4]};}).concat([g]),fb:{all:["Darauf bin ich noch nicht gekommen. Erklär mir, wie das mit "+th+" zusammenhängt.","Das ist neu für mich. Was genau hat das mit "+th+" zu tun?"]}};if(st)FF["begr"+i].stark=st;}
+P(4,"Die Vier-Tage-Woche sollte bei vollem Lohn zum Normalfall werden.","der Vier-Tage-Woche",[
+ ["leistung",[/produktiv\w*/,/konzentr\w*/,/effizien\w*/,/leistung\w*/,/ausgeruht\w*/,/motivier\w*|motivation/],"{w}: Du argumentierst mit Leistung. Wer ausgeruht ist, schafft in weniger Zeit oft mehr.","Du schreibst {w}. Die Idee: Nicht die Stunden zählen, sondern was in ihnen passiert.","Der Fuchs hält dagegen: In der Pflege oder an der Kasse lässt sich Arbeit nicht verdichten. Gilt dein Grund für alle Berufe?"],
+ ["gesundheit",[/gesund\w*/,/burn ?out/,/stress\w*/,/\bkrank\w*/,/ersch(ö|oe|o)pf\w*/,/\bpsych\w*/],"{w}: Du denkst an die Gesundheit. Ein Tag mehr Erholung pro Woche ist viel.","Du schreibst {w}. Das ist ein Grund, der auch die Betriebe interessiert, wenn weniger Leute ausfallen.","Der Fuchs hält dagegen: Manche packen fünf Tage Arbeit in vier und sind danach erschöpfter. Woran würdest du merken, ob es wirklich gesünder ist?"],
+ ["fachkraefte",[/fachkr(ä|ae|a)ft\w*/,/attraktiv\w*/,/\bbewerb\w*/,/arbeitgeber\w*/,/personal\w*/,/arbeitskr(ä|ae|a)ft\w*/],"{w}: Du denkst an den Arbeitsmarkt. Wer die Vier-Tage-Woche bietet, findet vielleicht leichter Leute.","Du schreibst {w}. Das ist ein Grund aus Sicht der Betriebe, nicht nur der Beschäftigten.","Der Fuchs hält dagegen: Wenn alle weniger arbeiten, fehlen insgesamt noch mehr Arbeitsstunden. Wie geht das zusammen?"],
+ ["zeit",[/familie\w*/,/kinder\b/,/angeh(ö|oe|o)rig\w*/,/ehrenamt\w*/,/freizeit/,/hobby\w*|hobbies/,/zeit f(ü|ue|u)r/],"{w}: Du denkst an das Leben neben der Arbeit.","Du schreibst {w}. Ein Tag, der nicht der Arbeit gehört, verändert eine ganze Woche.","Der Fuchs hält dagegen: Mehr Freizeit wünschen sich die Beschäftigten. Warum sollte der Betrieb dafür den vollen Lohn zahlen?"],
+ ["versuche",[/studie\w*/,/pilot\w*/,/\btest\w*/,/versuch\w*/,/island|gro(ß|ss)britannien|england/,/firmen\W+die/,/ausprobier\w*/],"{w}: Du verweist auf Versuche. Das ist besser als nur eine Meinung.","Du schreibst {w}. Dann will ich wissen, wie der Versuch gebaut war.","Wer hat mitgemacht? Wenn nur Firmen dabei waren, die es ohnehin wollten, was zeigt der Versuch dann?"],
+ ["umwelt",[/pendel\w*/,/verkehr\w*/,/co2|klima\w*|umwelt\w*/,/arbeitsweg\w*/],"{w}: Du denkst an die Wege zur Arbeit. Ein Tag weniger Pendeln ist ein Tag weniger Stau.","Du schreibst {w}. Darauf wäre ich nicht gekommen.","Der Fuchs hält dagegen: Wer frei hat, fährt vielleicht mehr in der Freizeit. Hält dein Grund trotzdem?"]],
+ [/\bkost(en|et|spielig)\b/,/\bteuer\w*/,/wettbewerb\w*/,/nicht (in )?jede\w* (branche|beruf)/,/pflege|krankenhaus|handwerk/,/wer bezahlt|nicht bezahlbar/],"Wie würde jemand, der für die Vier-Tage-Woche ist, auf deinen Einwand antworten?");
+P(5,"Auf deutschen Autobahnen sollte ein Tempolimit von 130 km/h gelten.","dem Tempolimit",[
+ ["sicherheit",[/sicher(er|heit)\w*/,/unf(ä|ae|a)ll\w*/,/\btote\w*|verletzt\w*/,/gef(ä|ae|a)hr\w*/,/raser\w*/,/bremsweg\w*/],"{w}: Du argumentierst mit Sicherheit. Bei niedrigerem Tempo ist der Bremsweg kürzer, das ist Physik.","Du schreibst {w}. Das ist der Grund, den man in dieser Debatte am häufigsten hört.","Der Fuchs hält dagegen: Auf Autobahnen passieren nur knapp 7 Prozent der Unfälle mit Verletzten, obwohl dort sehr viel gefahren wird (Statistisches Bundesamt). Wo genau soll das Tempolimit Unfälle verhindern?"],
+ ["klima",[/co2|klima\w*|umwelt\w*/,/abgas\w*|emission\w*/,/sprit|benzin|verbrauch\w*/],"{w}: Du denkst ans Klima. Wer langsamer fährt, verbraucht weniger.","Du schreibst {w}. Ein Gesetz, das man mit einem Schild umsetzen kann. Das ist der Reiz daran.","Der Fuchs hält dagegen: Gemessen am ganzen Verkehr ist das ein kleiner Teil. Reicht ein kleiner Beitrag als Grund für ein Gesetz?"],
+ ["stress",[/stress\w*|entspannt\w*/,/aggress\w*|dr(ä|ae|a)ngel\w*|lichthupe/,/gleichm(ä|ae|a)(ß|ss)ig\w*/,/\bstau\w*/],"{w}: Du denkst an die Stimmung auf der Straße. Wenn alle ähnlich schnell fahren, wird weniger gedrängelt.","Du schreibst {w}. Das ist ein Grund, den man selten hört.","Der Fuchs hält dagegen: Manche finden gerade das Fahren ohne Limit entspannt, weil sie selbst entscheiden. Wessen Entspannung zählt?"],
+ ["ausland",[/andere\w* l(ä|ae|a)nder/,/\beuropa\w*/,/(ü|ue|u)berall (sonst|anders)/,/ausland/,/frankreich|(ö|oe|o)sterreich|niederlande/,/einzige\w* land/],"{w}: Du schaust ins Ausland.","Du schreibst {w}. Ein Vergleich ist ein guter Anfang, noch kein Beweis.","Dass andere es so machen, zeigt das schon, dass es besser ist? Was müsste man dort vergleichen?"],
+ ["mehrheit",[/umfrage\w*/,/mehrheit\w*/,/die meisten (wollen|sind daf)/],"{w}: Du argumentierst mit der Mehrheit. In einer Demokratie zählt das.","Du schreibst {w}. Bei einem Gesetz ist die Mehrheit ein Argument, bei einer Tatsache nicht. Hier geht es um ein Gesetz.","Der Fuchs hält dagegen: Mehrheiten ändern sich, und Mehrheit heißt noch nicht richtig. Was wäre dein Grund, wenn die Umfrage morgen kippt?"],
+ ["aufwand",[/schild\w*/,/g(ü|ue|u)nstig|billig/,/kostet (fast )?(nichts|kaum)/,/sofort|schnell umsetz\w*|einfach umzusetzen/],"{w}: Du argumentierst mit dem Aufwand. Ein paar Schilder sind schnell aufgestellt.","Du schreibst {w}. Schnell und billig, das hören Politikerinnen und Politiker gern.","Der Fuchs hält dagegen: Billig allein ist noch kein Grund. Was, wenn es wenig kostet, aber auch wenig bringt?"]],
+ [/freiheit\w*/,/selbst entscheid\w*/,/bevormund\w*/,/leere?n? autobahn|nachts/,/blitzer|kontroll\w*/,/spa(ß|ss)/],"Wie würde jemand, der für das Tempolimit ist, auf deinen Einwand antworten?");
+P(6,"Auf deutschen Autobahnen sollte es kein allgemeines Tempolimit geben.","dem Tempolimit",[
+ ["freiheit",[/freiheit\w*/,/selbst entscheid\w*/,/eigenverantwort\w*/,/m(ü|ue|u)ndig\w*/,/bevormund\w*/,/verbot\w*/],"{w}: Du setzt auf Freiheit. Erwachsene sollen selbst entscheiden.","Du schreibst {w}. Das ist ein Grundsatz, kein Detail. Darum wird so heftig gestritten.","Der Fuchs hält dagegen: Auf der Autobahn betrifft deine Entscheidung auch die anderen. Wo endet die Freiheit des Einzelnen?"],
+ ["schonsicher",[/(schon|ziemlich|relativ|eh) sicher/,/sicherste\w*/,/statistik\w*/,/\b(wenige|kaum) unf(ä|ae|a)ll\w*/],"{w}: Du sagst, die Autobahn ist schon vergleichsweise sicher.","Du schreibst {w}. Du nimmst der Gegenseite ihr stärkstes Argument weg, wenn das stimmt.","Der Fuchs hält dagegen: Vergleichsweise sicher heißt nicht ohne Tote. Wenn ein Limit nur wenige Unfälle verhindert, reicht das nicht schon?"],
+ ["flexibel",[/stellenweise|teilweise/,/(dort|da) wo/,/baustelle\w*/,/(gibt es )?schon (ein |viele )?(limit|schilder|begrenz)\w*/,/je nach/,/flexib\w*|anzeige\w*/],"{w}: Du sagst: Begrenzen ja, aber nur dort, wo es nötig ist.","Du schreibst {w}. Das ist kein Nein zu jeder Grenze, sondern zu einer für alle.","Der Fuchs hält dagegen: Ein Flickenteppich aus Schildern kann auch verwirren. Ist eine einheitliche Regel nicht einfacher?"],
+ ["zeit",[/schneller (an|da|am)\w*/,/\bzeit\b/,/termin\w*/,/(lange|weite)\w* strecke\w*/,/au(ß|ss)endienst|beruflich/],"{w}: Du argumentierst mit Zeit. Wer weit fährt, kommt schneller an.","Du schreibst {w}. Für manche ist die Autobahn ein Arbeitsplatz.","Der Fuchs hält dagegen: Bei viel Verkehr fährt man ohnehin selten schneller. Wie viel Zeit spart man wirklich?"],
+ ["industrie",[/autoindustrie|autobauer|hersteller/,/arbeitspl(ä|ae|a)tze/,/made in germany|ingenieur\w*|technik/],"{w}: Du denkst an die Autoindustrie.","Du schreibst {w}. Ein wirtschaftlicher Grund in einer Debatte, die meist über Sicherheit geführt wird.","Der Fuchs hält dagegen: Viele dieser Autos fahren in Ländern mit Tempolimit. Hängt der Verkauf wirklich an der deutschen Autobahn?"],
+ ["wirkungklein",[/(bringt|n(ü|ue|u)tzt|hilft)\b.{0,20}\b(kaum|wenig|nichts)\b/,/tropfen auf/,/symbol\w*/],"{w}: Du sagst, die Wirkung ist zu klein für ein Gesetz.","Du schreibst {w}. Damit greifst du die Gründe der anderen Seite an. Gut, dass du sie kennst.","Der Fuchs hält dagegen: Viele kleine Schritte ergeben zusammen einen großen. Ab wann lohnt sich ein Schritt?"]],
+ [/bremsweg\w*/,/(co2|sprit) sparen|spart (co2|sprit)/,/andere\w* l(ä|ae|a)nder|(ü|ue|u)berall in europa/,/raser\w*/,/weniger unf(ä|ae|a)ll\w*|weniger tote/],"Wie würde jemand, der gegen ein Tempolimit ist, auf deinen Einwand antworten?",[/weniger unf(ä|ae|a)ll\w*|weniger tote/]);
+P(7,"Soziale Netzwerke sollten erst ab 16 erlaubt sein.","sozialen Netzwerken",[
+ ["psyche",[/\bpsych\w*/,/depress\w*/,/selbstwert\w*|selbstbewusst\w*/,/vergleich\w*/,/k(ö|oe|o)rperbild|sch(ö|oe|o)nheits\w*/,/einsam\w*/],"{w}: Du denkst an die Psyche. Der ständige Vergleich ist ein Thema, über das viele reden.","Du schreibst {w}. Das ist ein Grund, der mit Erfahrung zu tun hat, nicht nur mit Technik.","Der Fuchs hält dagegen: Manche finden gerade online Halt, wenn sie vor Ort niemanden haben, der sie versteht. Was wird aus ihnen?"],
+ ["sucht",[/s(ü|ue|u)chtig\w*|\bsucht\b/,/abh(ä|ae|a)ngig\w*/,/scroll\w*/,/bildschirmzeit/,/algorithm\w*/,/stundenlang/],"{w}: Du denkst an das Dauerschauen. Viele Apps sind darauf gebaut, dass man bleibt.","Du schreibst {w}. Das kenne ich, ich bin auch schon in Videos versunken.","Der Fuchs hält dagegen: Mit 16 ist der Algorithmus genauso stark. Warum hilft eine Altersgrenze mehr als ein anderes Design der Apps?"],
+ ["schutz",[/mobbing|cyber\w*/,/\bhass\w*|hetze/,/beleidig\w*/,/bel(ä|ae|a)stig\w*/,/fremde\w*/,/gewalt\w*|verst(ö|oe|o)rend\w*/],"{w}: Du denkst an Schutz, vor Mobbing und vor Inhalten, die keiner sehen sollte.","Du schreibst {w}. Das ist der Grund, den viele Eltern zuerst nennen.","Der Fuchs hält dagegen: Gemobbt wird auch im Klassenchat, und der fiele vielleicht gar nicht unter die Regel. Wo ziehst du die Linie?"],
+ ["schlaf",[/schl(a|ä|ae)f\w*/,/konzentr\w*/,/\bnoten?\b/,/hausaufgab\w*/,/m(ü|ue|u)de/],"{w}: Du denkst an Schlaf und Schule.","Du schreibst {w}. Darüber reden in Klassen oft die, die es selbst merken.","Der Fuchs hält dagegen: Das könnten auch Familien regeln. Warum braucht es dafür ein Gesetz?"],
+ ["ausland",[/australien/,/andere\w* l(ä|ae|a)nder/,/frankreich|d(ä|ae|a)nemark/,/ausland/],"{w}: Du verweist auf Länder, die so etwas versuchen.","Du schreibst {w}. Dann kann man dort nachsehen, ob es wirkt.","Lässt sich das überhaupt kontrollieren? Was müsste man dort prüfen, bevor man es übernimmt?"],
+ ["daten",[/daten\w*/,/werbung/,/privatsph(ä|ae|a)re/,/konzern\w*/,/geld (verdien|mach)\w*/],"{w}: Du denkst an das Geschäft hinter den Apps.","Du schreibst {w}. Wer nichts bezahlt, ist oft selbst das, was verkauft wird. So sagt man jedenfalls.","Der Fuchs hält dagegen: Für eine Altersgrenze müssten alle ihr Alter nachweisen, auch Erwachsene. Ist das nicht auch ein Datenproblem?"]],
+ [/umgeh\w*|\bvpn\b|fake ?(alter|account)/,/medienkompetenz/,/(ü|ue|u)berwach\w*/,/ausweis\w*/,/teilhabe|ausgeschlossen/,/lernen damit umzugehen/],"Wie würde jemand, der für die Altersgrenze ist, auf deinen Einwand antworten?");
+try{BG_S.push(
+ {b:"Die Vier-Tage-Woche sollte bei vollem Lohn zum Normalfall werden.",th:"Vier-Tage-Woche",k:"woche tag tage arbeit arbeitszeit lohn freizeit stunden beschäft betrieb firma",x:"… weil man ausgeruht oft konzentrierter arbeitet.",pro:1},
+ {b:"Auf deutschen Autobahnen sollte ein Tempolimit von 130 km/h gelten.",th:"Tempolimit",k:"tempo limit autobahn schnell fahr auto geschwindig 130 unfall verkehr",x:"… weil bei niedrigerem Tempo der Bremsweg kürzer ist.",pro:1},
+ {b:"Auf deutschen Autobahnen sollte es kein allgemeines Tempolimit geben.",th:"Tempolimit",k:"tempo limit autobahn schnell fahr auto geschwindig frei freiheit verkehr",x:"… weil Erwachsene selbst entscheiden können, wie schnell sie bei freier Strecke fahren.",pro:1},
+ {b:"Soziale Netzwerke sollten erst ab 16 erlaubt sein.",th:"sozialen Netzwerken",k:"sozial netzwerk social media app tiktok insta alter 16 handy online jugend",x:"… weil man mit 13 einem Algorithmus, der auf Dauerschauen gebaut ist, wenig entgegensetzen kann.",pro:1});}catch(e){}
+})();
+
+/* ── Scheingründe (für alle Behauptungen) ── */
+var BG_SG=[
+ {k:"sg_alle",sg:2,kw:[/\b(alle|jeder|viele|die meisten|man) (das |es |so |doch )*(sagen|sagt|finden|findet|meinen|meint)\b/,/(wei(ß|ss)|wissen) (doch )?(jeder|alle)/,/das wei(ß|ss) (doch )?jeder/,/jeder macht das|machen (doch )?alle/],
+  say:["Du schreibst {w}. Ich habe kurz nachgezählt: Viele Stimmen sind noch kein Grund. Auch eine Mehrheit kann sich irren.","{w}: Das zeigt, was viele denken. Es zeigt noch nicht, warum es stimmt."],
+  why:"Ob viele etwas sagen, verrät nichts darüber, ob es stimmt. Fachbegriff: Berufung auf die Mehrheit. Schon Schopenhauer spottete sinngemäß, es gebe keine noch so absurde Meinung, die Menschen nicht übernähmen, wenn man ihnen sagt, sie sei allgemein angenommen (Eristische Dialektik, Kunstgriff 30).",
+  r:"Was sagen die vielen denn als Grund? Schreib ihn auf, dann haben wir etwas in der Hand."},
+ {k:"sg_halt",sg:2,kw:[/(halt|eben|nun mal|einfach) so\b/,/\bweil (halt|eben)\b/,/\bdarum\s*$/,/\bweil ich (es|das) sage/],
+  say:["{w}: Das sagen Erwachsene gern, wenn ihnen der Grund ausgeht. Mir geht es auch manchmal so.","Du schreibst {w}. Das ist ehrlich, aber es ist eine Tür, die zu ist. Ich klopfe trotzdem: Warum?"],
+  why:"„Ist halt so“ beendet das Gespräch, statt einen Grund zu liefern. Leibniz hätte das nicht durchgehen lassen: Nichts ist ohne zureichenden Grund (sinngemäß, Monadologie § 32).",
+  r:"Stell dir vor, jemand fragt dreimal hintereinander „Warum?“. Was wäre deine erste Antwort?"},
+ {k:"sg_autoritaet",sg:2,kw:[/weil (mein|meine|die|der|unser|unsere) (lehrer|lehrerin|mutter|mama|vater|papa|eltern|oma|opa|experten?|wissenschaftler)\w* (das|es|so) (sagt|sagen|meint|meinen|findet|finden)/,/experten (sagen|meinen) (das|es|so)\b/,/steht (so )?im internet/],
+  say:["{w}: Das ist eine Quelle, kein Grund. Die Frage ist, welchen Grund diese Person hat.","Du schreibst {w}. Ich frage bei Expertinnen und Experten auch gern nach. Aber dann will ich wissen, was sie gesagt haben."],
+  why:"Wer etwas sagt, ersetzt nicht, warum es stimmt. Fachleute können recht haben, aber dann hat ihr Grund recht.",
+  r:"Welchen Grund würde diese Person nennen, wenn du nachfragst?"},
+ {k:"sg_unsinn",sg:2,kw:[/\bmond\b/,/k(ä|ae|a)se\b/,/einh(ö|oe|o)rn\w*/,/\balien\w*/,/\blol\b|\bxd\b|haha\w*/,/\bbanane\b/],
+  say:["{w}: Das gefällt mir. Mit der Behauptung hat es aber nichts zu tun, oder kennst du einen Zusammenhang, den ich nicht sehe?","Du schreibst {w}. Ich habe kurz überlegt, ob das ein Trick ist. Ist es aber nicht: Es hängt einfach nicht zusammen."],
+  why:"Ein Satz kann ein „weil“ haben und trotzdem nichts stützen. Er muss mit der Behauptung zu tun haben. Der Sprachphilosoph Paul Grice hat dafür zwei Wörter: „Be relevant.“ Sei relevant (Logic and Conversation, 1975).",
+  r:"Jetzt im Ernst: Was würdest du jemandem sagen, der wirklich wissen will, warum?"},
+ {k:"sg_meinung",sg:1,kw:[/weil ich (das|es|sie) (so )?(gut |toll |cool )?(finde|mag|will|m(ö|oe|o)chte)/,/\bmeine meinung\b/,/\bbock (drauf|darauf|hab)/,/\bich (finde|mag) (das|es) (halt|einfach)?/],
+  say:["{w}: Deine Meinung zählt, darum bist du ja hier. Aber sie ist die Behauptung, nicht der Grund.","Du schreibst {w}. Das glaube ich dir sofort. Jemand, der es anders findet, glaubt es dir aber nicht."],
+  why:"„Ich finde das“ wiederholt nur, dass man dafür ist. Ein Grund müsste auch jemanden überzeugen, der es anders findet. Kant unterscheidet sinngemäß: Überzeugung gilt für jeden, Überredung nur für einen selbst.",
+  r:"Warum findest du das? Was müsste jemand wissen, um es auch so zu sehen?"},
+ {k:"sg_leer",sg:1,kw:[/weil (es|das|sie|er) (halt |einfach |eben |so |sehr |voll |echt )?(gut|richtig|wichtig|sinnvoll|besser|n(ö|oe|o)tig|notwendig|cool|toll|sch(ö|oe|o)n|nice)( ist| sind| w(ä|ae|a)re)/],
+  say:["{w}: Da stimme ich zu, nur weiß ich noch nicht, warum. Das „wichtig“ steckt ja schon in der Behauptung.","Du schreibst {w}. Das ist ein Urteil. Ich suche noch das, worauf es sich stützt."],
+  why:"„Weil es gut ist“ sagt fast dasselbe wie die Behauptung. Fast ein Zirkelschluss.",
+  r:"Wofür ist es gut, und für wen? Ein Beispiel reicht."}];
+var BG_ZIRKEL={k:"sg_zirkel",sg:2,say:["Moment, ich drehe mich im Kreis. Dein Grund sagt fast dasselbe wie die Behauptung.","Du schreibst die Behauptung noch einmal, nur anders. Das nennt man Zirkelschluss. Mir passiert das auch, wenn ich mir sehr sicher bin."],
+ why:"Wer die Behauptung als Grund wiederholt, setzt schon voraus, was er zeigen will. Das hat schon Aristoteles erwischt (sinngemäß, Erste Analytik II, 16: petitio principii).",r:"Was kommt Neues dazu? Fang mit „Zum Beispiel …“ an."};
+var BG_BRUECKE=["In deinem Satz steckt aber auch {w2}. Daraus kann ein echter Grund werden.","Und {w2} ist ein Anfang. Bau darauf."];
+
+function bgPick(a,t){return Array.isArray(a)?a[(t||"").length%a.length]:a;}
+function bgZirkel(claim,t){try{var cw=bgWords(claim),tw=bgWords(t),neu=tw.filter(function(x){return cw.indexOf(x)<0;});return tw.length>0&&(neu.length===0||(neu.length===1&&tw.length-neu.length>=2));}catch(e){return false;}}
+/* Zirkel-Prüfung nur noch, wenn gar nichts Neues oder ein neues Wort neben mindestens zwei aus der Behauptung steht. */
+bgFb=(function(old){return function(claim,t){var R=old.apply(this,arguments);if(!R||R.kurz||!R.r)return R;
+ R.r[1]=bgZirkel(claim,t)?["no","Sagt dein Grund vielleicht dasselbe wie die Behauptung, nur anders? Es kommen kaum neue Wörter dazu."]:["ok","Dein Grund wiederholt nicht nur die Behauptung. Ob er sie wirklich stützt, prüfst du im nächsten Schritt."];return R;};})(bgFb);
+
+function bgHits(L,O,ty){var H=[];ty.forEach(function(T){var n=0,w="";T.kw.forEach(function(re){var m=L.match(re);if(m){n++;if(!w)w=ffWord(O,m.index,m[0].length);}});if(n)H.push({T:T,n:n,w:w});});return H.sort(function(a,b){return b.n-a.n;});}
+bgFox=function(i,t){if(typeof FF==="undefined"||!FF["begr"+i])return null;var F=FF["begr"+i];t=t||"";
+ var l=" "+ffNorm(t)+" ",O=" "+t+" ";
+ var real=bgHits(l,O,F.ty),sg=bgHits(l,O,BG_SG),claim=(BG_S[i]||{}).b||"";
+ var pro=real.filter(function(h){return h.T.k!=="gegen";});
+ /* starke Einwand-Wörter: dann antwortet der Fuchs mit dem Einwand-Typ */
+ if(F.stark&&F.stark.some(function(re){return re.test(l);})){var g=real.filter(function(h){return h.T.k==="gegen";});if(g.length)pro=[];else{var gt=F.ty.filter(function(x){return x.k==="gegen";})[0];if(gt){var m0=null;F.stark.some(function(re){m0=l.match(re);return !!m0;});real=[{T:gt,n:1,w:m0?ffWord(O,m0.index,m0[0].length):""}];pro=[];}}}
+ var s2=sg.filter(function(h){return h.T.sg===2;}),s1=sg.filter(function(h){return h.T.sg===1;});
+ var Z=bgZirkel(claim,t)&&!pro.length?{T:BG_ZIRKEL,n:1,w:""}:null;
+ var S=s2[0]||Z||(!real.length?s1[0]:null);
+ if(S){var txt=bgPick(S.T.say,t).replace("{w}",S.w?ffQ(S.w):"Dein Satz");
+  if(S.T.sg===2&&pro.length)txt+=" "+bgPick(BG_BRUECKE,t).replace("{w2}",ffQ(pro[0].w));
+  txt+=' <span class="bgwhy">Warum das nicht trägt: '+esc(S.T.why)+'</span>';
+  return {hit:1,sg:1,t:txt,r:S.T.r,w:S.w||(pro[0]&&pro[0].w)||"",k:S.T.k};}
+ if(!real.length){try{ffLog("begr"+i,t);}catch(e){}var fb=F.fb.all;return {hit:0,t:esc(fb[t.length%fb.length])+' <span class="small muted">Diese Antwort ist neu für mich. Ich merke sie mir, ohne Namen, damit ich dazulerne.</span>',r:""};}
+ var use=(pro.length?pro:real).slice(0,2);
+ if(use.length===2){var a=use[0].w.toLowerCase(),b=use[1].w.toLowerCase();if(a.indexOf(b)>=0||b.indexOf(a)>=0)use=[use[0]];}
+ var txt2=use.map(function(h){return bgPick(h.T.say,t).replace("{w}",ffQ(h.w));}).join(" ");
+ var r=use[0].T.r;if(use.length===2)r="Du nennst zwei Gründe: "+ffQ(use[0].w)+" und "+ffQ(use[1].w)+". "+use[0].T.r+" Und welcher deiner beiden Gründe trägt mehr?";
+ return {hit:1,t:txt2,r:r,w:use[0].w,k:use[0].T.k};};
+
+/* ── Zweite Runde: Antwort auf die Rückfrage ── */
+var BG_Z2=[
+ {k:"seitenwechsel",kw:[/doch (nicht|dagegen)/,/umentschieden|umgestimmt/,/bin (jetzt )?(doch )?dagegen/],say:["{w}: Du wechselst die Seite. Das schaffen nicht viele, mitten im Gespräch.","Du schreibst {w}. Dann hat ein Grund gewirkt. Welcher genau?"]},
+ {k:"jaaber",kw:[/\b(ja|stimmt|schon|klar)\s+aber\b/,/\btrotzdem\b/,/\bzwar\b/],say:["{w}: Erst zugeben, dann weiter. So redet jemand, den man ernst nimmt.","Du schreibst {w}. Das „aber“ hat gesessen. Ich muss nachdenken."]},
+ {k:"zugeben",kw:[/\bstimmt\b/,/hast recht|da hast du/,/guter punkt/,/kann sein/,/\bok(ay)?\b/],say:["{w}: Du gibst mir einen Punkt. Das ist kein Rückzieher, das ist fair. Was bleibt von {vorher} übrig?","Du schreibst {w}. Wer einen Einwand annimmt, wird glaubwürdiger. Hält {vorher} trotzdem noch?"]},
+ {k:"beispiel",kw:[/zum beispiel|\bz ?b\b/,/bei uns/,/ich (habe|hab) (mal|selbst|schon)/,/meine\w* (schwester|bruder|freund\w*|klasse)/,/letzte\w* (jahr|woche)/,/studie\w*|statistik\w*|prozent/],say:["{w}: Ein Beispiel. Jetzt muss ich mich mit etwas Echtem auseinandersetzen, nicht nur mit einer Meinung.","Du schreibst {w}. Damit wird dein Grund greifbar. Ein Beispiel beweist nicht alles, aber es zeigt, dass es geht."]},
+ {k:"bedingung",kw:[/man (k(ö|oe|o)nnte|m(ü|ue|u)sste|sollte)/,/wenn man/,/solange/,/unter der bedingung/,/stattdessen/,/zuschuss|f(ö|oe|o)rder\w*/],say:["{w}: Du baust eine Bedingung ein. Damit wird dein Grund kleiner, aber fester.","Du schreibst {w}. Das ist eine Lösung für meinen Einwand. Die habe ich nicht kommen sehen."]},
+ {k:"unterschied",kw:[/nur (der|die|das|im|in|bei)\b/,/anders als/,/im gegensatz/,/der unterschied/,/kann (nur|kein)\w*/],say:["{w}: Du zeigst den Unterschied. Genau danach hatte ich gefragt.","Du schreibst {w}. Damit trennt sich dein Grund von meinem Einwand."]},
+ {k:"ausweichen",kw:[/wei(ß|ss) (ich )?(es )?nicht/,/keine ahnung/,/\begal\b/,/keine lust/,/\bidk\b/],say:["{w}: Ehrlich. Auf meine eigenen Fragen fällt mir auch nicht immer was ein. Lies {vorher} noch einmal: Hält es ohne Antwort?","Du schreibst {w}. Dann lassen wir die Frage stehen. Sie läuft nicht weg."]}];
+var BG_Z2LOG={};
+function bgZweite(S){var br=S.br||"",t=S.t||"",FX=bgFox(S.s,t)||{},vor=FX.w?ffQ(FX.w):"deinen ersten Grund";
+ var l=" "+ffNorm(br)+" ",O=" "+br+" ",H=bgHits(l,O,BG_Z2);
+ if(H.length){var h=H[0];return bgPick(h.T.say,br).replace("{w}",ffQ(h.w)).replace(/\{vorher\}/g,vor);}
+ var w1=bgWords(t),w2=bgWords(br),neu=w2.filter(function(x){return w1.indexOf(x)<0;});
+ if(w2.length&&neu.length<2)return bgPick(["Das hast du vorhin schon geschrieben. Ich wollte wissen, was dazukommt. Ein Beispiel würde helfen.","Du wiederholst "+vor+". Das bleibt richtig, aber mein Einwand steht noch."],br);
+ var F2=bgFox(S.s,br);if(F2&&F2.hit&&!F2.sg&&F2.k&&F2.k!==FX.k&&F2.k!=="gegen")return bgPick(["Jetzt kommt ein neuer Grund dazu: "+ffQ(F2.w)+". Vorhin war es "+vor+". Welcher trägt mehr?",ffQ(F2.w)+": Du legst nach. Zwei Gründe sind gut, wenn sie nicht dasselbe sagen."],br);
+ var key=S.s+"|"+br;if(!BG_Z2LOG[key]){BG_Z2LOG[key]=1;try{ffLog("begr"+S.s,"Antwort auf Rückfrage: "+br.trim());}catch(e){}}
+ return bgPick(["Danke, das merke ich mir. So lerne ich dazu.","Das muss ich zweimal lesen. Ist das ein neuer Grund oder eine Antwort auf meinen Einwand?"],br);}
+
+viewBegr=(function(old){return function(){var h=old.apply(this,arguments),S=bgS();
+ /* Profi-Behauptungen nur auf der Stufe Profi */
+ if(S.lv!==2)h=h.replace(/<button class="bgo[^"]*" data-bgs="[4-7]">[\s\S]*?<\/button>/g,"");
+ /* Begrüßung in Schritt 4 */
+ h=h.replace('<p>Wähl eine Behauptung und schreib einen eigenen Grund dazu.</p>','<p>Wähl eine Behauptung und schreib einen eigenen Grund dazu.</p>'+(typeof rdFig==="function"?rdFig("fox",S.s==null?"Jetzt drehen wir es um: Du begründest, ich halte dagegen. Nimm ruhig eine Behauptung, bei der du anderer Meinung bist.":"Bisher hast du Gründe geprüft. Jetzt baust du einen. Ich suche die Schwachstelle, versprochen."):""));
+ /* Zweite Runde */
+ var fix="Gut, das nehme ich mit. So wird dein Grund stärker.";
+ if(h.indexOf(fix)>=0){var z=fix;try{z=bgZweite(S);}catch(e){}h=h.replace(fix,z);}
+ return h;};})(viewBegr);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
