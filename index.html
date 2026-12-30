@@ -28177,16 +28177,23 @@ function moBone(k){var c={s:"#F4E3B5",z:"#EBD6B0",k:"#E9C79A",p:"#F1D9A6"}[k];re
  +{s:'<path d="M22 22h16" stroke="#2B2540" stroke-width="2.4" stroke-linecap="round"/>',z:'<path d="M22 18q8 8 16 0" fill="none" stroke="#2B2540" stroke-width="2.4" stroke-linecap="round"/>',k:'<path d="M20 26q10-12 20 0" fill="none" stroke="#2B2540" stroke-width="2.4" stroke-linecap="round"/>',p:'<circle cx="30" cy="22" r="5" fill="none" stroke="#2B2540" stroke-width="2.4"/>'}[k]
  +'</svg><small>'+MO_TIER[k][0]+'</small></span>';}
 function moWurf(){var r=Math.random(),acc=0,ks=["s","z","k","p"];for(var i=0;i<4;i++){acc+=MO_TIER[ks[i]][1];if(r<acc)return ks[i];}return "p";}
-function moSpruch(w){var n={s:0,z:0,k:0,p:0};w.forEach(function(k){n[k]++;});
- if(n.s&&n.z&&n.k&&n.p)return "Vier verschiedene Tiere! Das gilt in der Mongolei als besonders guter Wurf. Der Spruch: Ein guter Tag, um etwas Neues anzufangen.";
- if(n.p>=2)return "Das Pferd steht für Tempo. Der Spruch: Trau dich heute, als Erste oder Erster zu sprechen.";
- if(n.k>=2)return "Das Kamel steht für Ausdauer. Der Spruch: Bleib dran, auch wenn es zäh wird.";
- if(n.s>=3)return "Viele Schafe. Der Spruch: Hör heute erst zu, dann sag deine Meinung.";
- if(n.z>=3)return "Viele Ziegen. Der Spruch: Ein Umweg bringt dich heute weiter.";
- return "Ein gemischter Wurf. Der Spruch: Alles ist offen, du entscheidest selbst.";}
+/* Deutungen nach der Orakeltafel „Shagai-Orakel“ in der Ausstellung (Foto Doreen), sinngemäß in eigenen Worten. Schlüssel: Anzahl Pferd, Kamel, Schaf, Ziege. */
+var MO_ORAKEL={"4000":"Die allerbesten Vorzeichen.","0400":"Was du anpackst, gelingt.","0040":"Glück, das bleibt.","0004":"Etwas wird sehr lange dauern.",
+ "3100":"Bald kehrt jemand zurück.","3010":"Es geht glatt.","3001":"Alles im Gleichgewicht.",
+ "2110":"Glück und Freude kommen zusammen.","2011":"Gut, und ohne Hindernisse.","2101":"Gut, und es verspricht Erfolg.",
+ "2200":"Deine Arbeit wird gelingen.","2020":"Deine Arbeit trägt Früchte.","2002":"Erfolg, aber mit ein paar Hürden.",
+ "1300":"Glück auf lange Sicht.","1030":"Das Glück steht dir bei.","1003":"Viel Gerede und Streit.",
+ "1210":"Gute Nachrichten.","1120":"Das Glück ist gerade woanders.","1102":"Ein langes, gesundes Leben.",
+ "1021":"Es läuft ohne Mühe.","1201":"Bald hörst du Gutes.","1111":"Der größte Reichtum fällt dir zu.",
+ "0211":"Bleib hartnäckig dran.","0220":"Das Leben meint es gut mit dir.","0202":"Keine Hindernisse in Sicht.",
+ "0121":"Noch kein Erfolg, aber gib nicht auf.","0112":"Andere Kräfte sind gerade stärker.","0130":"Niemand mischt sich ein.",
+ "0103":"Unglück.","0031":"Erfolg.","0022":"Träume erfüllen sich.","0013":"Diesmal kein Erfolg."};
+function moSpruch(w){var n={s:0,z:0,k:0,p:0};w.forEach(function(k){n[k]++;});var key=""+n.p+n.k+n.s+n.z,t=MO_ORAKEL[key];
+ var wurf=[["p","Pferd"],["k","Kamel"],["s","Schaf"],["z","Ziege"]].filter(function(x){return n[x[0]];}).map(function(x){return n[x[0]]+"× "+x[1];}).join(", ");
+ return t?'Dein Wurf: '+wurf+'. Die Tafel sagt: <b>„'+esc(t)+'“</b>':'Dein Wurf: '+wurf+'. Für diese Kombination steht auf der Tafel keine Deutung. Wirf noch einmal.';}
 function moOrakel(){var h='<p>Im Museum liegen Shagai, Knöchelchen aus dem Fußgelenk von Schafen oder Ziegen. Jede der vier Seiten hat einen Tiernamen: Pferd, Kamel, Schaf oder Ziege. Man spielt damit, und man befragt sie als Orakel. Wirf vier!</p>';
  h+='<div class="bgweiter"><button class="rhlnk" data-mowurf="1">Vier Knöchel werfen</button><button class="rhlnk" data-mowurf="20">20-mal werfen</button></div>';
- if(MO.w){h+='<div class="mobones">'+MO.w.map(moBone).join("")+'</div>'+rdFig("fox",esc(moSpruch(MO.w))+' Die Sprüche hat sich übrigens der Fuchs ausgedacht. <b>Glaubst du, dass vier Knochen deine Zukunft kennen?</b>');}
+ if(MO.w){h+='<div class="mobones">'+MO.w.map(moBone).join("")+'</div>'+rdFig("fox",moSpruch(MO.w)+'<br><b>Glaubst du, dass vier Knochen deine Zukunft kennen?</b>')+'<p class="small">Die Deutungen stehen sinngemäß nach der Orakeltafel in der Ausstellung „Dschingis Khan und die Welt der Mongolen“. Ein Wurf mit vier verschiedenen Tieren gilt dort als der beste.</p>';}
  if(MO.w)h+='<div class="hira"><p class="hirak">Wie beim Wachsgießen</p><p>An Silvester gießen viele Wachs oder früher Blei und deuten die Form. Beim Shagai deutet man keine Form, sondern eine Kombination aus vier Tieren, fast wie einen Satz aus vier Wörtern. In beiden Fällen würfelt der Zufall, und die Bedeutung legen wir hinein.</p></div>';
  if(MO.n){var tot=MO.n*4;h+='<p class="small">Bisher '+MO.n+' Würfe, '+tot+' Knöchel: '+["s","z","k","p"].map(function(k){return MO_TIER[k][0]+' '+Math.round(100*MO.t[k]/tot)+' %';}).join(" · ")+'</p>';
   if(MO.n>=20)h+=rdFig("fox","Fällt dir etwas auf? Schaf und Ziege kommen viel öfter als Pferd und Kamel. Ein Knöchel ist kein fairer Würfel. In einer Studie mit über 10.000 Würfen lag das Schaf bei etwa 39 Prozent, das Pferd nur bei 12. Wer das weiß, kann jedes „Orakel“ vorhersagen.");}
