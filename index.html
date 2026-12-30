@@ -9850,6 +9850,23 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .sbkl small{color:#5D5870}
 .sbkq2{margin:8px 0 0;font-size:.78rem;color:#6b5e52}
 .sbkh{margin:10px 0 0;padding:10px 12px;border-left:3px solid #3E6B8E;background:#EEF3F7;border-radius:0 12px 12px 0}.sbkh span{display:block;font-size:.72rem;font-weight:800;color:#3E6B8E;margin-bottom:2px}
+.lat .lathl{background:#FFF4E6;border-radius:14px;padding:10px 14px;margin:10px 0 14px;display:flex;flex-direction:column;gap:2px}
+.lat .lathl b{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:#B5531C}
+.lat .latjetzt{background:#EEF5EA;margin-top:18px}.lat .latjetzt b{color:#4F7A43}
+.latg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.latg button,.latw2 button{border:1px solid #d9c3bb;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.92rem;cursor:pointer}
+.latg button.on{background:#6B4E2E;color:#fff;border-color:#6B4E2E}
+.latsub{color:#5D5870;margin:0 0 8px}
+.latk{border:1px solid #eadfce;border-radius:14px;background:#fffaf3;margin:8px 0;padding:10px 12px}
+.latk summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.latk summary::-webkit-details-marker{display:none}
+.latl{font-weight:800;font-style:italic;font-size:1.05rem;color:#3b2f22}
+.latb{flex-basis:100%;color:#8a7a6a;font-size:.8rem;letter-spacing:.02em}
+.latd{margin:10px 0 4px}
+.latw{background:#fff;border-radius:10px;padding:8px 10px}.latw span{display:block;font-size:.72rem;font-weight:800;color:#6B4E2E}
+.latq{border-top:1px solid #eedfd8;padding:8px 0}.latq p{margin:0 0 6px}
+.latw2{display:flex;flex-wrap:wrap;gap:6px}
+.latw2 button.ok{background:#4F7A43;color:#fff;border-color:#4F7A43}.latw2 button.no{background:#F3D9D2;border-color:#d9a59a}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -28357,6 +28374,69 @@ window.addEventListener("click",function(e){var t=e.target.closest&&e.target.clo
  if(t.hasAttribute("data-sbkz")){var z=t.getAttribute("data-sbkz"),ks=document.querySelectorAll(".bgk"),ziel=null;for(var n=0;n<ks.length;n++)if(ks[n].textContent.indexOf(z)===0){ziel=ks[n];break;}
   if(!ziel){var a=document.querySelectorAll(".bgk");ziel=a.length?a[0]:null;}if(ziel)window.scrollTo(0,ziel.getBoundingClientRect().top+window.scrollY-70);return;}
  var p=t.getAttribute("data-sbk").split(":");window.BKS=window.BKS||{};BKS.sbk=BKS.sbk||{};BKS.sbk[+p[0]]=+p[1];var y=window.scrollY;render();window.scrollTo(0,y);},true);
+
+/* 30.12.2026 spät (Doreen, mit ihrem lateinischen Zitatenlexikon): „Latein, das man heute noch hört“ als Tür im Zitatraum, kein eigener großer Raum.
+   Die lateinischen Sätze sind antik oder alte Rechtsregeln (gemeinfrei), Erklärungen eigene Worte, nichts aus dem Lexikon übernommen.
+   Belege: Cicero, De oratore I,242 („a quo cum amentatas hastas acceperit, ipse eas oratoris lacertis viribusque torquebit“, geprüft thelatinlibrary.com);
+   De oratore II,36 (historia magistra vitae); In Catilinam I,1; Quintilian, Inst. or. II,15,34 (bene dicendi scientia); Cato d. Ä. bei C. Iulius Victor (rem tene, verba sequentur);
+   Sueton, Divus Iulius 32 (alea iacta est), 37 (veni vidi vici), 82 (Caesars letzte Worte griechisch „kai sy, teknon“, laut Sueton umstritten); Shakespeare, Julius Caesar III,1 (1599): „Et tu, Brute?“;
+   Juvenal 10,81 (panem et circenses); Horaz, carm. I,11 (carpe diem); Rechtsregeln: in dubio pro reo, audiatur et altera pars, pacta sunt servanda (mittelalterlich/neuzeitlich formuliert),
+   nulla poena sine lege (Feuerbach 1801; heute Art. 103 Abs. 2 GG). Vorlesen: Gerätestimme, deutsche Schulaussprache, nichts nach außen. */
+var LAT_S=[
+ {g:"Reden",l:"Ab alio amentatas hastas torquere",b:"ab A-li-o · a-men-TA-tas HAS-tas · TOR-que-re",d:"Mit Speeren werfen, die ein anderer wurfbereit gemacht hat.",
+  h:"Nach Cicero (De oratore I,242): Der Rechtskundige reicht dem Redner die fertigen Speere, werfen muss der Redner mit eigener Kraft. Fachwissen kann man sich holen, überzeugen muss man selbst.",
+  w:"Wenn du für eine Rede Fakten von Fachleuten nutzt. Gut so, aber werfen musst du selbst."},
+ {g:"Reden",l:"Rem tene, verba sequentur",b:"REM TE-ne · VER-ba se-QUEN-tur",d:"Halte dich an die Sache, die Worte kommen von selbst.",
+  h:"Dem älteren Cato zugeschrieben, überliefert bei dem Rhetoriklehrer Iulius Victor.",w:"Vor einer Rede: Erst wissen, was du sagen willst, dann feilen."},
+ {g:"Reden",l:"Bene dicendi scientia",b:"BE-ne di-CEN-di sci-EN-ti-a",d:"Die Kunst, gut zu reden.",
+  h:"So bestimmt Quintilian um 95 n. Chr. die Rhetorik (Inst. or. II,15,34). Gut heißt bei ihm auch: anständig.",w:"Wenn jemand fragt, was Rhetorik eigentlich ist."},
+ {g:"Reden",l:"Quo usque tandem …?",b:"QUO US-que TAN-dem",d:"Wie lange noch …?",
+  h:"Ciceros berühmter Anfang gegen Catilina, 63 v. Chr. (In Catilinam I,1). Der Satz ist später oft gewandert.",w:"Wenn Geduld zu Ende ist. Wohin der Satz gewandert ist, zeigt „Ein Satz macht Karriere“.",go:"karriere"},
+ {g:"Reden",l:"Historia magistra vitae",b:"his-TO-ri-a ma-GIS-tra VI-tae",d:"Die Geschichte ist die Lehrmeisterin des Lebens.",
+  h:"Cicero, De oratore II,36. Ob man aus Geschichte wirklich lernt, ist bis heute umstritten.",w:"Wenn jemand mit der Geschichte argumentiert. Prüf dann: Passt der Vergleich?",go:"buecher"},
+ {g:"Recht",l:"In dubio pro reo",b:"in DU-bi-o pro RE-o",d:"Im Zweifel für den Angeklagten.",
+  h:"Ein alter Rechtsgrundsatz, so formuliert erst nach der Antike. Wer nicht sicher überführt ist, wird nicht verurteilt.",w:"Wenn jemand ohne Beweis schon als schuldig gilt."},
+ {g:"Recht",l:"Audiatur et altera pars",b:"au-di-A-tur et AL-te-ra PARS",d:"Man höre auch die andere Seite.",
+  h:"Grundregel jedes fairen Verfahrens und jeder guten Debatte. Der Gedanke steht schon bei Seneca.",w:"Bevor du urteilst. Und in jeder Debatte."},
+ {g:"Recht",l:"Pacta sunt servanda",b:"PAC-ta sunt ser-VAN-da",d:"Verträge sind einzuhalten.",
+  h:"Grundsatz des Vertrags- und Völkerrechts, in dieser Form aus dem Mittelalter.",w:"Wenn jemand eine Abmachung einfach brechen will."},
+ {g:"Recht",l:"Nulla poena sine lege",b:"NUL-la POE-na SI-ne LE-ge",d:"Keine Strafe ohne Gesetz.",
+  h:"Formuliert 1801 vom Juristen Anselm von Feuerbach. Heute steht der Gedanke im Grundgesetz, Artikel 103.",w:"Wenn jemand für etwas bestraft werden soll, das gar nicht verboten war."},
+ {g:"Geschichte",l:"Alea iacta est",b:"A-le-a IAC-ta est",d:"Der Würfel ist gefallen.",
+  h:"Caesar am Rubikon, 49 v. Chr., nach Sueton. Damit begann der Bürgerkrieg. Laut Plutarch sagte er es auf Griechisch.",w:"Wenn eine Entscheidung nicht mehr zurückzunehmen ist."},
+ {g:"Geschichte",l:"Veni, vidi, vici",b:"VE-ni · VI-di · VI-ci",d:"Ich kam, ich sah, ich siegte.",
+  h:"Caesars Siegesmeldung nach einer Schlacht in Kleinasien, 47 v. Chr. Drei Wörter, gleicher Anfang, gleicher Klang: reine Rhetorik.",w:"Wenn etwas schnell und glatt geklappt hat, meist mit einem Augenzwinkern."},
+ {g:"Geschichte",l:"Et tu, Brute?",b:"et TU BRU-te",d:"Auch du, Brutus?",
+  h:"Berühmt durch Shakespeares „Julius Caesar“ (1599). Caesar selbst hat das so nicht gesagt: Laut Sueton sprach er, wenn überhaupt, Griechisch, sinngemäß „Auch du, mein Kind?“. Sueton schreibt auch, andere hätten berichtet, Caesar habe gar nichts gesagt.",
+  w:"Wenn dich ausgerechnet ein Freund im Stich lässt. Und als Beispiel: Ein berühmtes Zitat kann aus einem Theaterstück stammen."},
+ {g:"Geschichte",l:"Panem et circenses",b:"PA-nem et cir-CEN-ses",d:"Brot und Spiele.",
+  h:"Der Dichter Juvenal spottet um 100 n. Chr.: Das Volk wolle nur noch Essen und Unterhaltung, keine Politik.",w:"Wenn Politik mit Ablenkung statt mit Argumenten arbeitet. Prüf aber: Ist das ein Vorwurf oder ein Beleg?"},
+ {g:"Geschichte",l:"Carpe diem",b:"CAR-pe DI-em",d:"Pflücke den Tag.",
+  h:"Horaz, Oden I,11. Gemeint ist eher: Genieß den Tag, statt dir Sorgen um die Zukunft zu machen. Nicht: Mach heute alles auf einmal.",w:"Wenn jemand zu viel plant und zu wenig lebt."}];
+var LAT_A=[["Veto","ich verbiete",["ich verbiete","ich wähle","ich lehne mich an"]],["Alibi","anderswo",["anderswo","ohne Schuld","ein Zeuge"]],["Bonus","gut",["gut","Geschenk","Geld"]],
+ ["Video","ich sehe",["ich sehe","Bild","Film"]],["Agenda","was zu tun ist",["was zu tun ist","ein Kalender","eine Sitzung"]],["Virus","Gift, Schleim",["Gift, Schleim","klein","Krankheit"]],
+ ["Status quo","der Zustand, in dem …",["der Zustand, in dem …","der Rang","die Ruhe"]],["ad hoc","hierfür, für diesen Fall",["hierfür, für diesen Fall","sofort","ohne Plan"]]];
+var LAT={g:"Reden",a:{}};
+function latKarte(z,i){return '<details class="latk"><summary><span class="latl">'+esc(z.l)+'</span>'+(typeof fxsBtn==="function"?fxsBtn(z.l,"de-DE","Vorlesen"):"")+'<small class="latb">'+esc(z.b)+'</small></summary>'
+ +'<p class="latd"><b>'+esc(z.d)+'</b></p><p>'+esc(z.h)+'</p><p class="latw"><span>Wann sagt man das heute?</span>'+esc(z.w)+'</p>'+(z.go?'<button class="btn sm" data-go="'+z.go+'">'+(z.go==="karriere"?"Ein Satz macht Karriere":"Streit mit dem Buch in der Bücherkiste")+' ›</button>':'')+'</details>';}
+function viewLatein(){var h='<div class="view lat"><button class="back" data-go="zitate">‹ Zitatraum</button><h1>Latein, das man heute noch hört</h1><p class="lead">Sätze aus Rom, die in Reden, Gerichten und Zeitungen bis heute auftauchen.</p>'
+ +'<div class="lathl"><b>Hier lernst du</b><span>berühmte lateinische Sätze zu verstehen, richtig auszusprechen und passend zu benutzen. Und zu prüfen, wer sie wirklich gesagt hat.</span></div>'
+ +'<div class="latg">'+["Reden","Recht","Geschichte","Alltag"].map(function(g){return '<button class="'+(LAT.g===g?"on":"")+'" data-lat="g:'+g+'">'+g+'</button>';}).join("")+'</div>';
+ if(LAT.g==="Alltag"){h+='<p class="latsub">Latein steckt in Wörtern, die du jeden Tag benutzt. Was hießen sie ursprünglich?</p>';
+  LAT_A.forEach(function(a,i){var v=LAT.a[i];h+='<div class="latq"><p><b>'+esc(a[0])+'</b> '+(typeof fxsBtn==="function"?fxsBtn(a[0],"de-DE","Vorlesen"):"")+'</p><div class="latw2">'+a[2].map(function(o,j){var c=v===undefined?"":(o===a[1]?"ok":(v===j?"no":""));return '<button class="'+c+'" data-lat="a:'+i+':'+j+'">'+esc(o)+'</button>';}).join("")+'</div></div>';});}
+ else{h+='<p class="latsub">Tipp auf einen Satz. Der Lautsprecher liest vor, die Großbuchstaben zeigen die Betonung.</p>';LAT_S.forEach(function(z,i){if(z.g===LAT.g)h+=latKarte(z,i);});}
+ h+='<div class="lathl latjetzt"><b>Das kannst du jetzt</b><span>Du verstehst lateinische Sätze, sprichst sie richtig aus und weißt, wann sie passen. Und du weißt: Nicht jedes berühmte Zitat hat der Berühmte auch gesagt.</span></div></div>';return h;}
+viewInfo=(function(old){return function(){if(ST.tab==="latein")return viewLatein();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="latein"]');if(g){e.preventDefault();e.stopImmediatePropagation();ST.tab="latein";render();window.scrollTo(0,0);return;}
+ var b=e.target.closest&&e.target.closest("[data-lat]");if(!b||ST.tab!=="latein")return;e.preventDefault();e.stopImmediatePropagation();var p=b.getAttribute("data-lat").split(":"),y=window.scrollY;
+ if(p[0]==="g")LAT.g=p[1];else if(p[0]==="a")LAT.a[+p[1]]=+p[2];render();window.scrollTo(0,y);},true);
+if(typeof viewZitate==="function")viewZitate=(function(old){return function(){var h=old.apply(this,arguments);if(h.indexOf('data-go="latein"')>=0)return h;var door='<button class="zfdoor" data-go="latein"><span><b>Latein, das man heute noch hört</b><small>Alea iacta est, in dubio pro reo, et tu, Brute: verstehen, aussprechen, prüfen.</small></span><span class="wogo">›</span></button>';var i=h.indexOf('<details class="zrmehr"');return i>=0?h.slice(0,i)+door+h.slice(i):h+door;};})(viewZitate);
+try{RFR.push({id:"latein",ic:"🏛️",n:"Latein, das man heute noch hört",reg:"D",d:1,go:'data-go="latein"',tab:"latein",e:"Berühmte lateinische Sätze aus Reden, Recht und Geschichte, mit Aussprache.",t:"Lateinische Sätze verstehen, aussprechen und passend benutzen.",w:"Wenn dir „in dubio pro reo“ oder „alea iacta est“ begegnet."});}catch(e){}
+try{SU_KW.latein="latein lateinisch zitate sprichwörter alea iacta est veni vidi vici et tu brute brutus caesar cicero quintilian in dubio pro reo pacta sunt servanda audiatur et altera pars nulla poena sine lege carpe diem panem et circenses veto alibi bonus";}catch(e){}
+try{EG_R.latein="zitat";}catch(e){}
+try{if(typeof GZ_NEXT==="object")GZ_NEXT.latein="karriere";}catch(e){}
+try{DR_THEMEN.forEach(function(T){if(T[2]&&T[2].indexOf("uefalle")>=0&&T[2].indexOf("latein")<0){var i=T[2].indexOf("uefalle");T[2].splice(i+1,0,"latein");}});}catch(e){}
+try{ENTD_NEU.latein="2027-01-06";ENTD.unshift({t:"Latein, das man heute noch hört",x:"Alea iacta est, et tu, Brute: Wer hat's wirklich gesagt?",go:'data-go="latein"',e:"🏛️",c:"#6B4E2E",neu:"2027-01-06"});}catch(e){}
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
