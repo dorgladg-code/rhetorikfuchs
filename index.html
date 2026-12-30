@@ -9755,6 +9755,8 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .entdneu{position:absolute;top:10px;right:10px;background:#FFD45C;color:#2B2540;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:99px}
 .entdh{font-size:.78rem;color:#8C7A5B;text-align:right;margin:2px 4px 0}
 .mneu{display:inline-block;margin-left:8px;background:#FFD45C;color:#2B2540;font-size:.68rem;font-weight:800;padding:1px 7px;border-radius:99px;vertical-align:middle}
+.entds{position:absolute;top:10px;left:12px;width:86px;height:78px;opacity:.95}
+.entdc.mitsv{padding-top:84px;justify-content:flex-start}.entdc.mitsv .entds{width:72px;height:64px;top:12px}
 .gzstart{margin:14px 0 4px}.gzbtns{display:flex;gap:10px;flex-wrap:wrap}
 .gzmain{flex:1 1 55%;background:#E67E22;color:#fff;border:0;border-radius:14px;padding:13px 14px;font:inherit;font-weight:800;font-size:1.02rem;cursor:pointer;box-shadow:0 4px 12px rgba(230,126,34,.3)}
 .gzall{flex:1 1 35%;background:#2B2540;color:#fff;border:0;border-radius:14px;padding:13px 12px;font:inherit;font-weight:700;cursor:pointer}
@@ -27659,22 +27661,32 @@ viewUf=(function(old){return function(){var h=old.apply(this,arguments);
 /* 30.12.2026 (Doreen): „Mehr Action, mehr Dynamik“, „es muss in die Räume gehen“. Entdecken-Streifen auf der Startseite (wischbare Bildkarten,
    blättert langsam von selbst, bis man ihn berührt) und ein „Neu“-Punkt im Menü an frisch gebauten Räumen, jeweils eine Woche lang. */
 var ENTD=[
- {t:"Wer ordnet den Himmel?",x:"Sternzeichen, Kalender, Babylon: der Himmelsraum",go:'data-go="himmel"',e:"🌗",c:"#22304A",neu:"2027-01-05"},
+ {t:"Wer ordnet den Himmel?",sv:"himmel",x:"Sternzeichen, Kalender, Babylon: der Himmelsraum",go:'data-go="himmel"',e:"🌗",c:"#22304A",neu:"2027-01-05"},
  {t:"Sternzeichen auf Münzen",x:"Ein Rätsel aus dem Neuen Museum",go:'data-go="himmel" data-himst="7"',img:"IMG_MUENZEN",neu:"2027-01-06"},
- {t:"Grauer Tag? Ab ins Planetarium",x:"Den Himmel sehen, den Berlin verschluckt",go:'data-go="himmel" data-himst="1"',e:"🔭",c:"#3B5C86",neu:"2027-01-06"},
- {t:"Ein Satz macht Karriere",x:"Catilina, Cicero und Sätze, die die Seiten wechseln",go:'data-go="karriere"',e:"🪶",c:"#8E2F2B",neu:"2027-01-06"},
+ {t:"Grauer Tag? Ab ins Planetarium",sv:"planet",x:"Den Himmel sehen, den Berlin verschluckt",go:'data-go="himmel" data-himst="1"',e:"🔭",c:"#3B5C86",neu:"2027-01-06"},
+ {t:"Ein Satz macht Karriere",sv:"karriere",x:"Catilina, Cicero und Sätze, die die Seiten wechseln",go:'data-go="karriere"',e:"🪶",c:"#8E2F2B",neu:"2027-01-06"},
  {t:"Demosthenes",x:"Ausgelacht, dann Athens größter Redner",go:'data-go="demosthenes"',img:"IMG_DEMO",neu:"2027-01-05"},
- {t:"I hold it in the head not out!",x:"Redensarten zwischen Falle und Brücke",go:'data-go="uefalle"',e:"🌍",c:"#4F7A43"},
- {t:"25 Stunden am Rednerpult",x:"Der Filibuster: reden, bis keiner mehr kann",go:'data-go="filibuster"',e:"🎤",c:"#5B4A3A"},
- {t:"Wem gehören die Dinge im Museum?",x:"Benin, Stelen und eine Streitfrage",go:'data-go="dinge"',e:"🏛️",c:"#7A5C99"},
- {t:"Bevor du redest",x:"Der Redeplaner und die Schrecksekunde",go:'data-go="redeplan"',e:"🗣️",c:"#B5531C"}];
+ {t:"I hold it in the head not out!",sv:"rede",x:"Redensarten zwischen Falle und Brücke",go:'data-go="uefalle"',e:"🌍",c:"#4F7A43"},
+ {t:"25 Stunden am Rednerpult",sv:"fili",x:"Der Filibuster: reden, bis keiner mehr kann",go:'data-go="filibuster"',e:"🎤",c:"#5B4A3A"},
+ {t:"Wem gehören die Dinge im Museum?",sv:"museum",x:"Benin, Stelen und eine Streitfrage",go:'data-go="dinge"',e:"🏛️",c:"#7A5C99"},
+ {t:"Bevor du redest",sv:"plan",x:"Der Redeplaner und die Schrecksekunde",go:'data-go="redeplan"',e:"🗣️",c:"#B5531C"}];
 var ENTD_NEU={himmel:"2027-01-06",karriere:"2027-01-06",demosthenes:"2027-01-05",isokrates:"2027-01-05"};
+var ENTD_SVG={
+ himmel:'<circle cx="38" cy="34" r="18"/><circle cx="46" cy="28" r="15" fill="CURR" stroke="none"/><path d="M70 18l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M84 46l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><circle cx="62" cy="58" r="1.6" fill="#fff"/><circle cx="24" cy="66" r="1.4" fill="#fff"/>',
+ planet:'<path d="M16 70h76"/><path d="M24 70a30 30 0 0 1 60 0"/><path d="M54 40v-8"/><path d="M60 38l18-14"/><rect x="74" y="16" width="14" height="8" rx="2" transform="rotate(-38 81 20)"/><circle cx="30" cy="22" r="1.6" fill="#fff"/><circle cx="44" cy="14" r="1.2" fill="#fff"/><circle cx="92" cy="40" r="1.4" fill="#fff"/>',
+ karriere:'<path d="M70 14c-22 6-38 26-42 50l8-6c6-18 18-32 34-44z"/><path d="M28 64l-6 12"/><path d="M44 58c10-2 18-8 22-16"/><path d="M60 72h30"/><path d="M66 80h20"/>',
+ rede:'<rect x="12" y="16" width="42" height="26" rx="8"/><path d="M24 42l-4 10 12-10"/><rect x="50" y="40" width="42" height="26" rx="8"/><path d="M80 66l4 10-12-10"/><path d="M22 26h22M22 33h14M60 50h22M60 57h14"/>',
+ fili:'<path d="M30 76h40"/><path d="M38 76l4-32h16l4 32"/><path d="M36 44h28"/><path d="M50 44v-10"/><circle cx="50" cy="28" r="6"/><circle cx="82" cy="24" r="12"/><path d="M82 16v8l5 4"/>',
+ museum:'<path d="M14 34L50 14l36 20"/><path d="M14 34h72"/><path d="M22 40v28M36 40v28M50 40v28M64 40v28M78 40v28"/><path d="M12 74h76"/><path d="M16 68h68"/>',
+ plan:'<rect x="42" y="12" width="16" height="30" rx="8"/><path d="M34 34a16 16 0 0 0 32 0"/><path d="M50 50v14"/><path d="M38 64h24"/><path d="M76 20c6 6 6 18 0 24"/><path d="M84 14c10 10 10 26 0 36"/>',
+ labor:'<path d="M14 22c10-6 26-6 36 0v18c0 12-8 20-18 20S14 52 14 40z"/><path d="M24 34h4M38 34h4"/><path d="M24 46c4 4 10 4 14 0"/><path d="M52 30c10-6 26-6 36 0v18c0 12-8 20-18 20s-18-8-18-20z"/><path d="M62 42h4M76 42h4"/><path d="M62 58c4-4 10-4 14 0"/>'};
+function entdSvg(k,c){var b=ENTD_SVG[k];if(!b)return "";return '<svg class="entds" viewBox="0 0 100 90" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+b.replace(/CURR/g,c||"#22304A")+'</g></svg>';}
 function entdHeute(){try{return heuteTag();}catch(e){return new Date().toISOString().slice(0,10);}}
 function entdHTML(){var d=entdHeute(),L=ENTD.filter(function(k){return !k.go||true;});
  L=L.slice().sort(function(a,b){return (b.neu&&b.neu>=d?1:0)-(a.neu&&a.neu>=d?1:0);});
  var h='<section class="entd"><p class="entdk">Entdecken</p><div class="entdr" id="entdr">';
  L.forEach(function(k){var bg=k.img&&window[k.img]?'background-image:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.72)),url('+window[k.img]+')':'background:linear-gradient(160deg,'+k.c+','+k.c+'cc)';
-  h+='<button class="entdc" '+k.go+' style="'+bg+'">'+(k.neu&&k.neu>=d?'<span class="entdneu">Neu</span>':'')+(k.img?'':'<span class="entde">'+k.e+'</span>')+'<b>'+esc(k.t)+'</b><small>'+esc(k.x)+'</small></button>';});
+  h+='<button class="entdc'+(k.sv&&!k.img?' mitsv':'')+'" '+k.go+' style="'+bg+'">'+(k.neu&&k.neu>=d?'<span class="entdneu">Neu</span>':'')+(k.img?'':(k.sv?entdSvg(k.sv,k.c):'<span class="entde">'+k.e+'</span>'))+'<b>'+esc(k.t)+'</b><small>'+esc(k.x)+'</small></button>';});
  return h+'</div><p class="entdh">Wischen für mehr ›</p></section>';}
 drStart=(function(old){return function(){var h=old.apply(this,arguments);try{if(h.indexOf('class="entd"')<0){var i=h.indexOf('<section class="drsk');if(i>=0)h=h.slice(0,i)+entdHTML()+h.slice(i);}}catch(e){}return h;};})(drStart);
 /* langsames Blättern, nur auf der Startseite, stoppt bei Berührung und bei „weniger Bewegung“ */
@@ -27793,7 +27805,7 @@ document.addEventListener("input",function(e){var id=e.target&&e.target.id,m={sl
 try{RFR.push({id:"sprechlabor",ic:"🎭",n:"Sprechlabor: Erst die Situation macht den Ton",reg:"G",d:1,go:'data-go="sprechlabor"',e:"Goethes Nachtlied als Fußballreporter, Rilkes Panther von innen, Kafkas Maus frei nacherzählt.",t:"Passend zur Situation sprechen, dich hineinversetzen, frei nacherzählen und aus dem Stand plastisch erzählen.",w:"Wenn deine Texte aufgesagt klingen statt gemeint."});}catch(e){}
 try{SU_KW.sprechlabor="sprechlabor gedicht goethe wandrers nachtlied rilke panther dinggedicht kafka kleine fabel nacherzählen situation groteske würfel stimme vortragen";}catch(e){}
 try{GZ.push(["Klingt dein Vortrag wie aufgesagt? Sprich Goethes „Wandrers Nachtlied“ mal als Fußballreporter.","Ab ins Sprechlabor!",'data-go="sprechlabor"',"sprechlabor"]);GZ_NEXT.redeplan="sprechlabor";GZ_NEXT.sprechlabor="demosthenes";}catch(e){}
-try{ENTD.splice(2,0,{t:"Sprechlabor",x:"Goethe als Fußballreporter, Rilkes Panther von innen",go:'data-go="sprechlabor"',e:"🎭",c:"#5B3E7A",neu:"2027-01-07"});ENTD_NEU.sprechlabor="2027-01-07";}catch(e){}
+try{ENTD.splice(2,0,{t:"Sprechlabor",sv:"labor",x:"Goethe als Fußballreporter, Rilkes Panther von innen",go:'data-go="sprechlabor"',e:"🎭",c:"#5B3E7A",neu:"2027-01-07"});ENTD_NEU.sprechlabor="2027-01-07";}catch(e){}
 /* Extra beim Schritt „Bevor du redest“ (redeplan hatte noch keins) */
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="redeplan"){var v=document.querySelector("#app .view");if(v&&!v.querySelector(".slextra")){var d=document.createElement("div");d.className="rpextra slextra";d.innerHTML='<span>Extra zu diesem Schritt</span><b>Sprechlabor: Erst die Situation macht den Ton</b><small>Sprich Goethes Nachtlied als Fußballreporter, als Feldwebel, flüsternd. Und merk, wie sehr die Situation den Ton macht.</small><button class="btn sm" data-go="sprechlabor">Ins Sprechlabor ›</button>';var h1=v.querySelector("h1");if(h1&&h1.parentNode)h1.parentNode.insertBefore(d,h1.nextSibling);else v.insertBefore(d,v.firstChild);}}}catch(e){}return r;};})(render);
 
