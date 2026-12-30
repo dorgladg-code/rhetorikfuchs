@@ -27706,7 +27706,7 @@ var GZ=[
  ["Keine Lust auf Streit, aber Lust auf ein Rätsel? Errätst du, in welcher Stadt der Fuchs gerade steht?","Ab auf Reisen!",'data-go="reise"',"reise"],
  ["Ärgerst du dich über etwas in deiner Straße? Dann frag die, die darüber entscheiden.","So geht's in deinem Bezirk!",'data-go="berlin"',"berlin"]];
 /* passende nächste Räume */
-var GZ_NEXT={himmel:"orte",karriere:"demosthenes",demosthenes:"isokrates",isokrates:"redeplan",redeplan:"stimme",stimme:"filibuster",filibuster:"deb",uefalle:"karriere",dinge:"himmel",maya:"himmel",bao:"dinge",thema:"berlin",berlin:"orte",reise:"uefalle",kunst:"dinge"};
+var GZ_NEXT={fragen:"zfrage",himmel:"orte",karriere:"demosthenes",demosthenes:"isokrates",isokrates:"redeplan",redeplan:"stimme",stimme:"filibuster",filibuster:"deb",uefalle:"karriere",dinge:"himmel",maya:"himmel",bao:"dinge",thema:"berlin",berlin:"orte",reise:"uefalle",kunst:"dinge"};
 var GZ_P={denk:["Mitdenken","#3B5C86"],red:["Mitreden","#B5531C"],misch:["Mitmischen","#4F7A43"]};
 function gzWeg(id){var red=["deb","opd","daen","disput","ehrlich","mc","stamm2","akt","aufreger","news","zeitung","thema","berlin","dinge","mddeb","berlinfs"],misch=["voraus","wspur","bwort","ecken","tduell","esc","bao","maya","himmel","orte","reise","freiheit","fragen"];
  return red.indexOf(id)>=0?"red":misch.indexOf(id)>=0?"misch":"denk";}
@@ -27729,7 +27729,8 @@ function gzGrid(){var q=(GZS.q||"").toLowerCase().trim(),L=gzRooms().filter(func
 viewInfo=(function(old){return function(){if(ST.tab==="galerie")return viewGalerie();return old.apply(this,arguments);};})(viewInfo);
 try{RFR.push({id:"galerie",ic:"🧭",n:"Alle Räume entdecken",reg:"G",d:1,go:'data-go="galerie"',e:"Alle Räume auf einen Blick, mit Suche und den drei Wegen.",t:"Den richtigen Raum finden.",w:"Wenn du nicht weißt, wohin."});}catch(e){}
 /* Begleiter: nach „Das kannst du jetzt“ */
-function gzNext(){var id=GZ_NEXT[ST.tab],r=id?rfRoom(id):null;if(r)return {t:"Der Fuchs schlägt vor: "+r.n,x:r.e||"",go:r.go};var L=GZ.filter(function(z){return z[3]!==ST.tab;});var z=L[Math.floor(Math.random()*L.length)];return z?{t:z[0],x:z[1],go:z[2]}:null;}
+function gzGruppe(t){try{for(var i=0;i<DR_THEMEN.length;i++){var L=DR_THEMEN[i][2].filter(function(x){return !/^boss/.test(x);}),k=L.indexOf(t);if(k>=0&&L.length>1)return L[(k+1)%L.length];}}catch(e){}return null;}
+function gzNext(){var id=GZ_NEXT[ST.tab]||gzGruppe(ST.tab),r=id?rfRoom(id):null;if(r)return {t:"Der Fuchs schlägt vor: "+r.n,x:r.e||"",go:r.go};var L=GZ.filter(function(z){return z[3]!==ST.tab;});var z=L[Math.floor(Math.random()*L.length)];return z?{t:z[0],x:z[1],go:z[2]}:null;}
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab!=="start"&&ST.tab!=="galerie"){var b=document.querySelector("#app .bgtrans");if(b&&!document.querySelector(".gzbeg")){var n=gzNext();if(n){var d=document.createElement("div");d.className="gzbeg";d.innerHTML='<div class="gzf">'+(typeof foxSVG==="function"?foxSVG("freude"):"")+'</div><div><p class="gzk2">Der Fuchs begleitet dich</p><p class="gzq">'+esc(n.t)+'</p>'+(n.x?'<p class="small">'+esc(n.x)+'</p>':'')+'<div class="gzbt"><button class="gzgo" '+n.go+'>Folge der Spur ›</button><button class="gzneu" data-go="galerie">Alle Räume</button></div></div>';b.parentNode.insertBefore(d,b.nextSibling);}}}}catch(e){}return r;};})(render);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gz],[data-gzw]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
  if(b.hasAttribute("data-gzw")){GZS.w=b.getAttribute("data-gzw");var y=window.scrollY;render();window.scrollTo(0,y);return;}
