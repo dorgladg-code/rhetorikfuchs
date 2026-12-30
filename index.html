@@ -9823,6 +9823,13 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .mofr3{display:grid;gap:10px;margin:.6rem 0}
 .mobones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:.8rem 0}
 .mobone{display:flex;flex-direction:column;align-items:center;font-size:.85rem}
+.fxapp{display:flex;gap:12px;align-items:flex-start;background:#FFF8EE;border:1.5px solid #EADCCB;border-radius:16px;padding:12px 14px;margin:14px 0}
+.fxappic{flex:0 0 auto;padding-top:2px}
+.fxapptx b{display:block;font-size:1rem}
+.fxapptx small{display:block;color:#5f566b;margin-top:2px}
+.fxappan{margin:.5rem 0 0;font-size:.92rem}
+.fxappkn{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.fxappweg{font:inherit;font-size:.85rem;background:none;border:0;color:#5f566b;text-decoration:underline;cursor:pointer;padding:4px 0}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -28234,6 +28241,32 @@ window.addEventListener("click",function(e){var b=e.target.closest&&e.target.clo
 /* 30.12. abends (Doreen): Neue Räume gehören sofort in den Entdecken-Streifen und an ihren logischen Platz, mit „Neu“ für eine Woche. */
 try{ENTD_NEU.mongol="2027-01-06";}catch(e){}
 try{ENTD.unshift({t:"Wer waren die Mongolen?",x:"Barbaren oder erste Globalisierer? Aus der James-Simon-Galerie",go:'data-go="mongol"',img:"MO_IMG_STERN",neu:"2027-01-06"},{t:"Das Knöchel-Orakel",x:"Vier Shagai werfen, dann zweifeln",go:'data-go="mongol" data-moorakel="1"',img:"MO_IMG_KETTE",neu:"2027-01-06"});}catch(e){}
+/* 30.12. abends (Doreen): „Der Fuchs war im Museum“ zeigte nur die Neue Nationalgalerie. Jetzt alle drei Museumsbesuche, kurz und einzeilig. */
+try{wgSec=(function(o){return function(){var h=o();if(h.indexOf('data-go="mongol"')>=0)return h;
+ h=h.replace('<b>Der Fuchs war im Museum</b><small>Bilder deuten: Befreiung oder Betäubung?</small>','<b>Der Fuchs war im Museum</b><small>Neue Nationalgalerie: Bilder deuten</small>');
+ var add='<button class="hmb hmwgorte" data-go="himmel"><span>🌗</span><span class="hmbrt"><b>Der Fuchs war im Museum</b><small>Neues Museum: Wer ordnet den Himmel?</small></span></button><button class="hmb hmwgorte" data-go="mongol"><span>🐎</span><span class="hmbrt"><b>Der Fuchs war im Museum</b><small>James-Simon-Galerie: Wer waren die Mongolen?</small></span></button>';
+ var i=h.indexOf('data-go="bdeut"');if(i>=0){var e=h.indexOf('</button>',i);if(e>=0)h=h.slice(0,e+9)+add+h.slice(e+9);}return h;};})(wgSec);}catch(e){}
+try{viewOrte=(function(o){return function(){var h=o();if(h.indexOf('data-go="mongol"')>=0)return h;
+ var add='<button class="bdorte" data-go="himmel"><b>🌗 Der Fuchs war im Neuen Museum</b><span>Wer ordnet den Himmel? Tierkreis, Kalender, Deutung ›</span></button><button class="bdorte" data-go="mongol"><b>🐎 Der Fuchs war in der James-Simon-Galerie</b><span>Wer waren die Mongolen? Barbaren oder erste Globalisierer ›</span></button>';
+ var i=h.indexOf('class="bdorte" data-go="bdeut"');if(i>=0){var e=h.indexOf('</button>',i);if(e>=0)h=h.slice(0,e+9)+add+h.slice(e+9);}return h;};})(viewOrte);}catch(e){}
+
+/* 30.12.2026 abends (Doreen): Mehr zeigen, dass es den Fuchs als App gibt, ohne aufdringlich zu sein.
+   Ruhige Karte auf der Startseite unter dem Entdecken-Streifen. Kein Pop-up. Verschwindet, wenn man „Nicht mehr zeigen“ tippt
+   oder den Fuchs schon als App geöffnet hat. Anleitung erscheint in der Karte selbst. */
+var FXAPP_OFFEN=0;
+function fxappZeigen(){try{if(typeof pwaStandalone==="function"&&pwaStandalone())return false;}catch(e){}return !ld("fxappWeg",0);}
+function fxappHTML(){if(!fxappZeigen())return "";
+ var ios=typeof pwaIOS==="function"&&pwaIOS();
+ var h='<section class="fxapp"><div class="fxappic"><svg viewBox="0 0 40 56" width="30" height="42" aria-hidden="true"><rect x="3" y="3" width="34" height="50" rx="7" fill="#fff" stroke="#2B2540" stroke-width="2.6"/><path d="M13 22l4-7 3 5 3-5 4 7-7 7z" fill="#E0742A" stroke="#2B2540" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 45h8" stroke="#2B2540" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="fxapptx"><b>Den Fuchs gibt es auch als App</b><small>Wenn du magst, legst du ihn mit eigenem Symbol auf deinen Startbildschirm. Kein App-Store, kein Konto, keine Daten an Dritte. Ob du das willst, entscheidest du.</small>';
+ if(FXAPP_OFFEN)h+='<p class="fxappan">'+(ios?'Öffne rhetorikfuchs.com in Safari, tipp unten auf das Teilen-Symbol und dann auf „Zum Home-Bildschirm“.':'Öffne rhetorikfuchs.com im Browser, tipp oben rechts auf die drei Punkte und dann auf „App installieren“ oder „Zum Startbildschirm hinzufügen“.')+'</p>';
+ h+='<div class="fxappkn"><button class="rhlnk" data-fxapp="los">'+(FXAPP_OFFEN?'Verstanden':'So geht’s ›')+'</button><button class="fxappweg" data-fxapp="weg">Nicht mehr zeigen</button></div></div></section>';
+ return h;}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="start"&&!document.querySelector(".fxapp")){var x=fxappHTML(),e=document.querySelector(".entd");if(x&&e)e.insertAdjacentHTML("afterend",x);}}catch(e){}return r;};})(render);
+window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fxapp]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();var a=b.getAttribute("data-fxapp"),y=window.scrollY;
+ if(a==="weg"){sv("fxappWeg",1);}
+ else if(FXAPP_OFFEN){FXAPP_OFFEN=0;}
+ else{try{if(typeof PWA!=="undefined"&&PWA.ev){PWA.ev.prompt();PWA.ev.userChoice.then(function(){PWA.ev=null;});return;}}catch(x){}FXAPP_OFFEN=1;}
+ render();window.scrollTo(0,y);},true);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
