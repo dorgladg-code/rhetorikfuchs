@@ -20,5 +20,16 @@
     "ab": "2026-12-08",
     "bis": "2026-12-14",
     "status": "aktiv"
+  },
+  {
+    "id": "004",
+    "rubrik": "Debatte",
+    "ueberschrift": "Darf man Toten etwas andichten?",
+    "hintergrund": "Serien und Filme erzählen gern von echten Menschen: „The Crown“ von der britischen Königsfamilie, „Die Kaiserin“ von Sisi, „Babylon Berlin“ mischt echte Personen in erfundene Krimis. Auf TikTok kursieren KI-Videos, in denen verstorbene Stars Dinge sagen, die sie nie gesagt haben. In Deutschland gilt: Die Kunst ist frei, aber auch die Würde eines Menschen endet nicht mit dem Tod. So hat es das Bundesverfassungsgericht 1971 im „Mephisto“-Urteil entschieden. Wo endet künstlerische Freiheit, und wo beginnt Verunglimpfung?",
+    "pro": "Kunst muss frei erzählen dürfen, sonst könnte niemand mehr unbequeme Geschichten über Mächtige erzählen.",
+    "contra": "Wer echte Namen benutzt, muss klar sagen, was erfunden ist, sonst halten Zuschauer Erfundenes für wahr.",
+    "ab": "2026-12-31",
+    "bis": "2027-01-06",
+    "status": "aktiv"
   }
 ]
