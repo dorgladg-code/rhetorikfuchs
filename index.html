@@ -9899,6 +9899,13 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .heutefokus b{grid-column:1;font-size:1.08rem;line-height:1.3}
 .heutefokus span{grid-column:1;font-size:.9rem;opacity:.9;line-height:1.35}
 .heutefokus i{grid-column:2;grid-row:1/4;align-self:center;font-style:normal;font-size:1.3rem;color:#F2C08A}
+
+.njbk{background:#fff;border:1px solid #EADCC8;border-radius:16px;padding:12px 14px;margin:10px 0}
+.njbkh{display:flex;align-items:center;gap:10px}.njbkh b{width:28px;height:28px;border-radius:50%;background:#2B2540;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.9em;flex:none}
+.njbkh span{font-weight:800;color:#2B2540}.njbkt{margin:6px 0 8px;font-size:.92em;color:#5a5068}
+.njrede{background:#FFF8EE;border:2px solid #E0742A;border-radius:18px;padding:14px 16px;margin:14px 0}
+.njrede>span{display:block;font-size:.78em;font-weight:800;letter-spacing:.04em;color:#B5531C;text-transform:uppercase;margin-bottom:6px}
+.njrede p{margin:0 0 8px;line-height:1.5;color:#2B2540}.njrede .njleer{color:#8a8096;font-style:italic}.njrede .njtip{font-size:.92em;color:#5a5068;margin-top:10px}
 #impbub{position:fixed;right:14px;bottom:150px;max-width:min(260px,calc(100vw - 110px));background:#fff;border:1px solid #EADCCB;border-radius:16px;padding:10px 12px;box-shadow:0 6px 22px rgba(43,37,64,.16);z-index:60;font-size:.88rem;line-height:1.35;animation:impin .35s ease-out}
 #impbub:after{content:"";position:absolute;right:34px;bottom:-9px;width:16px;height:16px;background:#fff;border-right:1px solid #EADCCB;border-bottom:1px solid #EADCCB;transform:rotate(45deg)}
 #impbub p{margin:0 22px 8px 0;color:#2B2540}
@@ -25519,7 +25526,7 @@ function drTuer(k){var T=DR_T[k];return '<button class="drtuer" data-drei="'+k+'
 function drList(items){return '<div class="drlist">'+items.map(function(x){return '<button class="drli" '+x[0]+'><b>'+x[2]+(x[3]?'<small>'+x[3]+'</small>':'')+'</b><i>›</i></button>';}).join("")+'</div>';}
 function drStart(){var d=drTmp(),h='<div class="drw drstart">';
  var stf="";try{stf=ld("stufe",null)===null?drPick(d,".stfwahl"):"";}catch(e){}
- var fox=d.querySelector(".stfox");if(fox){var b=fox.querySelector(".stfoxb b");if(b)b.textContent="Was willst du heute?";h+=fox.outerHTML;}
+ var fox=d.querySelector(".stfox");if(fox){var b=fox.querySelector(".stfoxb");/* 31.12. (Doreen): „Was willst du heute?“ klingt fordernd. Der Fuchs nimmt mit, ohne dass man sich entscheiden muss. */if(b)b.innerHTML="Hallo! Schön, dass du da bist. <b>Schau mal, was ich heute mitgebracht habe.</b>";h+=fox.outerHTML;}
  /* Nach Doreens Vorbild (27.12.): ein Impuls des Tages als einziger großer Einstieg, darunter die drei Wege als ruhige Zeilen. */
  var I=DR_IMP[Math.floor((Date.now()+3600000)/864e5)%DR_IMP.length],r=I&&typeof rfRoom==="function"?rfRoom(I[1]):null,q=I?I[0]:"",go=r?r.go:'data-drei="drdenken"';
 /* 27.12. abends (Doreen): Mitreden ist der Fokus. Reihenfolge: Mitreden (Debatte der Woche, Aus dem Bundestag), Mitdenken (Impuls, Raum der Stunde), Mitmischen (klein, mit Foto), deine Räume, ganz unten die drei Wege. Schlagzeile neutral als Frage, nicht als These. */
@@ -28880,11 +28887,13 @@ function viewNeujahr(){var h='<div class="view nj"><button class="back" data-go=
  h+='<h2 class="drsec">Heute Abend hinhören</h2><p class="njsub">Die Kanzlerrede läuft heute um 19.15 Uhr im ZDF, danach in der Mediathek. Zähl mit: Wie oft sagt er „wir“, wie oft „ich“?</p>'
   +'<div class="njzl"><button data-nj="c:w">wir <b>'+NJ.w+'</b></button><button data-nj="c:i">ich <b>'+NJ.i+'</b></button><button class="njnull" data-nj="c:0">auf null</button></div>'
   +((NJ.w+NJ.i)>0?'<p class="njr">🦊 Was sagt dir das Verhältnis? Und wann ist „ich“ in einer Rede sogar mutiger als „wir“?</p>':'');
- h+='<h2 class="drsec">Dein Neujahrssatz</h2><p class="njsub">Schreib einen Satz für dein neues Jahr. Probier eine Antithese („mehr … als …“) oder einen Dreischritt.</p>'
-  +'<textarea class="bgta" rows="2" data-njt="mein" placeholder="Mehr … als … / … , … und …">'+esc(NJ.mein||"")+'</textarea>';
+ h+='<h2 class="drsec">Schreib deine eigene Neujahrsrede</h2><p class="njsub">Vier kleine Bausteine, und du hast eine Rede. Ein Satz pro Baustein reicht.</p>';
+ NJ_BK.forEach(function(B,i){h+='<div class="njbk"><div class="njbkh"><b>'+(i+1)+'</b><span>'+esc(B[1])+'</span></div><p class="njbkt">'+esc(B[2])+'</p>'
+  +'<textarea class="bgta" rows="2" data-njt="'+B[0]+'" placeholder="'+esc(B[3])+'">'+esc(NJ[B[0]]||"")+'</textarea></div>';});
+ h+='<div class="njrede" id="njrede">'+njRedeHTML()+'</div>';
  h+='<h2 class="drsec">Reden ist nicht neu</h2><div class="njbox"><span>Der Fuchs fragt</span>Merz sagt zweimal hintereinander „Vertrauen wir …“, Woidke reiht drei Glieder. Das haben Redner schon vor 2000 Jahren so gemacht. Wie viel Cicero steckt in einer Neujahrsrede?</div>'
   +'<button class="btn sm" data-raum="cic">Erkennst du Cicero bei Obama? ›</button> <button class="btn sm" data-go="latein">Latein, das man heute noch hört ›</button>';
- h+='<div class="njhl njjetzt"><b>Das kannst du jetzt</b><span>Du erkennst Wir-Aufforderung, Antithese, Dreischritt und historische Vergleiche. Und du fragst bei großen Wörtern nach: Was genau ist gemeint, und von wem?</span></div></div>';return h;}
+ h+='<div class="njhl njjetzt"><b>Das kannst du jetzt</b><span>Du erkennst Wir-Aufforderung, Antithese, Dreischritt und historische Vergleiche. Und du fragst bei großen Wörtern nach: Was genau ist gemeint, und von wem? Deine eigene kleine Neujahrsrede hast du auch schon.</span></div></div>';return h;}
 viewInfo=(function(old){return function(){if(ST.tab==="neujahr")return viewNeujahr();return old.apply(this,arguments);};})(viewInfo);
 document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="neujahr"]');if(g){e.preventDefault();e.stopImmediatePropagation();ST.tab="neujahr";render();window.scrollTo(0,0);return;}
  var b=e.target.closest&&e.target.closest("[data-nj]");if(!b||ST.tab!=="neujahr")return;e.preventDefault();e.stopImmediatePropagation();var p=b.getAttribute("data-nj").split(":"),y=window.scrollY;
@@ -28914,6 +28923,17 @@ var NJ_REDE_BIS="2027-01-10";
 render=(function(old){return function(){var r=old.apply(this,arguments);try{var t=heuteTag();if(t>=NJ_REDE_BIS||t<"2026-12-31")return r;
  document.querySelectorAll('.drsk-r [data-go="redew"].drskrow,.drsk-r button[data-go="redew"]').forEach(function(b){var row=document.createElement("div");row.innerHTML=njZeile();var n=row.firstElementChild;var s=n.querySelector("small");if(s)s.textContent="Eine Rede genau angeschaut";var old2=b.parentNode.querySelector(".njrow");if(old2&&old2!==n)old2.remove();b.replaceWith(n);});
  document.querySelectorAll(".njrow small").forEach(function(s){s.textContent="Eine Rede genau angeschaut";});}catch(e){}return r;};})(render);
+
+/* 31.12. (Doreen): Baukasten „Schreib deine eigene Neujahrsrede“ – vier Bausteine, am Ende steht die ganze Rede zum Vorlesen. Nur lokal gespeichert. */
+var NJ_BK=[["r1","Der Anfang","Fang mit einem Bild oder einer kleinen Geschichte an. Dann hören alle zu.","Neulich stand ich … / Stellt euch vor …"],
+ ["r2","Der Blick zurück","Was war im alten Jahr wichtig, schön oder schwer?","2026 war das Jahr, in dem …"],
+ ["mein","Der Wunsch","Sag, was du dir wünschst. Probier „Lassen wir …“, eine Antithese („mehr … als …“) oder einen Dreischritt.","Lassen wir … / Mehr … als … / … , … und …"],
+ ["r4","Der letzte Satz","Ein kurzer Satz, der hängen bleibt. Gern mit einer Wiederholung.","Also: …"]];
+function njRedeHTML(){var t=NJ_BK.map(function(B){return (NJ[B[0]]||"").trim();}).filter(Boolean);
+ if(!t.length)return '<span>Deine Rede</span><p class="njleer">Hier erscheint deine Rede, sobald du etwas schreibst.</p>';
+ return '<span>Deine Rede</span><p class="njanr">Liebe alle,</p>'+t.map(function(x){return '<p>'+esc(x)+'</p>';}).join("")
+  +(t.length===4?'<p class="njtip">🦊 Fertig! Lies sie einmal laut. Mach nach jedem Baustein eine kleine Pause und schau dabei hoch.</p>':'');}
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute("data-njt"))return;setTimeout(function(){var r=document.getElementById("njrede");if(r)r.innerHTML=njRedeHTML();},0);});
 
 /* 31.12.2026 (Doreen, nach Blinkist-Bildschirmfotos): „Ich brauche Impulse. Niemand klickt sich durch die Räume. Der Fuchs soll aktiver Begleiter werden.“
    Umsetzung, ruhig und ohne Pop-up über dem Text: Wer in einem Raum weit nach unten gescrollt hat (oder 40 Sekunden drin ist), bekommt EINE Sprechblase
@@ -28965,6 +28985,23 @@ document.addEventListener("click",function(e){var x=e.target.closest&&e.target.c
  var g=e.target.closest&&e.target.closest("[data-impgo]");if(g)setTimeout(impWeg,0);},true);
 var IMP_LETZT="";
 render=(function(old){return function(){var r=old.apply(this,arguments);try{var k=ST.tab+"|"+impKey();if(k!==IMP_LETZT){IMP_LETZT=k;impStart();}impLeiste();}catch(e){}return r;};})(render);
+/* 31.12. (Doreen): Im Neujahrs-Baukasten kommt der Fuchs nicht mitten im Schreiben, aber auch nicht zu spät.
+   – Solange ein Baustein-Feld aktiv ist oder vor weniger als 8 Sekunden getippt wurde, wartet er.
+   – Sind alle vier Bausteine geschrieben, kommt er 2 Sekunden nach dem letzten Tippen (oder sofort beim Verlassen des Feldes), mit eigenem Satz.
+   – Wer schnell nach unten scrollt, ohne zu schreiben, bekommt ihn wie bisher. */
+var NJ_TIPP=0,NJ_FT=null;
+function njSchreibt(){var a=document.activeElement;return (a&&a.getAttribute&&a.getAttribute("data-njt"))||(Date.now()-NJ_TIPP<8000);}
+function njFertig(){try{return ["r1","r2","mein","r4"].every(function(k){return (NJ[k]||"").trim().length>2;});}catch(e){return false;}}
+impZeige=(function(old){return function(){if(ST.tab==="neujahr"&&njSchreibt()){if(IMP_T)clearTimeout(IMP_T);IMP_T=setTimeout(impZeige,8000);return;}return old.apply(this,arguments);};})(impZeige);
+function njFuchsFertig(){if(ST.tab!=="neujahr"||!njFertig()||document.getElementById("impbub"))return;var tag="";try{tag=heuteTag();}catch(e){}
+ if(IMPS.njfertig===tag)return;IMPS.njfertig=tag;IMPS.neujahr=tag;try{sv("impS",JSON.stringify(IMPS));}catch(e){}
+ var v={t:"Deine Rede steht! Dreierreihen, Wiederholungen, „Lassen wir …“: Das haben Redner schon vor 2000 Jahren gemacht. Willst du sehen, wie?",go:'data-raum="cic"',b:"Ciceros Bühne"};
+ var d=document.createElement("div");d.id="impbub";d.setAttribute("role","status");IMP_V=v;
+ d.innerHTML='<button class="impx" data-impx="1" aria-label="Schließen">×</button><p>'+esc(v.t)+'</p><div class="impbt"><button class="impgo" '+v.go+' data-impgo="1">'+esc(v.b)+' ›</button><button class="implater" data-impl="1">Später</button></div>';
+ document.body.appendChild(d);setTimeout(function(){var o=document.getElementById("impbub");if(o&&IMP_V===v){o.remove();impLSet({go:v.go,b:v.b});}},15000);}
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute("data-njt"))return;NJ_TIPP=Date.now();if(NJ_FT)clearTimeout(NJ_FT);
+ NJ_FT=setTimeout(function(){if(njFertig())njFuchsFertig();},2500);});
+document.addEventListener("focusout",function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-njt"))setTimeout(function(){var a=document.activeElement;if(!(a&&a.getAttribute&&a.getAttribute("data-njt"))&&njFertig())njFuchsFertig();},300);});
 
 /* 31.12.2026 (Doreen): „Themen für deine Rede“: Übersicht über alle Themenräume (nicht die Kompetenzräume), damit sich beim Entdecken erschließt,
    dass alles ein Redethema sein kann. Der Fuchs fragt: „Suchst du noch ein Thema für deine Rede? Willst du ein Thema näher beleuchten?“
