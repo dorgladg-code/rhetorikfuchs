@@ -9993,6 +9993,9 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .jnfehlt{background:#fff;border-radius:14px;padding:10px 14px;margin-top:10px}.jnfehlt ul{margin:6px 0 8px 18px;padding:0}.jnfehlt p{margin:4px 0}
 .jnkarte{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #EADCC8;border-radius:16px;padding:12px 14px;margin:8px 0}
 .jnkarte>span{font-size:1.6em;line-height:1}.jnkarte b{color:#2B2540}.jnkarte p{margin:4px 0 0;color:#5a5068}
+.jnw{background:#fff;border:1px solid #EADCC8;border-radius:14px;padding:10px 14px;margin:8px 0}
+.jnwt{margin:0 0 4px;font-weight:800;color:#2B2540}.jnw label{display:flex;gap:8px;align-items:center;font-size:.92em;color:#5a5068;margin-top:6px}.jnw label b{margin-left:auto;min-width:2ch;text-align:right;color:#B5531C}
+.jnw input[type=range]{width:100%;accent-color:#E0742A;margin-top:6px}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -29399,6 +29402,7 @@ var JN=ld("jnS",{r:{},u:0});
 var JN_RE=[["Der Mindestlohn steigt von 13,90 € auf 14,60 € pro Stunde. Um wie viel Prozent ungefähr?",["3 %","5 %","7 %"],1,"0,70 € mehr. 0,70 geteilt durch 13,90 ist etwa 0,05, also rund 5 Prozent."],
  ["Das Deutschlandticket kostet 66,80 € statt 63 €. Wie viel mehr zahlst du im ganzen Jahr?",["3,80 €","45,60 €","66,80 €"],1,"3,80 € mehr pro Monat, mal 12 Monate: 45,60 € im Jahr."],
  ["Ein Minijob darf jetzt bis 633 € im Monat bringen. Wie viele Stunden sind das ungefähr beim Mindestlohn?",["etwa 38","etwa 43","etwa 50"],1,"633 geteilt durch 14,60 ergibt gut 43 Stunden im Monat, also etwa 10 Stunden pro Woche."]];
+var JN_W=[["💶","Mindestlohn und Minijob"],["🚆","Deutschlandticket wird teurer"],["📱","Führerschein im Handy"],["🪪","Digitale Brieftasche d-you"],["🏠","Ummelden online"],["👶","Frühstartrente"],["🎆","Abgabe auf Feuerwerk mit Plastik"]];
 var JN_KD=[["📱","Führerschein im Handy","Den Führerschein kann man jetzt auch in einer App dabeihaben, in Deutschland zusammen mit Ausweis oder Pass."],
  ["🪪","Eine digitale Brieftasche","„d-you“ heißt eine App für Ausweis und andere Nachweise, etwa für Ämter oder Verträge im Netz."],
  ["🏠","Umziehen ohne Amt","Wer umzieht, kann sich künftig online von zu Hause aus ummelden."],
@@ -29416,6 +29420,17 @@ function viewJanuar(){var h='<div class="view jnview"><h1>Was ist neu im Januar 
   +(v!==undefined?'<p class="njr">'+(v===R[2]?"Genau. ":"Knapp daneben. ")+esc(R[3])+'</p>':'')+'</div>';});
  h+='<h2 class="drsec">Was ist sonst neu?</h2>';
  JN_KD.forEach(function(K){h+='<div class="jnkarte"><span aria-hidden="true">'+K[0]+'</span><div><b>'+esc(K[1])+'</b><p>'+esc(K[2])+'</p></div></div>';});
+ /* 31.12. (Doreen): sich selbst ins Verhältnis setzen – wie wichtig ist das für mich, 1 bis 10? Keine Deutung, nur die eigene Einschätzung. */
+ /* 31.12. (Doreen): sich ins Verhältnis setzen – wie wichtig für mich, wie wichtig für die Gesellschaft, je 1 bis 10. Keine Deutung, nur die eigene Einschätzung. */
+ h+='<h2 class="drsec">Und für dich?</h2><p class="njsub">Wie wichtig ist das, von 1 (gar nicht) bis 10 (sehr)? Einmal für dich, einmal für die Gesellschaft.</p>';
+ JN_W.forEach(function(W,i){var a=JN.w&&JN.w[i],g=JN.g&&JN.g[i];
+  h+='<div class="jnw"><p class="jnwt"><span aria-hidden="true">'+W[0]+'</span> '+esc(W[1])+'</p>'
+   +'<label for="jnw'+i+'">Für mich <b>'+(a?a:"–")+'</b></label><input type="range" min="1" max="10" step="1" id="jnw'+i+'" data-jnw="w:'+i+'" value="'+(a||5)+'">'
+   +'<label for="jng'+i+'">Für die Gesellschaft <b>'+(g?g:"–")+'</b></label><input type="range" min="1" max="10" step="1" id="jng'+i+'" data-jnw="g:'+i+'" value="'+(g||5)+'"></div>';});
+ var best=-1,bd=-1,n=0;JN_W.forEach(function(W,i){var a=JN.w&&JN.w[i],g=JN.g&&JN.g[i];if(a&&g){n++;var d=Math.abs(a-g);if(d>bd){bd=d;best=i;}}});
+ if(n>=2&&best>=0){var a=JN.w[best],g=JN.g[best];
+  h+=rdFig("fox",bd>=3?"Spannend: Bei <b>"+esc(JN_W[best][1])+"</b> liegen deine Zahlen weit auseinander, "+a+" für dich und "+g+" für die Gesellschaft. Woran liegt das? Und für wen wäre es genau andersherum?"
+   :"Bei dir liegen „für mich“ und „für die Gesellschaft“ ziemlich nah beieinander. Gibt es trotzdem eine Neuerung, bei der jemand anderes ganz anders entscheiden würde? Zum Beispiel deine Großeltern oder jemand mit Minijob?");}
  h+=rdFig("fox","Such dir eine Neuerung aus und erklär sie in drei Sätzen jemandem, der noch nie davon gehört hat. Wer hat etwas davon, und wer bezahlt es?");
  if(typeof rfRoom==="function"&&rfRoom("aufreger"))h+='<div class="bgweiter"><button class="rhlnk" '+rfRoom("aufreger").go+'>Wer soll übers Böllern entscheiden? ›</button></div>';
  h+='<p class="njq2">Quelle: <a href="https://www.bundesregierung.de/breg-de/aktuelles/gesetzliche-neuregelungen-2027-2467604" target="_blank" rel="noopener noreferrer">Bundesregierung, „Was ist neu im Januar 2027?“, 31.12.2026</a>. Einige Punkte stehen dort unter dem Vorbehalt der Veröffentlichung im Bundesgesetzblatt.</p>';
@@ -29436,6 +29451,8 @@ drStart=(function(old){return function(){var h=old.apply(this,arguments);try{var
  var c='<button class="heute heutefokus" data-go="januar27"><small>Im Fokus · Neues Jahr</small><b>Was ist neu im Januar 2027?</b><span>Mindestlohn, Deutschlandticket, Führerschein im Handy. Rechne nach, und schau, was in der Überschrift fehlt.</span><i>›</i></button>';
  var i=h.indexOf('<section class="twhero');if(i<0)i=h.indexOf('<div class="twhero');if(i<0)i=h.indexOf('<section class="drsk');if(i>=0)h=h.slice(0,i)+c+h.slice(i);}catch(e){}return h;};})(drStart);
 try{drFoxSatz=(function(old){return function(){var t="";try{t=heuteTag();}catch(e){}if(t>="2027-01-02"&&t<="2027-01-10")return "Hallo! <b>Ab heute gelten neue Regeln. Ich hab nachgerechnet.</b>";return old.apply(this,arguments);};})(drFoxSatz);}catch(e){}
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute||t.getAttribute("data-jnw")===null)return;var p=t.getAttribute("data-jnw").split(":"),k=p[0],i=+p[1];JN[k]=JN[k]||{};JN[k][i]=+t.value;sv("jnS",JN);var l=t.previousElementSibling&&t.previousElementSibling.querySelector("b");if(l)l.textContent=t.value;});
+document.addEventListener("change",function(e){var t=e.target;if(!t||!t.getAttribute||t.getAttribute("data-jnw")===null)return;var y=window.scrollY;render();window.scrollTo(0,y);});
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
