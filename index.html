@@ -9871,6 +9871,28 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .bsw .bgsec mark.rfmk{background:#FFF1C9}
 
 .bgwhy{display:block;margin-top:6px;font-size:.82rem;color:#5D5870}
+.nj .njhl{background:#FFF4E6;border-radius:14px;padding:10px 14px;margin:10px 0 14px;display:flex;flex-direction:column;gap:2px}
+.nj .njhl b{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:#B5531C}
+.nj .njjetzt{background:#EEF5EA;margin-top:18px}.nj .njjetzt b{color:#4F7A43}
+.njsub{color:#5D5870;margin:0 0 8px}
+.njq{border-top:1px solid #eedfd8;padding:10px 0}
+.njz{font-style:italic;font-weight:700;margin:0 0 8px;color:#2B2540}
+.njw,.njzl{display:flex;flex-wrap:wrap;gap:6px}
+.njw button,.njzl button{border:1px solid #d9c3bb;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.92rem;cursor:pointer}
+.njw button.ok{background:#4F7A43;color:#fff;border-color:#4F7A43}.njw button.no{background:#F3D9D2;border-color:#d9a59a}
+.njzl button b{margin-left:6px}.njzl .njnull{border-style:dashed;color:#5D5870}
+.njr{margin:8px 0 0;color:#3b3550}
+.njk{border:1px solid #eadfce;border-radius:14px;background:#fffaf3;margin:8px 0;padding:10px 12px}
+.njk summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.njk summary::-webkit-details-marker{display:none}
+.njk summary span{display:flex;flex-direction:column}.njk summary small{color:#7a7090;font-size:.8rem}
+.njk summary i{font-style:normal;color:#B5531C;transition:transform .2s}.njk[open] summary i{transform:rotate(90deg)}
+.njzz{font-style:italic;font-weight:700;margin:10px 0 2px;color:#2B2540}
+.njs{font-size:.82rem;color:#7a7090;margin:0 0 8px}
+.njbox{background:#fff;border-radius:10px;padding:8px 10px;margin:6px 0}
+.njbox span{display:block;font-size:.72rem;font-weight:800;color:#6B4E2E;text-transform:uppercase;letter-spacing:.04em}
+.njsp{background:#F4F1FA}
+.njf{margin:8px 0 4px}.njq2{font-size:.82rem;color:#7a7090;margin:4px 0 0}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -28737,6 +28759,74 @@ viewBegr=(function(old){return function(){var h=old.apply(this,arguments),S=bgS(
  var fix="Gut, das nehme ich mit. So wird dein Grund stärker.";
  if(h.indexOf(fix)>=0){var z=fix;try{z=bgZweite(S);}catch(e){}h=h.replace(fix,z);}
  return h;};})(viewBegr);
+
+/* 31.12.2026 (Doreen, morgens im Radio gehört): „Neujahrsansprachen unter der Lupe“. Vier Ansprachen zum Jahreswechsel 2026/27, alle vier, damit CDU, SPD und AfD vorkommen.
+   Nur Rhetorik, keine Wertung der Politik. Der Fuchs fragt bei JEDEM Redner gleich kritisch nach (Beutelsbacher Konsens). Je Rede ein kurzes Zitat, sonst sinngemäß.
+   Belege (geprüft 31.12.2026): Merz: t-online/dpa 31.12.2026 (vorab verbreiteter Redetext; ZDF 19.15, ARD 20.10). Wegner: Tagesspiegel-Liveblog/dpa 31.12.2026 (Manuskript der Senatskanzlei, voraussichtlich letzte Ansprache im Amt).
+   Woidke: Nordkurier/dpa 31.12.2026 (Ausstrahlung 1.1., Medizin-Uni Cottbus: Niederlausitz aktuell). Siegmund: MDR-Bericht 30.12.2026, Junge Freiheit und jkn mit MDR/SZ (vorab veröffentlichte Auszüge; MDR 1.1.2027, 19 Uhr). */
+var NJ_R=[
+ {id:"merz",n:"Friedrich Merz",a:"Bundeskanzler · CDU",s:"31. Dezember, 19.15 Uhr ZDF, 20.10 Uhr ARD",
+  z:"Lassen wir nicht zu, dass die Spaltung unser Land prägt.",
+  m:"Wir-Aufforderung",mx:"„Lassen wir …“, „Seien wir …“, „Vertrauen wir …“: Der Redner fordert auf und schließt sich selbst ein. Das klingt nach gemeinsamer Sache, nicht nach Befehl.",
+  sp:"Sinngemäß: Die Gefahr kommt von den Rändern. Er nennt radikale Kräfte, Fremdenfeindlichkeit und Antisemitismus und stellt sich selbst in die Mitte.",
+  f:"Wer bestimmt eigentlich, wo die Mitte ist?",q:"t-online (dpa), 31.12.2026",u:"https://www.t-online.de/nachrichten/deutschland/innenpolitik/id_101598066/merz-in-neujahrsansprache-keine-spaltung-zulassen-.html"},
+ {id:"wegner",n:"Kai Wegner",a:"Regierender Bürgermeister von Berlin · CDU",s:"Neujahrstag im rbb",
+  z:"mehr Miteinander als Gegeneinander",
+  m:"Antithese",mx:"Zwei Wörter, die sich nur am Anfang unterscheiden. Der Gegensatz macht den Wunsch sofort klar und bleibt im Ohr. Dazu kommt: Es ist voraussichtlich seine letzte Neujahrsansprache im Amt.",
+  sp:"Sinngemäß: Er warnt davor, dass die Gesellschaft auseinanderdriftet und die politischen Ränder stärker werden. Sein Gegenmittel: Respekt und Stolz auf Berlin.",
+  f:"Eine Abschiedsrede darf versöhnlich klingen. Hilft das, oder kann man so auch echten Streit überdecken?",q:"Tagesspiegel (dpa), 31.12.2026",u:"https://www.tagesspiegel.de/berlin/liveblog/silvester-2026-in-berlin-mehr-als-eine-tonne-pyrotechnik-in-lichtenberg-beschlagnahmt--jugendlicher-schwer-von-boller-verletzt-16459350.html"},
+ {id:"woidke",n:"Dietmar Woidke",a:"Ministerpräsident von Brandenburg · SPD",s:"Neujahrstag im rbb",
+  z:"Vertrauen in unsere eigene Kraft, Vertrauen zueinander …",
+  m:"Dreischritt und Beispiel",mx:"„Vertrauen …, Vertrauen … und den Mut …“: drei Glieder, das letzte ist das längste. Dazu ein konkretes Beispiel: In Cottbus haben die ersten Studierenden an der neuen Medizin-Uni angefangen.",
+  sp:"Sinngemäß: Das Wort steht bei ihm nicht im Mittelpunkt. Er setzt auf Zuversicht und begründet sie mit der Geschichte: Brandenburg habe schwere Zeiten schon oft gemeistert.",
+  f:"Trägt ein einziges Beispiel einen großen Satz über ein ganzes Land? Welches zweite Beispiel würdest du verlangen?",q:"Nordkurier (dpa), 31.12.2026",u:"https://www.nordkurier.de/regional/brandenburg/woidke-setzt-auf-zuversicht-und-vertrauen-in-brandenburg-5119352"},
+ {id:"siegmund",n:"Ulrich Siegmund",a:"Ministerpräsident von Sachsen-Anhalt · AfD",s:"1. Januar, 19 Uhr MDR · seine erste Neujahrsansprache",
+  z:"Lassen Sie uns nochmals eine Mauer einreißen – dieses Mal eine Brandmauer.",
+  m:"Historischer Vergleich",mx:"Er knüpft an die Friedliche Revolution und den Mauerfall 1989 an, ein Ereignis, auf das sich fast alle einigen können, und verbindet es mit seinem politischen Ziel. Dazu ein Zugeständnis: Er räumt ein, dass sich nicht alle im Land von ihm vertreten fühlen.",
+  sp:"Sinngemäß: Die Wahlen hätten gezeigt, wie tief das Land gespalten sei. Überwinden will er das, indem die anderen Parteien ihre Abgrenzung gegenüber der AfD aufgeben.",
+  f:"Passt der Vergleich mit der Mauer von 1989? Was spricht dafür, was dagegen?",q:"MDR, 30.12.2026 (vorab veröffentlichte Auszüge)",u:"https://www.mdr.de/nachrichten/sachsen-anhalt/index.html"}];
+var NJ={q:{}};try{NJ=JSON.parse(ld("njS")||"{}")||{};}catch(e){NJ={};}NJ.q=NJ.q||{};NJ.w=NJ.w||0;NJ.i=NJ.i||0;
+function njSave(){try{sv("njS",JSON.stringify(NJ));}catch(e){}}
+var NJ_QO=[2,0,3,1];
+function viewNeujahr(){var h='<div class="view nj"><button class="back" data-go="drreden">‹ Mitreden</button><h1>Neujahrsansprachen unter der Lupe</h1>'
+ +'<p class="lead">Vier Regierungschefs, ein großes Wort: Spaltung. Aber meinen sie dasselbe?</p>'
+ +'<div class="njhl"><b>Hier lernst du</b><span>Stilmittel in echten Reden zu erkennen. Und bei einem großen Wort nachzufragen, was der Redner damit genau meint.</span></div>';
+ h+='<h2 class="drsec">Wer hat’s gesagt?</h2><p class="njsub">Vier Sätze aus den Ansprachen zum Jahreswechsel. Tipp auf den Namen, der für dich passt.</p>';
+ NJ_QO.forEach(function(k){var R=NJ_R[k],v=NJ.q[k];h+='<div class="njq"><p class="njz">„'+esc(R.z)+'“</p><div class="njw">'+NJ_R.map(function(o,j){var c=v===undefined?"":(j===k?"ok":(v===j?"no":""));return '<button class="'+c+'" data-nj="q:'+k+':'+j+'">'+esc(o.n.split(" ")[1])+'</button>';}).join("")+'</div>'
+  +(v!==undefined?'<p class="njr">'+(v===k?"Richtig. ":"Es war "+esc(R.n)+". ")+'Woran hast du es erkannt: am Inhalt oder am Klang?</p>':'')+'</div>';});
+ h+='<h2 class="drsec">Die vier Reden</h2><p class="njsub">Tipp auf einen Namen. Kurze Zitate, alles andere sinngemäß. Die ganzen Texte findest du über die Quelle.</p>';
+ NJ_R.forEach(function(R){h+='<details class="njk"><summary><span><b>'+esc(R.n)+'</b><small>'+esc(R.a)+'</small></span><i>›</i></summary>'
+  +'<p class="njzz">„'+esc(R.z)+'“</p><p class="njs">'+esc(R.s)+'</p>'
+  +'<div class="njbox"><span>Stilmittel: '+esc(R.m)+'</span>'+esc(R.mx)+'</div>'
+  +'<div class="njbox njsp"><span>Spaltung heißt hier</span>'+esc(R.sp)+'</div>'
+  +'<p class="njf">🦊 '+esc(R.f)+'</p><p class="njq2">Quelle: <a href="'+R.u+'" target="_blank" rel="noopener noreferrer">'+esc(R.q)+'</a></p></details>';});
+ h+='<h2 class="drsec">Ein Wort, vier Bedeutungen</h2><div class="njbox"><span>Der Fuchs fragt</span>Alle vier wollen Zusammenhalt. Frag bei jedem nach: Zusammenhalt mit wem? Wer gehört dazu, wer nicht? Und wer soll sich dafür ändern?</div>'
+  +'<textarea class="bgta" rows="3" data-njt="sp" placeholder="Wenn ich „Spaltung“ höre, denke ich an … Bei den vier Reden ist mir aufgefallen …">'+esc(NJ.sp||"")+'</textarea>';
+ h+='<h2 class="drsec">Heute Abend hinhören</h2><p class="njsub">Die Kanzlerrede läuft heute um 19.15 Uhr im ZDF, danach in der Mediathek. Zähl mit: Wie oft sagt er „wir“, wie oft „ich“?</p>'
+  +'<div class="njzl"><button data-nj="c:w">wir <b>'+NJ.w+'</b></button><button data-nj="c:i">ich <b>'+NJ.i+'</b></button><button class="njnull" data-nj="c:0">auf null</button></div>'
+  +((NJ.w+NJ.i)>0?'<p class="njr">🦊 Was sagt dir das Verhältnis? Und wann ist „ich“ in einer Rede sogar mutiger als „wir“?</p>':'');
+ h+='<h2 class="drsec">Dein Neujahrssatz</h2><p class="njsub">Schreib einen Satz für dein neues Jahr. Probier eine Antithese („mehr … als …“) oder einen Dreischritt.</p>'
+  +'<textarea class="bgta" rows="2" data-njt="mein" placeholder="Mehr … als … / … , … und …">'+esc(NJ.mein||"")+'</textarea>';
+ h+='<h2 class="drsec">Reden ist nicht neu</h2><div class="njbox"><span>Der Fuchs fragt</span>Merz sagt zweimal hintereinander „Vertrauen wir …“, Woidke reiht drei Glieder. Das haben Redner schon vor 2000 Jahren so gemacht. Wie viel Cicero steckt in einer Neujahrsrede?</div>'
+  +'<button class="btn sm" data-raum="cic">Erkennst du Cicero bei Obama? ›</button> <button class="btn sm" data-go="latein">Latein, das man heute noch hört ›</button>';
+ h+='<div class="njhl njjetzt"><b>Das kannst du jetzt</b><span>Du erkennst Wir-Aufforderung, Antithese, Dreischritt und historische Vergleiche. Und du fragst bei großen Wörtern nach: Was genau ist gemeint, und von wem?</span></div></div>';return h;}
+viewInfo=(function(old){return function(){if(ST.tab==="neujahr")return viewNeujahr();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="neujahr"]');if(g){e.preventDefault();e.stopImmediatePropagation();ST.tab="neujahr";render();window.scrollTo(0,0);return;}
+ var b=e.target.closest&&e.target.closest("[data-nj]");if(!b||ST.tab!=="neujahr")return;e.preventDefault();e.stopImmediatePropagation();var p=b.getAttribute("data-nj").split(":"),y=window.scrollY;
+ if(p[0]==="q"){if(NJ.q[p[1]]===undefined)NJ.q[p[1]]=+p[2];}else if(p[0]==="c"){if(p[1]==="w")NJ.w++;else if(p[1]==="i")NJ.i++;else{NJ.w=0;NJ.i=0;}}
+ njSave();render();window.scrollTo(0,y);},true);
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute)return;var a=t.getAttribute("data-njt");if(!a)return;NJ[a]=t.value;njSave();});
+/* In Mitreden eine ruhige Zeile unter „Weitere Streitfragen“, direkt vor der Rede-Zeile. Kein „der Woche“. */
+function njZeile(){return '<button class="drskrow njrow" data-go="neujahr"><span class="drskic"><svg viewBox="0 0 48 40" width="46" height="38" aria-hidden="true"><circle cx="20" cy="18" r="11" fill="none" stroke="#2B2540" stroke-width="2.6"/><path d="M28 26l9 9" stroke="#2B2540" stroke-width="3" stroke-linecap="round"/><path d="M14 18h12M14 14h9M14 22h7" stroke="#E0742A" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><small>Zum Jahreswechsel</small><b>Vier Neujahrsansprachen unter der Lupe</b></span><i>›</i></button>';}
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="drreden"&&!document.querySelector(".njrow")){var red=document.querySelector('.drsk-r [data-go="redew"]');var sec=red?red.parentNode:document.querySelector(".drsk-r");if(sec){var d=document.createElement("div");d.innerHTML=njZeile();var row=d.firstElementChild;if(red)sec.insertBefore(row,red);else sec.appendChild(row);sec.style.display="";}}}catch(e){}return r;};})(render);
+try{RFR.push({id:"neujahr",ic:"🔎",n:"Neujahrsansprachen unter der Lupe",reg:"D",d:1,go:'data-go="neujahr"',tab:"neujahr",e:"Merz, Wegner, Woidke und Siegmund: vier Reden zum Jahreswechsel, ein großes Wort.",t:"Stilmittel in echten Reden erkennen und große Wörter hinterfragen.",w:"Wenn Politiker von Spaltung und Zusammenhalt sprechen."});}catch(e){}
+try{SU_KW.neujahr="neujahr neujahrsansprache silvester jahreswechsel rede reden merz wegner woidke siegmund kanzler spaltung zusammenhalt brandmauer antithese dreischritt stilmittel rhetorik";}catch(e){}
+try{DR_THEMEN.forEach(function(T){if(T[0]==="Was gerade passiert"&&T[2].indexOf("neujahr")<0)T[2].unshift("neujahr");});}catch(e){}
+try{ENTD_NEU.neujahr="2027-01-06";ENTD.unshift({t:"Neujahrsansprachen unter der Lupe",x:"Vier Regierungschefs sagen „Spaltung“. Meinen sie dasselbe?",go:'data-go="neujahr"',e:"🔎",c:"#2B2540",neu:"2027-01-06"});}catch(e){}
+/* 31.12. (Doreen): „Heute aktuell im Fokus: die Neujahrsreden. Reden ist nicht neu: Wie viel Cicero steckt darin?“ Die Böller-Frage bleibt in Mitreden („Heute mitreden · bis Neujahr“). */
+try{HEUTE_FOKUS["2026-12-31"]=HEUTE_FOKUS["2026-12-31"]||{};
+ HEUTE_FOKUS["2026-12-31"].red={t:"Im Fokus: vier Neujahrsansprachen",x:"Merz, Wegner, Woidke, Siegmund: Alle sagen „Spaltung“. Meinen sie dasselbe?",go:'data-go="neujahr"'};
+ HEUTE_FOKUS["2026-12-31"].denk={t:"Wie viel Cicero steckt in einer Neujahrsrede?",x:"Dreierreihen und Wiederholungen: Reden ist nicht neu. Erkennst du die alten Baupläne?",go:'data-raum="cic"'};}catch(e){}
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
