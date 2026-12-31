@@ -9974,6 +9974,14 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .entdtabs button{border:1.5px solid #E6D6C3;background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;font-weight:800;color:#6B4E2E;cursor:pointer;text-transform:uppercase;letter-spacing:.04em}
 .entdtabs button.on{background:#6B4E2E;color:#fff;border-color:#6B4E2E}
 .entdc.entdkd b{font-size:1.08rem;line-height:1.3}
+.zpspiel{background:#fff;border:1px solid #EADCC8;border-radius:18px;padding:14px;margin:10px 0}
+.zptueren{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.zpt{height:110px;border-radius:14px;border:3px solid #2B2540;background:#7A3E2B;color:#fff;font-size:2.2em;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.zpt b{font-size:.7em}.zpt.zpziege,.zpt.zpauto{background:#FFF8EE;color:#2B2540}.zpt.zpauto{border-color:#2F8F4E}
+.zpt.zpwahl{box-shadow:0 0 0 4px #E0742A}.zpt[disabled]{cursor:default}
+.zptxt{margin:12px 0 6px;font-weight:700;color:#2B2540}
+.zpstat{background:#FFF8EE;border-radius:14px;padding:10px 14px;margin:10px 0}.zpstat p{margin:3px 0}
+.zpaufl p{margin:8px 0}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -26490,8 +26498,8 @@ try{HF_TH.push({id:"maya",ic:"🌞",n:"Maya-Datum",tags:"Maya Kalender Geburtsta
 try{SU_KW.maya="maya kalender geburtstag datum zwanzigersystem lange zählung tzolkin haab azteken spiel";}catch(e){}
 
 var MY_T=["Imix","Ik'","Ak'bal","K'an","Chikchan","Kimi","Manik'","Lamat","Muluk","Ok","Chuwen","Eb","Ben","Hix","Men","Kib","Kaban","Etz'nab","Kawak","Ajaw"];
-var MY_TD=["Krokodil","Wind","Dunkelheit","Mais","Schlange","Tod","Hirsch","Stern","Wasser","Hund","Affe","Gras","Schilfrohr","Jaguar","Adler","Geier","Erdbeben","Feuerstein","Sturm","Herr"];
-var MY_E=["🐊","🌬️","🌑","🌽","🐍","🕯️","🦌","⭐","💧","🐕","🐒","🌾","🎋","🐆","🦅","🪶","🌍","🪨","⛈️","👑"];
+var MY_TD=["Krokodil","Wind","Dunkelheit","Mais","Schlange","Sonne und Ahnen","Hirsch","Stern","Wasser","Hund","Affe","Gras","Schilfrohr","Jaguar","Adler","Geier","Erdbeben","Feuerstein","Sturm","Herr"];
+var MY_E=["🐊","🌬️","🌑","🌽","🐍","🌅","🦌","⭐","💧","🐕","🐒","🌾","🎋","🐆","🦅","🪶","🌍","🪨","⛈️","👑"];
 var MY_H=["Pop","Wo","Sip","Sotz'","Sek","Xul","Yaxk'in","Mol","Ch'en","Yax","Sak'","Keh","Mak","K'ank'in","Muwan","Pax","K'ayab","Kumk'u","Wayeb"];
 var MY_U=[["Bak'tun",144000],["K'atun",7200],["Tun",360],["Winal",20],["K'in",1]];
 var MY={d:""},MY_OPEN={};
@@ -26506,7 +26514,7 @@ function viewMaya(){var h='<div class="bgw myw"><button class="back" data-go="st
  var R=myCalc(MY.d);
  if(MY.d&&!R)h+='<p class="frfb">Das Datum kann ich nicht umrechnen. Prüf Tag, Monat und Jahr.</p>';
  if(R){h+='<p class="myres">'+R.lc.join(".")+' · '+R.tz+' '+esc(MY_T[R.tn])+' · '+R.hd+' '+esc(MY_H[R.hm])+'</p>';
-  h+='<div class="mytag"><span class="myemo" aria-hidden="true">'+MY_E[R.tn]+'</span><div><p class="small">Dein Tageszeichen</p><p class="mytn">'+myDots(R.tz)+' <b>'+R.tz+' '+esc(MY_T[R.tn])+'</b></p><p>Das bedeutet etwa: <b>'+esc(MY_TD[R.tn])+'</b>. Bei den Maya hatte jeder Tag so ein Zeichen, wie bei uns einen Wochentag. Bei manchen Zeichen ist die Bedeutung bis heute nicht sicher.</p></div></div>';
+  h+='<div class="mytag"><span class="myemo" aria-hidden="true">'+MY_E[R.tn]+'</span><div><p class="small">Dein Tageszeichen</p><p class="mytn">'+myDots(R.tz)+' <b>'+R.tz+' '+esc(MY_T[R.tn])+'</b></p><p>Das bedeutet etwa: <b>'+esc(MY_TD[R.tn])+'</b>. '+(R.tn===5?'Heutige K’iche’-Tageshüter in Guatemala nennen das Zeichen Kame und verbinden es mit der Sonne und mit den Ahnen, also mit denen, die vor uns da waren. ':'')+'Bei den Maya hatte jeder Tag so ein Zeichen, wie bei uns einen Wochentag. Bei manchen Zeichen ist die Bedeutung bis heute nicht sicher.</p></div></div>';
   try{var pp=MY.d.split("-"),NW=new Date(),Y0=NW.getFullYear(),TD=Date.UTC(Y0,NW.getMonth(),NW.getDate()),BT=Date.UTC(Y0,+pp[1]-1,+pp[2]),LY=BT<=TD?Y0:Y0-1,heute=BT===TD;[[LY,heute?"Heute ist dein Geburtstag! Er fällt auf":"Dein letzter Geburtstag ("+LY+") fiel auf"],[LY+1,"Dein nächster Geburtstag ("+(LY+1)+") fällt auf"]].forEach(function(E){var Y=E[0];if(+pp[0]>=Y)return;var R2=myCalc(Y+"-"+pp[1]+"-"+pp[2]),ok2=R2&&new Date(Date.UTC(Y,+pp[1]-1,+pp[2])).getUTCDate()===+pp[2];
    if(ok2)h+='<div class="mytag mytag2"><span class="myemo" aria-hidden="true">'+MY_E[R2.tn]+'</span><div><p class="small">'+esc(E[1])+'</p><p class="mytn">'+myDots(R2.tz)+' <b>'+R2.tz+' '+esc(MY_T[R2.tn])+'</b></p><p>Etwa: <b>'+esc(MY_TD[R2.tn])+'</b>.</p></div></div>';});
    h+='<p class="small">Der Ritualkalender hat nur 260 Tage, deshalb wandert dein Geburtstag jedes Jahr auf ein anderes Zeichen. Dein Geburtszeichen bleibt.</p>';}catch(e){}
@@ -26533,6 +26541,8 @@ viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{
 }catch(e){}return h;};})(viewInfo);
 
 document.addEventListener("toggle",function(e){var d=e.target;if(!d||!d.getAttribute||!d.hasAttribute("data-myd"))return;var n=+d.getAttribute("data-myd");if(d.open)MY_OPEN[n]=1;else delete MY_OPEN[n];},true);
+
+/* 31.12. (Doreen): Kimi nicht mehr als „Tod“ anzeigen. Wer seinen Geburtstag eingibt, soll kein Todeszeichen lesen. Quelle für Kame/Sonne/Ahnen: K’iche’-Tageshüter Komon Tohil, NMAI (Smithsonian). */
 
 /* 28.12.2026 (Doreen, Humboldt Forum, Tafel und Spieltisch „Bao la Kiswahili“, Tansania): kleines Spiel zwischendurch gegen den Fuchs.
    Vereinfachte Grundform, eigene Umsetzung (Spielregeln sind alt und gemeinfrei): 4 Reihen zu 8 Mulden, jede Seite 2 Reihen, 2 Samen pro Mulde.
@@ -28331,22 +28341,13 @@ function moBone(k){var c={s:"#F4E3B5",z:"#EBD6B0",k:"#E9C79A",p:"#F1D9A6"}[k];re
  +'</svg><small>'+MO_TIER[k][0]+'</small></span>';}
 function moWurf(){var r=Math.random(),acc=0,ks=["s","z","k","p"];for(var i=0;i<4;i++){acc+=MO_TIER[ks[i]][1];if(r<acc)return ks[i];}return "p";}
 /* Deutungen nach der Orakeltafel „Shagai-Orakel“ in der Ausstellung (Foto Doreen), sinngemäß in eigenen Worten. Schlüssel: Anzahl Pferd, Kamel, Schaf, Ziege. */
-var MO_ORAKEL={"4000":"Die allerbesten Vorzeichen.","0400":"Was du anpackst, gelingt.","0040":"Glück, das bleibt.","0004":"Etwas wird sehr lange dauern.",
- "3100":"Bald kehrt jemand zurück.","3010":"Es geht glatt.","3001":"Alles im Gleichgewicht.",
- "2110":"Glück und Freude kommen zusammen.","2011":"Gut, und ohne Hindernisse.","2101":"Gut, und es verspricht Erfolg.",
- "2200":"Deine Arbeit wird gelingen.","2020":"Deine Arbeit trägt Früchte.","2002":"Erfolg, aber mit ein paar Hürden.",
- "1300":"Glück auf lange Sicht.","1030":"Das Glück steht dir bei.","1003":"Viel Gerede und Streit.",
- "1210":"Gute Nachrichten.","1120":"Das Glück ist gerade woanders.","1102":"Ein langes, gesundes Leben.",
- "1021":"Es läuft ohne Mühe.","1201":"Bald hörst du Gutes.","1111":"Der größte Reichtum fällt dir zu.",
- "0211":"Bleib hartnäckig dran.","0220":"Das Leben meint es gut mit dir.","0202":"Keine Hindernisse in Sicht.",
- "0121":"Noch kein Erfolg, aber gib nicht auf.","0112":"Andere Kräfte sind gerade stärker.","0130":"Niemand mischt sich ein.",
- "0103":"Unglück.","0031":"Erfolg.","0022":"Träume erfüllen sich.","0013":"Diesmal kein Erfolg."};
-function moSpruch(w){var n={s:0,z:0,k:0,p:0};w.forEach(function(k){n[k]++;});var key=""+n.p+n.k+n.s+n.z,t=MO_ORAKEL[key];
+function moSpruch(w){var n={s:0,z:0,k:0,p:0};w.forEach(function(k){n[k]++;});
  var wurf=[["p","Pferd"],["k","Kamel"],["s","Schaf"],["z","Ziege"]].filter(function(x){return n[x[0]];}).map(function(x){return n[x[0]]+"× "+x[1];}).join(", ");
- return t?'Dein Wurf: '+wurf+'. Die Tafel sagt: <b>„'+esc(t)+'“</b>':'Dein Wurf: '+wurf+'. Für diese Kombination steht auf der Tafel keine Deutung. Wirf noch einmal.';}
-function moOrakel(){var h='<p>Im Museum liegen Shagai, Knöchelchen aus dem Fußgelenk von Schafen oder Ziegen. Jede der vier Seiten hat einen Tiernamen: Pferd, Kamel, Schaf oder Ziege. Man spielt damit, und man befragt sie als Orakel. Wirf vier!</p>';
+ /* 31.12. (Doreen): Keine Deutungen mehr anzeigen. Manche nehmen so etwas ernst. Nur der Wurf und das Zählen. */
+ return 'Dein Wurf: '+wurf+'.';}
+function moOrakel(){var h='<p>Im Museum liegen Shagai, Knöchelchen aus dem Fußgelenk von Schafen oder Ziegen. Jede der vier Seiten hat einen Tiernamen: Pferd, Kamel, Schaf oder Ziege. Man spielt damit, seit Jahrhunderten. Früher hat man auch versucht, aus einem Wurf etwas herauszulesen. Wir zählen lieber nach. Wirf vier!</p>';
  h+='<div class="bgweiter"><button class="rhlnk" data-mowurf="1">Vier Knöchel werfen</button><button class="rhlnk" data-mowurf="20">20-mal werfen</button></div>';
- if(MO.w){h+='<div class="mobones">'+MO.w.map(moBone).join("")+'</div>'+rdFig("fox",moSpruch(MO.w)+'<br><b>Glaubst du, dass vier Knochen deine Zukunft kennen?</b>')+'<p class="small">Die Deutungen stehen sinngemäß nach der Orakeltafel in der Ausstellung „Dschingis Khan und die Welt der Mongolen“. Ein Wurf mit vier verschiedenen Tieren gilt dort als der beste.</p>';}
+ if(MO.w){h+='<div class="mobones">'+MO.w.map(moBone).join("")+'</div>'+rdFig("fox",moSpruch(MO.w)+'<br><b>Wirf ein paar Mal: Welches Tier kommt am häufigsten?</b>')+'';}
  if(MO.w)h+='<div class="hira"><p class="hirak">Wie beim Wachsgießen</p><p>An Silvester gießen viele Wachs oder früher Blei und deuten die Form. Beim Shagai deutet man keine Form, sondern eine Kombination aus vier Tieren, fast wie einen Satz aus vier Wörtern. In beiden Fällen würfelt der Zufall, und die Bedeutung legen wir hinein.</p></div>';
  if(MO.n){var tot=MO.n*4;h+='<p class="small">Bisher '+MO.n+' Würfe, '+tot+' Knöchel: '+["s","z","k","p"].map(function(k){return MO_TIER[k][0]+' '+Math.round(100*MO.t[k]/tot)+' %';}).join(" · ")+'</p>';
   if(MO.n>=20)h+=rdFig("fox","Fällt dir etwas auf? Schaf und Ziege kommen viel öfter als Pferd und Kamel. Ein Knöchel ist kein fairer Würfel. In einer Studie mit über 10.000 Würfen lag das Schaf bei etwa 39 Prozent, das Pferd nur bei 12. Wer das weiß, kann abschätzen, welche Tiere oft fallen. Den einzelnen Wurf vorhersagen kann trotzdem niemand. <a href=\"https://doi.org/10.22342/jme.v16i3.pp1043-1062\" target=\"_blank\" rel=\"noopener\">Zur Studie ›</a>");}
@@ -28364,7 +28365,7 @@ function viewMongol(){var h='<div class="bgw mow"><button class="back" data-go="
  h+=moSec(7,"Friedrichs Antwort","Wie antwortet man auf ein Ultimatum?",moFried());
  h+=moSec(8,"Wer hat ihm widersprochen?","Die Frauen am Hof",moFrauen());
  h+=moSec(9,"Bilder und Ideen reisen","Drachen in Persien, Funde in Berlin",moIdeen());
- h+=moSec(10,"Das Knöchel-Orakel","Shagai werfen und zweifeln",moOrakel());
+ h+=moSec(10,"Die Knöchelchen","Shagai werfen und zählen",moOrakel());
  h+=moSec(11,"Stimm noch einmal ab","Hat sich etwas verändert?",moVote("v2")+(MO.v2!==null?rdFig("fox",MO.v1===null?"Du hast am Anfang nicht abgestimmt. Welcher Fund hat deine Antwort heute am meisten geprägt?":(MO.v1===MO.v2?"Du bleibst bei deiner Antwort. Welcher Fund hätte dich fast umgestimmt?":"Du hast deine Meinung geändert. Welcher Fund hat dich bewegt? Genau das ist ein Argument, das du in einer Debatte nennen kannst.")):''));
  h+='<p class="small"><b>Das Original steht hier:</b> James-Simon-Galerie, Museumsinsel Berlin, Ausstellung „Dschingis Khan und die Welt der Mongolen“ bis 18. April 2027, montags geschlossen. <a href="https://www.smb.museum/ausstellungen/detail/dschingis-khan/" target="_blank" rel="noopener">Zur Ausstellung ›</a></p>';
  h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du kannst Funde für und gegen eine These abwägen, prüfen, ob eine Quelle selbst gesehen, gehört oder sich geirrt hat, und erkennen, wie ein Name wie „Pax Mongolica“ schon ein Urteil fällt. Du kannst auf eine Forderung antworten, ohne zu kriechen und ohne zu drohen.</p><div class="bgweiter"><button class="rhlnk" data-go="dinge">Wem gehören die Dinge im Museum? ›</button><button class="rhlnk" data-drei="drstreit">Zu den Streitfragen ›</button></div></div>';
@@ -28390,17 +28391,17 @@ try{DR_THEMEN.forEach(function(T){if(T[0]==="Philosophie, Staat, Gesellschaft"&&
 var MO_SPRUNG=0;
 viewInfo=(function(old){return function(){var h=old.apply(this,arguments);
  if(ST.tab==="drmischen"&&typeof h==="string"&&h.indexOf('data-moorakel')<0){
-  var spiel='<button class="drli" data-go="mongol" data-moorakel="1"><b>Das Knöchel-Orakel der Mongolen<small>Wirf vier Shagai, und prüf, ob die Knochen gerecht fallen</small></b><i>›</i></button>';
+  var spiel='<button class="drli" data-go="mongol" data-moorakel="1"><b>Die Knöchelchen der Mongolen<small>Wirf vier Shagai, und prüf, ob die Knochen gerecht fallen</small></b><i>›</i></button>';
   var ws=h.indexOf('Die Welt spielt</h2>'),a=ws>=0?h.indexOf('data-go="himmel"',ws):-1;if(a>=0){var e=h.indexOf('</button>',a);if(e>=0)h=h.slice(0,e+9)+spiel+h.slice(e+9);}
   var mu='<button class="drli" data-go="himmel"><b>Im Neuen Museum<small>Wer ordnet den Himmel?</small></b><i>›</i></button><button class="drli" data-go="mongol"><b>In der James-Simon-Galerie<small>Wer waren die Mongolen?</small></b><i>›</i></button>';
   var b=h.indexOf('data-go="bdeut"');if(b>=0){var f=h.indexOf('</button>',b);if(f>=0)h=h.slice(0,f+9)+mu+h.slice(f+9);h=h.replace('<b>Im Museum<small>Bilder lesen und deuten</small>','<b>In der Neuen Nationalgalerie<small>Bilder lesen und deuten</small>');}
-  var z=h.indexOf('Für zwischendurch</h2>');if(z>=0){var l=h.indexOf('<div class="drlist">',z);if(l>=0){l+=20;h=h.slice(0,l)+spiel.replace('Das Knöchel-Orakel der Mongolen','Das Knöchel-Orakel')+h.slice(l);}}}
+  var z=h.indexOf('Für zwischendurch</h2>');if(z>=0){var l=h.indexOf('<div class="drlist">',z);if(l>=0){l+=20;h=h.slice(0,l)+spiel.replace('Die Knöchelchen der Mongolen','Die Knöchelchen')+h.slice(l);}}}
  if(ST.tab==="mongol"&&MO_SPRUNG){MO_SPRUNG=0;setTimeout(function(){var d=document.querySelector('[data-most="10"]');if(d)d.scrollIntoView({block:"start"});},60);}
  return h;};})(viewInfo);
 window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-moorakel]");if(!b)return;MO_OPEN[10]=1;MO_SPRUNG=1;},true);
 /* 30.12. abends (Doreen): Neue Räume gehören sofort in den Entdecken-Streifen und an ihren logischen Platz, mit „Neu“ für eine Woche. */
 try{ENTD_NEU.mongol="2027-01-06";}catch(e){}
-try{ENTD.unshift({t:"Wer waren die Mongolen?",x:"Barbaren oder erste Globalisierer? Aus der James-Simon-Galerie",go:'data-go="mongol"',img:"MO_IMG_STERN",neu:"2027-01-06"},{t:"Das Knöchel-Orakel",x:"Vier Shagai werfen, dann zweifeln",go:'data-go="mongol" data-moorakel="1"',img:"MO_IMG_KETTE",neu:"2027-01-06"});}catch(e){}
+try{ENTD.unshift({t:"Wer waren die Mongolen?",x:"Barbaren oder erste Globalisierer? Aus der James-Simon-Galerie",go:'data-go="mongol"',img:"MO_IMG_STERN",neu:"2027-01-06"},{t:"Das Knöchel-Orakel",x:"Vier Shagai werfen und zählen",go:'data-go="mongol" data-moorakel="1"',img:"MO_IMG_KETTE",neu:"2027-01-06"});}catch(e){}
 /* 30.12. abends (Doreen): „Der Fuchs war im Museum“ zeigte nur die Neue Nationalgalerie. Jetzt alle drei Museumsbesuche, kurz und einzeilig. */
 try{wgSec=(function(o){return function(){var h=o();if(h.indexOf('data-go="mongol"')>=0)return h;
  h=h.replace('<b>Der Fuchs war im Museum</b><small>Bilder deuten: Befreiung oder Betäubung?</small>','<b>Der Fuchs war im Museum</b><small>Neue Nationalgalerie: Bilder deuten</small>');
@@ -29267,6 +29268,57 @@ entdHTML=(function(old){return function(){var h=old.apply(this,arguments);try{
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-entdrei]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();ENTD_REI=+b.getAttribute("data-entdrei");
  var s=document.querySelector("section.entd");if(s){var d=document.createElement("div");d.innerHTML=entdHTML();var n=d.firstElementChild;if(n)s.replaceWith(n);}},true);
 
+/* 31.12.2026 (Doreen): „Drei Türen, ein Auto“ – das Ziegenproblem zum Selbstspielen. Ein Gefühl für Wahrscheinlichkeit, ohne Deutung.
+   Anekdote: Parade, „Ask Marilyn“, 9.9.1990; rund 10.000 Leserbriefe, fast 1.000 mit Doktortitel, die meisten hielten die Antwort für falsch
+   (John Tierney, New York Times 21.7.1991; Spektrum der Wissenschaft). Mit den Knöchelchen der Mongolen verbunden: Zufall früher und heute. */
+var ZP=ld("zpS",{b:[0,0],w:[0,0],sim:null});var ZP_R={ph:0,car:0,pick:-1,open:-1,fin:-1};
+function zpSv(){sv("zpS",ZP);}
+function zpNeu(){ZP_R={ph:0,car:Math.floor(Math.random()*3),pick:-1,open:-1,fin:-1};}
+zpNeu();
+function zpTuer(i){var R=ZP_R,inh="",cl="zpt";
+ if(R.ph===2||i===R.open){inh=(i===R.car)?"🚗":"🐐";cl+=(i===R.car)?" zpauto":" zpziege";}else inh='<b>'+(i+1)+'</b>';
+ if(i===R.pick&&R.ph===1)cl+=" zpwahl";if(R.ph===2&&i===R.fin)cl+=" zpwahl";
+ var dis=(R.ph===2||(R.ph===1&&i===R.open))?" disabled":"";
+ return '<button class="'+cl+'" data-zp="t'+i+'"'+dis+' aria-label="Tür '+(i+1)+'">'+inh+'</button>';}
+function zpQuote(a){return a[1]?Math.round(100*a[0]/a[1])+" %":"–";}
+function viewZiege(){var R=ZP_R,h='<div class="view zpview"><h1>Drei Türen, ein Auto</h1>'
+ +'<div class="njhl"><b>Hier lernst du</b><span>Wie sich Wahrscheinlichkeit anfühlt, und warum hier selbst das Bauchgefühl kluger Leute danebenliegt.</span></div>'
+ +'<div class="njbox njpanne"><span>Erst mal eine Geschichte: September 1990</span>Ein Leser fragt die Kolumnistin Marilyn vos Savant im US-Magazin „Parade“: Drei Türen, hinter einer ein Auto, hinter zwei je eine Ziege. Du wählst eine Tür. Der Moderator öffnet eine andere, dahinter eine Ziege. Solltest du wechseln? Vos Savant antwortet: Ja, Wechseln verdoppelt deine Chance. Darauf kommen rund 10.000 Briefe, fast 1.000 davon von Leuten mit Doktortitel. Die meisten schreiben: Das ist falsch.'
+ +'<p class="njf">🦊 Wer hatte recht? Spiel es selbst und zähl mit.</p><p class="njq2">Quelle: New York Times, 21.7.1991; Spektrum der Wissenschaft</p></div>';
+ h+='<h2 class="drsec">Spiel selbst</h2>';
+ var txt=R.ph===0?"Wähl eine Tür.":R.ph===1?"Ich öffne Tür "+(R.open+1)+": eine Ziege. Bleibst du bei Tür "+(R.pick+1)+", oder wechselst du?":(R.fin===R.car?"Das Auto! ":"Eine Ziege. ")+(R.fin===R.pick?"Du bist geblieben.":"Du hast gewechselt.");
+ h+='<div class="zpspiel"><div class="zptueren">'+[0,1,2].map(zpTuer).join("")+'</div><p class="zptxt">🦊 '+esc(txt)+'</p>';
+ if(R.ph===1)h+='<div class="njw"><button data-zp="bleib">Bei Tür '+(R.pick+1)+' bleiben</button><button data-zp="wech">Wechseln</button></div>';
+ if(R.ph===2)h+='<div class="njw"><button data-zp="neu">Noch einmal</button></div>';
+ h+='</div>';
+ var nb=ZP.b[1],nw=ZP.w[1];
+ h+='<div class="zpstat"><p><b>Geblieben:</b> '+ZP.b[0]+' von '+nb+' gewonnen ('+zpQuote(ZP.b)+')</p><p><b>Gewechselt:</b> '+ZP.w[0]+' von '+nw+' gewonnen ('+zpQuote(ZP.w)+')</p></div>';
+ if(nb+nw>=6)h+=rdFig("fox","Schau auf deine Zahlen. Fällt dir etwas auf? Bei wenigen Runden spielt der Zufall noch mit. Lass mich 1.000-mal spielen, dann siehst du es deutlich.");
+ h+='<div class="bgweiter"><button class="rhlnk" data-zp="sim">Lass den Fuchs 1.000-mal spielen</button></div>';
+ if(ZP.sim)h+='<div class="zpstat"><p><b>1.000-mal geblieben:</b> '+ZP.sim[0]+' Autos</p><p><b>1.000-mal gewechselt:</b> '+ZP.sim[1]+' Autos</p></div>';
+ h+='<details class="njk zpaufl"><summary><span><b>Warum ist das so?</b><small>Tipp erst, wenn du selbst eine Idee hast</small></span><i>›</i></summary>'
+  +'<p>Mit deiner ersten Wahl triffst du das Auto in 1 von 3 Fällen. In 2 von 3 Fällen steht es hinter einer der beiden anderen Türen. Der Moderator weiß, wo das Auto ist, und öffnet immer eine Ziegentür. Wenn du wechselst, bekommst du damit praktisch beide anderen Türen auf einmal.</p>'
+  +'<p>Vos Savant hat es mit einer Million Türen erklärt: Du wählst eine, der Moderator öffnet 999.998 Ziegentüren und lässt nur eine einzige zu. Würdest du jetzt bei deiner ersten Tür bleiben?</p></details>';
+ h+=rdFig("fox","Warum fällt es so schwer, das zu glauben, sogar Fachleuten? Vielleicht weil wir an unserer ersten Wahl hängen.");
+ h+='<div class="njbox"><span>Idee für eine Rede</span>Wann hast du zuletzt an einer Entscheidung festgehalten, nur weil es deine erste war? Eine Rede könnte mit drei Türen anfangen und bei dieser Frage landen.</div>';
+ h+='<div class="njbox"><span>Zufall vor 800 Jahren</span>Die Mongolen warfen Knöchelchen, Schafe und Ziegen fielen viel öfter als Pferde. Auch dort gilt: Zählen verrät mehr, als man denkt.<div class="bgweiter"><button class="rhlnk" data-go="mongol" data-moorakel="1">Zu den Knöchelchen ›</button></div></div>';
+ h+='<div class="njhl"><b>Das kannst du jetzt</b><span>Du weißt, warum Wechseln hier doppelt so oft gewinnt, und kannst es mit drei Bechern und einer Münze jemandem zeigen.</span></div></div>';
+ return h;}
+viewInfo=(function(old){return function(){if(ST.tab==="ziege")return viewZiege();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-zp]");if(!b)return;var a=b.getAttribute("data-zp"),R=ZP_R;e.preventDefault();
+ if(a.charAt(0)==="t"&&R.ph===0){var i=+a.slice(1);R.pick=i;var o=[0,1,2].filter(function(x){return x!==i&&x!==R.car;});R.open=o[Math.floor(Math.random()*o.length)];R.ph=1;}
+ else if((a==="bleib"||a==="wech")&&R.ph===1){R.fin=a==="bleib"?R.pick:[0,1,2].filter(function(x){return x!==R.pick&&x!==R.open;})[0];var w=R.fin===R.car?1:0;if(a==="bleib"){ZP.b[0]+=w;ZP.b[1]++;}else{ZP.w[0]+=w;ZP.w[1]++;}R.ph=2;zpSv();}
+ else if(a==="neu")zpNeu();
+ else if(a==="sim"){var s=[0,0];for(var k=0;k<1000;k++){var c=Math.floor(Math.random()*3),p=Math.floor(Math.random()*3);if(p===c)s[0]++;else s[1]++;}ZP.sim=s;zpSv();}
+ var y=window.scrollY;render();window.scrollTo(0,y);},true);
+try{RFR.push({id:"ziege",ic:"🚪",n:"Drei Türen, ein Auto",reg:"P",d:1,go:'data-go="ziege"',tab:"ziege",e:"Das Ziegenproblem selbst spielen: Bleiben oder wechseln? Rund 10.000 Leute schrieben 1990, die Antwort sei falsch.",t:"Wahrscheinlichkeit spüren, zählen statt raten.",w:"Wenn dein Bauchgefühl ganz sicher ist."});}catch(e){}
+try{ENTD.unshift({t:"Drei Türen, ein Auto",x:"Bleiben oder wechseln? 10.000 Leute lagen falsch",go:'data-go="ziege"',e:"🚪",c:"#3D4E7A",neu:"2027-01-08"});ENTD_NEU.ziege="2027-01-08";}catch(e){}
+try{DR_THEMEN.forEach(function(T){if(T[2]&&T[2].indexOf("mathe")>=0&&T[2].indexOf("ziege")<0){var i=T[2].indexOf("mathe");T[2].splice(i+1,0,"ziege");}});}catch(e){}
+try{SU_KW.ziege="ziegenproblem ziege drei türen auto monty hall wahrscheinlichkeit zufall wechseln bleiben marilyn vos savant stochastik spiel";}catch(e){}
+try{if(typeof LZ!=="undefined")LZ.ziege="Bleiben oder wechseln?";}catch(e){}
+try{if(typeof IMP!=="undefined")IMP.mongol={t:"Die Mongolen zählten Knöchelchen. Heute gibt es ein Rätsel mit drei Türen, bei dem fast alle falsch tippen. Du auch?",go:'data-go="ziege"',b:"Drei Türen, ein Auto"};}catch(e){}
+try{moOrakel=(function(old){return function(){var h=old.apply(this,arguments);return h+'<div class="bgweiter"><button class="rhlnk" data-go="ziege">Zufall heute: Drei Türen, ein Auto ›</button></div>';};})(moOrakel);}catch(e){}
+
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
  if(location.hash&&location.hash.length>1)return;
@@ -29283,6 +29335,34 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 }catch(e){}})();
 /* 25.12.2026 (Doreen): neuer Claim „Mitdenken, mitreden, mitmischen“ im Kopf */
 (function(){var s=document.querySelector("header.top .in small");if(s&&/Rhetorik, Politik/.test(s.textContent))s.textContent="Mitdenken, mitreden, mitmischen";})();
+
+/* 31.12. (Doreen): Den Maya-Kalender ganz herausnehmen. Ein Tageszeichen zum Geburtstag kann wie eine Vorhersage wirken,
+   und manche nehmen so etwas ernst. Der Raum ist nirgends mehr zu finden; wer ihn über einen alten Link öffnet, landet auf der Startseite. */
+(function(){
+ function weg(a,f){if(!a||!a.length)return;for(var i=a.length-1;i>=0;i--){try{if(f(a[i]))a.splice(i,1);}catch(e){}}}
+ var isM=function(x){return x&&((x.id==="maya")||(typeof x.go==="string"&&x.go.indexOf('"maya"')>=0)||(x[0]==="maya"));};
+ try{weg(RFR,isM);}catch(e){}
+ try{weg(ENTD,isM);}catch(e){}
+ try{weg(ENTD_NEU,isM);}catch(e){}
+ try{weg(NEU_L,isM);}catch(e){}
+ try{weg(RA_LIST,function(x){return x&&x.r==="maya";});}catch(e){}
+ try{weg(NEU,isM);}catch(e){}
+ try{(FS_SAMM||[]).forEach(function(F){if(F&&F.l&&F.l.filter)F.l=F.l.filter(function(x){return !(x&&typeof x[0]==="string"&&x[0].indexOf('"maya"')>=0);});for(var k in F){if(Array.isArray(F[k]))weg(F[k],function(x){return Array.isArray(x)&&typeof x[0]==="string"&&x[0].indexOf('"maya"')>=0;});}});}catch(e){}
+ try{(RT_G||[]).forEach(function(G){if(G&&Array.isArray(G[1]))weg(G[1],function(x){return x&&x[0]==="maya";});});}catch(e){}
+ try{delete SU_KW.maya;}catch(e){}
+ try{if(typeof LZ!=="undefined")delete LZ.maya;}catch(e){}
+ try{if(typeof GZ_NEXT!=="undefined")for(var k in GZ_NEXT){if(GZ_NEXT[k]==="maya")GZ_NEXT[k]="bao";}delete GZ_NEXT.maya;}catch(e){}
+ try{if(typeof RV_NEXT!=="undefined")delete RV_NEXT.maya;}catch(e){}
+ try{if(typeof WG_OUT!=="undefined")delete WG_OUT.maya;}catch(e){}
+ try{(DR_THEMEN||[]).forEach(function(T){if(T&&T[2]&&T[2].filter)T[2]=T[2].filter(function(id){return id!=="maya";});if(T&&T[1]&&T[1].filter&&typeof T[1][0]==="string")T[1]=T[1].filter(function(id){return id!=="maya";});});}catch(e){}
+ try{(RA_FEST||[]).forEach(function(T){if(T&&T[1]&&T[1].filter)T[1]=T[1].filter(function(id){return id!=="maya";});});}catch(e){}
+ try{var HF=HEUTE_FOKUS["2027-01-01"];if(HF&&HF.misch&&HF.misch.go&&HF.misch.go.indexOf('"maya"')>=0)HF.misch={t:"Bao aus Tansania",x:"Denk zwei Züge voraus, gegen den Fuchs.",go:'data-go="bao"'};}catch(e){}
+ function scrub(){try{if(ST.tab==="maya"){ST.tab="start";if(typeof render==="function")render();return;}}catch(e){}
+  var n=document.querySelectorAll('[data-go="maya"],[data-raum="maya"],[data-rfgo="maya"]');for(var i=0;i<n.length;i++){var el=n[i],c=el.closest&&el.closest(".gzc,.entdc,.ntz,.rtz,.fqz,li");(c||el).remove();}
+  var p=document.querySelectorAll("#app p.small.muted");for(var j=0;j<p.length;j++){if(p[j].textContent.indexOf("Mehr dazu im Maya-Raum")>=0)p[j].textContent=p[j].textContent.replace(" Mehr dazu im Maya-Raum.","");}}
+ if(typeof render==="function")render=(function(old){return function(){var r=old.apply(this,arguments);scrub();return r;};})(render);
+ document.addEventListener("DOMContentLoaded",scrub);
+})();
 
 
 </script></body></html>
