@@ -9906,6 +9906,8 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .njrede{background:#FFF8EE;border:2px solid #E0742A;border-radius:18px;padding:14px 16px;margin:14px 0}
 .njrede>span{display:block;font-size:.78em;font-weight:800;letter-spacing:.04em;color:#B5531C;text-transform:uppercase;margin-bottom:6px}
 .njrede p{margin:0 0 8px;line-height:1.5;color:#2B2540}.njrede .njleer{color:#8a8096;font-style:italic}.njrede .njtip{font-size:.92em;color:#5a5068;margin-top:10px}
+
+.njcic{margin-top:12px}.njcic i{font-style:italic;color:#2B2540}.njcic .btn{margin-top:8px}
 #impbub{position:fixed;right:14px;bottom:150px;max-width:min(260px,calc(100vw - 110px));background:#fff;border:1px solid #EADCCB;border-radius:16px;padding:10px 12px;box-shadow:0 6px 22px rgba(43,37,64,.16);z-index:60;font-size:.88rem;line-height:1.35;animation:impin .35s ease-out}
 #impbub:after{content:"";position:absolute;right:34px;bottom:-9px;width:16px;height:16px;background:#fff;border-right:1px solid #EADCCB;border-bottom:1px solid #EADCCB;transform:rotate(45deg)}
 #impbub p{margin:0 22px 8px 0;color:#2B2540}
@@ -28879,6 +28881,10 @@ function viewNeujahr(){var h='<div class="view nj"><button class="back" data-go=
   +'<p class="njf">🦊 Wie lange hättest du gebraucht, um es zu merken? Und was sagt es über eine Rede, wenn man sie ein Jahr später fast unbemerkt noch einmal zeigen kann?</p>'
   +(NJ.pa?'<p class="njr">Du hast getippt: '+esc(NJ.pa)+'. Wichtiger ist die zweite Frage. Hör dir heute Abend an, welche Sätze nur in dieses Jahr passen.</p>':'<div class="njw">'+["Sofort","Nach ein paar Minuten","Erst beim letzten Satz"].map(function(o){return '<button data-nj="pa:'+o+'">'+o+'</button>';}).join("")+'</div>')
   +'<p class="njq2">Quelle: <a href="https://www.nordkurier.de/panorama/die-ard-erinnert-sich-seit-jahrzehnten-an-diesen-einen-fehler-an-silvester-4232734" target="_blank" rel="noopener">Nordkurier</a>; Redetext 1986/87: <a href="https://www.bundesregierung.de/breg-de/service/bulletin/neujahrsansprache-1987-von-bundeskanzler-dr-helmut-kohl-809936" target="_blank" rel="noopener">Bundesregierung</a></p></div>';
+ /* 31.12. (Doreen): Das Gegenstück zur Kohl-Panne. Austauschbar gegen unverwechselbar. */
+ h+='<div class="njbox njpanne njcic"><span>Das Gegenteil: Rom, 8. November 63 v. Chr.</span>Catilina sitzt selbst im Senat. Cicero fängt ohne jede Einleitung an: <i>„Quo usque tandem abutere, Catilina, patientia nostra?“</i> Wie lange noch, Catilina, willst du unsere Geduld missbrauchen? Diese Rede passt nur an diesen einen Tag, in diesen Raum, zu diesem Gegner.'
+  +'<p class="njf">🦊 Ciceros ersten Satz kennt man nach über 2000 Jahren noch. Kohls Rede konnte man ein Jahr später noch einmal senden. Woran liegt das?</p>'
+  +'<button class="btn sm" data-go="karriere">Wie der Satz Karriere gemacht hat ›</button></div>';
  h+='<h2 class="drsec">Wer hat’s gesagt?</h2><p class="njsub">Vier Sätze aus den Ansprachen zum Jahreswechsel. Tipp auf den Namen, der für dich passt.</p>';
  NJ_QO.forEach(function(k){var R=NJ_R[k],v=NJ.q[k];h+='<div class="njq"><p class="njz">„'+esc(R.z)+'“</p><div class="njw">'+NJ_R.map(function(o,j){var c=v===undefined?"":(j===k?"ok":(v===j?"no":""));return '<button class="'+c+'" data-nj="q:'+k+':'+j+'">'+esc(o.n.split(" ")[1])+'</button>';}).join("")+'</div>'
   +(v!==undefined?'<p class="njr">'+(v===k?"Richtig. ":"Es war "+esc(R.n)+". ")+'Woran hast du es erkannt: am Inhalt oder am Klang?</p>':'')+'</div>';});
