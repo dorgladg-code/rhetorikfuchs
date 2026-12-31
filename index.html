@@ -9968,6 +9968,8 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 /* 31.12. (Doreen): Im Menü standen bei „Der Fuchs war im Museum“ und den Spielen die Wörter untereinander. Grund: .mfweg .hmb>span{width:24px} trifft auch den Textblock. */
 .mfweg .hmb>span.hmbrt{width:auto!important;flex:1 1 auto!important;min-width:0;display:flex!important;flex-direction:column;text-align:left}
 .mfweg .hmb>span.hmbrt small{display:block!important;font-weight:400;font-size:.82em;opacity:.75;margin-top:1px}
+/* 31.12. (Doreen): Der Fuchs unten rechts nervt und tut gefühlt nichts. Die Impulse kommen jetzt als Sprechblase und Streifen; die Fuchsspur bleibt über „Ich“ erreichbar. */
+.fxfab,#fxsheet{display:none!important}
 .gzc .gzhook{display:block;font-style:italic;font-weight:600;font-size:.86rem;line-height:1.3;color:#B5531C;margin:4px 0 6px}
 
 .entdtabs{display:flex;gap:6px;margin:0 0 8px}
@@ -9996,6 +9998,9 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .jnw{background:#fff;border:1px solid #EADCC8;border-radius:14px;padding:10px 14px;margin:8px 0}
 .jnwt{margin:0 0 4px;font-weight:800;color:#2B2540}.jnw label{display:flex;gap:8px;align-items:center;font-size:.92em;color:#5a5068;margin-top:6px}.jnw label b{margin-left:auto;min-width:2ch;text-align:right;color:#B5531C}
 .jnw input[type=range]{width:100%;accent-color:#E0742A;margin-top:6px}
+/* „Hier lernst du“-Kasten auch außerhalb der Neujahrs-Station sauber (Januar, Was kommt als Nächstes, Drei Türen) */
+.jnview .njhl,.nxview .njhl,.zpview .njhl{background:#FFF4E6;border-radius:14px;padding:10px 14px;margin:10px 0 14px;display:flex;flex-direction:column;gap:2px}
+.jnview .njhl b,.nxview .njhl b,.zpview .njhl b{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:#B5531C}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -29406,7 +29411,7 @@ var JN_W=[["💶","Mindestlohn und Minijob"],["🚆","Deutschlandticket wird teu
 var JN_KD=[["📱","Führerschein im Handy","Den Führerschein kann man jetzt auch in einer App dabeihaben, in Deutschland zusammen mit Ausweis oder Pass."],
  ["🪪","Eine digitale Brieftasche","„d-you“ heißt eine App für Ausweis und andere Nachweise, etwa für Ämter oder Verträge im Netz."],
  ["🏠","Umziehen ohne Amt","Wer umzieht, kann sich künftig online von zu Hause aus ummelden."],
- ["👶","Geld für die Kleinen","Die Frühstartrente beginnt für Kinder der Jahrgänge 2020 und 2021: Der Staat legt 10 € im Monat für sie an. Vielleicht für deine Geschwister?"],
+ ["👶","Geld für die Kleinen","Die Frühstartrente beginnt für Kinder der Jahrgänge 2020 und 2021: Der Staat legt vom 6. bis zum 18. Geburtstag 10 € im Monat für sie an."],
  ["🎆","Feuerwerk mit Plastik","Für Feuerwerk, das Plastik enthält, wird eine Umweltabgabe fällig."]];
 function viewJanuar(){var h='<div class="view jnview"><h1>Was ist neu im Januar 2027?</h1>'
  +'<div class="njhl"><b>Hier lernst du</b><span>Neue Regeln lesen, nachrechnen und fragen, was in der Überschrift steht und was nicht.</span></div>'
