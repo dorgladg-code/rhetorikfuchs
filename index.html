@@ -9948,6 +9948,9 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .fraufl p{margin:0 0 6px}.frsrc{font-size:.8rem;color:#7a7090}
 .frk .frq,.frk p,.fraufl .frq{text-transform:none;font-style:normal;letter-spacing:normal}.frk .frkk,.fraufl .frkk{text-transform:uppercase;letter-spacing:.05em}
 .frk .frr{color:#2B2540;font-weight:400;font-size:.95rem}.frk .frhk{color:#7a7090;font-weight:600}
+/* 31.12. (Doreen): Im Menü standen bei „Der Fuchs war im Museum“ und den Spielen die Wörter untereinander. Grund: .mfweg .hmb>span{width:24px} trifft auch den Textblock. */
+.mfweg .hmb>span.hmbrt{width:auto!important;flex:1 1 auto!important;min-width:0;display:flex!important;flex-direction:column;text-align:left}
+.mfweg .hmb>span.hmbrt small{display:block!important;font-weight:400;font-size:.82em;opacity:.75;margin-top:1px}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -29095,6 +29098,8 @@ var FR_AUF=null;
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(FR_AUF&&ST.tab!=="start"){var A=FR_AUF;FR_AUF=null;var v=document.querySelector("main .view")||document.querySelector("main");if(v){var d=document.createElement("div");d.className="fraufl";
  d.innerHTML='<p class="frkk">Auflösung aus der Fuchsrunde</p><p class="frq">'+esc(A.T.f.q)+'</p>'+(A.sel!==undefined?'<p>Du hattest getippt: <b>'+esc(A.T.f.o[A.sel])+'</b>. '+(A.sel===A.T.f.k?'Richtig!':'Die Antwort ist: <b>'+esc(A.T.f.o[A.T.f.k])+'</b>.')+'</p>':'')+'<p>'+esc(A.T.f.a)+'</p><p class="frsrc">Quelle: '+esc(A.T.f.s)+'</p>';
  var back=v.querySelector(".back,.drback");if(back&&back.parentNode)back.parentNode.insertBefore(d,back.nextSibling);else v.insertBefore(d,v.firstChild);}}}catch(e){}return r;};})(render);
+
+/* nur CSS */
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
