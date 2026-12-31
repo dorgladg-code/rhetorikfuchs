@@ -9893,6 +9893,25 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .njbox span{display:block;font-size:.72rem;font-weight:800;color:#6B4E2E;text-transform:uppercase;letter-spacing:.04em}
 .njsp{background:#F4F1FA}
 .njf{margin:8px 0 4px}.njq2{font-size:.82rem;color:#7a7090;margin:4px 0 0}
+.njpanne{background:#FFF7EC;border:1px solid #F0DCC4;margin:4px 0 14px}
+#impbub{position:fixed;right:14px;bottom:150px;max-width:min(300px,calc(100vw - 28px));background:#fff;border:1px solid #EADCCB;border-radius:16px;padding:12px 14px 12px;box-shadow:0 6px 22px rgba(43,37,64,.16);z-index:60;font-size:.95rem;line-height:1.4;animation:impin .35s ease-out}
+#impbub:after{content:"";position:absolute;right:34px;bottom:-9px;width:16px;height:16px;background:#fff;border-right:1px solid #EADCCB;border-bottom:1px solid #EADCCB;transform:rotate(45deg)}
+#impbub p{margin:0 22px 8px 0;color:#2B2540}
+#impbub .impgo{border:0;background:#2B2540;color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+#impbub .impx{position:absolute;top:4px;right:6px;border:0;background:transparent;font-size:1.3rem;line-height:1;color:#7a7090;cursor:pointer;padding:4px 6px}
+@keyframes impin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#impbub{animation:none}}
+@media (min-width:900px){#impbub{bottom:110px}}
+.rt .rthl{background:#FFF4E6;border-radius:14px;padding:10px 14px;margin:10px 0 14px;display:flex;flex-direction:column;gap:2px}
+.rt .rthl b{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:#B5531C}
+.rt .rtjetzt{background:#EEF5EA;margin-top:18px}.rt .rtjetzt b{color:#4F7A43}
+.rtk{border:1px solid #eadfce;border-radius:14px;background:#fffaf3;margin:8px 0;padding:10px 12px}
+.rtkk{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rtm{border:0;background:transparent;font-size:1.25rem;color:#B5531C;cursor:pointer;padding:2px 6px}
+.rtq{font-weight:700;margin:6px 0 4px;color:#2B2540}
+.rte{background:#fff;border-radius:10px;padding:8px 10px;margin:4px 0 8px}
+.rte span,.rtbox span{display:block;font-size:.72rem;font-weight:800;color:#6B4E2E;text-transform:uppercase;letter-spacing:.04em}
+.rtbox{background:#F4F1FA;border-radius:10px;padding:8px 10px;margin:14px 0 6px}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -20732,7 +20751,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 try{if(ST.tab==="start")render();}catch(e){}
 
 /* Kopie von quiz.json beim Hochladen (Ersatz, falls quiz.json nicht geladen werden kann). Wird bei jedem Bau neu erzeugt. */
-var TQ_INLINE={"stand": "2026-12-30", "fragen": [{"q": "Wofür hat SpaceX bei der US-Telekomaufsicht FCC eine Genehmigung beantragt?", "a": ["Für ein Satellitennetz rund um den Mond", "Für eine bemannte Landung auf dem Mars", "Für einen neuen Weltraumbahnhof in Europa"], "e": "Das Netz heißt „Lunarlink“ und soll aus 605 Satelliten bestehen, ein Teil in einer Umlaufbahn um den Mond, der Rest zwischen Mond und Erde. Kosten und Starttermin nennt der Antrag nicht.", "src": "ZDFheute, 29.12.2026"}, {"q": "Was hat der Deutsche Wetterdienst vorläufig über das Jahr 2026 festgestellt?", "a": ["Es gehört zu den zehn wärmsten Jahren seit 1881", "Es war das kälteste Jahr seit 1950", "Es war das regenreichste Jahr seit Beginn der Messungen"], "e": "Laut der vorläufigen Bilanz war 2026 außerdem eher trocken und überdurchschnittlich sonnig. Es dürfte zu den fünf sonnigsten Jahren seit mindestens 1951 zählen.", "src": "ZDFheute, 30.12.2026"}, {"q": "Um wie viel könnten Diesel und Benzin laut Mineralölverband zum Jahreswechsel kurzfristig teurer werden?", "a": ["Um bis zu 30 Cent je Liter", "Um bis zu 3 Cent je Liter", "Um bis zu 3 Euro je Liter"], "e": "Als Gründe nennt der Verband das Ende des Tankrabatts und mehr beigemischte Biokraftstoffe. Der ADAC rechnet mit einem kleineren Anstieg.", "src": "ZDFheute, 29.12.2026"}, {"q": "Worauf bereitet sich die Nato nach Worten ihres Generalsekretärs Mark Rutte vor (Stand: 30.12.2026)?", "a": ["Auf eine mögliche Stationierung russischer Atomwaffen im Weltraum", "Auf den Austritt der USA aus der Nato", "Auf die Aufnahme Russlands in die Nato"], "e": "Rutte sagte der Nachrichtenagentur dpa, die Nato müsse Russland immer einen Schritt voraus bleiben. Ob sie eine solche Stationierung verhindern könnte, ließ er offen.", "src": "ZDFheute / dpa, 30.12.2026"}, {"q": "Wofür wirbt Bundesjustizministerin Stefanie Hubig (SPD, Stand: 29.12.2026)?", "a": ["Für eine rechtliche Co-Mutterschaft ab der Geburt", "Für ein Wahlrecht ab 14 Jahren", "Für die Abschaffung des Bundesrats"], "e": "Es geht um eine Reform des Abstammungsrechts, damit zwei Frauen von Geburt an rechtlich Mütter eines Kindes sein können. Im Koalitionsvertrag steht die Reform nicht, die Ministerin wirbt trotzdem dafür.", "src": "ZDFheute, 29.12.2026"}]};
+var TQ_INLINE={"stand": "2026-12-31", "fragen": [{"q": "Auf welchen Betrag steigt der gesetzliche Mindestlohn am 1. Januar 2027?", "a": ["14,60 Euro pro Stunde", "13,90 Euro pro Stunde", "15,50 Euro pro Stunde"], "e": "Der Mindestlohn steigt zum Jahreswechsel von 13,90 auf 14,60 Euro pro Stunde. Auch die Verdienstgrenze für Minijobs steigt, auf 633 Euro im Monat.", "src": "Bundesregierung, 28.12.2026"}, {"q": "Was war das Besondere am Skispringen der Frauen in Oberstdorf, das die Norwegerin Eirin Maria Kvandal gewann?", "a": ["Es war das erste Frauenspringen bei einer Vierschanzentournee", "Es war das erste Skispringen mit Flutlicht", "Frauen und Männer sprangen erstmals gemeinsam in einer Wertung"], "e": "Bei der Vierschanzentournee sprangen bisher nur Männer. In Oberstdorf fand zum ersten Mal auch ein Wettbewerb der Frauen statt; beste Deutsche wurde Selina Freitag als Fünfte.", "src": "Sport1 (SID), 28.12.2026"}, {"q": "Wie hoch waren nach ersten Schätzungen der Versicherer die versicherten Schäden durch Unwetter und andere Naturgefahren in Deutschland 2026?", "a": ["Rund 4,2 Milliarden Euro", "Rund 420 Millionen Euro", "Rund 42 Milliarden Euro"], "e": "Der Versicherungsverband GDV schätzt die Schäden auf 4,2 Milliarden Euro, etwa doppelt so viel wie 2025. Vor allem Hagel im Juli und August trieb die Summe nach oben.", "src": "ZDFheute, 29.12.2026"}, {"q": "Auf wessen Antrag kam der UN-Sicherheitsrat nach den US-Luftangriffen auf Kuba zu einer Dringlichkeitssitzung zusammen?", "a": ["Auf Antrag von China und Russland", "Auf Antrag von Frankreich und Großbritannien", "Auf Antrag der USA"], "e": "China und Russland beantragten die Sitzung. Der US-Vertreter verteidigte dort die Angriffe; die USA haben im Sicherheitsrat ein Vetorecht.", "src": "ZDFheute, 29.12.2026"}, {"q": "Wie viele Befragte sagen im ZDF-Politbarometer, Bundeskanzler Friedrich Merz (CDU, Stand: 30.12.2026) mache seine Arbeit eher schlecht?", "a": ["78 Prozent", "38 Prozent", "58 Prozent"], "e": "78 Prozent bewerten die Arbeit des Kanzlers eher schlecht, 83 Prozent sehen keinen Fortschritt bei den geplanten Reformen. Persönlich nennen aber rund zwei Drittel 2026 ein eher gutes Jahr.", "src": "ZDFheute, 30.12.2026"}]};
 
 /* 🧭 STARTSEITE IN DREI ZONEN (19.12.2026, Doreens Abschnitt 12): Heute · Dein Weg · Stöbern.
    Heute: Raum des Tages und Tagesquiz. Dein Weg: die Fuchsspur-Karte (Kurs) mit Fortschritt in einer Zeile.
@@ -28330,7 +28349,7 @@ var FXAPP_OFFEN=0;
 function fxappZeigen(){try{if(typeof pwaStandalone==="function"&&pwaStandalone())return false;}catch(e){}return !ld("fxappWeg",0);}
 function fxappHTML(){if(!fxappZeigen())return "";
  var ios=typeof pwaIOS==="function"&&pwaIOS();
- var h='<section class="fxapp"><div class="fxappic"><svg viewBox="0 0 40 56" width="30" height="42" aria-hidden="true"><rect x="3" y="3" width="34" height="50" rx="7" fill="#fff" stroke="#2B2540" stroke-width="2.6"/><path d="M13 22l4-7 3 5 3-5 4 7-7 7z" fill="#E0742A" stroke="#2B2540" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 45h8" stroke="#2B2540" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="fxapptx"><b>Den Fuchs gibt es auch als App</b><small>Wenn du magst, legst du ihn mit eigenem Symbol auf deinen Startbildschirm. Kein App-Store, kein Konto, keine Daten an Dritte. Ob du das willst, entscheidest du.</small>';
+ var h='<section class="fxapp"><div class="fxappic"><svg viewBox="0 0 40 56" width="30" height="42" aria-hidden="true"><rect x="3" y="3" width="34" height="50" rx="7" fill="#fff" stroke="#2B2540" stroke-width="2.6"/><path d="M13 22l4-7 3 5 3-5 4 7-7 7z" fill="#E0742A" stroke="#2B2540" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 45h8" stroke="#2B2540" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="fxapptx"><b>Den Fuchs gibt es auch als App</b><small>Wenn du magst, legst du ihn mit eigenem Symbol auf deinen Startbildschirm. Kein App-Store, kein Konto, keine Daten an Dritte.</small>';
  if(FXAPP_OFFEN)h+='<p class="fxappan">'+(ios?'Öffne rhetorikfuchs.com in Safari, tipp unten auf das Teilen-Symbol und dann auf „Zum Home-Bildschirm“.':'Öffne rhetorikfuchs.com im Browser, tipp oben rechts auf die drei Punkte und dann auf „App installieren“ oder „Zum Startbildschirm hinzufügen“.')+'</p>';
  h+='<div class="fxappkn"><button class="rhlnk" data-fxapp="los">'+(FXAPP_OFFEN?'Verstanden':'So geht’s ›')+'</button><button class="fxappweg" data-fxapp="weg">Nicht mehr zeigen</button></div></div></section>';
  return h;}
@@ -28762,7 +28781,7 @@ viewBegr=(function(old){return function(){var h=old.apply(this,arguments),S=bgS(
 
 /* 31.12.2026 (Doreen, morgens im Radio gehört): „Neujahrsansprachen unter der Lupe“. Vier Ansprachen zum Jahreswechsel 2026/27, alle vier, damit CDU, SPD und AfD vorkommen.
    Nur Rhetorik, keine Wertung der Politik. Der Fuchs fragt bei JEDEM Redner gleich kritisch nach (Beutelsbacher Konsens). Je Rede ein kurzes Zitat, sonst sinngemäß.
-   Belege (geprüft 31.12.2026): Merz: t-online/dpa 31.12.2026 (vorab verbreiteter Redetext; ZDF 19.15, ARD 20.10). Wegner: Tagesspiegel-Liveblog/dpa 31.12.2026 (Manuskript der Senatskanzlei, voraussichtlich letzte Ansprache im Amt).
+   Belege (geprüft 31.12.2026): Kohl-Panne 31.12.1986: Nordkurier (knapp 7 Mio., Rede des Vorjahres, Regierung sprach von „Beleidigung“), Time (Kohl wünscht ein „happy 1986“). Merz: t-online/dpa 31.12.2026 (vorab verbreiteter Redetext; ZDF 19.15, ARD 20.10). Wegner: Tagesspiegel-Liveblog/dpa 31.12.2026 (Manuskript der Senatskanzlei, voraussichtlich letzte Ansprache im Amt).
    Woidke: Nordkurier/dpa 31.12.2026 (Ausstrahlung 1.1., Medizin-Uni Cottbus: Niederlausitz aktuell). Siegmund: MDR-Bericht 30.12.2026, Junge Freiheit und jkn mit MDR/SZ (vorab veröffentlichte Auszüge; MDR 1.1.2027, 19 Uhr). */
 var NJ_R=[
  {id:"merz",n:"Friedrich Merz",a:"Bundeskanzler · CDU",s:"31. Dezember, 19.15 Uhr ZDF, 20.10 Uhr ARD",
@@ -28791,6 +28810,10 @@ var NJ_QO=[2,0,3,1];
 function viewNeujahr(){var h='<div class="view nj"><button class="back" data-go="drreden">‹ Mitreden</button><h1>Neujahrsansprachen unter der Lupe</h1>'
  +'<p class="lead">Vier Regierungschefs, ein großes Wort: Spaltung. Aber meinen sie dasselbe?</p>'
  +'<div class="njhl"><b>Hier lernst du</b><span>Stilmittel in echten Reden zu erkennen. Und bei einem großen Wort nachzufragen, was der Redner damit genau meint.</span></div>';
+ h+='<div class="njbox njpanne"><span>Erst mal eine Geschichte: Silvester 1986</span>Fast sieben Millionen Menschen schauen nach der Tagesschau die Neujahrsansprache von Kanzler Helmut Kohl. Am Ende wünscht er alles Gute für das Jahr 1986. Das Jahr, das gerade zu Ende geht. Die ARD hatte aus Versehen die Rede vom Vorjahr gesendet. Die Bundesregierung war empört.'
+  +'<p class="njf">🦊 Wie lange hättest du gebraucht, um es zu merken? Und was sagt es über eine Rede, wenn man sie ein Jahr später fast unbemerkt noch einmal zeigen kann?</p>'
+  +(NJ.pa?'<p class="njr">Du hast getippt: '+esc(NJ.pa)+'. Wichtiger ist die zweite Frage. Hör dir heute Abend an, welche Sätze nur in dieses Jahr passen.</p>':'<div class="njw">'+["Sofort","Nach ein paar Minuten","Erst beim letzten Satz"].map(function(o){return '<button data-nj="pa:'+o+'">'+o+'</button>';}).join("")+'</div>')
+  +'<p class="njq2">Quelle: <a href="https://www.nordkurier.de/panorama/die-ard-erinnert-sich-seit-jahrzehnten-an-diesen-einen-fehler-an-silvester-4232734" target="_blank" rel="noopener">Nordkurier</a>; Redetext 1986/87: <a href="https://www.bundesregierung.de/breg-de/service/bulletin/neujahrsansprache-1987-von-bundeskanzler-dr-helmut-kohl-809936" target="_blank" rel="noopener">Bundesregierung</a></p></div>';
  h+='<h2 class="drsec">Wer hat’s gesagt?</h2><p class="njsub">Vier Sätze aus den Ansprachen zum Jahreswechsel. Tipp auf den Namen, der für dich passt.</p>';
  NJ_QO.forEach(function(k){var R=NJ_R[k],v=NJ.q[k];h+='<div class="njq"><p class="njz">„'+esc(R.z)+'“</p><div class="njw">'+NJ_R.map(function(o,j){var c=v===undefined?"":(j===k?"ok":(v===j?"no":""));return '<button class="'+c+'" data-nj="q:'+k+':'+j+'">'+esc(o.n.split(" ")[1])+'</button>';}).join("")+'</div>'
   +(v!==undefined?'<p class="njr">'+(v===k?"Richtig. ":"Es war "+esc(R.n)+". ")+'Woran hast du es erkannt: am Inhalt oder am Klang?</p>':'')+'</div>';});
@@ -28813,7 +28836,7 @@ function viewNeujahr(){var h='<div class="view nj"><button class="back" data-go=
 viewInfo=(function(old){return function(){if(ST.tab==="neujahr")return viewNeujahr();return old.apply(this,arguments);};})(viewInfo);
 document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="neujahr"]');if(g){e.preventDefault();e.stopImmediatePropagation();ST.tab="neujahr";render();window.scrollTo(0,0);return;}
  var b=e.target.closest&&e.target.closest("[data-nj]");if(!b||ST.tab!=="neujahr")return;e.preventDefault();e.stopImmediatePropagation();var p=b.getAttribute("data-nj").split(":"),y=window.scrollY;
- if(p[0]==="q"){if(NJ.q[p[1]]===undefined)NJ.q[p[1]]=+p[2];}else if(p[0]==="c"){if(p[1]==="w")NJ.w++;else if(p[1]==="i")NJ.i++;else{NJ.w=0;NJ.i=0;}}
+ if(p[0]==="pa"){NJ.pa=p.slice(1).join(":");}else if(p[0]==="q"){if(NJ.q[p[1]]===undefined)NJ.q[p[1]]=+p[2];}else if(p[0]==="c"){if(p[1]==="w")NJ.w++;else if(p[1]==="i")NJ.i++;else{NJ.w=0;NJ.i=0;}}
  njSave();render();window.scrollTo(0,y);},true);
 document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute)return;var a=t.getAttribute("data-njt");if(!a)return;NJ[a]=t.value;njSave();});
 /* In Mitreden eine ruhige Zeile unter „Weitere Streitfragen“, direkt vor der Rede-Zeile. Kein „der Woche“. */
@@ -28827,6 +28850,107 @@ try{ENTD_NEU.neujahr="2027-01-06";ENTD.unshift({t:"Neujahrsansprachen unter der 
 try{HEUTE_FOKUS["2026-12-31"]=HEUTE_FOKUS["2026-12-31"]||{};
  HEUTE_FOKUS["2026-12-31"].red={t:"Im Fokus: vier Neujahrsansprachen",x:"Merz, Wegner, Woidke, Siegmund: Alle sagen „Spaltung“. Meinen sie dasselbe?",go:'data-go="neujahr"'};
  HEUTE_FOKUS["2026-12-31"].denk={t:"Wie viel Cicero steckt in einer Neujahrsrede?",x:"Dreierreihen und Wiederholungen: Reden ist nicht neu. Erkennst du die alten Baupläne?",go:'data-raum="cic"'};}catch(e){}
+
+/* 31.12.2026 (Doreen, nach Blinkist-Bildschirmfotos): „Ich brauche Impulse. Niemand klickt sich durch die Räume. Der Fuchs soll aktiver Begleiter werden.“
+   Umsetzung, ruhig und ohne Pop-up über dem Text: Wer in einem Raum weit nach unten gescrollt hat (oder 40 Sekunden drin ist), bekommt EINE Sprechblase
+   vom kleinen Fuchs unten rechts: ein Rätsel oder eine Frage, die in einen anderen Raum führt. Höchstens einmal pro Raum und Tag, mit × wegzuwischen.
+   Nie auf der Startseite (dort steht schon „Weitermachen“ und nur ein Fuchs), nie im Gruppenmodus. Alles bleibt auf dem Gerät (ld/sv „impS“). */
+var IMP_BIS=function(d){try{return heuteTag()<=d;}catch(e){return false;}};
+var IMP={
+ drreden:function(){return IMP_BIS("2026-12-31")?{t:"Du liest gerade, was heute los ist. Merz spricht um 19.15 Uhr im ZDF. Wie er redet, zeigt die Lupe.",go:'data-go="neujahr"',b:"Neujahrsansprachen unter der Lupe"}
+  :IMP_BIS("2027-01-01")?{t:"Heute laufen noch drei Neujahrsansprachen. Alle sagen „Spaltung“. Meinen sie dasselbe?",go:'data-go="neujahr"',b:"Neujahrsansprachen unter der Lupe"}:null;},
+ neujahr:{t:"Dreierreihen und Wiederholungen gab es schon vor 2000 Jahren. Erkennst du Cicero bei Obama?",go:'data-raum="cic"',b:"Ciceros Bühne"},
+ mongol:{t:"Die Mongolen hatten Papiergeld aus China. Warum ist ein Zettel überhaupt etwas wert?",go:'data-go="wirt"',b:"Wirtschaftsraum"},
+ latein:{t:"Caesar hat mit seiner Armee den Rubikon überschritten. In Berlin darf man nicht mal in die Spree springen. Warum eigentlich?",go:'data-go="berlinspree"',b:"Baden in der Spree?"},
+ berlinspree:{t:"Über die Spree hat Berlin nie abgestimmt. Über das Tempelhofer Feld schon. Worüber genau?",go:'data-go="berlinthf"',b:"Tempelhofer Feld"},
+ berlinthf:{t:"Hier hat die ganze Stadt abgestimmt. Wie streitet man, wenn es keine Abstimmung gibt?",go:'data-go="deb"',b:"Debattenraum"},
+ begr:{t:"Ein Grund, der keiner ist, wirkt trotzdem. Bei Zahlen ist das noch fieser.",go:'data-rfgo="stat"',b:"Statistik-Duell"},
+ reise:{t:"Wer reist, braucht Redensarten. Was heißt „Ich verstehe nur Bahnhof“ auf Englisch? Nicht train station.",go:'data-go="uefalle"',b:"Fallen und Brücken"},
+ karriere:{t:"Manche Sätze wandern seit 2000 Jahren. Wie klang Cicero im Original?",go:'data-go="latein"',b:"Latein, das man heute noch hört"}};
+var IMP_ROH=["Gut gemacht. Nebenan wartet etwas, das du noch nicht kennst:","Ich hätte da noch was für dich:","Lust auf einen Abstecher?"];
+var IMPS={};try{IMPS=JSON.parse(ld("impS")||"{}")||{};}catch(e){IMPS={};}
+function impKey(){var r=null;try{r=rfCurRoom();}catch(e){}return (r&&r.id)||ST.tab;}
+function impFuer(k){var v=IMP[k];if(typeof v==="function")v=v();if(v)return v;
+ var nx=null;try{var r=rfRoom(k);if(!r)return null;var F=(typeof favAll==="function")?favAll():{};var n2=(typeof GZ_NEXT==="object"&&GZ_NEXT[k])?rfRoom(GZ_NEXT[k]):null;
+  nx=(n2&&!F[n2.id])?n2:(typeof rfNext==="function"?rfNext(r):null);if(nx&&F[nx.id]&&n2)nx=n2;}catch(e){}
+ if(!nx||!nx.go||nx.id===k)return null;var i=(new Date().getDate()+k.length)%IMP_ROH.length;
+ return {t:IMP_ROH[i]+" „"+nx.n.replace(/:.*$/,"")+"“."+(nx.t?" "+nx.t:""),go:nx.go,b:nx.n.replace(/:.*$/,"")};}
+var IMP_T=null,IMP_AKT=null;
+function impWeg(){var o=document.getElementById("impbub");if(o)o.remove();}
+function impZeige(){if(document.getElementById("impbub"))return;var k=IMP_AKT;if(!k||k!==impKey())return;
+ var tag="";try{tag=heuteTag();}catch(e){}if(IMPS[k]===tag)return;var v=impFuer(k);if(!v)return;
+ IMPS[k]=tag;try{sv("impS",JSON.stringify(IMPS));}catch(e){}
+ var d=document.createElement("div");d.id="impbub";d.setAttribute("role","status");
+ d.innerHTML='<button class="impx" data-impx="1" aria-label="Schließen">×</button><p>'+esc(v.t)+'</p><button class="impgo" '+v.go+' data-impgo="1">'+esc(v.b)+' ›</button>';
+ document.body.appendChild(d);}
+function impStart(){impWeg();if(IMP_T){clearTimeout(IMP_T);IMP_T=null;}IMP_AKT=null;
+ try{if(ST.tab==="start"||ST.tab==="profil"||(typeof GM!=="undefined"&&GM&&GM.on)||document.body.classList.contains("gruppe"))return;}catch(e){}
+ var k=impKey();if(!k)return;IMP_AKT=k;IMP_T=setTimeout(impZeige,40000);}
+window.addEventListener("scroll",function(){if(!IMP_AKT||document.getElementById("impbub"))return;var h=document.documentElement;
+ if(h.scrollHeight>h.clientHeight*1.4&&(window.scrollY+h.clientHeight)/h.scrollHeight>0.72)impZeige();},{passive:true});
+document.addEventListener("click",function(e){var x=e.target.closest&&e.target.closest("[data-impx]");if(x){e.preventDefault();e.stopImmediatePropagation();impWeg();return;}
+ var g=e.target.closest&&e.target.closest("[data-impgo]");if(g)setTimeout(impWeg,0);},true);
+var IMP_LETZT="";
+render=(function(old){return function(){var r=old.apply(this,arguments);try{var k=ST.tab+"|"+impKey();if(k!==IMP_LETZT){IMP_LETZT=k;impStart();}}catch(e){}return r;};})(render);
+
+/* 31.12.2026 (Doreen): „Themen für deine Rede“: Übersicht über alle Themenräume (nicht die Kompetenzräume), damit sich beim Entdecken erschließt,
+   dass alles ein Redethema sein kann. Der Fuchs fragt: „Suchst du noch ein Thema für deine Rede? Willst du ein Thema näher beleuchten?“
+   Nur Impulse, keine fertigen Reden: je Raum eine Leitfrage und eine Idee für den ersten Satz. Keine Schule, keine Prüfungsnamen.
+   Fakten in den Einstiegen stammen aus den Räumen selbst (dort belegt). */
+var RT_G=[
+ ["Geschichte und Welt",[
+  ["mongol","Barbaren oder erste Globalisierer?","Fang mit einem Boten an, der auf seinem Weg viele Male das Pferd wechselt. Wohin bringt er die Nachricht?"],
+  ["latein","Warum reden Gerichte und Politik bis heute Latein?","Sag einen 2000 Jahre alten Satz und lass dein Publikum raten, wo er heute noch fällt."],
+  ["zeit","Was können wir von Rednern lernen, die vor 2000 Jahren lebten?","Stell einen Redner aus der Antike in einen heutigen Saal. Was würde er als Erstes sagen?"],
+  ["crash","Warum laufen Menschen einem Hype hinterher?","Eine Blumenzwiebel als Geldanlage. Was ist 1637 wirklich passiert, und was ist Legende?"],
+  ["dinge","Sollen Museen geraubte Kunst zurückgeben?","Lass einen Gegenstand aus der Vitrine sprechen: Woher kommt er, und wer hat ihn mitgenommen?"],
+  ["gemein","Was verbindet die Religionen?","Beginne mit einer Regel, die in vielen Religionen ähnlich vorkommt: Behandle andere so, wie du behandelt werden willst."]]],
+ ["Stadt und Gesellschaft",[
+  ["berlinspree","Wem gehört der Fluss in der Stadt?","Seit 1925 ist Baden in der Spree in der Innenstadt verboten. Stell dir den ersten Sprung hinein vor."],
+  ["berlinthf","Wer darf entscheiden, was aus einer freien Fläche wird?","Wo früher Flugzeuge landeten, steigen heute Drachen. Wer soll bestimmen, was dort als Nächstes passiert?"],
+  ["freiheit","Wer wird in Denkmälern erinnert, und wer fehlt?","Beschreib ein Denkmal in deiner Nähe, ohne seinen Namen zu nennen. Wer erkennt es?"],
+  ["insel","Was macht einen gerechten Staat aus?","Du strandest mit zwanzig Leuten auf einer Insel. Wer bestimmt am ersten Abend?"],
+  ["urteil","Ist Recht dasselbe wie Gerechtigkeit?","Erzähl von einem Urteil, das richtig ist und sich trotzdem falsch anfühlt."],
+  ["wirt","Wer bestimmt, was etwas kostet?","Halt eine Münze hoch: Warum ist dieses Stück Metall etwas wert?"]]],
+ ["Sprache, Denken, Technik",[
+  ["box","Kann man etwas wissen, ohne es erlebt zu haben?","Mary weiß alles über die Farbe Rot und hat sie nie gesehen. Lernt sie etwas Neues, wenn sie die Tür öffnet?"],
+  ["gedanken","Hat das Weltall einen Rand?","Wirf in Gedanken einen Speer an den Rand der Welt. Was passiert?"],
+  ["uefalle","Kann man eine Redensart übersetzen?","„Ich verstehe nur Bahnhof.“ Sag das mal einer Engländerin."],
+  ["wahr","Darf eine KI für uns sprechen?","Lies einen Satz vor und frag: Hat den ein Mensch geschrieben oder eine Maschine?"]]],
+ ["Himmel, Zeit und Zahlen",[
+  ["himmel","Wer bestimmt, wie wir die Zeit zählen?","Im Oktober 1582 fehlten auf einmal zehn Tage. Wo sind sie geblieben?"],
+  ["maya","Ist unsere Zeitrechnung selbstverständlich?","Zähl bis zwanzig wie die Maya: Finger und Zehen."]]],
+ ["Gerade aktuell",[
+  ["neujahr","Was machen große Wörter wie „Spaltung“ mit uns?","Ein Wort, vier Redner, vier Bedeutungen."],
+  ["thema","Die Streitfrage dieser Woche","Nimm eine Schlagzeile von heute als ersten Satz und mach eine Frage daraus."],
+  ["berlin","Worüber streitet deine Stadt?","Fang mit einem Ort an, an dem du jeden Tag vorbeigehst."]]]];
+var RTS={};try{RTS=JSON.parse(ld("rtS")||"{}")||{};}catch(e){RTS={};}
+function rtSave(){try{sv("rtS",JSON.stringify(RTS));}catch(e){}}
+function rtKarte(x){var r=null;try{r=rfRoom(x[0]);}catch(e){}if(!r)return "";var m=!!RTS[x[0]];
+ return '<div class="rtk"><div class="rtkk"><b>'+esc(r.n.replace(/:.*$/,""))+'</b><button class="rtm'+(m?" on":"")+'" data-rtm="'+x[0]+'" aria-label="'+(m?"Nicht mehr merken":"Merken")+'">'+(m?"★":"☆")+'</button></div>'
+  +'<p class="rtq">'+esc(x[1])+'</p><p class="rte"><span>Idee für den ersten Satz</span>'+esc(x[2])+'</p><button class="btn sm" '+r.go+'>In den Raum ›</button></div>';}
+function viewRedethemen(){var h='<div class="view rt"><button class="back" data-drei="drdenken">‹ Mitdenken</button><h1>Themen für deine Rede</h1>'
+ +'<p class="lead">Suchst du noch ein Thema für deine Rede? Oder willst du ein Thema näher beleuchten? Hier liegen Fragen, keine fertigen Antworten.</p>'
+ +'<div class="rthl"><b>Hier lernst du</b><span>in jedem Thema eine Frage zu finden, die eine Rede trägt, und einen ersten Satz, der neugierig macht.</span></div>';
+ var M=[];RT_G.forEach(function(g){g[1].forEach(function(x){if(RTS[x[0]])M.push(x);});});
+ if(M.length)h+='<h2 class="drsec">Deine gemerkten Themen</h2>'+M.map(rtKarte).join("");
+ RT_G.forEach(function(g){h+='<h2 class="drsec">'+esc(g[0])+'</h2>'+g[1].map(rtKarte).join("");});
+ h+='<div class="rtbox"><span>Der Fuchs fragt</span>Welche Frage aus deinem eigenen Leben würdest du gern untersuchen? Schreib sie auf. Ein Thema muss nicht aus der App kommen.</div>'
+  +'<textarea class="bgta" rows="2" data-rtt="1" placeholder="Ich möchte herausfinden, ob …">'+esc(RTS._eigen||"")+'</textarea>';
+ h+='<div class="rthl rtjetzt"><b>Das kannst du jetzt</b><span>Du siehst in jedem Raum ein mögliches Redethema. Du kannst daraus eine Leitfrage machen und einen ersten Satz, der neugierig macht. Den Rest baust du selbst.</span></div></div>';return h;}
+viewInfo=(function(old){return function(){if(ST.tab==="redethemen")return viewRedethemen();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest('[data-go="redethemen"]');if(g){e.preventDefault();e.stopImmediatePropagation();ST.tab="redethemen";render();window.scrollTo(0,0);return;}
+ var b=e.target.closest&&e.target.closest("[data-rtm]");if(!b||ST.tab!=="redethemen")return;e.preventDefault();e.stopImmediatePropagation();var k=b.getAttribute("data-rtm"),y=window.scrollY;
+ if(RTS[k])delete RTS[k];else RTS[k]=1;rtSave();render();window.scrollTo(0,y);},true);
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute("data-rtt"))return;RTS._eigen=t.value;rtSave();});
+try{RFR.push({id:"redethemen",ic:"💡",n:"Themen für deine Rede",reg:"S",d:1,go:'data-go="redethemen"',tab:"redethemen",e:"Alle Themenräume auf einen Blick: je eine Leitfrage und eine Idee für den ersten Satz.",t:"Ein Thema finden, eine Leitfrage formulieren, neugierig anfangen.",w:"Wenn du eine Rede halten willst und noch kein Thema hast."});}catch(e){}
+try{SU_KW.redethemen="thema themen redethema rede vortrag referat präsentation inspiration idee leitfrage einstieg anfang erster satz worüber reden";}catch(e){}
+try{DR_THEMEN.forEach(function(T){if(T[0]==="Reden halten"&&T[2].indexOf("redethemen")<0)T[2].unshift("redethemen");});}catch(e){}
+try{ENTD_NEU.redethemen="2027-01-06";ENTD.unshift({t:"Themen für deine Rede",x:"Suchst du noch ein Thema? Hier liegen Fragen, keine fertigen Antworten.",go:'data-go="redethemen"',e:"💡",c:"#B5531C",neu:"2027-01-06"});}catch(e){}
+/* Impulse: In den Räumen zum Redenbauen fragt der Fuchs nach dem Thema. */
+try{["einstieg","rede","redeplan","redeart","wortgesch","anlass","cic"].forEach(function(k){if(!IMP[k])IMP[k]={t:"Suchst du noch ein Thema für deine Rede? Oder willst du eins näher beleuchten? Ich hab da eine Sammlung.",go:'data-go="redethemen"',b:"Themen für deine Rede"};});}catch(e){}
+/* In jedem Themenraum: dieselbe Frage, wenn der Raum keinen eigenen Impuls hat */
+try{RT_G.forEach(function(g){g[1].forEach(function(x){if(!IMP[x[0]])IMP[x[0]]={t:"Daraus könnte eine Rede werden: „"+x[1]+"“ Mehr Themen wie dieses liegen in meiner Sammlung.",go:'data-go="redethemen"',b:"Themen für deine Rede"};});});}catch(e){}
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
