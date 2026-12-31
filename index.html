@@ -9992,6 +9992,7 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .nxo.nxno{opacity:.45;text-decoration:line-through;cursor:default}
 .nxhint{font-size:.92em;color:#5a5068;margin:8px 0}
 .nxwarum{background:#EEF5F0;border-radius:14px;padding:10px 14px;margin:10px 0}.nxwarum b{display:block;color:#2F5D50;font-size:.85em;text-transform:uppercase;letter-spacing:.04em}.nxwarum p{margin:4px 0 0}
+.nxzahl{font-weight:600;font-size:.8em;color:#7a6f8f;margin-left:6px}.nxwarum .nxzit{font-weight:700;color:#2F5D50}.nxfertig{background:#EEF5F0;border-radius:14px;padding:10px 14px;font-weight:800;color:#2F5D50;margin:10px 0}
 .jnfehlt{background:#fff;border-radius:14px;padding:10px 14px;margin-top:10px}.jnfehlt ul{margin:6px 0 8px 18px;padding:0}.jnfehlt p{margin:4px 0}
 .jnkarte{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #EADCC8;border-radius:16px;padding:12px 14px;margin:8px 0}
 .jnkarte>span{font-size:1.6em;line-height:1}.jnkarte b{color:#2B2540}.jnkarte p{margin:4px 0 0;color:#5a5068}
@@ -10026,6 +10027,7 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 @keyframes sprein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#rfsplash .spraus{animation:none;opacity:1}}
 .spsatz{margin:0 auto 10px;font-size:1rem;line-height:1.45;color:#2B2540;font-weight:600;max-width:300px;background:rgba(255,255,255,.88);border-radius:12px;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:0;animation:spsatzein .6s ease .4s forwards}@keyframes spsatzein{to{opacity:1}}
+.rkfxw .rkfx{border-left:3px solid #E8D9C4;padding:4px 0 4px 10px;margin:6px 0 10px}.rkfxw .rkfx b{font-size:.85em;color:#7a6f8f}.rkfxw .rkfx p{margin:3px 0}.rkfxw .rkfq{font-style:italic;color:#4a4060}
 </style>
 <script>
 /* =====================================================================
@@ -29367,12 +29369,13 @@ var NX=ld("nxS",{p:0,r:0,f:{}});
 function nxSv(){sv("nxS",NX);}
 function nxTeil(T,key,titel){var i=NX[key],h='<div class="nxtext">';
  for(var j=0;j<Math.min(i,T.length);j++){T[j].s.forEach(function(z){h+=z?'<p>'+esc(z)+'</p>':'<p class="nxleer"></p>';});h+='<p class="nxok">'+esc(T[j].o[T[j].k])+'</p>';}
- if(i<T.length){T[i].s.forEach(function(z){h+=z?'<p>'+esc(z)+'</p>':'<p class="nxleer"></p>';});h+='<p class="nxluecke">…</p></div>';
-  var fk=NX.f[key+i]||[];
-  h+='<p class="nxfrage">🦊 Was kommt als Nächstes?</p><div class="nxopt">'+T[i].o.map(function(o,n){var c=fk.indexOf(n)>=0?" nxno":"";return '<button class="nxo'+c+'" data-nx="'+key+':'+n+'"'+(c?' disabled':'')+'>'+esc(o)+'</button>';}).join("")+'</div>';
-  if(fk.length)h+='<p class="nxhint">Noch nicht. Hör genau hin: Ist der Satz davor schon fertig? Reimt sich etwas?</p>';}
- else h+='</div>';
- if(i>0&&i<=T.length){h+='<div class="nxwarum"><b>Woran man es merkt</b><p>'+esc(T[i-1].w)+'</p></div>';}
+ if(i<T.length){T[i].s.forEach(function(z){h+=z?'<p>'+esc(z)+'</p>':'<p class="nxleer"></p>';});h+='<p class="nxluecke">…</p>';}
+ h+='</div>';
+ if(i>0&&i<=T.length){h+='<div class="nxwarum"><b>✅ Richtig, so geht es im Original weiter</b><p class="nxzit">„'+esc(T[i-1].o[T[i-1].k])+'“</p><p>'+esc(T[i-1].w)+'</p></div>';}
+ if(i<T.length){var fk=NX.f[key+i]||[];
+  h+='<p class="nxfrage">🦊 Was kommt als Nächstes? <span class="nxzahl">Lücke '+(i+1)+' von '+T.length+'</span></p><div class="nxopt">'+T[i].o.map(function(o,n){var c=fk.indexOf(n)>=0?" nxno":"";return '<button class="nxo'+c+'" data-nx="'+key+':'+n+'"'+(c?' disabled':'')+'>'+(c?'✗ ':'')+esc(o)+'</button>';}).join("")+'</div>';
+  if(fk.length)h+='<p class="nxhint">✗ Das steht so nicht bei '+(key==="p"?'Tucholsky':'dieser Rede')+'. Hör genau hin: Ist der Satz davor schon fertig? Reimt sich etwas?</p>';}
+ else h+='<p class="nxfertig">✅ Fertig! Jetzt steht '+(key==="p"?'das ganze Gedicht genau so da, wie Tucholsky es geschrieben hat.':'die ganze Rede da, in der richtigen Reihenfolge.')+'</p>';
  return h;}
 function viewNaechst(){var h='<div class="view nxview"><h1>Was kommt als Nächstes?</h1>'
  +'<div class="njhl"><b>Hier lernst du</b><span>Woran man hört, wie ein Text weitergeht: am Reim, an kleinen Wörtern wie „doch“ und „nur“, an einem Satz, der noch nicht fertig ist. Und wie eine Rede ihren roten Faden bekommt.</span></div>'
@@ -29526,6 +29529,105 @@ try{var _fxtb=document.querySelectorAll(".fxtb");for(var _i=0;_i<_fxtb.length;_i
  if(typeof render==="function")render=(function(old){return function(){var r=old.apply(this,arguments);scrub();return r;};})(render);
  document.addEventListener("DOMContentLoaded",scrub);
 })();
+
+/* 31.12.2026 (Doreen, Fuchstraining „Rückmeldung geben“ nach Freigabe):
+   – Fehler behoben: Umlaute an Wortgrenzen („schön“, „üb mehr“), Stärke nur ohne Abwertung/Verbesserung/Spott, leere Anführungszeichen,
+     „nur“ beim Mut-Satz erlaubt, Floskel erkannt.
+   – Feld 2 heißt „Ein kleiner Tipp, sofort machbar“ (keine Defizit-Wörter).
+   – Fuchsfutter: Antworttypen je Feld mit drei Fuchs-Sätzen und einer Rückfrage. Denker als Tippgeber (Quintilian, Plutarch), sinngemäß.
+   – Zwei neue Szenen aus Beruf und Verein (Lena, Martin). Sophie: Sommerfest im Verein statt Schulfest. Alle Namen erfunden. */
+(function(){
+ if(typeof RK_S==="undefined")return;
+ RK_S[3].gut="Ein Beispiel … letzten Sommer habe ich das Sommerfest in unserem Verein mitorganisiert. Stimmt, das sagt mehr als „kreativ“.";
+ RK_S.push({n:"Lena",was:"stellt im Team eine Idee vor",t:"Also, ich hab mal was vorbereitet, ist noch nicht ganz fertig. Die Idee ist, dass wir die Kundenanfragen nach Thema sortieren, dann geht es schneller. Ich hab das zwei Wochen lang getestet, und die Antwortzeit ist von drei Tagen auf einen gesunken. Aber das müsste man natürlich noch genauer anschauen. Ja, das war’s eigentlich.",
+  bsp:"Lena, bei „von drei Tagen auf einen“ haben alle aufgeschaut. Probier mal: Fang genau mit dieser Zahl an und sag erst danach, wie du darauf gekommen bist. Du hast zwei Wochen getestet, das hat hier noch niemand gemacht.",
+  gut:"Mit der Zahl anfangen? Stimmt, die ist ja eigentlich das Ergebnis. Okay, ohne „noch nicht ganz fertig“.",schwach:"Danke. Ich weiß nur nicht, ob das reicht, um die anderen zu überzeugen."});
+ RK_S.push({n:"Martin",was:"eröffnet die Jahresversammlung seines Vereins",t:"Liebe Mitglieder, bevor wir anfangen, möchte ich mich bedanken: beim Vorstand, bei der Kassenprüfung, beim Getränkedienst, bei den Trainerinnen und Trainern, bei der Gemeinde und bei allen, die ich jetzt vergessen habe. Das Jahr war nicht einfach. Trotzdem haben wir 40 neue Mitglieder, darunter 25 Kinder und Jugendliche. Dann kommen wir jetzt zu Tagesordnungspunkt 1.",
+  bsp:"Martin, bei „40 neue Mitglieder, darunter 25 Kinder und Jugendliche“ ging ein Raunen durch den Saal. Probier mal: Stell diesen Satz ganz an den Anfang, vor den Dank. Eine gute Nachricht verdient den ersten Platz.",
+  gut:"Erst die 40, dann der Dank? Dann hören beim Dank auch alle zu. Gute Idee.",schwach:"Aber der Dank gehört sich doch zuerst. Was soll ich denn sonst ändern?"});
+ RK_STOP+=" natürlich genauer anschauen müsste vergessen bevor anfangen möchte kommen ";
+})();
+var RK_L="[a-zäöüß]",RK_NB="(?:^|[^a-zäöüß0-9])";
+function rkRx(s){return new RegExp(s,"i");}
+var RK_SZ=[rkRx("fahrr|restaur|schraub"),rkRx(RK_NB+"(kühe|kühen|kuh|autos?)(?![a-zäöüß])|fabrik|dürre|überschwemm|ursache|wissen|weißt"),rkRx("tabellenerst|gewonnen|sieg|vier jahre|verein|basketball"),
+ rkRx("hallo zusammen|anpack|pack"+RK_L+"* .{0,25}"+RK_NB+"an(?![a-zäöüß])|herausforderung|hundert prozent|100 ?%|kreativ|sommerfest|beispiel"),
+ rkRx("drei tage|einen tag|zwei wochen|getestet|antwortzeit|sortier|kundenanfrage"),rkRx("(?:^|[^0-9])(40|25)(?![0-9])|vierzig|neue mitglieder|kinder und jugendliche|bedank|nicht einfach")];
+/* [id, Regex (oder "szene"), ok (0 = Feld gilt als offen, 1 = gut, "s" = hängt von der Grundprüfung ab), Fuchs a, b, c, Rückfrage, Tipp-Denker] */
+var RK_FS=[
+ ["spott",rkRx("haha|"+RK_NB+"(lol|xd)(?![a-z])|😂|🤣|voll der profi|ironi"),0,"{w}: Da bin ich unsicher. Ironie erkenne ich schlecht. Meinst du das ernst?","Bei {w} höre ich ein Grinsen. {n} würde es auch hören.","{w}. Lachen ist erlaubt, nur nicht über {n}.","Wenn {n} das liest: Fühlt sich das an wie Rückenwind oder wie Gegenwind?"],
+ ["wider",rkRx("(nicht|kein"+RK_L+"*|gar nicht|überhaupt nicht)( so| gar| überhaupt| total| wirklich)? (langweilig|peinlich|schlecht|schlimm|unspannend)|(doch|total|voll|richtig|sehr) spannend|nicht (un)?wichtig"),"s","{w}: Du widersprichst {n}s eigenem Urteil. Das hört man gern.","Mit {w} nimmst du {n} einen Stein aus dem Rucksack.","{w}. Gut, dass das jemand sagt. Jetzt fehlt noch, warum.","Welches Wort von {n} hat dich vom Gegenteil überzeugt?"],
+ ["abwert",rkRx("langweilig|peinlich|schlecht|nervig|schlimm|furchtbar|cringe|"+RK_NB+"zu (lang|kurz|schnell|leise|viel|wenig)(?![a-zäöüß])|chaotisch|durcheinander"),0,"{w} steht bei dir unter Stärke. Meinst du das als Gegenteil, oder ist das schon Kritik?","Bei {w} zuckt {n} wahrscheinlich zusammen. Ich auch ein bisschen.","{w}: Das kann stimmen. Es gehört aber in einen anderen Kasten.","Was war trotzdem stark? Ein Wort von {n} genügt.","q"],
+ ["verb",rkRx("solltest|"+RK_NB+"musst(?![a-zäöüß])|besser (wäre|wenn)|nächstes mal|verbesser|hättest|"+RK_NB+"mehr (selbstbewusst|struktur|beispiel)|"+RK_NB+"weniger(?![a-zäöüß])"),0,"{w}: Das ist schon der Tipp. Den hebe ich für Schritt 2 auf.","Du springst mit {w} gleich zum Verändern. Kenne ich, ich bin auch ungeduldig.","{w}. Guter Gedanke, anderer Kasten. Erst kommt, was schon da war.","Was soll {n} auf keinen Fall ändern?","q"],
+ ["keine",rkRx(RK_NB+"(nichts|nix)(?![a-zäöüß])|weiß (ich )?nicht|keine ahnung|gar keine|fällt mir nichts"),0,"{w}: Ehrlich. Dann suchen wir zusammen.","{w}. Geht mir beim ersten Lesen auch manchmal so.","Okay, {w}. Lies den Text noch einmal und such nur nach einem Satz, der dich kurz wach gemacht hat.","Welches Wort aus dem Text würdest du als einziges behalten?"],
+ ["szene","szene","s","{w}: Genau der Satz ist bei mir auch hängen geblieben.","Du nimmst {w} auf. Jetzt weiß {n}, dass jemand zugehört hat.","Bei {w} war ich auch kurz im Bild.","Was hat {w} bei dir ausgelöst? Ein Gefühl, ein Bild, eine Frage?"],
+ ["stimme",rkRx("stimme|"+RK_NB+"laut(?![a-zäöüß])|deutlich|blickkontakt|angeschaut|gelächelt|lächel|haltung|präsen|ruhig"),"s","{w}: Das sieht man im Text nicht. Du hast dir {n} vorgestellt.","Mit {w} lobst du den Auftritt, nicht den Inhalt. Beides zählt.","{w}. Darauf achten nur wenige.","Und im Inhalt: Welcher Satz von {n} passt zu {w}?"],
+ ["mut",rkRx("getraut|"+RK_NB+"mut|überwunden|nach vorne|trotz (der |deiner )?(angst|nervosität|aufregung)|überhaupt gemacht"),"s","{w}: Das ist echt viel. Die meisten sagen lieber gar nichts.","Mit {w} lobst du die schwerste Sekunde: die vor dem ersten Wort.","{w}. Das stimmt für jeden Auftritt. Was stimmt nur für diesen?","Welches Wort von {n} zeigt, dass es sich gelohnt hat?"],
+ ["echt",rkRx("ehrlich|"+RK_NB+"echt(?![a-zäöüß])|authentisch|sympathisch|natürlich|nahbar|du selbst"),"s","{w}: Woran hast du das gemerkt? Ich frage, weil {n} es dann wiederholen kann.","{w} ist ein schönes Wort. Es wird noch schöner mit einem Satz von {n} dazu.","Du schreibst {w}. Ehrlich wirkt oft das, was jemand nicht geplant hat.","Bei welchem Satz war {n} für dich am echtesten?"],
+ ["wissen",rkRx("wissen|weißt (viel|so viel|echt)|informationen|infos|inhalt|thema|fakten|ahnung"),"s","{w}: Stimmt. Welches Stück davon war das beste?","Du lobst mit {w} den Vorrat. {n} braucht noch das eine Stück, mit dem er oder sie anfangen kann.","{w}. Da hat {n} wirklich etwas mitgebracht.","Wenn {n} nur einen Satz davon behalten dürfte: welchen?"],
+ ["wirk",rkRx("neugierig|interessiert|wollte mehr|mehr (hören|wissen)|spannend|hängen ?geblieben|aufmerksam|zugehört"),"s","{w}: Du sagst, was es mit dir gemacht hat. Dagegen kann {n} nichts sagen.","Mit {w} gibst du {n} etwas, das stimmt, weil es deins ist.","{w}. Fehlt nur noch: bei welchem Satz?","Bei welchem Wort genau ging das los?"],
+ ["leer",rkRx(RK_NB+"(gut|toll|super|nice|schön|cool|okay|ok|klasse|stark|gefallen)(?![a-zäöüß])"),"s","{w}: Freut {n} kurz. Danach weiß {n} nicht, was genau.","{w} sage ich auch oft, wenn mir nichts einfällt. Dir fällt aber sicher was ein.","Du schreibst {w}. Ich glaube dir. {n} glaubt dir mehr, wenn ein Wort von {n} dabei ist.","Was genau war {w}? Nimm ein Wort aus dem Text."]];
+var RK_FU=[
+ ["wunsch",rkRx("selbstbewusst|selbstvertrauen|lockerer|entspann|keine angst|glaub an dich|"+RK_NB+"sei(?![a-zäöüß])|sicherer|mutiger"),0,"Das wünsche ich {n} auch. Nur: Wie macht man das in zehn Sekunden?","So ein Wunsch ist schön. Ich würde sofort fragen: Und wie?","Ein gutes Ziel. Der Tipp ist der erste Schritt dahin.","Was soll {n} jetzt gleich tun? Ein Satz mit einem Tun-Wort reicht.","p"],
+ ["viel",rkRx("außerdem|zusätzlich|und (dann )?noch|zweitens|erstens|(^|\\s)[12]\\."),0,"{w}: Da kommt schon der nächste Tipp. Ich glaube, {n} schafft heute nur einen.","Mit {w} wird es eine Liste. Listen vergisst man.","{w}. Ich merke mir auch nur eins auf einmal.","Wenn du nur einen behalten darfst: welchen?","p"],
+ ["ueben",rkRx("üb(e|en)? mehr|mehr üben|vorbereit|bereit"+RK_L+"* dich|trainier|übung macht|"+RK_NB+"üben(?![a-zäöüß])"),0,"{w}: Stimmt immer. Nur: Was genau soll {n} tun?","{w}. Das sagt man zu allen. Dein Tipp soll nur zu {n} passen.","Bei {w} frage ich mich: Wie lange, was, mit wem?","Was kann {n} in den nächsten zehn Sekunden ausprobieren?","p"],
+ ["weg",rkRx("lass"+RK_L+"* .{0,70}weg|weglass|streich|"+RK_NB+"ohne (das |dein |die )?(sorry|äh|wahrscheinlich|entschuldig)"),1,"{w}: Weglassen ist der schnellste Tipp. Man muss nichts Neues lernen.","Mit {w} nimmst du {n} etwas ab, statt etwas aufzuladen.","{w}. Kurz und machbar, das probier ich auch.","Und was steht dann an der leeren Stelle?"],
+ ["verbot",rkRx("hör auf|"+RK_NB+"nicht (mehr|so|immer)(?![a-zäöüß])|kein"+RK_L+"* (sorry|äh|entschuldigung)|vermeid|"+RK_NB+"nie (wieder|mehr)"),0,"{w}: Klar. Nur denkt man beim Verbot oft genau an das Verbotene.","Bei {w} frage ich: Was macht {n} stattdessen?","{w}. Verbote sind schwer. Tun-Sätze sind leichter.","Wie heißt dein Tipp als Tun-Satz: „Sag …“, „Probier …“?"],
+ ["start",rkRx("fang"+RK_L+"* .{0,40}"+RK_NB+"an(?![a-zäöüß])|beginn|als erstes|zuerst|direkt mit|start|stell .{0,40}an den anfang"),1,"{w}: Den besten Satz nach vorn. So machen es auch Profis.","Mit {w} drehst du die Reihenfolge um. Kleine Änderung, große Wirkung.","{w}. Das kann {n} sofort ausprobieren.","Wie lautet dann {n}s erster Satz? Schreib ihn hin."],
+ ["pause",rkRx("pause|atm|langsam|tempo|luft|durchatm|stille"),1,"{w}: Die Pause ist der leiseste Trick in jeder Rede.","Bei {w} denke ich: Das gibt auch dem Publikum Luft.","{w}. Machbar, sofort, ohne Material.","Wo genau soll die Pause hin? Zeig auf das Wort davor."],
+ ["wahl",rkRx(RK_NB+"nur (eine?|einen|ein)(?![a-zäöüß])|aussuch|such dir|wähl|konzentrier|kürz|weniger"),1,"{w}: Weniger sagen, mehr gesagt haben.","Mit {w} hilfst du {n} beim Aufräumen.","{w}. Ich finde Weglassen schwerer als Dazutun. {n} vielleicht auch.","Was bleibt übrig, wenn {n} nur das eine sagt?"],
+ ["bsp",rkRx("beispiel|erzähl|moment|geschichte|situation|"+RK_NB+"(wann|wo)(?![a-zäöüß])"),1,"{w}: Ein Beispiel, und alle sehen es vor sich.","Mit {w} machst du aus einer Behauptung ein Bild.","{w}. Da bin ich als Zuhörer sofort dabei.","Welches Beispiel hätte {n} schon? Steht vielleicht schon im Text."],
+ ["blick",rkRx("blickkontakt|schau|"+RK_NB+"lauter(?![a-zäöüß])|"+RK_NB+"steh|hände|stimme"),1,"{w}: Das sieht man sofort, und man kann es sofort machen.","Mit {w} setzt {n} am Körper an, nicht am Text. Gute Abwechslung.","{w}. Probier ich gleich mit.","Bei welchem Satz soll {n} das machen?"],
+ ["nochmal",rkRx("noch ?(mal|einmal)|wiederhol|laut (vor)?(lesen|sagen|sprechen)|sag (den|diesen|nur|es)|probier|"+RK_NB+"lies(?![a-zäöüß])|vorlesen"),1,"{w}: Beim zweiten Mal klingt fast alles anders.","Mit {w} gibst du {n} eine zweite Chance, sofort.","{w}. Kurz, machbar, und keiner muss lange warten.","Was soll beim zweiten Mal anders klingen?"]];
+var RK_FM=[
+ ["einschr",rkRx(RK_NB+"(aber|trotzdem|leider|eigentlich|auch wenn)(?![a-zäöüß])|"+RK_NB+"nur noch(?![a-zäöüß])"),0,"{w}: Nach diesem Wort hört {n} nur noch den Rest.","Bei {w} kippt der Satz. Lass ihn davor enden.","{w}. Das kenne ich: Ich will auch immer noch was dranhängen.","Wie klingt der Satz, wenn er vor {w} aufhört?","q"],
+ ["floskel",rkRx("weiter so|du schaffst (das|es)|kopf hoch|wird schon|glaub an dich|du bist (toll|super|gut)|mach weiter|nicht aufgeben|gib nicht auf"),0,"{w}: Den Satz hat {n} schon oft gehört. Was gilt nur für {n}?","{w}. Freundlich. Ich wette, du kannst ihn persönlicher machen.","Bei {w} nicke ich, und dann vergesse ich ihn. Mach ihn unvergesslich.","Was weißt du jetzt über {n}, das andere nicht wissen?"],
+ ["frage",/\?/,0,"Eine Frage am Schluss? Dann muss {n} antworten und kann nicht einfach nicken.","Schöne Frage. Ich glaube aber, {n} braucht hier einen Punkt, kein Fragezeichen.","Mit der Frage bleibt das Gespräch offen. Hier soll es kurz still werden.","Wie heißt der Satz als Aussage?"],
+ ["vergl",rkRx("besser als|als (ich|die anderen|alle)|mehr als (die meisten|andere)|die anderen|als (viele|die meisten)"),0,"{w}: Lieb gemeint. Nur ist dann {n}s Mut von anderen abhängig.","Mit {w} holst du andere in den Raum. Die standen gar nicht vorn.","{w}. Ehrlich gesagt vergleiche ich mich auch zu oft.","Wie klingt es ohne die anderen, nur über {n}?"],
+ ["ueber",rkRx("perfekt|genial|weltklasse|beste"+RK_L+"* (rede|vortrag|auftritt)|"+RK_NB+"ever(?![a-z])|unglaublich|mega|legendär|wie ein profi"),0,"{w}: Großes Wort. Glaubt {n} dir das?","Bei {w} denke ich: Das nächste Mal muss dann noch toller werden. Puh.","{w}. Ich mag die Begeisterung. Ein kleineres, wahres Wort hält länger.","Was davon würdest du {n} auch morgen noch sagen?"],
+ ["eigen",rkRx("(ging|geht) mir|ich (war|bin) auch|kenn"+RK_L+"* (ich|das)|mir auch|bei mir"),1,"{w}: Jetzt steht {n} nicht mehr allein da vorne.","Mit {w} machst du dich klein, damit {n} größer wird.","{w}. Das tröstet mehr als jedes Lob. Mich jedenfalls.","Was hat dir damals geholfen? Vielleicht passt es in deinen Satz."],
+ ["einlad",rkRx("will mehr|erzähl mir|zeig mir|würde gern|möchte (mehr|gern)|bin gespannt"),1,"{w}: Besseren Mut gibt es kaum. Jemand will mehr.","Mit {w} sagst du: Das war nicht zu viel, das war zu wenig.","{w}. Da würde ich mich auch anstellen.","Was genau willst du noch wissen?"],
+ ["szene","szene",1,"{w}: Der Satz passt nur zu {n}. Genau so.","Mit {w} machst du Mut mit {n}s eigenem Stoff.","{w}. Den nimmt {n} mit nach Hause.","Sag ihn laut. Und danach: drei Sekunden Stille. Wie fühlt sich das an?"],
+ ["vorn",rkRx("nächste[ns]? mal|beim nächsten|"+RK_NB+"(bald|wirst|morgen)(?![a-zäöüß])|in zukunft"),1,"{w}: Du gibst {n} ein Morgen. Das macht Mut.","Mit {w} wird aus der Rückmeldung ein Versprechen.","{w}. Klingt, als würdest du dabei sein wollen.","Woran merkt {n}, dass dein Satz stimmt?"]];
+var RK_DENK={q:["🏛️","Quintilian","Wer zu streng verbessert, nimmt jungen Leuten den Mut. Lob manches, nimm manches hin, ändere manches, und sag dabei immer den Grund.","Institutio oratoria II, 4, 10–12"],
+ p:["📜","Plutarch","Der Geist ist kein Gefäß, das gefüllt werden will, sondern Holz, das man anzünden muss. Ein Funke reicht.","Über das Zuhören, Moralia 48c"]};
+function rkTyp(LL,txt,k){var t=" "+txt.toLowerCase()+" ";for(var i=0;i<LL.length;i++){var T=LL[i],rx=T[1]==="szene"?RK_SZ[k]:T[1];if(!rx)continue;var m=t.match(rx);if(m){var o=" "+txt+" ",a=m.index,b=a+m[0].length,W=/[A-Za-zÄÖÜäöüß0-9]/;while(a>0&&W.test(o[a-1]))a--;while(b<o.length&&W.test(o[b]))b++;var w=o.slice(a,b).replace(/^[^A-Za-zÄÖÜäöüß0-9😂🤣]+|[^A-Za-zÄÖÜäöüß0-9😂🤣]+$/g,"");if(w.length>32)w=w.slice(0,30)+"…";return {T:T,w:w};}}return null;}
+function rkFx(F,n,len){var T=F.T,j=len%3,s=T[3+j];function f(x){return x.replace(/\{w\}/g,"„"+F.w+"“").replace(/\{n\}/g,n);}return {s:f(s),q:f(T[6]),d:T[7]||""};}
+function rkCheck(k,v){var S=RK_S[k],a=(v.s||"").trim(),u=(v.u||"").trim(),m=(v.m||"").trim(),al=" "+a.toLowerCase()+" ",R=[];
+ var words=(S.t.toLowerCase().match(/[a-zäöüß]{5,}/g)||[]).filter(function(w){return RK_STOP.indexOf(" "+w+" ")<0;}),hit=words.filter(function(w){return al.indexOf(w)>=0;})[0];
+ var zit=/[„"»][^„"»“”«]*[a-zäöüß]{2,}/i.test(a);
+ var Fs=a?rkTyp(RK_FS,a,k):null,neg=Fs&&Fs.T[2]===0;
+ if(!a)R.push([0,"Stärke","Was war schon stark? Fang damit an."]);
+ else if(neg)R.push([0,"Stärke",Fs.T[0]==="verb"?"Das klingt schon nach einem Tipp. Hier gehört hin, was schon stark war.":"Hier gehört hin, was schon stark war, mit einem Wort von "+S.n+"."]);
+ else if(zit||hit){var hw=hit?(S.t.match(new RegExp(hit,"i"))||[hit])[0]:"";R.push([1,"Stärke",hit?"Du nimmst ein Wort von "+S.n+" auf: „"+hw+"“. So merkt "+S.n+", dass du wirklich zugehört hast.":"Du zitierst. So merkt "+S.n+", dass du wirklich zugehört hast."]);}
+ else if(Fs&&Fs.T[0]==="leer")R.push([0,"Stärke","Ein Lob ohne Wort von "+S.n+" hilft nur kurz. Welches Wort ist dir hängen geblieben? Nimm es auf."]);
+ else R.push([0,"Stärke","Nimm ein Wort von "+S.n+" auf. Dann weiß "+S.n+" genau, was du meinst."]);
+ if(Fs)R[R.length-1][3]=rkFx(Fs,S.n,a.length);
+ if(a&&!neg){if(/(als du|hast du|du hast|du sagst|gesagt|erzählt|gehört|gesehen|bei „|bei ")/.test(al))R.push([1,"Beschreiben","Erst beschreibst du, was du gehört hast. Erst danach bewertest du."]);
+  else R.push([0,"Beschreiben","Fang mit dem an, was du gehört oder gesehen hast: „Als du … gesagt hast …“. Dann erst die Bewertung."]);}
+ var ul=" "+u.toLowerCase()+" ",Fu=u?rkTyp(RK_FU,u,k):null;
+ if(!u)R.push([0,"Tipp","Es fehlt der kleine Tipp, den "+S.n+" sofort ausprobieren kann."]);
+ else if(Fu&&Fu.T[2]===0)R.push([0,"Tipp",Fu.T[0]==="viel"?"Ein Tipp reicht. Mehr behält niemand auf einmal.":"Das ist noch ein Wunsch. Was soll "+S.n+" jetzt, in den nächsten zehn Sekunden, konkret tun?"]);
+ else if((Fu||/(sag|probier|versuch|fang|lass|wiederhol|erzähl|such|nimm|mach|stell|atme|zähl|lies|beginn|wähl|pause)/.test(ul))&&rkW(u)>=4)R.push([1,"Tipp","Konkret und sofort machbar. Genau so."]);
+ else R.push([0,"Tipp","Noch etwas vage. Ein Tipp beginnt mit einem Tun-Wort: „Sag …“, „Probier mal …“, „Fang mit … an“."]);
+ if(Fu)R[R.length-1][3]=rkFx(Fu,S.n,u.length);
+ var Fm=m?rkTyp(RK_FM,m,k):null;
+ if(!m)R.push([0,"Mut-Satz","Zum Schluss fehlt der Satz, der Mut macht."]);
+ else if(Fm&&Fm.T[2]===0)R.push([0,"Mut-Satz",Fm.T[0]==="einschr"?"Nach einem „aber“ hört man nur noch das „aber“. Schreib den Satz ohne Einschränkung.":Fm.T[0]==="frage"?"Hier passt ein Punkt besser als ein Fragezeichen.":"Fast. Mach ihn so, dass er nur zu "+S.n+" passt."]);
+ else if(rkW(m)>22)R.push([0,"Mut-Satz","Kürzer wirkt stärker. Ein Satz, dann Stille."]);
+ else R.push([1,"Mut-Satz","Ein klarer Satz, ohne Einschränkung. Danach: Stille."]);
+ if(Fm)R[R.length-1][3]=rkFx(Fm,S.n,m.length);
+ var n=rkW(a)+rkW(u)+rkW(m);if(n>110)R.push([0,"Länge","Mit "+n+" Wörtern wird es mehr als eine Minute. Kürzer ist hier freundlicher."]);
+ return R;}
+viewRueck=(function(old){return function(){var h=old.apply(this,arguments);
+ h=h.replace("2 · Eine kleine Übung, sofort machbar","2 · Ein kleiner Tipp, sofort machbar").replace("Fuchsig! Jetzt sprich","Alle drei Schritte stehen. Jetzt sprich")
+  .replace("Deine Rückmeldung dauert höchstens eine Minute und hat drei Schritte.","Deine Rückmeldung dauert höchstens eine Minute und hat drei Schritte. Sechs erfundene Szenen, die letzten zwei aus Beruf und Verein.");
+ try{var s=rkS(),k=Math.min(s.i||0,RK_S.length-1);if(s.chk[k]){var R=rkCheck(k,s.t[k]||{}),dk=null,fx='';
+  R.forEach(function(r){if(r[3]){fx+='<div class="rkfx"><b>'+r[1]+'</b><p>🦊 '+esc(r[3].s)+'</p><p class="rkfq">'+esc(r[3].q)+'</p></div>';if(r[3].d&&!dk)dk=RK_DENK[r[3].d];}});
+  if(fx||dk){var add='<div class="panel rkfxw">'+fx+(dk?'<div class="mstipp"><span aria-hidden="true">'+dk[0]+'</span><p><b>Tipp im Sinne von '+dk[1]+':</b> '+esc(dk[2])+' <small>(sinngemäß, '+esc(dk[3])+')</small></p></div>':'')+'</div>';
+   var i=h.indexOf('<div class="panel rkantw">');if(i>=0)h=h.slice(0,i)+add+h.slice(i);}}}catch(e){}
+ return h;};})(viewRueck);
+try{RFR.forEach(function(r){if(r.id==="rueck"){r.e="Jemand hat gesprochen und ist unsicher. Du gibst eine Rückmeldung in einer Minute: eine Stärke mit seinen Worten, ein kleiner Tipp, ein Satz, der Mut macht.";r.w="Allein, bevor ihr euch gegenseitig Rückmeldung gebt.";}});}catch(e){}
+try{SU_KW.rueck=SU_KW.rueck.replace(" übung "," tipp ");}catch(e){}
 
 
 </script></body></html>
