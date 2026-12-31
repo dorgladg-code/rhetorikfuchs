@@ -1,55 +1,55 @@
 {
- "stand": "2026-12-30",
+ "stand": "2026-12-31",
  "fragen": [
   {
-   "q": "Wofür hat SpaceX bei der US-Telekomaufsicht FCC eine Genehmigung beantragt?",
+   "q": "Auf welchen Betrag steigt der gesetzliche Mindestlohn am 1. Januar 2027?",
    "a": [
-    "Für ein Satellitennetz rund um den Mond",
-    "Für eine bemannte Landung auf dem Mars",
-    "Für einen neuen Weltraumbahnhof in Europa"
+    "14,60 Euro pro Stunde",
+    "13,90 Euro pro Stunde",
+    "15,50 Euro pro Stunde"
    ],
-   "e": "Das Netz heißt „Lunarlink“ und soll aus 605 Satelliten bestehen, ein Teil in einer Umlaufbahn um den Mond, der Rest zwischen Mond und Erde. Kosten und Starttermin nennt der Antrag nicht.",
+   "e": "Der Mindestlohn steigt zum Jahreswechsel von 13,90 auf 14,60 Euro pro Stunde. Auch die Verdienstgrenze für Minijobs steigt, auf 633 Euro im Monat.",
+   "src": "Bundesregierung, 28.12.2026"
+  },
+  {
+   "q": "Was war das Besondere am Skispringen der Frauen in Oberstdorf, das die Norwegerin Eirin Maria Kvandal gewann?",
+   "a": [
+    "Es war das erste Frauenspringen bei einer Vierschanzentournee",
+    "Es war das erste Skispringen mit Flutlicht",
+    "Frauen und Männer sprangen erstmals gemeinsam in einer Wertung"
+   ],
+   "e": "Bei der Vierschanzentournee sprangen bisher nur Männer. In Oberstdorf fand zum ersten Mal auch ein Wettbewerb der Frauen statt; beste Deutsche wurde Selina Freitag als Fünfte.",
+   "src": "Sport1 (SID), 28.12.2026"
+  },
+  {
+   "q": "Wie hoch waren nach ersten Schätzungen der Versicherer die versicherten Schäden durch Unwetter und andere Naturgefahren in Deutschland 2026?",
+   "a": [
+    "Rund 4,2 Milliarden Euro",
+    "Rund 420 Millionen Euro",
+    "Rund 42 Milliarden Euro"
+   ],
+   "e": "Der Versicherungsverband GDV schätzt die Schäden auf 4,2 Milliarden Euro, etwa doppelt so viel wie 2025. Vor allem Hagel im Juli und August trieb die Summe nach oben.",
    "src": "ZDFheute, 29.12.2026"
   },
   {
-   "q": "Was hat der Deutsche Wetterdienst vorläufig über das Jahr 2026 festgestellt?",
+   "q": "Auf wessen Antrag kam der UN-Sicherheitsrat nach den US-Luftangriffen auf Kuba zu einer Dringlichkeitssitzung zusammen?",
    "a": [
-    "Es gehört zu den zehn wärmsten Jahren seit 1881",
-    "Es war das kälteste Jahr seit 1950",
-    "Es war das regenreichste Jahr seit Beginn der Messungen"
+    "Auf Antrag von China und Russland",
+    "Auf Antrag von Frankreich und Großbritannien",
+    "Auf Antrag der USA"
    ],
-   "e": "Laut der vorläufigen Bilanz war 2026 außerdem eher trocken und überdurchschnittlich sonnig. Es dürfte zu den fünf sonnigsten Jahren seit mindestens 1951 zählen.",
+   "e": "China und Russland beantragten die Sitzung. Der US-Vertreter verteidigte dort die Angriffe; die USA haben im Sicherheitsrat ein Vetorecht.",
+   "src": "ZDFheute, 29.12.2026"
+  },
+  {
+   "q": "Wie viele Befragte sagen im ZDF-Politbarometer, Bundeskanzler Friedrich Merz (CDU, Stand: 30.12.2026) mache seine Arbeit eher schlecht?",
+   "a": [
+    "78 Prozent",
+    "38 Prozent",
+    "58 Prozent"
+   ],
+   "e": "78 Prozent bewerten die Arbeit des Kanzlers eher schlecht, 83 Prozent sehen keinen Fortschritt bei den geplanten Reformen. Persönlich nennen aber rund zwei Drittel 2026 ein eher gutes Jahr.",
    "src": "ZDFheute, 30.12.2026"
-  },
-  {
-   "q": "Um wie viel könnten Diesel und Benzin laut Mineralölverband zum Jahreswechsel kurzfristig teurer werden?",
-   "a": [
-    "Um bis zu 30 Cent je Liter",
-    "Um bis zu 3 Cent je Liter",
-    "Um bis zu 3 Euro je Liter"
-   ],
-   "e": "Als Gründe nennt der Verband das Ende des Tankrabatts und mehr beigemischte Biokraftstoffe. Der ADAC rechnet mit einem kleineren Anstieg.",
-   "src": "ZDFheute, 29.12.2026"
-  },
-  {
-   "q": "Worauf bereitet sich die Nato nach Worten ihres Generalsekretärs Mark Rutte vor (Stand: 30.12.2026)?",
-   "a": [
-    "Auf eine mögliche Stationierung russischer Atomwaffen im Weltraum",
-    "Auf den Austritt der USA aus der Nato",
-    "Auf die Aufnahme Russlands in die Nato"
-   ],
-   "e": "Rutte sagte der Nachrichtenagentur dpa, die Nato müsse Russland immer einen Schritt voraus bleiben. Ob sie eine solche Stationierung verhindern könnte, ließ er offen.",
-   "src": "ZDFheute / dpa, 30.12.2026"
-  },
-  {
-   "q": "Wofür wirbt Bundesjustizministerin Stefanie Hubig (SPD, Stand: 29.12.2026)?",
-   "a": [
-    "Für eine rechtliche Co-Mutterschaft ab der Geburt",
-    "Für ein Wahlrecht ab 14 Jahren",
-    "Für die Abschaffung des Bundesrats"
-   ],
-   "e": "Es geht um eine Reform des Abstammungsrechts, damit zwei Frauen von Geburt an rechtlich Mütter eines Kindes sein können. Im Koalitionsvertrag steht die Reform nicht, die Ministerin wirbt trotzdem dafür.",
-   "src": "ZDFheute, 29.12.2026"
   }
  ]
 }

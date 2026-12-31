@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-30",
+ "stand": "2026-12-31",
  "h": [
   {
    "ic": "🌎",
@@ -57,25 +57,6 @@
     "Der wichtigste Empfänger ist ein Land im Krieg, das Unterstützung braucht. Eine hohe Summe allein sagt deshalb wenig darüber, ob die Exporte richtig oder falsch sind."
    ],
    "a": "Dieses Haus würde Rüstungsexporte strenger begrenzen."
-  },
-  {
-   "ic": "🇺🇳",
-   "t": "Erstmals eine Frau an der UN-Spitze, aber nur für zwei Monate",
-   "x": "Die UN-Generalversammlung hat Catherine Pollard aus Guyana als Übergangs-Generalsekretärin bestätigt. Der Sicherheitsrat konnte sich nicht auf eine dauerhafte Nachfolge für António Guterres einigen, vor allem wegen unterschiedlicher Interessen der fünf Vetomächte.",
-   "f": "Fünf Länder können jede Wahl blockieren. Sollte es das Vetorecht im Sicherheitsrat weiter geben?",
-   "go": "deb",
-   "gl": "Zum Debattenraum",
-   "src": "ZDFheute, 21.12.2026; Volksstimme (dpa), 24.12.2026",
-   "o": [
-    "Ja, Veto behalten",
-    "Teils",
-    "Nein, abschaffen"
-   ],
-   "g": [
-    "Wenn fünf Länder jede Entscheidung stoppen können, bleibt die UN gerade dann gelähmt, wenn sie handeln müsste. Das zeigt sich schon bei der Suche nach einer neuen Spitze.",
-    "Ohne Veto könnten mächtige Staaten überstimmt werden und sich dann ganz von der UN abwenden. Das Veto hält sie am Tisch."
-   ],
-   "a": "Dieses Haus würde das Vetorecht im UN-Sicherheitsrat abschaffen."
   },
   {
    "ic": "📱",
