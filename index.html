@@ -10001,6 +10001,7 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 /* „Hier lernst du“-Kasten auch außerhalb der Neujahrs-Station sauber (Januar, Was kommt als Nächstes, Drei Türen) */
 .jnview .njhl,.nxview .njhl,.zpview .njhl{background:#FFF4E6;border-radius:14px;padding:10px 14px;margin:10px 0 14px;display:flex;flex-direction:column;gap:2px}
 .jnview .njhl b,.nxview .njhl b,.zpview .njhl b{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:#B5531C}
+.mstipp{display:flex;gap:10px;align-items:flex-start;background:#F3F0FA;border-radius:14px;padding:10px 12px;margin:8px 0 12px 12px}.mstipp>span{font-size:1.3em;line-height:1.2}.mstipp p{margin:0;font-size:.92em;color:#3d3552}.mstipp b{color:#2B2540}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -10112,11 +10113,11 @@ function dlgChecks(text,skip){
    Raum öffnen), lesen (Positionen und Argumente), sok, ari, cic, sch, hab
    (Philosophen-Aufgaben am eigenen Argument), redekarte, refl (Reflexion).
    --------------------------------------------------------------------- */
-var MSTN=["Thema verstehen","Argumente entwickeln","Philosophen-Training","Debatte","Reflexion"];
+var MSTN=["Thema verstehen","Argumente entwickeln","Argument prüfen","Debatte","Reflexion"];
 var MSTI=["📖","⚖️","🎓","🏛️","🪞"];
 var MISSIONS=[
  {id:"m8",ic:"📱",fach:"Für Einsteiger · Argumentieren lernen",titel:"Handyverbot an Schulen",deb:"handy",
-  ziel:"Du baust ein eigenes Argument auf, prüfst es mit den fünf Philosophen und vertrittst es in einer Debatte.",
+  ziel:"Du baust ein eigenes Argument auf, prüfst es gründlich und vertrittst es in einer Debatte.",
   st:[
    [{t:"intro"},{t:"pos"},{t:"go",k:"quiz",n:"Wissensquiz",d:"Fünf Fragen zum Thema. Du landest im Debattenraum beim Schritt „Wissen“.",act:{tab:"deb",deb:"handy",st:"wissen"}}],
    [{t:"lesen"}],
@@ -10173,7 +10174,7 @@ function msCard(M){var R=MS.m[M.id],n=0,tot=0;M.st.forEach(function(st){st.forEa
 function msListHTML(){return '<div class="mscards">'+MISSIONS.map(msCard).join("")+'</div>';}
 function viewMis(){
   if(ST.mid&&msM(ST.mid))return viewMission(msM(ST.mid));
-  return '<button class="back" data-go="start">‹ Startseite</button><h1>🧭 Geführter Weg</h1><p class="lead">Wähle ein Thema. Der Fuchs führt dich Schritt für Schritt: verstehen, Argumente entwickeln, mit den fünf Philosophen trainieren, debattieren, zurückblicken.</p>'+msListHTML()
+  return '<button class="back" data-go="start">‹ Startseite</button><h1>🧭 Geführter Weg</h1><p class="lead">Wähle ein Thema. Der Fuchs führt dich Schritt für Schritt: verstehen, Argumente entwickeln und prüfen, debattieren, zurückblicken.</p>'+msListHTML()
    +'<p class="muted">Du kannst jederzeit in die freie Akademie wechseln. Die Mission merkt sich, wo du warst. Gespeichert wird nur auf diesem Gerät.</p>';
 }
 
@@ -10274,11 +10275,11 @@ function msStep(M,R,s,si,j){
     h+=msDoneBtn(s,"Festhalten ›");break;
   case "redekarte":
     h+='<p>Alles, was du bisher erarbeitet hast, auf einer Karte. Nimm sie mit in die Debatte, auch in eine mündliche Debatte mit anderen.</p><div class="msrk" id="msrk">'+msRK(M,R)+'</div><p><button class="btn ghost" data-mscopy="1">📋 Redekarte kopieren</button></p>'
-      +'<p class="muted small">Im Debattenraum und in der Arena kannst du dein Argument mit „📋 Einfügen“ übernehmen. Die Philosophen stellen dort auf Wunsch eine Rückfrage.</p>'+msDoneBtn(s,"Bereit ›");break;
+      +'<p class="muted small">Im Debattenraum und in der Arena kannst du dein Argument mit „📋 Einfügen“ übernehmen. Der Fuchs stellt dort auf Wunsch eine Rückfrage.</p>'+msDoneBtn(s,"Bereit ›");break;
   case "refl":
     var start={ja:"eher ja",nein:"eher nein",offen:"noch unentschieden"}[R.pos0]||"nicht festgehalten";
     h+='<div class="mscmp"><div><small>Am Anfang</small><p><b>'+esc(start)+'</b>'+(msF(R,"pos0")?'<br>'+esc(msF(R,"pos0")):'')+'</p></div><div><small>Jetzt</small><p>'+esc(msArg(R)||msF(R,"pos2")||"–")+(msF(R,"cic")?'<br><i>„'+esc(msF(R,"cic"))+'“</i>':'')+'</p></div></div>';
-    [["r1","Was ist an meiner Argumentation besser geworden?"],["r2","Welches Gegenargument hat mich besonders herausgefordert?"],["r3","Welche Schwachstelle habe ich erkannt, bei mir oder bei anderen?"],["r4","Habe ich meine Meinung verändert oder nur besser begründet?"],["r5","Was möchte ich beim nächsten Mal verbessern?"]].forEach(function(x){h+='<label class="mslab">'+x[1]+'</label>'+msTa(R,x[0],"",2);});
+    [["r1","Was hat sich an meiner Argumentation verändert?"],["r2","Welches Gegenargument hat mich besonders herausgefordert?"],["r3","Welche Schwachstelle habe ich erkannt, bei mir oder bei anderen?"],["r4","Habe ich meine Meinung verändert oder nur besser begründet?"],["r5","Was möchte ich beim nächsten Mal verbessern?"]].forEach(function(x){h+='<label class="mslab">'+x[1]+'</label>'+msTa(R,x[0],"",2);});
     if(M.id==="meu")h+='<label class="mslab">Mein politisches Urteil: Wie beantworte ich die Streitfrage, und an welchem Maßstab (Wirksamkeit, Legitimität, Interessen) messe ich das?</label>'+msTa(R,"urteil","Ich halte … für richtig, weil … Entscheidend ist für mich …",3);
     h+='<p class="muted small">Bewertet wird die Qualität deiner Argumentation, nicht deine Meinung.</p>'+msDoneBtn(s,R.fin?"Gespeichert ✓":"Mission abschließen ✓");break;
   }
@@ -10300,7 +10301,7 @@ function msBarHTML(){
   var x=ST.mext,M=msM(x.mid),R=msR(x.mid),arg=msArg(R),h='<div class="msleiste" role="region" aria-label="Lernmission">';
   h+='<div class="msl1"><span>'+M.ic+' <b>Mission:</b> '+esc(M.titel)+' · Station '+((R.st||0)+1)+' von 5</span><button class="btn sm" data-msback2="1">‹ Zur Mission</button></div>';
   if(x.tab==="deb"||x.tab==="arena"){
-    h+='<div class="msl2">'+(arg?'<button class="chip" data-msins="1">📋 Einfügen</button>':'')+'<button class="chip" data-mshelp="1">🎓 Philosophen fragen</button>'+(arg?'<details class="msmini"><summary>Mein Argument</summary><p>'+esc(arg)+'</p></details>':'')+'</div>';
+    h+='<div class="msl2">'+(arg?'<button class="chip" data-msins="1">📋 Einfügen</button>':'')+'<button class="chip" data-mshelp="1">🦊 Den Fuchs fragen</button>'+(arg?'<details class="msmini"><summary>Mein Argument</summary><p>'+esc(arg)+'</p></details>':'')+'</div>';
     if(ST.mhelp)h+=ST.mhelp;
   }
   return h+'</div>';
@@ -10444,7 +10445,7 @@ viewMis=function(){
   if(ST.mid&&msM(ST.mid))return viewMission(msM(ST.mid));
   var card=function(M){return msCard(M);},E=MISSIONS.filter(function(M){return M.lvl===0;}),F=MISSIONS.filter(function(M){return M.lvl===1;});
   var room=function(k,l){return '<button class="mscard" data-raum="'+k+'">'+'<span class="msic">'+TRN[k].ic+'</span><span class="mstx"><small>Üben mit '+TRN[k].n+'</small><b>'+l+'</b></span><span class="dgo">›</span></button>';};
-  return '<button class="back" data-go="start">‹ Startseite</button><h1>🎓 Lernen</h1><p class="lead">Der Fuchs führt dich Schritt für Schritt: verstehen, Argumente entwickeln, mit den fünf Philosophen trainieren, debattieren, zurückblicken.</p>'+msFortHTML()
+  return '<button class="back" data-go="start">‹ Startseite</button><h1>🎓 Lernen</h1><p class="lead">Der Fuchs führt dich Schritt für Schritt: verstehen, Argumente entwickeln und prüfen, debattieren, zurückblicken.</p>'+msFortHTML()
    +((MS.cur&&msM(MS.cur)&&MS.m[MS.cur]&&!MS.m[MS.cur].fin)?'<h2>▶️ Weitermachen</h2><div class="mscards">'+card(msM(MS.cur))+'</div>':'')
    +'<h2>🌱 Für Einsteiger: Argumentieren lernen</h2><div class="mscards">'+E.map(card).join("")+room("cic","Die rhetorische Bühne")+room("sch","Die Konterarena")+'</div>'
    +'<h2>🌳 Für Fortgeschrittene: Debattieren lernen</h2><div class="mscards">'+F.map(card).join("")+'</div>'
@@ -10487,7 +10488,7 @@ function rfDots(d,d2){var s='';for(var i=1;i<=4;i++)s+=(i<=d?'●':(d2&&i<=d2?'�
 /* Raumsteckbriefe: nur Funktionen, die es wirklich gibt */
 var RFR=[
  {id:"lw_m8",ic:"📱",n:"Lernweg: Handyverbot an Schulen",reg:"G",d:1,go:'data-msopen="m8"',
-  e:"Der Fuchs führt dich in fünf Stationen: Thema verstehen, Argumente sichten, mit allen fünf Philosophen am eigenen Argument feilen, debattieren, zurückblicken.",
+  e:"Der Fuchs führt dich in fünf Stationen: Thema verstehen, Argumente sichten, am eigenen Argument feilen, debattieren, zurückblicken.",
   t:"Ein Argument aus Behauptung, Begründung und Beispiel bauen und gegen Einwände halten.",
   w:"Wenn du neu bist oder deine Argumente einmal Schritt für Schritt aufbauen willst."},
  {id:"news",ic:"📰",n:"Nachrichten und Thesen",reg:"G",d:1,go:'data-go="news"',tab:"news",
@@ -10559,11 +10560,11 @@ var RFR=[
   t:"Unter Druck klar und schlagfertig argumentieren.",
   w:"Wenn dir Ruhe vor dem Bildschirm zu leicht geworden ist."},
  {id:"lw_mki",ic:"🤖",n:"Lernweg: KI und Beziehung",reg:"D",d:3,go:'data-msopen="mki"',
-  e:"Fünf Stationen bis zur Debatte: Begriffe, Quiz, Positionen, Training mit allen fünf Philosophen, Debattenraum, Rückblick.",
+  e:"Fünf Stationen bis zur Debatte: Begriffe, Quiz, Positionen, Argument prüfen, Debattenraum, Rückblick.",
   t:"Begriffsarbeit, sprachliche Schärfe, Umgang mit Gegenargumenten.",
   w:"Wenn du ein komplexes Thema geführt bis zur Debatte durcharbeiten willst."},
  {id:"lw_mst",ic:"⚖️",n:"Lernweg: Strafmündigkeit ab 12?",reg:"D",d:3,go:'data-msopen="mst"',
-  e:"Begriffe und Rechtslage klären, Argumente beider Seiten prüfen, mit den Philosophen trainieren, im Debattenraum vertreten.",
+  e:"Begriffe und Rechtslage klären, Argumente beider Seiten prüfen, das eigene Argument prüfen, im Debattenraum vertreten.",
   t:"Sachkenntnis, Gewichten von Argumenten, Debattieren.",
   w:"Wenn dich die Frage nach Schuld und Verantwortung reizt."},
  {id:"lw_meu",ic:"🇪🇺",n:"Lernweg: EU – Vetorecht oder Mehrheit?",reg:"D",d:3,go:'data-msopen="meu"',
@@ -10716,7 +10717,7 @@ var RFSUB={analyse:"Lies, was der Text behauptet und wie er es begründet. Das b
  gegen:"Lies, was die Gegenseite sagt. Wer sie kennt, argumentiert besser.",
  fragen:"Hier stehen Debattenfragen zum Text, jeweils mit Pro und Kontra. Überleg, wo du stehst.",
  raeume:"Frische dein Wissen auf: Betritt einen Raum, lies die Karten und beantworte die Quizfrage.",
- sok:"Sokrates fragt nach Begriffen und Annahmen im Text. Beantworte seine Fragen, er hakt nach."};
+ sok:"Der Fuchs fragt nach Begriffen und Annahmen im Text. Beantworte seine Fragen, er hakt nach."};
 function rfDoLine(r){
   if(ST.tab==="news"&&ST.art){var n=findN(ST.art),s=ST.sub||"analyse",step=s==="raeume"||s==="sok"?2:1;
     return '<b>Jetzt:</b> '+esc(RFSUB[s]||RFSUB.analyse)+'<br><span class="rfpath"><span class="'+(step===1?'on':'')+'">1 Verstehen</span> › <span class="'+(step===2?'on':'')+'">2 Üben</span> › <span>3 Rededuell gegen '+esc((n&&n.autor||"").split(",")[0])+'</span></span>';}
@@ -28875,8 +28876,8 @@ var NJ_R=[
  {id:"merz",n:"Friedrich Merz",a:"Bundeskanzler · CDU",s:"31. Dezember, 19.15 Uhr ZDF, 20.10 Uhr ARD",
   z:"Lassen wir nicht zu, dass die Spaltung unser Land prägt.",
   m:"Wir-Aufforderung",mx:"„Lassen wir …“, „Seien wir …“, „Vertrauen wir …“: Der Redner fordert auf und schließt sich selbst ein. Das klingt nach gemeinsamer Sache, nicht nach Befehl.",
-  sp:"Sinngemäß: Die Gefahr kommt von den Rändern. Er nennt radikale Kräfte, Fremdenfeindlichkeit und Antisemitismus und stellt sich selbst in die Mitte.",
-  f:"Wer bestimmt eigentlich, wo die Mitte ist?",q:"t-online (dpa), 31.12.2026",u:"https://www.t-online.de/nachrichten/deutschland/innenpolitik/id_101598066/merz-in-neujahrsansprache-keine-spaltung-zulassen-.html"},
+  sp:"Er sagt auch: „… geben wir radikalen Kräften, geben wir Fremdenfeindlichkeit und Antisemitismus keinen Raum.“ Zweimal „geben wir“: Erst spricht er allgemein, dann wird er genauer. Einen Parteinamen nennt er nicht. Und er bittet um Geduld, „wenn die Demokratie Zeit braucht“.",
+  f:"Wen meint Merz mit „radikalen Kräften“? Und warum sagt er es nicht direkt? Vergleich es mit Siegmunds Bild von der Brandmauer: zwei Reden, ein Streit.",q:"t-online (dpa); tagesschau.de, 31.12.2026",u:"https://www.t-online.de/nachrichten/deutschland/innenpolitik/id_101598066/merz-in-neujahrsansprache-keine-spaltung-zulassen-.html"},
  {id:"wegner",n:"Kai Wegner",a:"Regierender Bürgermeister von Berlin · CDU",s:"Neujahrstag im rbb",
   z:"mehr Miteinander als Gegeneinander",
   m:"Antithese",mx:"Zwei Wörter, die sich nur am Anfang unterscheiden. Der Gegensatz macht den Wunsch sofort klar und bleibt im Ohr. Dazu kommt: Es ist voraussichtlich seine letzte Neujahrsansprache im Amt.",
@@ -29414,11 +29415,11 @@ var JN_KD=[["📱","Führerschein im Handy","Den Führerschein kann man jetzt au
  ["👶","Geld für die Kleinen","Die Frühstartrente beginnt für Kinder der Jahrgänge 2020 und 2021: Der Staat legt vom 6. bis zum 18. Geburtstag 10 € im Monat für sie an."],
  ["🎆","Feuerwerk mit Plastik","Für Feuerwerk, das Plastik enthält, wird eine Umweltabgabe fällig."]];
 function viewJanuar(){var h='<div class="view jnview"><h1>Was ist neu im Januar 2027?</h1>'
- +'<div class="njhl"><b>Hier lernst du</b><span>Neue Regeln lesen, nachrechnen und fragen, was in der Überschrift steht und was nicht.</span></div>'
- +'<div class="njbox njpanne"><span>Erst mal eine Beobachtung</span>Jedes Jahr zu Silvester veröffentlicht die Bundesregierung eine Liste mit allem, was sich ändert. Diesmal sind es 51 Punkte, Lesedauer laut Seite 14 Minuten. Wer liest das ganz? Die meisten lesen nur die ersten zwei Zeilen. Deshalb ist die Überschrift so wichtig.'
- +'<p class="njf">🦊 Die Bundesregierung fasst die Liste so zusammen: „Mehr Mindestlohn, weniger Stromkosten und neue digitale Angebote“. Was davon betrifft dich? Und was steht in der Liste, aber nicht in diesem Satz?</p>';
+ +'<div class="njhl"><b>Hier lernst du</b><span>Neue Regeln lesen, nachrechnen und fragen, was im Vorspann steht und was nicht.</span></div>'
+ +'<div class="njbox njpanne"><span>Erst mal eine Beobachtung</span>Jedes Jahr zu Silvester veröffentlicht die Bundesregierung eine Liste mit allem, was sich ändert. Diesmal sind es 51 Punkte, Lesedauer laut Seite 14 Minuten. Wer liest das ganz? Die meisten lesen nur die Überschrift und die ersten zwei Zeilen darunter. Die Überschrift ist hier nur eine Frage: „Was ist neu im Januar 2027?“ Der Satz darunter heißt Vorspann. Er entscheidet, was hängen bleibt.'
+ +'<p class="njf">🦊 Der Vorspann der Bundesregierung lautet: „Mehr Mindestlohn, weniger Stromkosten und neue digitale Angebote“. Was davon betrifft dich? Und was steht in der Liste, aber nicht im Vorspann?</p>';
  if(!JN.u)h+='<div class="njw"><button data-jn="u">Zeig mir, was fehlt</button></div>';
- else h+='<div class="jnfehlt"><p><b>Auch in der Liste, aber nicht in der Überschrift:</b></p><ul><li>Das Deutschlandticket wird teurer: 66,80 € statt 63 € im Monat.</li><li>Zigaretten und Spirituosen werden höher besteuert.</li><li>Das Rentenalter steigt weiter Richtung 67.</li></ul><p>Das ist nicht falsch, eine Zusammenfassung muss auswählen. Aber wer auswählt, setzt Schwerpunkte. Welche Überschrift hätte die Opposition geschrieben?</p></div>';
+ else h+='<div class="jnfehlt"><p><b>Auch in der Liste, aber nicht im Vorspann:</b></p><ul><li>Das Deutschlandticket wird teurer: 66,80 € statt 63 € im Monat.</li><li>Zigaretten und Spirituosen werden höher besteuert.</li><li>Das Rentenalter steigt weiter Richtung 67.</li></ul><p>Das ist nicht falsch, eine Zusammenfassung muss auswählen. Aber wer auswählt, setzt Schwerpunkte. Welchen Vorspann hätte die Opposition geschrieben?</p></div>';
  h+='</div>';
  h+='<h2 class="drsec">Rechne nach</h2><p class="njsub">Drei Zahlen aus der Liste. Tipp auf deine Schätzung.</p>';
  JN_RE.forEach(function(R,i){var v=JN.r[i];h+='<div class="njq"><p class="njz">'+esc(R[0])+'</p><div class="njw">'+R[1].map(function(o,j){var c=v===undefined?"":(j===R[2]?"ok":(v===j?"no":""));return '<button class="'+c+'" data-jn="r:'+i+':'+j+'">'+esc(o)+'</button>';}).join("")+'</div>'
@@ -29439,25 +29440,42 @@ function viewJanuar(){var h='<div class="view jnview"><h1>Was ist neu im Januar 
  h+=rdFig("fox","Such dir eine Neuerung aus und erklär sie in drei Sätzen jemandem, der noch nie davon gehört hat. Wer hat etwas davon, und wer bezahlt es?");
  if(typeof rfRoom==="function"&&rfRoom("aufreger"))h+='<div class="bgweiter"><button class="rhlnk" '+rfRoom("aufreger").go+'>Wer soll übers Böllern entscheiden? ›</button></div>';
  h+='<p class="njq2">Quelle: <a href="https://www.bundesregierung.de/breg-de/aktuelles/gesetzliche-neuregelungen-2027-2467604" target="_blank" rel="noopener noreferrer">Bundesregierung, „Was ist neu im Januar 2027?“, 31.12.2026</a>. Einige Punkte stehen dort unter dem Vorbehalt der Veröffentlichung im Bundesgesetzblatt.</p>';
- h+='<div class="njhl"><b>Das kannst du jetzt</b><span>Du rechnest nach, bevor du eine Zahl glaubst. Und du merkst, was eine Überschrift auswählt und was sie weglässt.</span></div></div>';
+ h+='<div class="njhl"><b>Das kannst du jetzt</b><span>Du rechnest nach, bevor du eine Zahl glaubst. Und du merkst, was Überschrift und Vorspann auswählen und was sie weglassen.</span></div></div>';
  return h;}
 viewInfo=(function(old){return function(){if(ST.tab==="januar27")return viewJanuar();return old.apply(this,arguments);};})(viewInfo);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-jn]");if(!b)return;e.preventDefault();var p=b.getAttribute("data-jn").split(":");
  if(p[0]==="u")JN.u=1;else if(p[0]==="r"&&JN.r[+p[1]]===undefined)JN.r[+p[1]]=+p[2];
  sv("jnS",JN);var y=window.scrollY;render();window.scrollTo(0,y);},true);
-try{RFR.push({id:"januar27",ic:"🗓️",n:"Was ist neu im Januar 2027?",reg:"G",d:1,go:'data-go="januar27"',tab:"januar27",e:"Mindestlohn, Deutschlandticket, Führerschein im Handy: nachrechnen und fragen, was in der Überschrift fehlt.",t:"Neue Regeln lesen, Zahlen prüfen, Auswahl erkennen.",w:"Wenn alle sagen „Ab heute ist alles anders“."});}catch(e){}
-try{ENTD.unshift({t:"Was ist neu im Januar 2027?",x:"Rechne nach, was die Überschrift verschweigt",go:'data-go="januar27"',e:"🗓️",c:"#2B2540",neu:"2027-01-10"});ENTD_NEU.januar27="2027-01-10";}catch(e){}
+try{RFR.push({id:"januar27",ic:"🗓️",n:"Was ist neu im Januar 2027?",reg:"G",d:1,go:'data-go="januar27"',tab:"januar27",e:"Mindestlohn, Deutschlandticket, Führerschein im Handy: nachrechnen und fragen, was im Vorspann fehlt.",t:"Neue Regeln lesen, Zahlen prüfen, Auswahl erkennen.",w:"Wenn alle sagen „Ab heute ist alles anders“."});}catch(e){}
+try{ENTD.unshift({t:"Was ist neu im Januar 2027?",x:"Rechne nach, was der Vorspann weglässt",go:'data-go="januar27"',e:"🗓️",c:"#2B2540",neu:"2027-01-10"});ENTD_NEU.januar27="2027-01-10";}catch(e){}
 try{DR_THEMEN.forEach(function(T){if(T[0]==="Was gerade passiert"&&T[2].indexOf("januar27")<0)T[2].unshift("januar27");});}catch(e){}
 try{SU_KW.januar27="januar 2027 neu neuerungen gesetze mindestlohn minijob deutschlandticket führerschein digital d-you frühstartrente feuerwerk abgabe bundesregierung rechnen";}catch(e){}
-try{if(typeof LZ!=="undefined")LZ.januar27="Was steht nicht in der Überschrift?";}catch(e){}
-try{if(typeof IMP!=="undefined")IMP.januar27={t:"Wer eine Überschrift schreibt, wählt aus. Das kennst du jetzt. Willst du sehen, wie Zeitungen dasselbe ganz verschieden erzählen?",go:'data-rfgo="aufreger"',b:"Aufreger der Woche"};}catch(e){}
+try{if(typeof LZ!=="undefined")LZ.januar27="Was steht nicht im Vorspann?";}catch(e){}
+try{if(typeof IMP!=="undefined")IMP.januar27={t:"Wer einen Vorspann schreibt, wählt aus. Das kennst du jetzt. Willst du sehen, wie Zeitungen dasselbe ganz verschieden erzählen?",go:'data-rfgo="aufreger"',b:"Aufreger der Woche"};}catch(e){}
 /* Fokus-Karte oben auf der Startseite vom 2. bis 10. Januar */
 drStart=(function(old){return function(){var h=old.apply(this,arguments);try{var t=heuteTag();if(t<"2027-01-02"||t>"2027-01-10"||h.indexOf("heutefokus")>=0)return h;
- var c='<button class="heute heutefokus" data-go="januar27"><small>Im Fokus · Neues Jahr</small><b>Was ist neu im Januar 2027?</b><span>Mindestlohn, Deutschlandticket, Führerschein im Handy. Rechne nach, und schau, was in der Überschrift fehlt.</span><i>›</i></button>';
+ var c='<button class="heute heutefokus" data-go="januar27"><small>Im Fokus · Neues Jahr</small><b>Was ist neu im Januar 2027?</b><span>Mindestlohn, Deutschlandticket, Führerschein im Handy. Rechne nach, und schau, was im Vorspann fehlt.</span><i>›</i></button>';
  var i=h.indexOf('<section class="twhero');if(i<0)i=h.indexOf('<div class="twhero');if(i<0)i=h.indexOf('<section class="drsk');if(i>=0)h=h.slice(0,i)+c+h.slice(i);}catch(e){}return h;};})(drStart);
 try{drFoxSatz=(function(old){return function(){var t="";try{t=heuteTag();}catch(e){}if(t>="2027-01-02"&&t<="2027-01-10")return "Hallo! <b>Ab heute gelten neue Regeln. Ich hab nachgerechnet.</b>";return old.apply(this,arguments);};})(drFoxSatz);}catch(e){}
 document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute||t.getAttribute("data-jnw")===null)return;var p=t.getAttribute("data-jnw").split(":"),k=p[0],i=+p[1];JN[k]=JN[k]||{};JN[k][i]=+t.value;sv("jnS",JN);var l=t.previousElementSibling&&t.previousElementSibling.querySelector("b");if(l)l.textContent=t.value;});
 document.addEventListener("change",function(e){var t=e.target;if(!t||!t.getAttribute||t.getAttribute("data-jnw")===null)return;var y=window.scrollY;render();window.scrollTo(0,y);});
+
+/* 31.12.2026 (Doreen): In den Themen-Missionen (z. B. „Strafmündig mit 12?“) fragen nicht mehr Sokrates, Aristoteles, Cicero, Schopenhauer und Habermas,
+   sondern der Fuchs. Die Denker bleiben in ihren eigenen Räumen, wo man ihre Methode kennenlernt (Laches, Schachbrett, Lernweg). */
+var MS_FX=0,MS_TS={};
+/* Doreen: Die Denker dürfen als Tippgeber auftauchen, neben dem Fuchs – nicht als Fragensteller. Tipps sinngemäß im Sinne ihrer Methode. */
+var MS_TIPP={sok:["🏛️","Sokrates","Wer ein großes Wort benutzt, sollte sagen können, was er damit meint. Und such ein Gegenbeispiel: Gilt deine Aussage wirklich immer?"],
+ ari:["📐","Aristoteles","Ein Argument steht auf drei Beinen: Behauptung, Begründung, Beispiel. Fehlt eins, wackelt es."],
+ cic:["🎭","Cicero","Was man sich merken soll, muss kurz sein: ein Satz, ein Bild, vielleicht eine Wiederholung."],
+ sch:["♟️","Schopenhauer","Rechne mit dem stärksten Einwand, bevor ihn jemand anders bringt. Und lass dich nicht vom Thema wegziehen."],
+ hab:["🤝","Habermas","Gib das Argument der Gegenseite so wieder, dass sie selbst sagen würde: Genau so meine ich das."]};
+if(typeof viewMission==="function")viewMission=(function(old){return function(){MS_FX=1;MS_TS={};try{return old.apply(this,arguments);}finally{MS_FX=0;}};})(viewMission);
+if(typeof msTr==="function")msTr=(function(old){return function(k,t,pose){if(!MS_FX||typeof rdFig!=="function")return old.apply(this,arguments);
+ t=String(t).replace("Baue zuerst bei Aristoteles dein Argument. Dann mache ich es glänzend.","Bau zuerst im Schritt davor dein Argument. Dann machen wir es glänzend.");
+ var h=rdFig("fox",t),T=MS_TIPP[k];if(T&&!MS_TS[k]){MS_TS[k]=1;h+='<div class="mstipp"><span aria-hidden="true">'+T[0]+'</span><p><b>Tipp im Sinne von '+T[1]+':</b> '+T[2]+'</p></div>';}
+ return h;};})(msTr);
+if(typeof msStepName==="function")msStepName=(function(old){var N={sok:"Was meinst du genau?",ari:"Bau dein Argument",cic:"Sag es so, dass es bleibt",sch:"Halte dem Einwand stand",hab:"Sei fair zur Gegenseite"};
+ return function(M,s){if(s&&N[s.t])return N[s.t];return old.apply(this,arguments);};})(msStepName);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
