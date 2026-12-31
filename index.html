@@ -9920,6 +9920,8 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .sofifig img{max-width:340px;margin:0 auto}
 .sofiw{font-size:.85rem;background:#FFF1E6;border-radius:10px;padding:6px 10px;margin:6px 0 0;color:#8a3a10}
 .thfin{margin:8px 0 12px}.thfin figcaption{color:inherit;opacity:.85}
+.gzlab{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#B5531C;margin:4px 0 -4px}
+.gzall2{display:block;width:100%;margin-top:10px;padding:11px 12px;background:#fff;color:#2B2540;border:1.5px solid #E6D6C3}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -28985,6 +28987,15 @@ if(typeof viewHimmel==="function")viewHimmel=(function(old){return function(){va
 /* Das eigene Foto ersetzt beim Tempelhofer Feld die gezeichnete Tür im Kopf (nicht doppelt). */
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="berlinthf"){var k=document.querySelector(".bskopf"),hero=document.querySelector(".thfhero"),t=k&&k.querySelector(".egtor");
  if(k&&hero){if(t)t.replaceWith(hero);else k.insertBefore(hero,k.children[1]||null);hero.classList.add("thfin");}}}catch(e){}return r;};})(render);
+
+/* 31.12.2026 (Doreen): „Fuchs, zeig mir etwas!“ ist unklar, was soll er zeigen? Der Knopf fällt weg.
+   Die Rätselfrage steht direkt da (wie bisher darunter), mit „Der Fuchs fragt“ darüber. „Was anderes“ mischt neu.
+   „Alle Räume entdecken“ bleibt als ruhiger Knopf darunter. Kein zweiter Fuchs auf der Startseite. */
+drStart=(function(old){return function(){var h=old.apply(this,arguments);try{
+ var a=h.indexOf('<div class="gzbtns">');if(a<0)return h;var b=h.indexOf('</div>',a);if(b<0)return h;
+ h=h.slice(0,a)+'<p class="gzlab">Der Fuchs fragt</p>'+h.slice(b+6);
+ var s=h.indexOf('</section>',h.indexOf('class="gzstart"'));if(s>0)h=h.slice(0,s)+'<button class="gzall gzall2" data-go="galerie">Alle Räume entdecken ›</button>'+h.slice(s);
+ if(h.indexOf('<div id="gzslot"></div>')>=0)h=h.replace('<div id="gzslot"></div>','<div id="gzslot">'+gzKarte()+'</div>');}catch(e){}return h;};})(drStart);
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
