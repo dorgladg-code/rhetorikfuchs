@@ -24874,6 +24874,7 @@ hmItems=(function(old){return function(){var h=old.apply(this,arguments);try{var
 /* 28.12.2026: Fuchs trainiert – 15 neue Wörter */
 [["REDNER","Ein Redner spricht vor anderen. Gut ist er, wenn er auch zuhört.",""],["PODIUM","Auf dem Podium sitzen die, die diskutieren. Davor sitzt das Publikum, das mitdenken soll.",""],["URTEIL","Ein Urteil wägt Gründe ab. Ein Vorurteil kommt ohne Gründe aus.",""],["IRONIE","Ironie meint das Gegenteil von dem, was sie sagt. Nicht jeder merkt es.",""],["WAHL","Bei einer Wahl entscheiden alle mit. Wer nicht wählt, lässt andere entscheiden.",""],["APPELL","Ein Appell fordert zum Handeln auf, oft am Ende einer Rede.",""],["EINWAND","Ein Einwand prüft eine Behauptung. Wer ihn ernst nimmt, argumentiert besser.",""],["RECHT","Recht gilt für alle, auch für die, die man nicht mag.",""],["FORUM","Das Forum war in Rom der Platz, an dem geredet, gehandelt und gestritten wurde.",""],["KRITIK","Kritik prüft etwas. Gute Kritik sagt auch, was gelungen ist.",""],["MOTTO","Ein Motto fasst eine Haltung in wenigen Worten. Das des Fuchses: mitdenken, mitreden, mitmischen.",""],["POINTE","Die Pointe ist der Moment, in dem es klick macht. In Witzen und in Reden.",""],["LOGIK","Logik prüft, ob ein Schluss aus den Gründen folgt.",""],["AUSREDE","Eine Ausrede klingt wie ein Grund, ist aber keiner.",""],["ANTRAG","Mit einem Antrag schlägt man im Parlament etwas vor, über das dann abgestimmt wird.",""]].forEach(function(w){if(!WS_W.some(function(x){return x[0]===w[0];}))WS_W.push(w);});
 
+/* 31.12.2026: Zustand von RZ in RTZ umbenannt. RZ war schon die Reise-Liste in reise.js, die Überschreibung legte „Fuchs auf Reisen“ lahm. */
 /* 🎲 SPIELE, Teil 2 (27.12.2026): Brückenwort, Um drei Ecken, Team-Duell am Beamer.
    Grundsatz (Doreen): Der Fuchs ist ab 12, auch die Spiele. Einstieg heißt leicht, nie kindisch. Profi mit Rhetorik-Wörtern.
    Brückenwort: Zwei Wörter, ein Wort dazwischen verbindet beide (WORT · SPIEL · PLATZ).
@@ -24905,27 +24906,27 @@ var UE_R=[[ // Einstieg
  ["Wird gefasst, aber nie verhaftet.","ENTSCHLUSS","Einen Entschluss fasst man."],["Man wirft sie auf, ohne zu werfen.","FRAGE","Eine Frage wirft man auf."],
  ["Man fällt hinein, ohne zu stolpern.","WORT","Man fällt jemandem ins Wort."],["Hat einen roten Faden, aber keine Nadel.","VORTRAG","Ein guter Vortrag hat einen roten Faden."]
 ]];
-var RZ={g:"bwort",lv:0,i:{},inp:"",st:"",tip:0};
+var RTZ={g:"bwort",lv:0,i:{},inp:"",st:"",tip:0};
 function rzNorm(s){return String(s||"").toUpperCase().replace(/Ä/g,"AE").replace(/Ö/g,"OE").replace(/Ü/g,"UE").replace(/ß/g,"SS").replace(/[^A-Z]/g,"");}
-function rzSet(){return RZ.g==="bwort"?BW_R[RZ.lv]:UE_R[RZ.lv];}
-function rzKey(){return RZ.g+RZ.lv;}
-function rzCur(){var S=rzSet(),k=rzKey();if(RZ.i[k]==null)RZ.i[k]=Math.floor(Math.random()*S.length);return S[RZ.i[k]];}
-function rzAns(c){return RZ.g==="bwort"?c[1]:c[1];}
-function rzNext(){var S=rzSet(),k=rzKey(),j=RZ.i[k];if(S.length>1)while(j===RZ.i[k])j=Math.floor(Math.random()*S.length);RZ.i[k]=j;RZ.inp="";RZ.st="";RZ.tip=0;}
-function rzClue(c,big){if(RZ.g==="bwort"){var b=c[2].replace(/^[A-Z]-/,"");return '<div class="bwrow'+(big?' big':'')+'"><span>'+esc(c[0])+'</span><i>·</i><span class="bwq">?</span><i>·</i><span>'+esc(b)+'</span></div>';}
+function rzSet(){return RTZ.g==="bwort"?BW_R[RTZ.lv]:UE_R[RTZ.lv];}
+function rzKey(){return RTZ.g+RTZ.lv;}
+function rzCur(){var S=rzSet(),k=rzKey();if(RTZ.i[k]==null)RTZ.i[k]=Math.floor(Math.random()*S.length);return S[RTZ.i[k]];}
+function rzAns(c){return RTZ.g==="bwort"?c[1]:c[1];}
+function rzNext(){var S=rzSet(),k=rzKey(),j=RTZ.i[k];if(S.length>1)while(j===RTZ.i[k])j=Math.floor(Math.random()*S.length);RTZ.i[k]=j;RTZ.inp="";RTZ.st="";RTZ.tip=0;}
+function rzClue(c,big){if(RTZ.g==="bwort"){var b=c[2].replace(/^[A-Z]-/,"");return '<div class="bwrow'+(big?' big':'')+'"><span>'+esc(c[0])+'</span><i>·</i><span class="bwq">?</span><i>·</i><span>'+esc(b)+'</span></div>';}
  return '<p class="uerq'+(big?' big':'')+'">„'+esc(c[0])+'“</p>';}
 function rzBoxes(w,show,tip){return '<div class="rzbox">'+w.split("").map(function(ch,k){return '<span>'+(show||(tip&&k<tip)?esc(ch):'')+'</span>';}).join("")+'</div>';}
-function viewRaetsel(){var c=rzCur(),w=rzAns(c),bw=RZ.g==="bwort",done=RZ.st==="ok"||RZ.st==="show",h='<div class="rzw">';
+function viewRaetsel(){var c=rzCur(),w=rzAns(c),bw=RTZ.g==="bwort",done=RTZ.st==="ok"||RTZ.st==="show",h='<div class="rzw">';
  h+=bw?'<h1>🌉 Brückenwort</h1><p class="lead">Welches Wort passt dazwischen? Es muss mit dem linken und mit dem rechten Wort ein neues Wort ergeben.</p>':'<h1>🔀 Um drei Ecken</h1><p class="lead">Rätsel mit Doppelsinn. Lies jedes Wort zweimal, einmal wörtlich und einmal im übertragenen Sinn.</p>';
- h+='<div class="rzlv">'+["🌱 Einstieg","🌳 Profi"].map(function(n,i){return '<button class="'+(RZ.lv===i?'on':'')+'" data-rz="lv:'+i+'">'+n+'</button>';}).join("")+'</div>';
- h+=rzClue(c)+'<p class="small muted rzn">'+w.length+' Buchstaben</p>'+rzBoxes(w,done,RZ.tip);
- if(!done){h+='<div class="rzin"><input id="rzin" autocomplete="off" autocapitalize="characters" placeholder="Deine Lösung" value="'+esc(RZ.inp)+'"><button class="btn" data-rz="ok">Prüfen</button></div>';
-  if(RZ.st==="no")h+='<p class="rzno">Noch nicht. Denk um die Ecke!</p>';
+ h+='<div class="rzlv">'+["🌱 Einstieg","🌳 Profi"].map(function(n,i){return '<button class="'+(RTZ.lv===i?'on':'')+'" data-rz="lv:'+i+'">'+n+'</button>';}).join("")+'</div>';
+ h+=rzClue(c)+'<p class="small muted rzn">'+w.length+' Buchstaben</p>'+rzBoxes(w,done,RTZ.tip);
+ if(!done){h+='<div class="rzin"><input id="rzin" autocomplete="off" autocapitalize="characters" placeholder="Deine Lösung" value="'+esc(RTZ.inp)+'"><button class="btn" data-rz="ok">Prüfen</button></div>';
+  if(RTZ.st==="no")h+='<p class="rzno">Noch nicht. Denk um die Ecke!</p>';
   h+='<div class="rzbtns"><button class="rhlnk" data-rz="tip">💡 Tipp vom Fuchs</button><button class="rhlnk" data-rz="show">Lösung zeigen</button></div>';}
- else{var e=bw?c[3]:c[2];h+=(typeof rdFig==="function"?rdFig("fox",(RZ.st==="ok"?"Ausgefuchst! ":"Die Lösung: "+w+". ")+esc(e)):'<p>🦊 '+esc(e)+'</p>')+'<div class="rzbtns"><button class="btn" data-rz="next">Nächstes Rätsel</button><button class="rhlnk" data-sp="'+(bw?'ecken':'bwort')+'">'+(bw?'🔀 Um drei Ecken':'🌉 Brückenwort')+' ›</button></div>';}
+ else{var e=bw?c[3]:c[2];h+=(typeof rdFig==="function"?rdFig("fox",(RTZ.st==="ok"?"Ausgefuchst! ":"Die Lösung: "+w+". ")+esc(e)):'<p>🦊 '+esc(e)+'</p>')+'<div class="rzbtns"><button class="btn" data-rz="next">Nächstes Rätsel</button><button class="rhlnk" data-sp="'+(bw?'ecken':'bwort')+'">'+(bw?'🔀 Um drei Ecken':'🌉 Brückenwort')+' ›</button></div>';}
  h+='<p class="small muted wsmehr">👥 Mit der ganzen Klasse spielen? <button class="lnk" data-sp="tduell">Team-Duell am Beamer ›</button></p>';
  return h+'</div>';}
-function rzCheck(){var c=rzCur(),w=rzAns(c);if(!RZ.inp.trim())return;if(rzNorm(RZ.inp)===rzNorm(w)){RZ.st="ok";try{addPts&&addPts(RZ.g,3);}catch(e){}}else RZ.st="no";}
+function rzCheck(){var c=rzCur(),w=rzAns(c);if(!RTZ.inp.trim())return;if(rzNorm(RTZ.inp)===rzNorm(w)){RTZ.st="ok";try{addPts&&addPts(RTZ.g,3);}catch(e){}}else RTZ.st="no";}
 
 /* ---------- Team-Duell am Beamer ---------- */
 var TD={n:0,t:[["🦊","Füchse"],["🦫","Biber"],["🦉","Eulen"],["🦔","Igel"]],p:[0,0,0,0],g:"mix",lv:0,q:null,show:0,tip:0,r:0,R:10,used:{}};
@@ -24942,17 +24943,17 @@ function viewTduell(){var h='<div class="tdw"><h1>👥 Team-Duell</h1>';
  if(TD.r>=TD.R){var mx=Math.max.apply(null,TD.p.slice(0,TD.n)),win=TD.t.slice(0,TD.n).filter(function(t,i){return TD.p[i]===mx;});
   h+='<div class="tdend"><p class="tdwin">🏆 '+win.map(function(t){return t[0]+' '+t[1];}).join(" und ")+'</p>'+(typeof rdFig==="function"?rdFig("fox",win.length>1?"Unentschieden! Ihr habt beide um die Ecke gedacht.":"Gewonnen! Und alle anderen haben auch Brücken gebaut."):'')+'<div class="rzbtns"><button class="btn" data-td="neu">Neue Runde</button><button class="rhlnk" data-td="setup">Teams ändern</button></div></div>';return h+'</div>';}
  if(!TD.q)tdPick();var q=TD.q,w=q.c[1],bw=q.g==="bwort";
- h+='<p class="tdr">Rätsel '+(TD.r+1)+' von '+TD.R+' · '+(bw?'🌉 Brückenwort':'🔀 Um drei Ecken')+'</p>'+(function(){var o=RZ.g;RZ.g=q.g;var s=rzClue(q.c,1);RZ.g=o;return s;})()+rzBoxes(w,TD.show,TD.tip);
+ h+='<p class="tdr">Rätsel '+(TD.r+1)+' von '+TD.R+' · '+(bw?'🌉 Brückenwort':'🔀 Um drei Ecken')+'</p>'+(function(){var o=RTZ.g;RTZ.g=q.g;var s=rzClue(q.c,1);RTZ.g=o;return s;})()+rzBoxes(w,TD.show,TD.tip);
  if(TD.show)h+='<p class="tde">'+esc(bw?q.c[3]:q.c[2])+'</p>';
  h+='<p class="tdl">Wer hatte es richtig?</p><div class="tdteams">'+TD.t.slice(0,TD.n).map(function(t,i){return '<button data-td="p:'+i+'">'+t[0]+' '+t[1]+(TD.tip?' +½':' +1')+'</button>';}).join("")+'<button class="tdnone" data-td="p:-1">Niemand</button></div>';
  h+='<div class="rzbtns">'+(TD.show?'':'<button class="rhlnk" data-td="tip">💡 Tipp</button><button class="rhlnk" data-td="show">Lösung zeigen</button>')+'<button class="rhlnk" data-td="setup">Beenden</button></div>';
  return h+'</div>';}
 
-viewInfo=(function(old){return function(){if(ST.tab==="bwort"||ST.tab==="ecken"){if(RZ.g!==ST.tab){RZ.g=ST.tab;RZ.st="";RZ.inp="";RZ.tip=0;}return viewRaetsel();}if(ST.tab==="tduell")return viewTduell();return old.apply(this,arguments);};})(viewInfo);
+viewInfo=(function(old){return function(){if(ST.tab==="bwort"||ST.tab==="ecken"){if(RTZ.g!==ST.tab){RTZ.g=ST.tab;RTZ.st="";RTZ.inp="";RTZ.tip=0;}return viewRaetsel();}if(ST.tab==="tduell")return viewTduell();return old.apply(this,arguments);};})(viewInfo);
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-rz],[data-td]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();
  var a=t.getAttribute("data-rz"),d=t.getAttribute("data-td");
- if(a!=null){var inp=document.getElementById("rzin");if(inp)RZ.inp=inp.value;
-  if(a.indexOf("lv:")===0){RZ.lv=+a.slice(3);RZ.inp="";RZ.st="";RZ.tip=0;}else if(a==="ok")rzCheck();else if(a==="tip"){var w=rzAns(rzCur());RZ.tip=Math.min(w.length-1,RZ.tip+1);}else if(a==="show")RZ.st="show";else if(a==="next")rzNext();
+ if(a!=null){var inp=document.getElementById("rzin");if(inp)RTZ.inp=inp.value;
+  if(a.indexOf("lv:")===0){RTZ.lv=+a.slice(3);RTZ.inp="";RTZ.st="";RTZ.tip=0;}else if(a==="ok")rzCheck();else if(a==="tip"){var w=rzAns(rzCur());RTZ.tip=Math.min(w.length-1,RTZ.tip+1);}else if(a==="show")RTZ.st="show";else if(a==="next")rzNext();
   render();var r=document.querySelector(".rzbox");if(r)r.scrollIntoView({block:"center"});return;}
  if(d.indexOf("n:")===0){TD.n=+d.slice(2);TD.p=[0,0,0,0];TD.r=0;TD.q=null;}
  else if(d.indexOf("g:")===0)TD.g=d.slice(2);else if(d.indexOf("lv:")===0)TD.lv=+d.slice(3);
@@ -24960,8 +24961,8 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
  else if(d.indexOf("p:")===0){var i=+d.slice(2);if(i>=0)TD.p[i]+=TD.tip?0.5:1;TD.r++;TD.q=null;}
  else if(d==="neu"){TD.p=[0,0,0,0];TD.r=0;TD.q=null;TD.used={};}else if(d==="setup"){TD.n=0;TD.q=null;}
  render();window.scrollTo(0,0);},true);
-document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="rzin"){e.preventDefault();RZ.inp=e.target.value;rzCheck();render();var r=document.querySelector(".rzbox");if(r)r.scrollIntoView({block:"center"});}});
-document.addEventListener("input",function(e){if(e.target&&e.target.id==="rzin")RZ.inp=e.target.value;},true);
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="rzin"){e.preventDefault();RTZ.inp=e.target.value;rzCheck();render();var r=document.querySelector(".rzbox");if(r)r.scrollIntoView({block:"center"});}});
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="rzin")RTZ.inp=e.target.value;},true);
 try{RFR.push({id:"bwort",ic:"🌉",n:"Brückenwort: das Wort dazwischen finden",reg:"P",d:1,go:'data-sp="bwort"',tab:"bwort",e:"Zwei Wörter, ein Brückenwort: WORT · SPIEL · PLATZ."});
  RFR.push({id:"ecken",ic:"🔀",n:"Um drei Ecken: Rätsel mit Doppelsinn",reg:"P",d:1,go:'data-sp="ecken"',tab:"ecken",e:"Hat Zähne, beißt aber nie. Rätsel, bei denen man jedes Wort zweimal liest."});
  RFR.push({id:"tduell",ic:"👥",n:"Team-Duell: Rätsel für die ganze Klasse",reg:"P",d:1,go:'data-sp="tduell"',tab:"tduell",e:"Am Beamer oder Smartboard, 2 bis 4 Teams, die Lehrkraft vergibt die Punkte."});}catch(e){}
