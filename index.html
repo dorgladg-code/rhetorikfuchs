@@ -25526,7 +25526,7 @@ function drTuer(k){var T=DR_T[k];return '<button class="drtuer" data-drei="'+k+'
 function drList(items){return '<div class="drlist">'+items.map(function(x){return '<button class="drli" '+x[0]+'><b>'+x[2]+(x[3]?'<small>'+x[3]+'</small>':'')+'</b><i>›</i></button>';}).join("")+'</div>';}
 function drStart(){var d=drTmp(),h='<div class="drw drstart">';
  var stf="";try{stf=ld("stufe",null)===null?drPick(d,".stfwahl"):"";}catch(e){}
- var fox=d.querySelector(".stfox");if(fox){var b=fox.querySelector(".stfoxb");/* 31.12. (Doreen): „Was willst du heute?“ klingt fordernd. Der Fuchs nimmt mit, ohne dass man sich entscheiden muss. */if(b)b.innerHTML="Hallo! Schön, dass du da bist. <b>Schau mal, was ich heute mitgebracht habe.</b>";h+=fox.outerHTML;}
+ var fox=d.querySelector(".stfox");if(fox){var b=fox.querySelector(".stfoxb");/* 31.12. (Doreen): „Was willst du heute?“ klingt fordernd. Der Fuchs nimmt mit, ohne dass man sich entscheiden muss. */if(b)b.innerHTML=drFoxSatz();h+=fox.outerHTML;}
  /* Nach Doreens Vorbild (27.12.): ein Impuls des Tages als einziger großer Einstieg, darunter die drei Wege als ruhige Zeilen. */
  var I=DR_IMP[Math.floor((Date.now()+3600000)/864e5)%DR_IMP.length],r=I&&typeof rfRoom==="function"?rfRoom(I[1]):null,q=I?I[0]:"",go=r?r.go:'data-drei="drdenken"';
 /* 27.12. abends (Doreen): Mitreden ist der Fokus. Reihenfolge: Mitreden (Debatte der Woche, Aus dem Bundestag), Mitdenken (Impuls, Raum der Stunde), Mitmischen (klein, mit Foto), deine Räume, ganz unten die drei Wege. Schlagzeile neutral als Frage, nicht als These. */
@@ -25746,6 +25746,12 @@ function drMBild(){var L=[];/* Lüders-Haus gehört jetzt zu Mitreden (Aus dem B
  return L[i];}
 
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-drpos]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();var A=null;try{A=aufsCur();}catch(x){}var K="drpos_"+(A&&A.id||""),v=t.getAttribute("data-drpos"),y=window.scrollY;try{if(v==="x")localStorage.removeItem("rf10_"+K);else sv(K,+v);}catch(x){}render();window.scrollTo(0,y);},true);
+
+/* 31.12. (Doreen): Der Satz des Fuchses passt zum Thema, das gleich darunter steht. Er nimmt mit, ohne Frage und ohne Ankündigung. */
+function drFoxSatz(){var t="";try{t=heuteTag();}catch(e){}
+ if(t==="2026-12-31")return "Hallo! <b>Heute Abend spricht der Kanzler zum neuen Jahr. Ich hör genau hin.</b>";
+ if(t==="2027-01-01")return "Hallo und frohes neues Jahr! <b>Ich hab mir die Neujahrsreden genau angeschaut.</b>";
+ return "Hallo! <b>Über eine Frage streiten gerade viele. Ich hab sie mir genauer angeschaut.</b>";}
 
 /* 27.12. abends (Doreen): Wer sich durch die Perspektiven der Debatte der Woche geklickt hat, soll gleich darunter sehen, wie vier Zeitungen dieselbe Frage behandeln. Nur wenn das Kiosk-Thema zur Debatte passt. */
 function kdPasst(){try{var A=typeof aufsCur==="function"?aufsCur():null;if(!A||typeof KI==="undefined")return false;var m={"afd-pruefgruppe":"afd"};return m[A.id]?(typeof KI_AFD!=="undefined"):false;}catch(e){return false;}}
