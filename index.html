@@ -10002,6 +10002,7 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .jnview .njhl,.nxview .njhl,.zpview .njhl{background:#FFF4E6;border-radius:14px;padding:10px 14px;margin:10px 0 14px;display:flex;flex-direction:column;gap:2px}
 .jnview .njhl b,.nxview .njhl b,.zpview .njhl b{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:#B5531C}
 .mstipp{display:flex;gap:10px;align-items:flex-start;background:#F3F0FA;border-radius:14px;padding:10px 12px;margin:8px 0 12px 12px}.mstipp>span{font-size:1.3em;line-height:1.2}.mstipp p{margin:0;font-size:.92em;color:#3d3552}.mstipp b{color:#2B2540}
+.fxtb{display:none!important}
 #rfsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#FFE3C4,#FFC48A 70%);cursor:pointer;transition:opacity .45s}
 #rfsplash.spout{opacity:0;pointer-events:none}
 #rfsplash .spin{text-align:center;animation:spauf .6s ease-out}
@@ -28371,7 +28372,7 @@ function moOrakel(){var h='<p>Im Museum liegen Shagai, Knöchelchen aus dem Fuß
  if(MO.w)h+='<div class="hira"><p class="hirak">Wie beim Wachsgießen</p><p>An Silvester gießen viele Wachs oder früher Blei und deuten die Form. Beim Shagai deutet man keine Form, sondern eine Kombination aus vier Tieren, fast wie einen Satz aus vier Wörtern. In beiden Fällen würfelt der Zufall, und die Bedeutung legen wir hinein.</p></div>';
  if(MO.n){var tot=MO.n*4;h+='<p class="small">Bisher '+MO.n+' Würfe, '+tot+' Knöchel: '+["s","z","k","p"].map(function(k){return MO_TIER[k][0]+' '+Math.round(100*MO.t[k]/tot)+' %';}).join(" · ")+'</p>';
   if(MO.n>=20)h+=rdFig("fox","Fällt dir etwas auf? Schaf und Ziege kommen viel öfter als Pferd und Kamel. Ein Knöchel ist kein fairer Würfel. In einer Studie mit über 10.000 Würfen lag das Schaf bei etwa 39 Prozent, das Pferd nur bei 12. Wer das weiß, kann abschätzen, welche Tiere oft fallen. Den einzelnen Wurf vorhersagen kann trotzdem niemand. <a href=\"https://doi.org/10.22342/jme.v16i3.pp1043-1062\" target=\"_blank\" rel=\"noopener\">Zur Studie ›</a>");}
- return h+'<div class="bgweiter"><button class="rhlnk" data-go="himmel">Noch mehr Zukunftsdeutung: der Himmelsraum ›</button></div>';}
+ return h+'<div class="bgweiter"><button class="rhlnk" data-go="himmel">Beobachten oder deuten? Der Himmelsraum ›</button></div>';}
 
 function viewMongol(){var h='<div class="bgw mow"><button class="back" data-go="start">‹ Start</button><p class="hibadge">Aus dem Museum · Globalisierung</p><h1>Die Mongolen: Barbaren oder erste Globalisierer?</h1>';
  h+='<p class="bglern"><b>Hier lernst du,</b> Funde gegeneinander abzuwägen, Quellen zu prüfen und zu erkennen, wie ein Name schon ein Urteil fällt.</p>';
@@ -29476,6 +29477,10 @@ if(typeof msTr==="function")msTr=(function(old){return function(k,t,pose){if(!MS
  return h;};})(msTr);
 if(typeof msStepName==="function")msStepName=(function(old){var N={sok:"Was meinst du genau?",ari:"Bau dein Argument",cic:"Sag es so, dass es bleibt",sch:"Halte dem Einwand stand",hab:"Sei fair zur Gegenseite"};
  return function(M,s){if(s&&N[s.t])return N[s.t];return old.apply(this,arguments);};})(msStepName);
+/* 31.12. abends (Doreen): Der kleine Tipp-Fuchs unten rechts (fxtipp, seit 30.12.) taucht nach einer Weile wieder auf und fragt an der falschen Stelle.
+   Seine Aufgabe übernimmt jetzt die Sprechblase am Ende eines Raums (impuls). Deshalb ganz aus. */
+try{fxtZeig=function(){};fxtDarf=function(){return false;};}catch(e){}
+try{var _fxtb=document.querySelectorAll(".fxtb");for(var _i=0;_i<_fxtb.length;_i++)_fxtb[_i].remove();}catch(e){}
 
 /* 25.12.2026: Begrüßungsbild bei jedem Öffnen (Doreen): der Fuchs am Rednerpult auf der Bühne, ca. 2,5 Sekunden, Antippen überspringt. */
 (function(){try{
