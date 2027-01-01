@@ -29762,5 +29762,27 @@ try{DR_T.drmischen[2]=MM_SUB;}catch(e){}
 try{MF_WEG.drmischen[2]=MM_SUB;MF_WEG.drdenken[2]="Lernen, entdecken, verstehen";}catch(e){}
 drStart=(function(old){return function(){var h=old.apply(this,arguments);try{h=h.split("<small>Vor Ort, gemeinsam, im Museum</small>").join("<small>"+MM_SUB+"</small>");}catch(e){}return h;};})(drStart);
 
+/* 1.1.2027 (Doreen: „erst Kohl gegen Kohl. Und dann März gegen März“ / „Hätte man es denn bei März gemerkt?“ / „Also nur März halt hinzufügen.“)
+   Station im Raum „Neujahrsansprachen“ direkt nach dem Doppelkohl. Es geht um die Rolle (Kanzler, Neujahrsrede als Ritual), nicht um die Partei. Der Fuchs fragt, er urteilt nicht.
+   Belege: Silvester 2025: Bulletin der Bundesregierung „Neujahrsansprache 2026“; ZDFheute 31.12.2025; Berliner Zeitung (dpa) 31.12.2025.
+   Silvester 2026: ZDFheute „Neujahrsansprache für 2027“; dpa (finanznachrichten.de, 12/2026): „wie schon im Vorjahr für Geduld bei den geplanten Reformen geworben“. */
+var MV_S=[["„So kann das Jahr 2026 ein Moment des Aufbruchs werden.“",1],["„Hören wir nicht auf die Angstmacher und auf die Schwarzmaler.“",0],["„Die Lage in der Welt ist anspruchsvoll.“",0],["„Lassen wir nicht zu, dass die Spaltung unser Land prägt.“",0]];
+function mvS(){var s=ld("mv",null);return s&&typeof s==="object"?s:{};}
+function mvHTML(){var S=mvS(),h='<h2 class="drsec">Der Doppel-Merz</h2><p class="njsub">Bevor jetzt alle über den armen Kohl lachen: Sieht es heute so viel anders aus? Bundeskanzler Friedrich Merz hat zweimal zum Jahreswechsel gesprochen, an Silvester 2025 und an Silvester 2026. Leg die beiden Reden nebeneinander.</p>';
+ h+='<div class="kvw"><div class="kvc"><b>Silvester 2025</b><small>die erste Neujahrsrede als Kanzler</small><ul><li>Zuversicht trotz Krisen</li><li>Neue Regierung: „Erneuerung der Fundamente“</li><li>Reformen: Wirtschaft, Sozialstaat, Rente</li><li>Sicherheit und Abschreckung</li><li>Europa und die USA</li><li>„Moment des Aufbruchs“</li></ul></div>'
+  +'<div class="kvc"><b>Silvester 2026</b><small>ein Jahr später</small><ul><li>Zuversicht trotz Krisen</li><li>Geduld, Kompromisse, Ausdauer</li><li>Reformen: Gesundheit, Pflege, Rente</li><li>„Die Lage in der Welt ist anspruchsvoll.“</li><li>Zusammenhalt statt Spaltung</li><li>Vertrauen in die Demokratie</li></ul></div></div>';
+ h+='<p class="njf">🦊 Stell dir vor, an Silvester 2026 wäre aus Versehen die Rede vom Vorjahr gelaufen. Hättest du es gemerkt?</p><div class="kvo">'
+  +["Ja, sofort","Vielleicht, an einzelnen Sätzen","Wahrscheinlich nicht"].map(function(x,i){return '<button class="'+(S.g===i?"sel":"")+'" data-mv="g:'+i+'">'+esc(x)+'</button>';}).join("")+'</div>';
+ if(S.g!==undefined){h+='<p class="njf">🦊 Dann such den Satz, der sich verrät. Welcher passt nur in ein einziges Jahr?</p><div class="kvo">'
+  +MV_S.map(function(x,i){var c=S.w===undefined?"":(x[1]?"ok":(S.w===i?"no":""));return '<button class="'+c+'" data-mv="w:'+i+'"'+(S.w!==undefined?" disabled":"")+'>'+esc(x[0])+'</button>';}).join("")+'</div>';
+  if(S.w!==undefined){h+='<p class="njr">'+(MV_S[S.w][1]?"Genau. ":"Der verräterische Satz ist ein anderer. ")+'Nur die Jahreszahl 2026 verrät die alte Rede, so wie bei Kohl die Steuerreform „ab 1. Januar 1986“. Die anderen Sätze hätten fast in jedes Jahr gepasst. Die Nachrichtenagentur dpa schrieb über die Rede von 2026, Merz habe wie schon im Vorjahr für Geduld bei den Reformen geworben.</p>';
+   h+='<p class="njf">🦊 Neujahrsreden ähneln sich, bei jedem Kanzler und jeder Kanzlerin. Was zeigt das?</p><div class="kvo">'+["Verlässlichkeit: Man bleibt bei seinem Kurs","Große Aufgaben dauern länger als ein Jahr","Das Ritual: So klingt eine Neujahrsrede eben","Etwas anderes"].map(function(x,i){return '<button class="'+(S.t===i?"sel":"")+'" data-mv="t:'+i+'">'+esc(x)+'</button>';}).join("")+'</div>';
+   if(S.t!==undefined)h+='<p class="njr">🦊 Das entscheidest du. Zum Weiterdenken: Was müsste in einer Neujahrsrede stehen, damit man sie keinem anderen Jahr zuordnen kann? Probier es aus und schreib einen einzigen Satz, der nur in dieses Jahr passt.</p>';}}
+ h+='<p class="small muted">Quellen: Bulletin der Bundesregierung, Neujahrsansprache 2026; ZDFheute, 31.12.2025 und Dezember 2026; Berliner Zeitung (dpa), 31.12.2025; dpa, Dezember 2026.</p>';
+ return h;}
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{if(ST.tab!=="neujahr"||h.indexOf('data-mv=')>=0)return h;var i=h.indexOf('<div class="njbox njpanne njcic">');if(i<0)return h;return h.slice(0,i)+mvHTML()+h.slice(i);}catch(e){return h;}};})(viewInfo);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-mv]");if(!b||ST.tab!=="neujahr")return;e.preventDefault();e.stopPropagation();var p=b.getAttribute("data-mv").split(":"),S=mvS();
+ if(p[0]==="w"&&S.w===undefined)S.w=+p[1];else if(p[0]!=="w")S[p[0]]=+p[1];sv("mv",S);var y=window.scrollY;render();window.scrollTo(0,y);},true);
+
 
 </script></body></html>
