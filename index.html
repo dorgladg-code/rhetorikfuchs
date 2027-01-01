@@ -29722,5 +29722,19 @@ try{RFR.push({id:"archiv",ic:"🗂️",n:"Das Fuchsarchiv",reg:"D",d:1,go:'data-
 try{SU_KW.archiv="fuchsarchiv archiv fuchsfund fuchsfunde tagesfrage fuchsrunde anekdote geschichte kalender doppelkohl";}catch(e){}
 try{if(typeof LZ!=="undefined")LZ.archiv="Was hat der Fuchs schon gefunden?";}catch(e){}
 
+/* 1.1.2027 (Doreen: „Die neuen Räume sind so kahl. Haben wir da nicht ein spannendes Icon?“): Eigene Strichzeichnungen für die Entdecken-Karten, im Stil der vorhandenen (weiß, rund, ruhig). Keine fremden Bilder. */
+try{
+ ENTD_SVG.pfau='<path d="M14 62a36 36 0 0 1 72 0"/><path d="M26 62a24 24 0 0 1 48 0"/><circle cx="20" cy="44" r="3"/><circle cx="32" cy="30" r="3"/><circle cx="50" cy="24" r="3"/><circle cx="68" cy="30" r="3"/><circle cx="80" cy="44" r="3"/><path d="M50 62V50"/><circle cx="50" cy="45" r="5" fill="#fff" stroke="none"/><path d="M46 70c2 6 6 8 8 8s4-2 4-6c0-6-4-8-8-8"/><path d="M40 84h20"/>';
+ ENTD_SVG.kalender='<rect x="20" y="20" width="60" height="56" rx="8"/><path d="M20 36h60"/><path d="M34 14v12M66 14v12"/><path d="M32 48h8M46 48h8M60 48h8M32 60h8M46 60h8"/><circle cx="64" cy="62" r="6" fill="#fff" stroke="none"/>';
+ ENTD_SVG.lupe='<circle cx="42" cy="38" r="20"/><path d="M57 53l22 22"/><path d="M32 34h20M32 42h14"/><path d="M78 18l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>';
+ ENTD_SVG.tempel='<path d="M18 32L50 14l32 18"/><path d="M18 32h64"/><path d="M26 38v28M40 38v28M60 38v28M74 38v28"/><path d="M16 72h68"/><path d="M50 22v4"/><path d="M38 80c4-4 8-4 12 0s8 4 12 0"/>';
+ ENTD_SVG.bao='<rect x="10" y="22" width="80" height="44" rx="10"/><circle cx="24" cy="36" r="5"/><circle cx="40" cy="36" r="5"/><circle cx="56" cy="36" r="5"/><circle cx="72" cy="36" r="5"/><circle cx="24" cy="52" r="5"/><circle cx="40" cy="52" r="5"/><circle cx="56" cy="52" r="5"/><circle cx="72" cy="52" r="5"/><circle cx="40" cy="36" r="1.8" fill="#fff"/><circle cx="56" cy="52" r="1.8" fill="#fff"/><path d="M44 78c6-6 14-6 20 0"/><path d="M60 74l4 4-5 2"/>';
+ ENTD_SVG.tueren='<rect x="12" y="20" width="22" height="50" rx="3"/><rect x="39" y="20" width="22" height="50" rx="3"/><rect x="66" y="20" width="22" height="50" rx="3"/><circle cx="29" cy="46" r="1.6" fill="#fff"/><circle cx="56" cy="46" r="1.6" fill="#fff"/><path d="M66 20l12 6v50l-12-6"/><path d="M20 80h60"/>';
+ ENTD_SVG.welle='<path d="M10 52c8-6 14-6 20 0s14 6 20 0 14-6 20 0 14 6 20 0"/><path d="M10 66c8-6 14-6 20 0s14 6 20 0 14-6 20 0 14 6 20 0"/><circle cx="50" cy="30" r="6"/><path d="M38 44c4-6 20-6 24 0"/><path d="M76 14a8 8 0 1 1-8 8"/>';
+ ENTD_SVG.archiv='<rect x="16" y="16" width="68" height="18" rx="4"/><path d="M22 34v38h56V34"/><path d="M42 48h16"/><path d="M30 24h40"/>';
+ var M={'data-go="naechst"':"pfau",'data-go="januar27"':"kalender",'data-go="neujahr"':"lupe",'data-go="latein"':"tempel",'data-go="bao"':"bao",'data-go="ziege"':"tueren",'data-go="berlinspree"':"welle",'data-go="archiv"':"archiv"};
+ ENTD.forEach(function(k){if(!k.img&&M[k.go]&&!k.sv)k.sv=M[k.go];});
+}catch(e){}
+
 
 </script></body></html>
