@@ -10061,6 +10061,7 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .ffview .ffk p{line-height:1.5}
 .ffl{display:block;font-weight:700;margin:6px 0 2px}.ffl textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;border:2px solid #EADCC8;border-radius:12px;padding:8px 10px;font:inherit}
 .ffview .ffkat{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#B5531C;margin:6px 0 0}
+.ffview .ffkats{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.ffview .ffkats button{background:#FFF8EE;border:2px solid #EADCC8;border-radius:999px;padding:5px 12px;font:inherit;font-size:.88em;color:#2B2540;cursor:pointer}.ffview .ffkats button.sel{border-color:#B5531C;color:#B5531C;font-weight:800}
 .srview .srlist{padding-left:18px;line-height:1.5}
 .srview .srk{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px}
 .srview .srk button{text-align:left;background:#FFF8EE;border:2px solid #EADCC8;border-radius:14px;padding:9px 12px;font:inherit;color:#2B2540;cursor:pointer}
@@ -28394,6 +28395,9 @@ function moIdeen(){var h='<p>Nicht nur Waren reisten, auch Bilder und Ideen. Ab 
  h+='<p>Weitere Spuren aus der Ausstellung: In Karakorum standen laut dem Mönch Rubruk eine Kirche, eine Moschee und ein buddhistischer Tempel. Zwischen chinesischen Spiegeln liegt ein kleines Kreuz aus Perlmutt. Und ein Bild vom Il-Khan auf Reisen stammt aus einem Album, das heute in der Staatsbibliothek in Berlin liegt.</p>';
  h+='<div class="hira"><p class="hirak">Ein Streitgespräch vor dem Khan</p><p>1254 nahm Rubruk in Karakorum an einem Religionsgespräch teil: Christen, Muslime und Buddhisten stritten vor Großkhan Möngke. Möngke soll ihm sinngemäß gesagt haben: Wie Gott der Hand verschiedene Finger gegeben hat, so hat er den Menschen verschiedene Wege gegeben.</p><p>Der Haken: Glauben durfte man fast alles, gehorchen musste man trotzdem. In seinem Brief an den französischen König verlangte Möngke weiter die Unterwerfung. Rubruk reiste zurück, ohne jemanden bekehrt zu haben.</p></div>';
  h+=rdFig("fox","Duldung, solange alle gehorchen: Ist das Toleranz? Und wer gewinnt in einem Streitgespräch vor einem Herrscher: das beste Argument oder der, der dem Herrscher gefällt?");
+ /* 1.1.2027 (Doreen: „Möngke Khan hat einen silbernen Brunnen bauen lassen, aus dem Alkohol geflossen ist.“). Beleg: Rubruk, Reisebericht 1253–1255, nach Public Domain Review, „The Khan’s Drinking Fountain“ (2019); Wikipedia „Guillaume Boucher“. */
+ h+='<div class="hira"><p class="hirak">Ein Baum, aus dem Getränke fließen</p><p>Rubruk traf in Karakorum einen Landsmann: Guillaume Boucher, einen Goldschmied aus Paris. Die Mongolen hatten ihn um 1241 in Ungarn gefangen genommen, weil sie geschickte Handwerker brauchten. Für Möngke baute er einen Trinkbrunnen aus Silber, geformt wie ein Baum, mit Zweigen, Blättern und Früchten. Unten lagen vier silberne Löwen, oben stand ein Engel mit Trompete.</p><p>Aus vier Röhren flossen vier Getränke: Traubenwein, gegorene Stutenmilch, Reiswein und Honigmet. Wollte der Khan trinken, blies ein Mann, der unter dem Baum versteckt saß, in die Trompete des Engels. Dann gossen Diener in einem Keller die Getränke in die Wurzeln. Einfacher wäre es gewesen, die Krüge hereinzutragen. Aber darum ging es nicht.</p></div>';
+ h+=rdFig("fox","Worum ging es dann? Was sollte der Silberbaum den Gästen aus aller Welt sagen, ohne ein einziges Wort?");
  h+='<p><b>Noch ein Berlin-Bezug:</b> Aus Turfan an der Seidenstraße holten deutsche Expeditionen zwischen 1902 und 1914 Wandmalereien und Handschriften nach Berlin. Viele sind heute im Humboldt Forum.</p>';
  h+=rdFig("fox","Wem gehören solche Funde: dem Ort, an dem sie entstanden, oder dem Museum, das sie seit über hundert Jahren bewahrt?");
  return h+'<div class="bgweiter"><button class="rhlnk" data-go="dinge">Wem gehören die Dinge im Museum? ›</button></div>';}
@@ -29800,6 +29804,13 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
    Die Sendung ist nur Ideenquelle. Jede Geschichte ist an der Originalquelle geprüft, keine Fragen aus der Sendung übernommen.
    Raum „Aus Fuchsfunden werden Redeanfänge“ (tab fundrede): jede Geschichte ab ihrem Tag, neueste zuerst, mit Gedanken zur Wahl und einem eigenen ersten Satz (nur lokal). Der Fuchs schlägt vor, er bewertet nicht. */
 var FF_L=[
+ {id:"kohl",d:"2027-01-01",n:"Der Doppelkohl",k:"Politik und Medien",dq:"Brauchen wir noch Neujahrsansprachen im Fernsehen?",w:['data-go="neujahr"',"Weiterdenken: Kohl gegen Kohl, Merz gegen Merz"],
+  s:["Silvester 1986, kurz nach acht, nach der Tagesschau: Bundeskanzler Helmut Kohl wünscht den Deutschen ein gutes neues Jahr. Rund 6,8 Millionen Menschen sehen zu.",
+     "Nur: Es ist die Rede vom Jahr davor. Der NDR hatte das falsche Band eingelegt. Erst nach Hunderten Anrufen fiel der Fehler auf, um 21.25 Uhr entschuldigte sich der Sender. Viele Zuschauer dachten, der Kanzler habe sich bei der Jahreszahl versprochen.",
+     "Am Neujahrstag lief dann die richtige Rede. Die Frage blieb: Wie austauschbar sind Neujahrsreden?"],
+  g:["Wer hört eigentlich noch zu?","Reden, die in jedes Jahr passen","Was nur in dieses Jahr gehört"],
+  f:"Würdest du es merken, wenn heute die Rede vom letzten Jahr liefe?",
+  q:"taz, 2.1.1987 (dpa/ap); Time Magazine, Januar 1987."},
  {id:"affe",d:"2027-01-02",n:"Wem gehört das Affen-Selfie?",
   s:["2011 ließ der britische Naturfotograf David Slater im Dschungel von Indonesien seine Kamera liegen. Ein Schopfmakak namens Naruto griff zu, grinste in die Linse und drückte ab. Das Bild ging um die Welt.",
      "2015 zog die Tierrechtsorganisation PETA im Namen des Affen vor ein Gericht in den USA: Das Urheberrecht an dem Foto gehöre Naruto. 2017 einigten sich PETA und Slater. Er sollte ein Viertel seiner künftigen Einnahmen aus dem Bild für den Schutz der Makaken spenden.",
@@ -29808,6 +29819,13 @@ var FF_L=[
   g:["Wem gehört, was wir machen?","Wer darf für andere sprechen?","Ein Zufall ist noch kein Werk"],
   f:"Passt zu heute: Seit dem 1. Januar 2027 gehören Brechts Texte allen. Wann gehört ein Werk jemandem, und wann allen?",
   q:"Legal Tribune Online, 12.9.2017 und 24.4.2018 (US Court of Appeals, Ninth Circuit, Urteil vom 23.4.2018, Az. 16-15469); t-online, 24.4.2018. Das Foto zeigen wir nicht, um seine Rechte wurde ja gestritten."},
+ {id:"baum",d:"2027-01-04",n:"Der Brunnen des Khans",k:"Kultur",dq:"Sollen Staatsgäste mit Prunk empfangen werden?",w:['data-go="mongol"',"Weiterdenken: Die Mongolen"],
+  s:["Um 1254 stand im Palast von Karakorum, der Hauptstadt der Mongolen, ein Baum aus Silber. Gebaut hatte ihn ein Goldschmied aus Paris, den die Mongolen gefangen genommen hatten.",
+     "Aus vier Röhren flossen Traubenwein, gegorene Stutenmilch, Reiswein und Honigmet. Rief Großkhan Möngke nach einem Getränk, blies ein versteckter Mann in die Trompete eines silbernen Engels, und Diener gossen die Getränke unten in die Wurzeln.",
+     "Den Krug einfach hereinzutragen, wäre schneller gewesen. Aber der Baum sollte etwas anderes zeigen."],
+  g:["Auch ohne Worte sagt man etwas","Macht liebt die Bühne","Der Aufwand ist die Botschaft"],
+  f:"Wer heute Staatsgäste empfängt, rollt einen roten Teppich aus. Was wäre dein Silberbaum?",
+  q:"Wilhelm von Rubruk, Reisebericht 1253–1255, nach Public Domain Review, „The Khan’s Drinking Fountain“ (2019); Wikipedia, „Guillaume Boucher“."},
  {id:"holz",d:"2027-01-03",n:"Flaschenpost aus Holz",
   s:["2016 warfen Forschende der Universität Oldenburg die ersten kleinen Holzschiffchen in die Nordsee, an Küsten, in Flüsse und auf Schifffahrtswege. Fast 100.000 sollten es werden. Holz schwimmt ähnlich wie Plastik.",
      "Auf jedem Täfelchen steht eine Nummer und die Bitte: Melden Sie, wo Sie mich gefunden haben. So lernen die Forschenden, woher der Plastikmüll kommt und wo er an Land gespült wird.",
@@ -29816,12 +29834,16 @@ var FF_L=[
   g:["Kleine Leute, große Wirkung","Wer mitmacht, sieht mehr","Was wir wegwerfen, kommt zurück"],
   f:"Die Forschenden nennen die Täfelchen eine moderne Flaschenpost. Welche Nachricht würdest du verschicken?",
   q:"Universität Oldenburg, Pressemitteilungen 2016, 2017 und 2019 (Projekt „Makroplastik in der südlichen Nordsee“)."}];
+try{WW_T["2027-01-04"]=[{t:"Im Palast der Mongolen stand ein Baum aus Silber, aus dem Wein und Stutenmilch flossen. Gebaut hat ihn ein Goldschmied aus Paris.",b:"Der Brunnen des Khans",go:'data-go="fundrede"'}];}catch(e){}
 try{WW_T["2027-01-02"]=[{t:"Ein Affe drückt auf den Auslöser, und danach streiten Menschen jahrelang vor Gericht. Um die Frage: Wem gehört das Foto?",b:"Wem gehört das Affen-Selfie?",go:'data-go="fundrede"'}];
  WW_T["2027-01-03"]=[{t:"Tausende Holzschiffchen treiben in der Nordsee, jedes mit einer Nummer. Wer eins findet, hilft der Forschung. Und einmal drehte sich dabei das ganze Meer um.",b:"Flaschenpost aus Holz",go:'data-go="fundrede"'}];}catch(e){}
-function ffHeute(){var t="";try{t=heuteTag();}catch(e){}return FF_L.filter(function(x){return !t||x.d<=t;}).reverse();}
+function ffHeute(){var t="";try{t=heuteTag();}catch(e){}return FF_L.filter(function(x){return !t||x.d<=t;}).sort(function(a,b){return a.d<b.d?1:-1;});}
 function ffS(){var s=ld("ff",null);return s&&typeof s==="object"?s:{};}
-function viewFundrede(){var L=ffHeute(),S=ffS(),h='<div class="view faview ffview"><h1>Aus Fuchsfunden werden Redeanfänge</h1>'
+function viewFundrede(){var L=ffHeute(),S=ffS(),h='<div class="view faview ffview"><h1>Die Anekdotenkiste</h1><p class="lead">Kleine wahre Geschichten als Redeanfänge, sortiert nach Themen.</p>'
  +'<div class="njhl"><b>Hier lernst du</b><span>Eine kleine wahre Geschichte kann eine ganze Rede eröffnen. Du lernst, in einem Fund den Gedanken zu entdecken und daraus deinen ersten Satz zu machen.</span></div>';
+ var KS=[];L.forEach(function(x){if(x.k&&KS.indexOf(x.k)<0)KS.push(x.k);});KS.sort();var F=ld("ffc","");if(F&&KS.indexOf(F)<0)F="";
+ if(KS.length>1)h+='<div class="ffkats"><button class="'+(F?"":"sel")+'" data-ffc="">Alle</button>'+KS.map(function(k){return '<button class="'+(F===k?"sel":"")+'" data-ffc="'+esc(k)+'">'+esc(k)+'</button>';}).join("")+'</div>';
+ if(F)L=L.filter(function(x){return x.k===F;});
  if(!L.length)h+='<p class="lead">Morgen liegt hier die erste Geschichte.</p>';
  L.forEach(function(x,i){var a=S[x.id]||{};
   h+='<details class="ffk"'+(i===0?" open":"")+'><summary>'+esc(x.n)+'</summary>'+(x.k?'<p class="ffkat">'+esc(x.k)+'</p>':'')+x.s.map(function(p){return '<p>'+esc(p)+'</p>';}).join("")
@@ -29836,10 +29858,11 @@ viewInfo=(function(old){return function(){if(ST.tab==="fundrede")return viewFund
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ff]");if(!b||ST.tab!=="fundrede")return;e.preventDefault();e.stopPropagation();
  var p=b.getAttribute("data-ff").split(":"),S=ffS();S[p[0]]=S[p[0]]||{};S[p[0]].g=+p[1];sv("ff",S);
  var op=[].map.call(document.querySelectorAll(".ffk"),function(d){return d.open;}),y=window.scrollY;render();[].forEach.call(document.querySelectorAll(".ffk"),function(d,i){d.open=!!op[i];});window.scrollTo(0,y);},true);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ffc]");if(!b||ST.tab!=="fundrede")return;e.preventDefault();e.stopPropagation();sv("ffc",b.getAttribute("data-ffc"));render();},true);
 document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute("data-fft"))return;var id=t.getAttribute("data-fft"),S=ffS();S[id]=S[id]||{};S[id].t=String(t.value).slice(0,600);sv("ff",S);},true);
-wwHTML=(function(old){return function(){var h=old.apply(this,arguments);if(!h||!ffHeute().length)return h;return h.replace(/<\/section>$/,'<button class="rhlnk faweg" data-go="fundrede">Aus Fuchsfunden werden Redeanfänge ›</button></section>');};})(wwHTML);
-try{RFR.push({id:"fundrede",ic:"🎙️",n:"Aus Fuchsfunden werden Redeanfänge",reg:"D",d:1,go:'data-go="fundrede"',tab:"fundrede",e:"Kleine wahre Geschichten, jede geprüft an ihrer Quelle. Du findest den Gedanken dahinter und schreibst deinen ersten Satz.",t:"Mit einer Geschichte eine Rede eröffnen.",w:"Wenn du einen Anfang suchst, der neugierig macht."});}catch(e){}
-try{SU_KW.fundrede="fuchsfund fuchsfunde redeanfang aufhänger anekdote geschichte einstieg affe selfie naruto urheberrecht holzdrifter nordsee plastik flaschenpost";}catch(e){}
+wwHTML=(function(old){return function(){var h=old.apply(this,arguments);if(!h||!ffHeute().length)return h;return h.replace(/<\/section>$/,'<button class="rhlnk faweg" data-go="fundrede">Die Anekdotenkiste: Redeanfänge nach Themen ›</button></section>');};})(wwHTML);
+try{RFR.push({id:"fundrede",ic:"🎙️",n:"Die Anekdotenkiste: Redeanfänge nach Themen",reg:"D",d:1,go:'data-go="fundrede"',tab:"fundrede",e:"Kleine wahre Geschichten, nach Themen sortiert und jede geprüft an ihrer Quelle. Du findest den Gedanken dahinter und schreibst deinen ersten Satz.",t:"Mit einer Geschichte eine Rede eröffnen.",w:"Wenn du einen Anfang suchst, der neugierig macht."});}catch(e){}
+try{SU_KW.fundrede="anekdotenkiste anekdoten kategorie recht umwelt kultur politik medien kohl doppelkohl silberbaum karakorum mongolen fuchsfund fuchsfunde redeanfang aufhänger anekdote geschichte einstieg affe selfie naruto urheberrecht holzdrifter nordsee plastik flaschenpost";}catch(e){}
 try{if(typeof LZ!=="undefined")LZ.fundrede="Wie wird aus einer Geschichte ein Anfang?";}catch(e){}
 
 /* 1.1.2027 (Doreen: „Grundrechte für die Spree. Komm, lass uns einen Raum machen.“ / „Grundrechte für die alte Eiche im Tiergarten.“ / „Die Spree als Klägerin vor Gericht.“)
