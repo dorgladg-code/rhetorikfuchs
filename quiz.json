@@ -1,55 +1,35 @@
 {
- "stand": "2026-12-31",
+ "stand": "2027-01-01",
  "fragen": [
   {
-   "q": "Auf welchen Betrag steigt der gesetzliche Mindestlohn am 1. Januar 2027?",
-   "a": [
-    "14,60 Euro pro Stunde",
-    "13,90 Euro pro Stunde",
-    "15,50 Euro pro Stunde"
-   ],
-   "e": "Der Mindestlohn steigt zum Jahreswechsel von 13,90 auf 14,60 Euro pro Stunde. Auch die Verdienstgrenze für Minijobs steigt, auf 633 Euro im Monat.",
-   "src": "Bundesregierung, 28.12.2026"
+   "q": "Wie viel kostet das Deutschlandticket ab Januar 2027 im Monat?",
+   "a": ["66,80 Euro", "63,00 Euro", "69,00 Euro"],
+   "e": "Seit dem 1. Januar 2027 kostet das Deutschlandticket 66,80 Euro im Monat. Vorher waren es 63 Euro.",
+   "src": "ZDFheute, 28.12.2026"
   },
   {
-   "q": "Was war das Besondere am Skispringen der Frauen in Oberstdorf, das die Norwegerin Eirin Maria Kvandal gewann?",
-   "a": [
-    "Es war das erste Frauenspringen bei einer Vierschanzentournee",
-    "Es war das erste Skispringen mit Flutlicht",
-    "Frauen und Männer sprangen erstmals gemeinsam in einer Wertung"
-   ],
-   "e": "Bei der Vierschanzentournee sprangen bisher nur Männer. In Oberstdorf fand zum ersten Mal auch ein Wettbewerb der Frauen statt; beste Deutsche wurde Selina Freitag als Fünfte.",
-   "src": "Sport1 (SID), 28.12.2026"
-  },
-  {
-   "q": "Wie hoch waren nach ersten Schätzungen der Versicherer die versicherten Schäden durch Unwetter und andere Naturgefahren in Deutschland 2026?",
-   "a": [
-    "Rund 4,2 Milliarden Euro",
-    "Rund 420 Millionen Euro",
-    "Rund 42 Milliarden Euro"
-   ],
-   "e": "Der Versicherungsverband GDV schätzt die Schäden auf 4,2 Milliarden Euro, etwa doppelt so viel wie 2025. Vor allem Hagel im Juli und August trieb die Summe nach oben.",
-   "src": "ZDFheute, 29.12.2026"
-  },
-  {
-   "q": "Auf wessen Antrag kam der UN-Sicherheitsrat nach den US-Luftangriffen auf Kuba zu einer Dringlichkeitssitzung zusammen?",
-   "a": [
-    "Auf Antrag von China und Russland",
-    "Auf Antrag von Frankreich und Großbritannien",
-    "Auf Antrag der USA"
-   ],
-   "e": "China und Russland beantragten die Sitzung. Der US-Vertreter verteidigte dort die Angriffe; die USA haben im Sicherheitsrat ein Vetorecht.",
-   "src": "ZDFheute, 29.12.2026"
-  },
-  {
-   "q": "Wie viele Befragte sagen im ZDF-Politbarometer, Bundeskanzler Friedrich Merz (CDU, Stand: 30.12.2026) mache seine Arbeit eher schlecht?",
-   "a": [
-    "78 Prozent",
-    "38 Prozent",
-    "58 Prozent"
-   ],
-   "e": "78 Prozent bewerten die Arbeit des Kanzlers eher schlecht, 83 Prozent sehen keinen Fortschritt bei den geplanten Reformen. Persönlich nennen aber rund zwei Drittel 2026 ein eher gutes Jahr.",
+   "q": "Aus welchem Sender wurde zum 1. Januar 2027 „Info von ARD und ZDF“?",
+   "a": ["ZDFinfo", "tagesschau24", "ARD alpha"],
+   "e": "Nach der Reform der Öffentlich-Rechtlichen heißt ZDFinfo jetzt „Info von ARD und ZDF“. tagesschau24, ARD alpha und ONE werden dagegen eingestellt.",
    "src": "ZDFheute, 30.12.2026"
+  },
+  {
+   "q": "In welchen Bereichen kündigte Bundeskanzler Friedrich Merz (Stand: 01.01.2027) in seiner Neujahrsansprache Reformen an?",
+   "a": ["Gesundheit, Pflege und Rente", "Schule, Hochschule und Ausbildung", "Verkehr, Bahn und Straßenbau"],
+   "e": "Merz sagte, ohne Reformen bei Gesundheit, Pflege und Rente sei der Sozialstaat für die nächste Generation nicht mehr bezahlbar. Zugleich rief er dazu auf, keine Spaltung im Land zuzulassen.",
+   "src": "taz und t-online (dpa), 31.12.2026"
+  },
+  {
+   "q": "Wie viel kostet das Porto für einen Standardbrief ab 2027?",
+   "a": ["1,15 Euro", "95 Cent", "1,25 Euro"],
+   "e": "Der Standardbrief kostet jetzt 1,15 Euro statt 95 Cent. Die Bundesnetzagentur hat die Erhöhung vorläufig gebilligt.",
+   "src": "ZDFheute, 28.12.2026"
+  },
+  {
+   "q": "Wie hoch ist die Zuzahlung für ein Medikament auf Rezept ab 2027?",
+   "a": ["Mindestens 7,50 und höchstens 15 Euro", "Mindestens 5 und höchstens 10 Euro", "Mindestens 10 und höchstens 20 Euro"],
+   "e": "Gesetzlich Versicherte zahlen für Medikamente nun mindestens 7,50 und höchstens 15 Euro dazu. Auch für Physiotherapie und Krankenhausaufenthalte steigen die Zuzahlungen.",
+   "src": "ZDFheute, 28.12.2026"
   }
  ]
 }
