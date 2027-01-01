@@ -10069,6 +10069,14 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .srview .srdq{font-weight:800;font-size:1.05em;color:#2B2540}
 .srview .srgo{display:flex;flex-direction:column;gap:4px;margin:8px 0}
 .srview .mstipp small{display:block;color:#7a6f8f}
+.zbview .zbk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.zbview .zbk button{min-width:48px;background:#FFF8EE;border:2px solid #EADCC8;border-radius:12px;padding:6px 12px;font:inherit;font-weight:800;color:#2B2540;cursor:pointer}
+.zbview .zbk button.sel{border-color:#B5531C;color:#B5531C}
+.zbview .zbl{padding-left:18px;line-height:1.5}
+.zbview .zbw{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.zbview .zbw small{display:block;margin-top:2px;color:#5d5470;line-height:1.4}
+.zbview .zbaufg{margin:10px 0}.zbview .zbaufg textarea{display:block;width:100%;box-sizing:border-box;margin:4px 0;border:2px solid #EADCC8;border-radius:12px;padding:8px 10px;font:inherit}
+.fkview .fkz{font-weight:400;color:#7a6f8f;font-size:.8em;margin-left:4px}
 </style>
 <script>
 /* =====================================================================
@@ -29906,6 +29914,104 @@ try{RFR.push({id:"spreerecht",ic:"⚖️",n:"Grundrechte für die Spree?",reg:"S
 try{SU_KW.spreerecht="spree rechte der natur grundrechte rechtsperson rechtssubjekt klage gericht mar menor whanganui atrato ecuador tiergarten linde reuter dicke marie eiche baum prosopopoiie personifikation lliuya rwe klimaklage umwelt";}catch(e){}
 try{if(typeof LZ!=="undefined")LZ.spreerecht="Darf ein Fluss klagen?";}catch(e){}
 try{ENTD.unshift({t:"Grundrechte für die Spree?",x:"Ein Fluss vor Gericht: abwegig oder folgerichtig?",go:'data-go="spreerecht"',e:"⚖️",c:"#2F4E6E",neu:"2027-01-09"});if(typeof ENTD_NEU!=="undefined")ENTD_NEU.spreerecht="2027-01-09";}catch(e){}
+
+/* 1.1.2027 (Doreen: „Diese Zahlenvergleiche … elf Fußballfelder … macht die Zahl zu einem Bild. Das sollten wir in den Fokus nehmen.“ / „Wie viele Bilder gibt es eigentlich für eine Zahl?“)
+   Raum „Zahlen, die man sieht“ (tab zbild). Rhetorik: evidentia / „vor Augen stellen“. Auch Buchkapitel.
+   Anekdote: Archimedes, „Der Sandrechner“ (an König Gelon von Syrakus), Ergebnis weniger als 10^63 Sandkörner – sinngemäß.
+   Tippgeber: Quintilian, Inst. orat. VIII 3,61–62 (evidentia: vor Augen stellen statt nur berichten) – sinngemäß.
+   Fußballfeld: IFAB Laws of the Game, Regel 1 (Länge 90–120 m, Breite 45–90 m; für Länderspiele 100–110 × 64–75 m); 105 × 68 m = 7.140 m² als übliche Empfehlung.
+   Eigene Rechnungen: 1 Mio. s ≈ 11,6 Tage; 1 Mrd. s ≈ 31,7 Jahre; Sonne ≈ 109 Erddurchmesser -> Sonne als Fußball (22 cm) => Erde ≈ 2 mm; 1 Mrd. € / 84 Mio. Menschen ≈ 12 € pro Kopf. */
+var ZB_K={"3":["ein Dreigestirn","die drei Musketiere","Anfang, Mitte, Schluss","Gold, Silber, Bronze"],
+ "7":["die sieben Tage der Woche","die sieben Zwerge","die sieben Weltwunder der Antike","die Farben des Regenbogens, wie man sie meist zählt"],
+ "12":["ein Dutzend","die zwölf Monate","die Stunden auf dem Zifferblatt","die zwölf Apostel"],
+ "24":["die Stunden eines Tages","ein Adventskalender mit 24 Türchen","zwei Dutzend"],
+ "100":["ein Jahrhundert","der Hunderter auf dem Geldschein","ein voller Bus mit Stehplätzen"],
+ "1000":["ein Jahrtausend","ein Tausendfüßler (der in Wahrheit meist weniger Beine hat)","ein volles Schulgebäude"]};
+var ZB_W=[["📏","Vergleich mit Bekanntem","7.140 Quadratmeter sagen wenig. „Ein Fußballfeld“ sieht jeder vor sich."],
+ ["👤","Pro Kopf","Eine Milliarde Euro klingt riesig. Auf rund 84 Millionen Menschen verteilt sind es etwa 12 Euro für jeden."],
+ ["⏳","In Zeit umrechnen","Eine Million Sekunden sind gut elf Tage. Eine Milliarde Sekunden sind fast 32 Jahre."],
+ ["🧱","Stapeln und aneinanderreihen","Wie hoch wäre der Stapel, wie lang die Schlange? Der Körper versteht Höhe und Weg."],
+ ["🔍","Den Maßstab verkleinern","Wäre die Sonne ein Fußball, dann wäre die Erde ein Pfefferkorn, etwa zwei Millimeter groß."]];
+var ZB_A=[["Eine Milliarde Sekunden","fast 32 Jahre. Wer am Tag der Deutschen Einheit 1990 geboren wurde, war erst im Sommer 2022 eine Milliarde Sekunden alt"],
+ ["40.000 Kilometer, der Umfang der Erde","rund 140 Autofahrten von Berlin nach Hamburg, hintereinander"],
+ ["Ein Prozent","in einer Klasse mit 30 Leuten nicht einmal eine Person"]];
+function zbS(){var s=ld("zb",null);return s&&typeof s==="object"?s:{};}
+function viewZbild(){var S=zbS(),k=S.k||"12",h='<div class="view faview zbview"><h1>Zahlen, die man sieht, hört und schmeckt</h1>'
+ +'<div class="njhl"><b>Hier lernst du</b><span>Zahlen so zu zeigen, dass man sie vor sich sieht: mit einem Bild, einem Vergleich, einer Rechnung auf einen Menschen herunter. Und du prüfst, ob das Bild fair ist.</span></div>';
+ h+='<h2 class="drsec">Wie viel Sand passt ins Weltall?</h2><p>Vor über 2.200 Jahren schrieb Archimedes von Syrakus einen Brief an seinen König Gelon. Manche Leute, schrieb er sinngemäß, halten die Zahl der Sandkörner für unendlich. Archimedes rechnete nach: Wie viele Körner würden das ganze damalige Weltall füllen? Er kam auf eine Zahl mit 64 Stellen, riesig, aber nicht unendlich. Dafür musste er erst neue Namen für große Zahlen erfinden.</p>'
+  +'<p class="njf">🦊 Archimedes hat eine unvorstellbare Zahl mit einem Bild greifbar gemacht, das jeder kennt: Sand. Welches Bild hättest du gewählt?</p>';
+ h+='<h2 class="drsec">Eine Zahl, viele Bilder</h2><p>Für viele Zahlen haben wir schon fertige Bilder im Kopf. Wähl eine Zahl:</p><div class="zbk">'
+  +Object.keys(ZB_K).map(function(n){return '<button class="'+(k===n?"sel":"")+'" data-zbx="k:'+n+'">'+n+'</button>';}).join("")+'</div><ul class="zbl">'
+  +ZB_K[k].map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>'
+  +'<label class="ffl">Dein eigenes Bild für die '+esc(k)+'<textarea data-zbt="b'+k+'" rows="2" placeholder="Mir fällt dazu ein …">'+esc((S.b||{})[k]||"")+'</textarea></label>';
+ h+='<h2 class="drsec">Mit allen Sinnen</h2><p>Ein Bild ist nur ein Sinn von mehreren. Zahlen kann man auch schmecken, hören und fühlen.</p><div class="zbw">'
+  +'<div class="kvc"><b>👅 Schmecken</b><small>In einer Flasche Cola mit 330 Millilitern stecken rund 36 Gramm Zucker. Das sind etwa 12 Stück Würfelzucker, einen Würfel zu 3 Gramm gerechnet.</small></div>'
+  +'<div class="kvc"><b>👂 Hören</b><small>Musik über Ohrhörer kann bis zu 110 Dezibel erreichen. Das ist so laut wie ein Presslufthammer.</small></div>'
+  +'<div class="kvc"><b>✋ Fühlen</b><small>Ein Liter Wasser wiegt ein Kilogramm. So schwer ist eine volle Milchtüte in der Hand.</small></div>'
+  +'<div class="kvc"><b>👃 Riechen</b><small>Der schwerste Sinn. Fällt dir ein Zahlenbild ein, das man riechen kann?</small></div></div>'
+  +'<label class="ffl">Dein Zahlenbild zum Riechen<textarea data-zbt="briechen" rows="2" placeholder="So viel wie …">'+esc((S.b||{}).riechen||"")+'</textarea></label>';
+h+='<h2 class="drsec">Fünf Werkzeuge</h2><div class="zbw">'+ZB_W.map(function(w){return '<div class="kvc"><b>'+w[0]+' '+esc(w[1])+'</b><small>'+esc(w[2])+'</small></div>';}).join("")+'</div>'
+  +'<div class="njbox mstipp"><span>Tipp von Quintilian</span>Der römische Redelehrer rät sinngemäß: Erzähl nicht nur, was geschah, sondern stell es den Zuhörern vor Augen, so dass sie es zu sehen meinen. Er nennt das Anschaulichkeit. <small>(Ausbildung des Redners, VIII 3,61–62)</small></div>';
+ h+='<h2 class="drsec">Die Fairness-Probe</h2><p>Wie groß ist eigentlich „ein Fußballfeld“? Die Fußballregeln erlauben eine Länge von 90 bis 120 Metern und eine Breite von 45 bis 90 Metern. Das kleinste erlaubte Feld ist also weniger als halb so groß wie das größte. Oft gemeint sind 105 mal 68 Meter, rund 7.000 Quadratmeter.</p>'
+  +'<p class="njf">🦊 Ein Bild soll helfen, nicht beeindrucken. Bevor du eins benutzt: Stimmt die Rechnung? Und würde die Gegenseite das Bild auch so wählen?</p>';
+ h+='<h2 class="drsec">Jetzt du</h2><p>Such für jede Zahl ein Bild. Danach zeigt der Fuchs, was ihm eingefallen ist. Seins ist nicht das richtige, nur ein weiteres.</p>';
+ ZB_A.forEach(function(a,i){var t=(S.a||{})[i]||"";h+='<div class="zbaufg"><b>'+esc(a[0])+'</b><textarea data-zbt="a'+i+'" rows="2" placeholder="Das ist so viel wie …">'+esc(t)+'</textarea>'
+  +(S["z"+i]?'<p class="njr">🦊 Mein Bild: '+esc(a[1])+'.</p>':'<button class="rhlnk" data-zbx="z:'+i+'">Bild vom Fuchs zeigen ›</button>')+'</div>';});
+ h+='<p class="small muted">Deine Bilder bleiben nur auf deinem Gerät.</p><button class="rhlnk" data-go="fundrede">Geschichten für den Anfang: die Anekdotenkiste ›</button>';
+ h+='<div class="njhl"><b>Das kannst du jetzt</b><span>Du kannst eine große oder kleine Zahl in ein Bild übersetzen, fünf Werkzeuge dafür nutzen und prüfen, ob dein Bild fair ist.</span></div>'
+  +'<p class="small muted">Quellen: Archimedes, „Der Sandrechner“ (sinngemäß); Quintilian, Ausbildung des Redners VIII 3,61–62 (sinngemäß); IFAB, Fußballregeln, Regel 1 (Spielfeld); Verbraucherzentrale NRW, Marktcheck Erfrischungsgetränke 2026 (nach Pharmazeutische Zeitung, 31.7.2026); Umweltbundesamt, „Wie entstehen Gehörschäden?“. Die Umrechnungen sind eigene Rechnungen.</p></div>';
+ return h;}
+viewInfo=(function(old){return function(){if(ST.tab==="zbild")return viewZbild();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-zbx]");if(!b||ST.tab!=="zbild")return;e.preventDefault();e.stopPropagation();
+ var p=b.getAttribute("data-zbx").split(":"),S=zbS();if(p[0]==="k")S.k=p[1];else S["z"+p[1]]=1;sv("zb",S);var y=window.scrollY;render();window.scrollTo(0,y);},true);
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute("data-zbt"))return;var id=t.getAttribute("data-zbt"),S=zbS(),g=id[0]==="b"?"b":"a",key=id.slice(1);S[g]=S[g]||{};S[g][key]=String(t.value).slice(0,400);sv("zb",S);},true);
+try{RFR.push({id:"zbild",ic:"🔭",n:"Zahlen, die man sieht, hört und schmeckt",reg:"S",d:2,go:'data-go="zbild"',tab:"zbild",e:"Elf Fußballfelder, ein Dutzend, ein Pfefferkorn statt der Erde: Zahlen werden zu Bildern. Und du prüfst, ob das Bild fair ist.",t:"Zahlen anschaulich machen, für Rede, Kommentar und Präsentation.",w:"Wenn deine Rede eine große Zahl enthält."});}catch(e){}
+try{SU_KW.zbild="sinne schmecken hören fühlen riechen zucker zuckerwürfel dezibel lautstärke zahl zahlen zahlenbild bild vergleich fußballfeld dutzend anschaulich evidentia archimedes sandrechner pro kopf milliarde million statistik veranschaulichen";}catch(e){}
+try{if(typeof LZ!=="undefined")LZ.zbild="Wie macht man eine Zahl sichtbar?";}catch(e){}
+try{ENTD.unshift({t:"Zahlen, die man sieht, hört und schmeckt",x:"Wäre die Sonne ein Fußball, wie groß wäre die Erde?",go:'data-go="zbild"',e:"🔭",c:"#5A4A8A",neu:"2027-01-12"});if(typeof ENTD_NEU!=="undefined")ENTD_NEU.zbild="2027-01-12";}catch(e){}
+try{FF_L.push({id:"sand",d:"2027-01-05",n:"Wie viel Sand passt ins Weltall?",k:"Wissenschaft",dq:"Sollen Zahlen in Reden immer in Bilder übersetzt werden?",w:['data-go="zbild"',"Weiterdenken: Zahlen, die man sieht, hört und schmeckt"],
+  s:["Vor über 2.200 Jahren schrieb Archimedes von Syrakus einen Brief an seinen König Gelon. Manche Leute, schrieb er sinngemäß, halten die Zahl der Sandkörner für unendlich.","Archimedes rechnete nach: Wie viele Körner würden das ganze damalige Weltall füllen? Dafür erfand er erst neue Namen für große Zahlen.","Er kam auf eine Zahl mit 64 Stellen. Riesig, aber nicht unendlich."],
+  g:["Was groß ist, ist noch lange nicht unendlich","Wer nachrechnet, verliert die Angst","Ein Bild macht das Unvorstellbare greifbar"],
+  f:"Archimedes hat mit Sand gerechnet. Womit würdest du eine riesige Zahl zeigen?",
+  q:"Archimedes, „Der Sandrechner“ (sinngemäß)."});
+ WW_T["2027-01-05"]=[{t:"Vor über 2.200 Jahren rechnete ein Grieche aus, wie viele Sandkörner ins Weltall passen. Er kam auf eine Zahl mit 64 Stellen.",b:"Wie viel Sand passt ins Weltall?",go:'data-go="fundrede"'}];}catch(e){}
+
+/* 1.1.2027 (Doreen: „Im Fuchs so einen Formateraum anlegen … um diese anderen Formate ergänzen und da immer die rhetorischen Kniffe trainieren, die man für die einzelnen Formate braucht.“ / Rhetorikkurs: Aula-Stunden, Formate-Werkstatt)
+   Raum „Die Formatkiste“ (tab formate): alle Streit- und Redeformate auf einen Blick, je Ablauf, Rollen, Zeit, was man dafür können muss (mit Wegen in die Trainingsräume). Kein Format ist das richtige.
+   Anekdote: Oxford Union, 9.2.1933, Antrag „This House will in no circumstances fight for its King and Country“, angenommen 275 zu 153 (Oxford Union; vielfach belegt). Sinngemäß übersetzt. */
+var FK_L=[
+ {id:"jd",ic:"⚖️",n:"Jugend debattiert",k:"Wettbewerb",z:"24 Minuten",r:"2 Pro, 2 Contra, Jury",a:"Eröffnungsreden, freie Aussprache, Schlussreden. Gestritten wird über eine Maßnahme: Soll … eingeführt werden?",c:["Sachkenntnis","Gesprächsfähigkeit","Schlussrede auf den Punkt"],go:'data-go="deb"'},
+ {id:"daen",ic:"🇩🇰",n:"Dänische Debatte",k:"Haltung",z:"30 bis 45 Minuten",r:"die ganze Gruppe",a:"Eine These, alle stellen sich auf einer Linie auf, tauschen Gründe aus und dürfen die Seite wechseln. Am Ende die Brücke: Worauf können wir uns einigen?",c:["Zuhören und Zusammenfassen","Meinung ändern dürfen","Brücken bauen"],go:'data-go="daen"'},
+ {id:"opd",ic:"🏛️",n:"Offene Parlamentarische Debatte",k:"Wettbewerb",z:"etwa 60 Minuten",r:"Regierung, Opposition, freie Redner",a:"Wie im Parlament, mit Zwischenfragen und freien Rednerinnen und Rednern aus dem Publikum.",c:["Zwischenfragen stellen und parieren","Stegreifrede","Humor"],go:'data-go="opd"'},
+ {id:"pod",ic:"🎙️",n:"Podiumsdiskussion",k:"Gäste",z:"45 bis 60 Minuten",r:"2 Moderatoren, 3 bis 4 Gäste, Publikum",a:"Gäste mit verschiedenen Positionen, Moderatoren stellen Fragen, am Ende fragt das Publikum. Bei Politikern mehrere Parteien einladen.",c:["Gute Fragen stellen","Nachhaken, ohne unhöflich zu sein","Zeit im Griff behalten"],go:'data-go="redeplan"'},
+ {id:"quart",ic:"🗣️",n:"Streitquartett",k:"Gäste",z:"30 bis 45 Minuten",r:"4 Streitende, 1 Moderation",a:"Vier Leute mit festen Rollen streiten über ein Thema, zum Beispiel ein Buch, einen Film oder eine Schulregel. Lebhaft und gern zugespitzt.",c:["Pointiert urteilen","Widersprechen mit Witz","Beispiele statt Behauptungen"],go:'data-go="sch"'},
+ {id:"thesen",ic:"📋",n:"Thesenrunde",k:"Haltung",z:"20 bis 30 Minuten",r:"Redner mit je einer These, Publikum",a:"Jede These wird in zwei Minuten verteidigt, danach eine Frage aus dem Publikum. Schnell, klar, viele Themen.",c:["Auf den Punkt kommen","Ein starkes Beispiel","Unter Druck antworten"],go:'data-go="begr"'},
+ {id:"oxford",ic:"🗳️",n:"Pro und Contra mit Abstimmung",k:"Publikum",z:"40 bis 50 Minuten",r:"2 Teams, Publikum stimmt ab",a:"Das Publikum stimmt vor und nach der Debatte ab. Gewonnen hat, wer die meisten Meinungen bewegt hat, nicht wer am Ende vorn liegt.",c:["Überzeugen statt überreden","Die Gegenseite ernst nehmen","Ein Bild, das bleibt"],go:'data-go="zbild"'},
+ {id:"fish",ic:"🐟",n:"Fishbowl",k:"Publikum",z:"30 bis 45 Minuten",r:"innerer Kreis, äußerer Kreis",a:"Vier bis fünf Stühle in der Mitte. Wer mitreden will, tippt jemandem auf die Schulter und tauscht. So kommen viele zu Wort.",c:["Anknüpfen an das, was gesagt wurde","Kurz fassen","Den Mut, einzusteigen"],go:'data-go="daen"'},
+ {id:"kreuz",ic:"❓",n:"Kreuzverhör",k:"Gäste",z:"20 bis 30 Minuten",r:"1 Gast oder Expertin, Fragende",a:"Ein Gast stellt eine Position vor, dann fragen zwei vorbereitete Fragende nach. Wie bei Gericht, aber fair.",c:["Fragen, die weiterbringen","Fehlschlüsse erkennen","Höflich hartnäckig bleiben"],go:'data-go="fehl"'},
+ {id:"proso",ic:"🌊",n:"Die Dinge sprechen",k:"Spaß",z:"30 Minuten",r:"Redner in Rollen, Publikum",a:"Die Spree, der Tiergarten und die Stadt streiten miteinander. Jede Rolle spricht in der Ich-Form. Witzig und trotzdem ernst.",c:["Prosopopoiie: Dingen eine Stimme geben","Perspektive wechseln","Anschaulich reden"],go:'data-go="spreerecht"'},
+ {id:"spass",ic:"🎭",n:"Spaßdebatte",k:"Spaß",z:"20 bis 30 Minuten",r:"2 Teams, Moderation",a:"Eine absurde Frage, ernsthaft verhandelt: Sollen Montage abgeschafft werden? Gerade ohne Druck lernt man Argumentieren am besten.",c:["Humor","Logik auch im Absurden","Spontan reagieren"],go:'data-go="fundrede"'},
+ {id:"disp",ic:"🎓",n:"Disputation",k:"Haltung",z:"30 Minuten",r:"Verteidiger, Gegner, Vorsitz",a:"Die alte Form der Universitäten: Eine These wird verteidigt, der Gegner greift an, Schritt für Schritt.",c:["Sauber begründen","Einwände vorwegnehmen","Definieren"],go:'data-go="disput"'}];
+var FK_K=["Alle","Haltung","Gäste","Publikum","Spaß","Wettbewerb"];
+function fkS(){var s=ld("fk",null);return s&&typeof s==="object"?s:{};}
+function viewFormate(){var S=fkS(),F=S.k||"Alle",h='<div class="view faview fkview"><h1>Die Formatkiste</h1><p class="lead">Nicht jeder Streit braucht dieselbe Form. Hier findest du Formate zum Ausprobieren, für den Unterricht und für eine Stunde in der Aula.</p>'
+ +'<div class="njhl"><b>Hier lernst du</b><span>Welche Formate es gibt, wie sie ablaufen und was du für jedes können musst. Dann entscheidest du selbst, welches zu deinem Thema und deinem Publikum passt.</span></div>';
+ h+='<h2 class="drsec">Eine Debatte, die Schlagzeilen machte</h2><p>Am 9. Februar 1933 stritt die Debattiergesellschaft der Universität Oxford über den Satz: „Dieses Haus wird unter keinen Umständen für König und Vaterland kämpfen.“ Die Studenten stimmten mit 275 zu 153 dafür. Die Zeitungen in ganz Großbritannien empörten sich, der Streit ging noch jahrelang weiter.</p>'
+  +'<p class="njf">🦊 Eine Studentendebatte wird zum Thema im ganzen Land. Was macht ein Format so stark, dass es über den Saal hinaus wirkt?</p>';
+ h+='<div class="ffkats">'+FK_K.map(function(k){return '<button class="'+(F===k?"sel":"")+'" data-fmk="k:'+k+'">'+esc(k)+'</button>';}).join("")+'</div>';
+ FK_L.filter(function(x){return F==="Alle"||x.k===F;}).forEach(function(x){h+='<details class="ffk"><summary>'+x.ic+' '+esc(x.n)+' <small class="fkz">'+esc(x.z)+'</small></summary>'
+  +'<p class="ffkat">'+esc(x.k)+'</p><p>'+esc(x.a)+'</p><p><b>Rollen:</b> '+esc(x.r)+'</p><p><b>Das brauchst du dafür:</b></p><ul>'+x.c.map(function(c){return '<li>'+esc(c)+'</li>';}).join("")+'</ul>'
+  +'<button class="rhlnk" '+x.go+'>Dafür trainieren ›</button></details>';});
+ h+='<div class="njbox kvbg"><span>Für eine Aula-Stunde</span>1. Im Zielkurs fragen: Worüber wollt ihr streiten? 2. Ein Format wählen, das zum Thema passt. 3. Rollen verteilen und auf das Format hin trainieren. 4. Das Publikum beteiligen: Fragekarten, Abstimmung vorher und nachher, eine offene Runde. 5. Hinterher gemeinsam auswerten: Was hat funktioniert?</div>';
+ h+='<div class="njhl"><b>Das kannst du jetzt</b><span>Du kennst viele Formate, weißt, was jedes von dir verlangt, und kannst für dein Thema und dein Publikum das passende wählen.</span></div>'
+  +'<p class="small muted">Quelle zur Anekdote: Oxford Union, „King and Country“-Debatte vom 9.2.1933 (Antrag sinngemäß übersetzt).</p></div>';
+ return h;}
+viewInfo=(function(old){return function(){if(ST.tab==="formate")return viewFormate();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fmk]");if(!b||ST.tab!=="formate")return;e.preventDefault();e.stopPropagation();var S=fkS();S.k=b.getAttribute("data-fmk").split(":")[1];sv("fk",S);var y=window.scrollY;render();window.scrollTo(0,y);},true);
+try{RFR.push({id:"formate",ic:"🧰",n:"Die Formatkiste: Wie wollen wir streiten?",reg:"D",d:2,go:'data-go="formate"',tab:"formate",e:"Podium, Streitquartett, Fishbowl, Dänische Debatte, Spaßdebatte und mehr: Ablauf, Rollen und was du dafür können musst.",t:"Das passende Format für Thema und Publikum wählen.",w:"Wenn ihr eine Stunde in der Aula gestaltet."});}catch(e){}
+try{SU_KW.formate="format formate formatkiste podium podiumsdiskussion streitquartett fishbowl thesenrunde oxford abstimmung kreuzverhör spaßdebatte aula veranstaltung jugend debattiert dänische debatte opd disputation";}catch(e){}
+try{if(typeof LZ!=="undefined")LZ.formate="Wie wollen wir streiten?";}catch(e){}
+try{ENTD.unshift({t:"Die Formatkiste",x:"Podium, Fishbowl, Spaßdebatte: Wie wollen wir streiten?",go:'data-go="formate"',e:"🧰",c:"#6B4E2E",neu:"2027-01-15"});if(typeof ENTD_NEU!=="undefined")ENTD_NEU.formate="2027-01-15";}catch(e){}
 
 
 </script></body></html>
