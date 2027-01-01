@@ -10071,6 +10071,8 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .srview .mstipp small{display:block;color:#7a6f8f}
 .srfoto{margin:14px 0}.srfoto img{width:100%;height:auto;border-radius:10px;display:block}.srfoto figcaption{font-size:.92em;margin-top:6px;opacity:.9}.srfoto small{display:block;opacity:.7;margin-top:2px}
 .srgal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.srgal .srfoto{margin:0}
+/* 1.1.2027 23:47 Doreen: Dafür/Dagegen-Kästen auf dem Handy zu schmal (ein Wort pro Zeile) -> auf schmalen Bildschirmen untereinander, gilt für alle .kvw */
+@media (max-width:620px){.kvw{grid-template-columns:1fr}}
 .zbview .zbk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .zbview .zbk button{min-width:48px;background:#FFF8EE;border:2px solid #EADCC8;border-radius:12px;padding:6px 12px;font:inherit;font-weight:800;color:#2B2540;cursor:pointer}
 .zbview .zbk button.sel{border-color:#B5531C;color:#B5531C}
