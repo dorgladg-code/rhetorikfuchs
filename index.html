@@ -10053,6 +10053,9 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 /* 1.1.2027 (Doreen: „Deine Räume geht ein bisschen unter, die Schrift ist so schwach. Vielleicht orange.“) */
 .drfav .drfavk{color:#B5531C;font-weight:800;font-size:1.05em}.drfav .drfavk small{color:#7a6f8f;font-weight:600}
 .drfav{border-color:#E0742A}
+.arteil{display:block;width:100%;text-align:left;background:#FFF8EE;border:2px solid #E0742A;border-radius:18px;padding:12px 16px;margin:10px 0 16px;font:inherit;color:#2B2540;cursor:pointer}
+.arteil small{display:block;font-weight:800;color:#B5531C;font-size:.8em;text-transform:uppercase;letter-spacing:.04em}.arteil b{display:block;font-size:1.15em;margin:4px 0}.arteil span{display:block;color:#4a4060;line-height:1.45}.arteil i{display:block;font-style:normal;margin-top:6px;font-size:.88em;color:#B5531C;font-weight:700}
+.arzur{display:inline-block;margin:0 0 8px}
 </style>
 <script>
 /* =====================================================================
@@ -22731,7 +22734,7 @@ function akwApply(){if(ST.tab!=="akt")return;var v=document.querySelector("#app 
  var old=v.querySelector(".akwweiter");if(old)old.parentNode.removeChild(old);
  var key=(typeof AKTSEL!=="undefined"&&AKTSEL)||"eu",L=(AKW_R[key]||AKW_R._).filter(function(id){return rfRoom(id);});if(!L.length||!nx)return;
  var d=document.createElement("div");d.className="akwweiter";
- d.innerHTML='<h3>Mit diesem Thema weiterüben</h3><div class="akwlist">'+L.map(function(id){var r=rfRoom(id);return '<button class="akwr" '+r.go+'><b>'+esc(r.n.replace(/:.*$/,""))+'</b><small>'+esc(AKW_T[id]||"")+'</small><span>›</span></button>';}).join("")+'</div>';
+ d.innerHTML='<h3>Mit diesem Thema weiterdenken</h3><div class="akwlist">'+L.map(function(id){var r=rfRoom(id);return '<button class="akwr" '+r.go+'><b>'+esc(r.n.replace(/:.*$/,""))+'</b><small>'+esc(AKW_T[id]||"")+'</small><span>›</span></button>';}).join("")+'</div>';
  nx.parentNode.insertBefore(d,nx.nextSibling);}
 /* Tagesquiz wieder sichtbar */
 function akwQuizBtn(){var n=(typeof FV_TAG!=="undefined"&&FV_TAG)?FV_TAG.n:0;
@@ -29738,6 +29741,19 @@ try{
  var M={'data-go="naechst"':"pfau",'data-go="januar27"':"kalender",'data-go="neujahr"':"lupe",'data-go="latein"':"tempel",'data-go="bao"':"bao",'data-go="ziege"':"tueren",'data-go="berlinspree"':"welle",'data-go="archiv"':"archiv"};
  ENTD.forEach(function(k){if(!k.img&&M[k.go]&&!k.sv)k.sv=M[k.go];});
 }catch(e){}
+
+/* 1.1.2027 (Doreen: „Thema der Woche gehört in die Aktuelle Runde … der Aufreger darf ein Teilraum der Aktuellen Runde sein. Warum ein extra Raum? Das gehört alles zusammen.“)
+   Die Aktuelle Runde ist das Zuhause für alles, was diese Woche passiert. Die Streitfrage der Woche (früher eigener Raum „Thema der Woche“) ist jetzt ein Teil davon:
+   Die Karte auf der Startseite führt in die Aktuelle Runde, dort steht die Streitfrage oben als eigener Teil, und sie führt zurück. Kein Inhalt geht verloren.
+   Außerdem: „Mit diesem Thema weiterüben“ heißt jetzt „Mit diesem Thema weiterdenken“ (keine Defizitwörter). */
+drStart=(function(old){return function(){var h=old.apply(this,arguments);try{
+ h=h.replace('<button class="twgo" data-go="thema">Los geht\'s ›</button>','<button class="twgo" data-go="akt">Zur Aktuellen Runde ›</button>');
+ h=h.replace(/(<section class="twhero[^"]*">\s*<p class="[^"]*">)Thema der Woche/,'$1Aktuelle Runde · Thema der Woche');}catch(e){}return h;};})(drStart);
+function arTeil(){if(typeof TW==="undefined")return "";
+ return '<button class="arteil" data-go="thema"><small>Teil dieser Runde · Die Streitfrage der Woche</small><b>'+esc(TW.schlag)+'</b><span>'+esc(TW.teaser)+'</span><i>In vier Schritten: Worum geht’s? Was schreiben die Zeitungen? Und du? Wer hat dazu geredet? ›</i></button>';}
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{
+ if(ST.tab==="thema"&&h.indexOf('class="arzur"')<0){var j=h.indexOf('<h1');if(j>=0)h=h.slice(0,j)+'<button class="rhlnk arzur" data-go="akt">‹ Teil der Aktuellen Runde</button>'+h.slice(j);}}catch(e){}return h;};})(viewInfo);
+render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="akt"&&!document.querySelector(".arteil")){var h1=document.querySelector("main h1");if(h1){var d=document.createElement("div");d.innerHTML=arTeil();if(d.firstChild)h1.parentNode.insertBefore(d.firstChild,h1.nextSibling);}}}catch(e){}return r;};})(render);
 
 
 </script></body></html>
