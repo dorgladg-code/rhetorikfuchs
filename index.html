@@ -29858,7 +29858,7 @@ function viewFundrede(){var L=ffHeute(),S=ffS(),h='<div class="view faview ffvie
    +'<p class="njf">🦊 '+esc(x.f)+'</p><p class="njf">🦊 Wofür könnte diese Geschichte der Anfang sein?</p><div class="kvo">'
    +x.g.map(function(g,j){return '<button class="'+(a.g===j?"sel":"")+'" data-ff="'+x.id+':'+j+'">'+esc(g)+'</button>';}).join("")+'</div>'
    +'<label class="ffl">Dein erster Satz<textarea data-fft="'+x.id+'" rows="3" placeholder="Erst die Szene, dann der Gedanke …">'+esc(a.t||"")+'</textarea></label>'
-   +(x.dq?'<div class="njbox kvbg"><span>Daraus wird eine Debatte</span>'+esc(x.dq)+'</div>':'')+(x.w?'<button class="rhlnk" '+x.w[0]+'>'+esc(x.w[1])+' ›</button>':'')+'<p class="small muted">Bleibt nur auf deinem Gerät.</p><p class="small muted">Quellen: '+esc(x.q)+'</p></details>';});
+   +(x.dq?'<div class="njbox kvbg"><span>Daraus wird eine Debatte</span>'+esc(x.dq)+'</div>':'')+(x.w?'<button class="rhlnk" '+x.w[0]+'>'+esc(x.w[1])+' ›</button>':'')+(x.w2?' <button class="rhlnk" '+x.w2[0]+'>'+esc(x.w2[1])+' ›</button>':'')+'<p class="small muted">Bleibt nur auf deinem Gerät.</p><p class="small muted">Quellen: '+esc(x.q)+'</p></details>';});
  h+='<button class="rhlnk" data-go="einstieg">Mehr Wege hinein: die Einstiegs-Werkstatt ›</button> <button class="rhlnk" data-go="archiv">Alle Fuchsfunde im Fuchsarchiv ›</button>';
  h+='<div class="njhl"><b>Das kannst du jetzt</b><span>Du kannst eine wahre Geschichte als Aufhänger nehmen, den Gedanken dahinter finden und deine Rede mit einem Satz beginnen, der neugierig macht.</span></div></div>';
  return h;}
@@ -29935,6 +29935,27 @@ try{FF_L.push({id:"treppe",d:"2027-01-11",n:"Die Antwort auf der Treppe",k:"Zita
   f:"Übrigens: Auch bei Diderot steht auf Kalendern ein Satz ohne Fundstelle, „Die Entfernung fördert meistens die Bewunderung“. Der Treppengeist dagegen ist echt. Welche Antwort ist dir schon einmal erst auf der Treppe eingefallen?",
   q:"Denis Diderot, Paradoxe sur le comédien (um 1773–1777, erschienen 1830); Wikiquote, „Denis Diderot“."});
  WW_T["2027-01-11"]=[{t:"Dir fällt die perfekte Antwort erst ein, wenn du schon gegangen bist? Dafür hat ein Philosoph vor 250 Jahren ein Wort erfunden.",b:"Die Antwort auf der Treppe",go:'data-go="fundrede"'}];}catch(e){}
+
+/* 1.1.2027 abends (Zitatkalender: „Love the words.“ Dylan Thomas). Wörtlich so nicht als Fundstelle gefunden. Belegt: Antwort an einen Studenten 1951, „Notes on the Art of Poetry“: „I wanted to write poetry in the beginning because I had fallen in love with words.“ (Wikiquote; Gale). Thomas starb 1953, Text gemeinfrei; hier eigene Übersetzung. */
+try{FF_L.push({id:"worte",d:"2027-01-12",n:"In Wörter verliebt",k:"Zitate",dq:"Kommt es in einer Rede mehr auf den Klang der Worte an oder auf ihren Inhalt?",w:['data-go="rede"',"Weiterdenken: die Redeschule"],
+  s:["„Love the words.“ Drei Wörter auf einem Kalenderblatt, darunter Dylan Thomas, der walisische Dichter, gestorben 1953. Genau so hat der Fuchs den Satz bei ihm nicht gefunden.",
+     "Gefunden hat er aber, woher der Gedanke kommt. 1951 schickte ein Student Thomas Fragen, und der antwortete: Er habe mit dem Schreiben angefangen, weil er sich in Wörter verliebt hatte. Erst in ihren Klang, noch bevor er wusste, was sie bedeuten.",
+     "Seine Gedichte las er später selbst vor, auf großen Lesereisen durch Amerika. Die Leute kamen, um zu hören, wie Wörter klingen."],
+  g:["Erst der Klang, dann die Bedeutung","Ein Wort, das ich liebe","Wer Wörter liebt, findet die richtigen"],
+  f:"Welches Wort magst du, nur weil es schön klingt? Sag es laut. Und noch eine Frage: Kann man sich auch in Zahlen verlieben? Viele tun es, weil Zahlen sicher wirken. Aber sind sie wirklich eindeutig?",w2:['data-go="zbild"',"Können Zahlen lügen? Zum Zahlen-Raum"],
+  q:"Dylan Thomas, Antwort an einen Studenten, 1951 („Notes on the Art of Poetry“), nach Wikiquote und Gale; eigene Übersetzung."});
+ WW_T["2027-01-12"]=[{t:"„Love the words.“ Das steht auf Kalendern unter Dylan Thomas. Was er wirklich geschrieben hat, ist noch schöner.",b:"In Wörter verliebt",go:'data-go="fundrede"'}];}catch(e){}
+
+/* 1.1.2027 abends (Zitatkalender: Maria Ward, „Du findest den Weg nur, wenn du dich auf den Weg machst“ – keine Fundstelle gefunden).
+   Belegt: Saint-Omer 1617, ein Jesuit: ihr Eifer werde erkalten, „schließlich sind sie nur Frauen“; Mary Wards Antwort an ihre Gefährtinnen (feinschwarz.net; Congregatio Jesu). Ihre Antwort sinngemäß: Frauen werden in künftigen Zeiten viel tun. 1631 in München als Ketzerin eingesperrt (Angerkloster). Der Fuchs bewertet keine Religion. */
+try{FF_L.push({id:"ward",d:"2027-01-13",n:"„Schließlich sind sie nur Frauen“",k:"Zitate",dq:"Soll man auf eine herablassende Bemerkung sofort antworten oder lieber später mit Taten?",w:['data-raum="sch"',"Weiterdenken: Schopenhauers Konterarena"],
+  s:["1617 in Saint-Omer, einer Stadt im heutigen Nordfrankreich. Eine junge Engländerin, Mary Ward, hat mit anderen Frauen eine Gemeinschaft gegründet, die Mädchen unterrichten will. Damals war das fast unerhört.",
+     "Ein Geistlicher macht sich darüber lustig: Ihr Eifer werde bald erkalten, schließlich seien sie nur Frauen. Mary Ward antwortet ihren verunsicherten Gefährtinnen sinngemäß: Es gibt keinen Grund, warum Frauen weniger können sollten. Frauen werden in künftigen Zeiten viel tun.",
+     "Leicht wurde es nicht. 1631 ließ die Kirche sie in München als Ketzerin einsperren. Ihre Schulen aber gibt es bis heute. Und der Satz auf dem Kalender, „Du findest den Weg nur, wenn du dich auf den Weg machst“? Den hat der Fuchs bei ihr nicht gefunden."],
+  g:["Die Antwort, die erst die Zukunft gibt","Nur Frauen, nur Kinder, nur Schüler?","Mut heißt weitermachen"],
+  f:"Mary Ward hat nicht zurückgeschimpft. Sie hat ihren Leuten Mut gemacht und weitergemacht. Welche Antwort auf „Du bist doch nur …“ findest du stärker: die schlagfertige sofort oder die lange, mit Taten?",
+  q:"feinschwarz.net (Theologisches Feuilleton) zur Rede von 1617; Congregatio Jesu; Mary Wards Antwort sinngemäß. Der Kalender-Satz ohne Fundstelle."});
+ WW_T["2027-01-13"]=[{t:"„Schließlich sind sie nur Frauen.“ Das sagte 1617 ein Geistlicher über Mary Ward und ihre Gefährtinnen. Ihre Antwort wirkt bis heute.",b:"„Schließlich sind sie nur Frauen“",go:'data-go="fundrede"'}];}catch(e){}
 
 /* 1.1.2027 (Doreen: „Grundrechte für die Spree. Komm, lass uns einen Raum machen.“ / „Grundrechte für die alte Eiche im Tiergarten.“ / „Die Spree als Klägerin vor Gericht.“)
    Raum „Grundrechte für die Spree?“ (tab spreerecht). Rhetorik vorn, Recht als Stoff. Der Fuchs fragt, er urteilt nicht; Pro und Contra gleich stark.
@@ -30015,7 +30036,13 @@ function viewZbild(){var S=zbS(),k=S.k||"12",h='<div class="view faview zbview">
   +'<label class="ffl">Dein Zahlenbild zum Riechen<textarea data-zbt="briechen" rows="2" placeholder="So viel wie …">'+esc((S.b||{}).riechen||"")+'</textarea></label>';
 h+='<h2 class="drsec">Fünf Werkzeuge</h2><div class="zbw">'+ZB_W.map(function(w){return '<div class="kvc"><b>'+w[0]+' '+esc(w[1])+'</b><small>'+esc(w[2])+'</small></div>';}).join("")+'</div>'
   +'<div class="njbox mstipp"><span>Tipp von Quintilian</span>Der römische Redelehrer rät sinngemäß: Erzähl nicht nur, was geschah, sondern stell es den Zuhörern vor Augen, so dass sie es zu sehen meinen. Er nennt das Anschaulichkeit. <small>(Ausbildung des Redners, VIII 3,61–62)</small></div>';
- h+='<h2 class="drsec">Die Fairness-Probe</h2><p>Wie groß ist eigentlich „ein Fußballfeld“? Die Fußballregeln erlauben eine Länge von 90 bis 120 Metern und eine Breite von 45 bis 90 Metern. Das kleinste erlaubte Feld ist also weniger als halb so groß wie das größte. Oft gemeint sind 105 mal 68 Meter, rund 7.000 Quadratmeter.</p>'
+ h+='<h2 class="drsec">Können Zahlen lügen?</h2><p>Viele verlassen sich gern auf Zahlen, weil sie sicher wirken. Die Zahl selbst lügt nicht. Aber wie man sie sagt, kann ganz verschiedene Bilder erzeugen.</p><div class="zbw">'
+  +'<div class="kvc"><b>🥛 Halb voll oder halb leer</b><small>100 Milliliter Wasser in einem 200-Milliliter-Glas: halb voll oder halb leer? Beides stimmt, aber es klingt ganz anders.</small></div>'
+  +'<div class="kvc"><b>📈 „Das Risiko hat sich verdoppelt!“</b><small>Klingt dramatisch. Es kann aber heißen: Statt einem von 10.000 Menschen sind es jetzt zwei von 10.000. Das eine ist das relative Risiko (doppelt so viel), das andere das absolute (ein Mensch mehr unter 10.000).</small></div>'
+  +'<div class="kvc"><b>💶 „Nur 99 Cent“</b><small>99 Cent wirken viel billiger als ein Euro, obwohl der Unterschied einen Cent beträgt.</small></div>'
+  +'<div class="kvc"><b>🍞 Viel Geld, nichts wert</b><small>1923, Inflation: Im August kostete ein Kilo Brot rund 69.000 Mark, im November über 200 Milliarden. Wer Milliarden hatte, war trotzdem arm. Eine Zahl sagt nur etwas, wenn man weiß, was man dafür bekommt. (Quelle: LeMO, Deutsches Historisches Museum)</small></div></div>'
+  +'<p class="njf">🦊 Wenn du in einer Rede eine Zahl nennst: Sag beides, die große Schlagzeile und die ehrliche Grundlage. Wer das tut, wirkt glaubwürdiger, nicht schwächer.</p>';
+h+='<h2 class="drsec">Die Fairness-Probe</h2><p>Wie groß ist eigentlich „ein Fußballfeld“? Die Fußballregeln erlauben eine Länge von 90 bis 120 Metern und eine Breite von 45 bis 90 Metern. Das kleinste erlaubte Feld ist also weniger als halb so groß wie das größte. Oft gemeint sind 105 mal 68 Meter, rund 7.000 Quadratmeter.</p>'
   +'<p class="njf">🦊 Ein Bild soll helfen, nicht beeindrucken. Bevor du eins benutzt: Stimmt die Rechnung? Und würde die Gegenseite das Bild auch so wählen?</p>';
  h+='<h2 class="drsec">Jetzt du</h2><p>Such für jede Zahl ein Bild. Danach zeigt der Fuchs, was ihm eingefallen ist. Seins ist nicht das richtige, nur ein weiteres.</p>';
  ZB_A.forEach(function(a,i){var t=(S.a||{})[i]||"";h+='<div class="zbaufg"><b>'+esc(a[0])+'</b><textarea data-zbt="a'+i+'" rows="2" placeholder="Das ist so viel wie …">'+esc(t)+'</textarea>'
@@ -30029,7 +30056,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  var p=b.getAttribute("data-zbx").split(":"),S=zbS();if(p[0]==="k")S.k=p[1];else S["z"+p[1]]=1;sv("zb",S);var y=window.scrollY;render();window.scrollTo(0,y);},true);
 document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute("data-zbt"))return;var id=t.getAttribute("data-zbt"),S=zbS(),g=id[0]==="b"?"b":"a",key=id.slice(1);S[g]=S[g]||{};S[g][key]=String(t.value).slice(0,400);sv("zb",S);},true);
 try{RFR.push({id:"zbild",ic:"🔭",n:"Zahlen, die man sieht, hört und schmeckt",reg:"S",d:2,go:'data-go="zbild"',tab:"zbild",e:"Elf Fußballfelder, ein Dutzend, ein Pfefferkorn statt der Erde: Zahlen werden zu Bildern. Und du prüfst, ob das Bild fair ist.",t:"Zahlen anschaulich machen, für Rede, Kommentar und Präsentation.",w:"Wenn deine Rede eine große Zahl enthält."});}catch(e){}
-try{SU_KW.zbild="sinne schmecken hören fühlen riechen zucker zuckerwürfel dezibel lautstärke zahl zahlen zahlenbild bild vergleich fußballfeld dutzend anschaulich evidentia archimedes sandrechner pro kopf milliarde million statistik veranschaulichen";}catch(e){}
+try{SU_KW.zbild="relatives risiko absolutes risiko halb voll halb leer framing lügen sinne schmecken hören fühlen riechen zucker zuckerwürfel dezibel lautstärke zahl zahlen zahlenbild bild vergleich fußballfeld dutzend anschaulich evidentia archimedes sandrechner pro kopf milliarde million statistik veranschaulichen";}catch(e){}
 try{if(typeof LZ!=="undefined")LZ.zbild="Wie macht man eine Zahl sichtbar?";}catch(e){}
 try{ENTD.unshift({t:"Zahlen, die man sieht, hört und schmeckt",x:"Wäre die Sonne ein Fußball, wie groß wäre die Erde?",go:'data-go="zbild"',e:"🔭",c:"#5A4A8A",neu:"2027-01-12"});if(typeof ENTD_NEU!=="undefined")ENTD_NEU.zbild="2027-01-12";}catch(e){}
 try{FF_L.push({id:"sand",d:"2027-01-05",n:"Wie viel Sand passt ins Weltall?",k:"Wissenschaft",dq:"Sollen Zahlen in Reden immer in Bilder übersetzt werden?",w:['data-go="zbild"',"Weiterdenken: Zahlen, die man sieht, hört und schmeckt"],
