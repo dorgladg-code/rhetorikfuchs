@@ -10056,6 +10056,18 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .arteil{display:block;width:100%;text-align:left;background:#FFF8EE;border:2px solid #E0742A;border-radius:18px;padding:12px 16px;margin:10px 0 16px;font:inherit;color:#2B2540;cursor:pointer}
 .arteil small{display:block;font-weight:800;color:#B5531C;font-size:.8em;text-transform:uppercase;letter-spacing:.04em}.arteil b{display:block;font-size:1.15em;margin:4px 0}.arteil span{display:block;color:#4a4060;line-height:1.45}.arteil i{display:block;font-style:normal;margin-top:6px;font-size:.88em;color:#B5531C;font-weight:700}
 .arzur{display:inline-block;margin:0 0 8px}
+.ffview .ffk{background:#fff;border:1px solid #EADCC8;border-radius:16px;padding:10px 14px;margin:0 0 10px}
+.ffview .ffk summary{font-weight:800;cursor:pointer;color:#2B2540}
+.ffview .ffk p{line-height:1.5}
+.ffl{display:block;font-weight:700;margin:6px 0 2px}.ffl textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;border:2px solid #EADCC8;border-radius:12px;padding:8px 10px;font:inherit}
+.ffview .ffkat{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#B5531C;margin:6px 0 0}
+.srview .srlist{padding-left:18px;line-height:1.5}
+.srview .srk{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px}
+.srview .srk button{text-align:left;background:#FFF8EE;border:2px solid #EADCC8;border-radius:14px;padding:9px 12px;font:inherit;color:#2B2540;cursor:pointer}
+.srview .srk button.sel{border-color:#B5531C}.srview .srk small{display:block;margin-top:2px;color:#5d5470;line-height:1.4}
+.srview .srdq{font-weight:800;font-size:1.05em;color:#2B2540}
+.srview .srgo{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.srview .mstipp small{display:block;color:#7a6f8f}
 </style>
 <script>
 /* =====================================================================
@@ -29783,6 +29795,94 @@ function mvHTML(){var S=mvS(),h='<h2 class="drsec">Der Doppel-Merz</h2><p class=
 viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{if(ST.tab!=="neujahr"||h.indexOf('data-mv=')>=0)return h;var i=h.indexOf('<div class="njbox njpanne njcic">');if(i<0)return h;return h.slice(0,i)+mvHTML()+h.slice(i);}catch(e){return h;}};})(viewInfo);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-mv]");if(!b||ST.tab!=="neujahr")return;e.preventDefault();e.stopPropagation();var p=b.getAttribute("data-mv").split(":"),S=mvS();
  if(p[0]==="w"&&S.w===undefined)S.w=+p[1];else if(p[0]!=="w")S[p[0]]=+p[1];sv("mv",S);var y=window.scrollY;render();window.scrollTo(0,y);},true);
+
+/* 1.1.2027 (Doreen: „Diese kleinen Anekdötchen … die haben wir dann auf dem Eingangszettel und die müssen wir ins Archiv bringen und die müssen wir aber auch irgendwie als Redeanfänge machen.“ / „Wer weiß denn sowas? ist ja eine wahre Fundgrube.“)
+   Die Sendung ist nur Ideenquelle. Jede Geschichte ist an der Originalquelle geprüft, keine Fragen aus der Sendung übernommen.
+   Raum „Aus Fuchsfunden werden Redeanfänge“ (tab fundrede): jede Geschichte ab ihrem Tag, neueste zuerst, mit Gedanken zur Wahl und einem eigenen ersten Satz (nur lokal). Der Fuchs schlägt vor, er bewertet nicht. */
+var FF_L=[
+ {id:"affe",d:"2027-01-02",n:"Wem gehört das Affen-Selfie?",
+  s:["2011 ließ der britische Naturfotograf David Slater im Dschungel von Indonesien seine Kamera liegen. Ein Schopfmakak namens Naruto griff zu, grinste in die Linse und drückte ab. Das Bild ging um die Welt.",
+     "2015 zog die Tierrechtsorganisation PETA im Namen des Affen vor ein Gericht in den USA: Das Urheberrecht an dem Foto gehöre Naruto. 2017 einigten sich PETA und Slater. Er sollte ein Viertel seiner künftigen Einnahmen aus dem Bild für den Schutz der Makaken spenden.",
+     "Doch das Gericht machte weiter. Der Kläger war ja Naruto, und der hatte dem Vergleich nie zugestimmt. 2018 entschied es: Ein Tier kann kein Urheber sein."],
+  k:"Recht und Verantwortung",dq:"Sollen Tiere und Natur vor Gericht klagen dürfen?",w:['data-go="spreerecht"',"Weiterdenken: Grundrechte für die Spree?"],
+  g:["Wem gehört, was wir machen?","Wer darf für andere sprechen?","Ein Zufall ist noch kein Werk"],
+  f:"Passt zu heute: Seit dem 1. Januar 2027 gehören Brechts Texte allen. Wann gehört ein Werk jemandem, und wann allen?",
+  q:"Legal Tribune Online, 12.9.2017 und 24.4.2018 (US Court of Appeals, Ninth Circuit, Urteil vom 23.4.2018, Az. 16-15469); t-online, 24.4.2018. Das Foto zeigen wir nicht, um seine Rechte wurde ja gestritten."},
+ {id:"holz",d:"2027-01-03",n:"Flaschenpost aus Holz",
+  s:["2016 warfen Forschende der Universität Oldenburg die ersten kleinen Holzschiffchen in die Nordsee, an Küsten, in Flüsse und auf Schifffahrtswege. Fast 100.000 sollten es werden. Holz schwimmt ähnlich wie Plastik.",
+     "Auf jedem Täfelchen steht eine Nummer und die Bitte: Melden Sie, wo Sie mich gefunden haben. So lernen die Forschenden, woher der Plastikmüll kommt und wo er an Land gespült wird.",
+     "Im Frühjahr 2018 wehte wochenlang Ostwind. Da drehte sich die Strömung der Nordsee um, und die Täfelchen trieben bis an die britische Küste. Gemerkt haben die Forschenden das durch die Meldungen der Menschen am Strand."],
+  k:"Umwelt",dq:"Soll Deutschland weitere Einwegprodukte aus Plastik verbieten?",
+  g:["Kleine Leute, große Wirkung","Wer mitmacht, sieht mehr","Was wir wegwerfen, kommt zurück"],
+  f:"Die Forschenden nennen die Täfelchen eine moderne Flaschenpost. Welche Nachricht würdest du verschicken?",
+  q:"Universität Oldenburg, Pressemitteilungen 2016, 2017 und 2019 (Projekt „Makroplastik in der südlichen Nordsee“)."}];
+try{WW_T["2027-01-02"]=[{t:"Ein Affe drückt auf den Auslöser, und danach streiten Menschen jahrelang vor Gericht. Um die Frage: Wem gehört das Foto?",b:"Wem gehört das Affen-Selfie?",go:'data-go="fundrede"'}];
+ WW_T["2027-01-03"]=[{t:"Tausende Holzschiffchen treiben in der Nordsee, jedes mit einer Nummer. Wer eins findet, hilft der Forschung. Und einmal drehte sich dabei das ganze Meer um.",b:"Flaschenpost aus Holz",go:'data-go="fundrede"'}];}catch(e){}
+function ffHeute(){var t="";try{t=heuteTag();}catch(e){}return FF_L.filter(function(x){return !t||x.d<=t;}).reverse();}
+function ffS(){var s=ld("ff",null);return s&&typeof s==="object"?s:{};}
+function viewFundrede(){var L=ffHeute(),S=ffS(),h='<div class="view faview ffview"><h1>Aus Fuchsfunden werden Redeanfänge</h1>'
+ +'<div class="njhl"><b>Hier lernst du</b><span>Eine kleine wahre Geschichte kann eine ganze Rede eröffnen. Du lernst, in einem Fund den Gedanken zu entdecken und daraus deinen ersten Satz zu machen.</span></div>';
+ if(!L.length)h+='<p class="lead">Morgen liegt hier die erste Geschichte.</p>';
+ L.forEach(function(x,i){var a=S[x.id]||{};
+  h+='<details class="ffk"'+(i===0?" open":"")+'><summary>'+esc(x.n)+'</summary>'+(x.k?'<p class="ffkat">'+esc(x.k)+'</p>':'')+x.s.map(function(p){return '<p>'+esc(p)+'</p>';}).join("")
+   +'<p class="njf">🦊 '+esc(x.f)+'</p><p class="njf">🦊 Wofür könnte diese Geschichte der Anfang sein?</p><div class="kvo">'
+   +x.g.map(function(g,j){return '<button class="'+(a.g===j?"sel":"")+'" data-ff="'+x.id+':'+j+'">'+esc(g)+'</button>';}).join("")+'</div>'
+   +'<label class="ffl">Dein erster Satz<textarea data-fft="'+x.id+'" rows="3" placeholder="Erst die Szene, dann der Gedanke …">'+esc(a.t||"")+'</textarea></label>'
+   +(x.dq?'<div class="njbox kvbg"><span>Daraus wird eine Debatte</span>'+esc(x.dq)+'</div>':'')+(x.w?'<button class="rhlnk" '+x.w[0]+'>'+esc(x.w[1])+' ›</button>':'')+'<p class="small muted">Bleibt nur auf deinem Gerät.</p><p class="small muted">Quellen: '+esc(x.q)+'</p></details>';});
+ h+='<button class="rhlnk" data-go="einstieg">Mehr Wege hinein: die Einstiegs-Werkstatt ›</button> <button class="rhlnk" data-go="archiv">Alle Fuchsfunde im Fuchsarchiv ›</button>';
+ h+='<div class="njhl"><b>Das kannst du jetzt</b><span>Du kannst eine wahre Geschichte als Aufhänger nehmen, den Gedanken dahinter finden und deine Rede mit einem Satz beginnen, der neugierig macht.</span></div></div>';
+ return h;}
+viewInfo=(function(old){return function(){if(ST.tab==="fundrede")return viewFundrede();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ff]");if(!b||ST.tab!=="fundrede")return;e.preventDefault();e.stopPropagation();
+ var p=b.getAttribute("data-ff").split(":"),S=ffS();S[p[0]]=S[p[0]]||{};S[p[0]].g=+p[1];sv("ff",S);
+ var op=[].map.call(document.querySelectorAll(".ffk"),function(d){return d.open;}),y=window.scrollY;render();[].forEach.call(document.querySelectorAll(".ffk"),function(d,i){d.open=!!op[i];});window.scrollTo(0,y);},true);
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute("data-fft"))return;var id=t.getAttribute("data-fft"),S=ffS();S[id]=S[id]||{};S[id].t=String(t.value).slice(0,600);sv("ff",S);},true);
+wwHTML=(function(old){return function(){var h=old.apply(this,arguments);if(!h||!ffHeute().length)return h;return h.replace(/<\/section>$/,'<button class="rhlnk faweg" data-go="fundrede">Aus Fuchsfunden werden Redeanfänge ›</button></section>');};})(wwHTML);
+try{RFR.push({id:"fundrede",ic:"🎙️",n:"Aus Fuchsfunden werden Redeanfänge",reg:"D",d:1,go:'data-go="fundrede"',tab:"fundrede",e:"Kleine wahre Geschichten, jede geprüft an ihrer Quelle. Du findest den Gedanken dahinter und schreibst deinen ersten Satz.",t:"Mit einer Geschichte eine Rede eröffnen.",w:"Wenn du einen Anfang suchst, der neugierig macht."});}catch(e){}
+try{SU_KW.fundrede="fuchsfund fuchsfunde redeanfang aufhänger anekdote geschichte einstieg affe selfie naruto urheberrecht holzdrifter nordsee plastik flaschenpost";}catch(e){}
+try{if(typeof LZ!=="undefined")LZ.fundrede="Wie wird aus einer Geschichte ein Anfang?";}catch(e){}
+
+/* 1.1.2027 (Doreen: „Grundrechte für die Spree. Komm, lass uns einen Raum machen.“ / „Grundrechte für die alte Eiche im Tiergarten.“ / „Die Spree als Klägerin vor Gericht.“)
+   Raum „Grundrechte für die Spree?“ (tab spreerecht). Rhetorik vorn, Recht als Stoff. Der Fuchs fragt, er urteilt nicht; Pro und Contra gleich stark.
+   Belege: Mar Menor: Ley 19/2022 (LTO „Rechte der Natur international“; daswetter.com; derStandard). Ecuador 2008 Art. 71 (NABU); Atrato 2016 (LTO); Whanganui 2017 (Tagesspiegel).
+   BGB bis 1990 „Tiere sind Sachen“, Tiere in Deutschland keine Rechtspersonen (Max-Planck-Gesellschaft, „Das Recht zu klagen“). Lliuya/RWE: OLG Hamm 28.5.2025, 5 U 15/17 (justiz.nrw; MPG).
+   Tiergarten: von 200.000 Bäumen rund 700 übrig; Ernst Reuter pflanzt am 17.3.1949 eine Linde am Großen Stern (Bezirksamt Mitte, PM 128/2019; berlin.de).
+   Dicke Marie: Stieleiche im Tegeler Forst, ältester Baum Berlins, Name nach der Köchin der Humboldts (visitberlin; taz: „800 bis 900 Jahre soll sie sein“).
+   Quintilian, Inst. orat. IX 2,31 (Prosopopoiie: auch Städte und Völker bekommen eine Stimme), sinngemäß. Art. 20a GG; Umwelt-Rechtsbehelfsgesetz (Verbandsklage). */
+var SR_K=[["spree","🌊","Die Spree","Fließt seit Jahrtausenden durch die Stadt, die nach ihr gebaut ist."],
+ ["linde","🌳","Die Reuter-Linde im Tiergarten","Nach dem Krieg standen von 200.000 Bäumen im Tiergarten nur noch rund 700. Die Menschen hatten sie nach dem Krieg als Brennholz geschlagen. Am 17. März 1949 pflanzte Bürgermeister Ernst Reuter am Großen Stern eine Linde, den ersten Baum für den neuen Tiergarten."],
+ ["marie","🌰","Die Dicke Marie in Tegel","Berlins ältester Baum, eine Eiche im Tegeler Forst. Sie soll 800 bis 900 Jahre alt sein, älter als die Stadt. Die Brüder Humboldt sollen sie nach ihrer Köchin benannt haben."]];
+var SR_P=["Was zerstört wird, kann sich nicht selbst wehren. Mit eigenen Rechten könnte die Natur selbst klagen, bevor ein Mensch zu Schaden kommt.","Menschen vor Ort bekämen eine Stimme für ihren Fluss oder ihren Baum. Beim Mar Menor darf jede Bürgerin und jeder Bürger für die Lagune eintreten.","Recht verändert sich. Bis 1990 stand im Gesetz: Tiere sind Sachen. Heute klingt das seltsam."];
+var SR_C=["Wer spricht für Fluss oder Baum, und wer kontrolliert diese Leute? Die Natur kann niemandem sagen, dass sie falsch vertreten wird.","Zu Rechten gehören meistens Pflichten. Ein Fluss oder ein Baum kann keine Pflicht erfüllen.","Schutz gibt es schon: Das Grundgesetz verpflichtet den Staat in Artikel 20a, die natürlichen Lebensgrundlagen zu schützen. Umweltverbände können vor Gericht ziehen."];
+function srS(){var s=ld("sr",null);return s&&typeof s==="object"?s:{};}
+function viewSpreerecht(){var S=srS(),h='<div class="view faview srview"><h1>Grundrechte für die Spree?</h1>'
+ +'<div class="njhl"><b>Hier lernst du</b><span>Eine Idee, die erst abwegig klingt, ernst zu nehmen: Du prüfst sie mit Argumenten dafür und dagegen, und du lässt die Natur selbst zu Wort kommen. Das ist ein uraltes Stilmittel der Rhetorik.</span></div>';
+ h+='<h2 class="drsec">Eine Lagune zieht vor Gericht</h2><p>An der Küste von Spanien liegt das Mar Menor, die größte Salzwasserlagune Europas. Dünger von den Feldern ließ das Wasser kippen, immer wieder trieben tote Fische ans Ufer. Da sammelten Bürgerinnen und Bürger Unterschriften. 2022 beschloss das spanische Parlament: Die Lagune ist eine Rechtsperson. Seitdem darf jeder Mensch für sie eintreten, auch vor Gericht.</p>'
+  +'<p class="njf">🦊 Ein See mit Rechten. Klingt das für dich abwegig oder folgerichtig?</p><div class="kvo">'+["Abwegig","Folgerichtig","Ich bin noch unsicher"].map(function(x,i){return '<button class="'+(S.a===i?"sel":"")+'" data-sr="a:'+i+'">'+esc(x)+'</button>';}).join("")+'</div>';
+ if(S.a!==undefined)h+='<p class="njr">🦊 Alles drei ist ein guter Anfang. Übrigens: Bis 1990 stand im deutschen Gesetz „Tiere sind Sachen“. Was heute selbstverständlich ist, klang früher oft abwegig, und manches Abwegige bleibt es zu Recht. Genau das macht den Streit spannend.</p>';
+ h+='<h2 class="drsec">Wo Natur schon Rechte hat</h2><ul class="srlist"><li><b>Ecuador, 2008:</b> Als erstes Land der Welt schreibt es Rechte der Natur in die Verfassung.</li><li><b>Kolumbien, 2016:</b> Das Verfassungsgericht erkennt den Fluss Atrato als Rechtssubjekt an.</li><li><b>Neuseeland, 2017:</b> Der Fluss Whanganui wird Rechtsperson. Für die Māori ist er ein Vorfahr.</li><li><b>Spanien, 2022:</b> das Mar Menor, als erstes Ökosystem in Europa.</li></ul>'
+  +'<div class="njbox kvbg"><span>Und wenn ein Mensch für seine Landschaft klagt?</span>Der peruanische Bergführer Saúl Luciano Lliuya verklagte den Energiekonzern RWE: Der Klimawandel lasse einen Gletschersee über seinem Dorf wachsen. Im Mai 2025 wies das Oberlandesgericht Hamm die Klage ab, weil es für sein Haus keine konkrete Gefahr sah. Zugleich hielt es für möglich, dass große Konzerne grundsätzlich für Klimaschäden haften. Beide Seiten sahen sich bestätigt.</div>';
+ h+='<h2 class="drsec">Und in Berlin?</h2><p class="njf">🦊 Wer in Berlin bekommt bei dir eigene Rechte? Such dir eine Kandidatin aus.</p><div class="srk">'
+  +SR_K.map(function(k){return '<button class="'+(S.k===k[0]?"sel":"")+'" data-sr="k:'+k[0]+'"><b>'+k[1]+' '+esc(k[2])+'</b><small>'+esc(k[3])+'</small></button>';}).join("")+'</div>';
+ var K=null;SR_K.forEach(function(k){if(k[0]===S.k)K=k;});var nm=K?K[2]:"die Spree";
+ h+='<h2 class="drsec">Die Debatte</h2><p class="srdq">Soll '+esc(K?nm.replace(/^Die /,"die "):"die Spree")+' eigene Rechte bekommen und vor Gericht klagen dürfen?</p>'
+  +'<div class="kvw"><div class="kvc"><b>Dafür</b><ul>'+SR_P.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></div><div class="kvc"><b>Dagegen</b><ul>'+SR_C.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></div></div>'
+  +'<p class="njf">🦊 Welches Argument der Gegenseite musst du ernst nehmen, wenn du deine Rede hältst? Wer das Gegenargument kennt, redet überzeugender.</p>';
+ h+='<h2 class="drsec">Lass '+esc(K?nm.replace(/^Die /,"die "):"die Spree")+' sprechen</h2><p>In der Rhetorik heißt das Prosopopoiie: Du gibst einem Ort, einem Ding oder einem Tier eine eigene Stimme. Dann spricht nicht jemand über den Fluss oder den Baum, sondern Fluss oder Baum selbst.</p>'
+  +'<div class="njbox mstipp"><span>Tipp von Quintilian</span>Der römische Redelehrer schreibt sinngemäß: In dieser Redeweise dürfen sogar Städte und Völker eine Stimme bekommen. <small>(Ausbildung des Redners, IX 2,31)</small></div>'
+  +'<label class="ffl">Der erste Satz, gesprochen von '+esc(K?nm.replace(/^Die /,"der "):"der Spree")+'<textarea data-srt="1" rows="3" placeholder="Ich bin älter als eure Stadt …">'+esc(S.t||"")+'</textarea></label><p class="small muted">Bleibt nur auf deinem Gerät.</p>'
+  +'<div class="srgo"><button class="rhlnk" data-go="berlinspree">Noch ein Streit um die Spree: Baden in der Spree? ›</button><button class="rhlnk" data-go="fundrede">Und der Affe mit dem Selfie? ›</button></div>';
+ h+='<div class="njhl"><b>Das kannst du jetzt</b><span>Du kannst eine ungewöhnliche Idee fair prüfen, die stärksten Argumente beider Seiten nennen und eine Rede aus der Sicht eines Flusses oder Baumes beginnen.</span></div>'
+  +'<p class="small muted">Quellen: Legal Tribune Online, „Rechte der Natur international“; NABU, „Eigenrechte der Natur“; Tagesspiegel; derStandard; Max-Planck-Gesellschaft, „Das Recht zu klagen“; Justiz NRW, OLG Hamm 28.5.2025 (5 U 15/17); Bezirksamt Mitte, Pressemitteilung 128/2019; berlin.de, Tiergarten; visitBerlin und taz zur Dicken Marie; Grundgesetz Art. 20a.</p></div>';
+ return h;}
+viewInfo=(function(old){return function(){if(ST.tab==="spreerecht")return viewSpreerecht();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-sr]");if(!b||ST.tab!=="spreerecht")return;e.preventDefault();e.stopPropagation();
+ var p=b.getAttribute("data-sr").split(":"),S=srS();S[p[0]]=p[0]==="a"?+p[1]:p[1];sv("sr",S);var y=window.scrollY;render();window.scrollTo(0,y);},true);
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute("data-srt"))return;var S=srS();S.t=String(t.value).slice(0,600);sv("sr",S);},true);
+try{RFR.push({id:"spreerecht",ic:"⚖️",n:"Grundrechte für die Spree?",reg:"S",d:2,go:'data-go="spreerecht"',tab:"spreerecht",e:"In Spanien darf eine Lagune vor Gericht, in Neuseeland ein Fluss. Und die Spree? Oder die Linde im Tiergarten?",t:"Eine abwegige Idee fair prüfen und die Natur selbst sprechen lassen.",w:"Wenn du an der Spree stehst oder unter einem alten Baum."});}catch(e){}
+try{SU_KW.spreerecht="spree rechte der natur grundrechte rechtsperson rechtssubjekt klage gericht mar menor whanganui atrato ecuador tiergarten linde reuter dicke marie eiche baum prosopopoiie personifikation lliuya rwe klimaklage umwelt";}catch(e){}
+try{if(typeof LZ!=="undefined")LZ.spreerecht="Darf ein Fluss klagen?";}catch(e){}
+try{ENTD.unshift({t:"Grundrechte für die Spree?",x:"Ein Fluss vor Gericht: abwegig oder folgerichtig?",go:'data-go="spreerecht"',e:"⚖️",c:"#2F4E6E",neu:"2027-01-09"});if(typeof ENTD_NEU!=="undefined")ENTD_NEU.spreerecht="2027-01-09";}catch(e){}
 
 
 </script></body></html>
