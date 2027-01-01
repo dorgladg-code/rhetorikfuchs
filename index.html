@@ -10037,6 +10037,13 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .twhero.twlow .twh{font-size:1.2rem;color:#2B2540}
 .twhero.twlow .twt{color:#4a4060}
 .twhero.twlow *:not(button):not(.twn):not([class*="num"]){color:inherit}
+.kvw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
+.kvc{background:#fff;border:1px solid #EADCC8;border-radius:16px;padding:10px 12px}.kvc b{display:block;color:#2B2540}.kvc small{display:block;color:#7a6f8f;font-size:.78em;margin-bottom:4px}
+.kvc ul{margin:0;padding-left:16px;font-size:.88em;line-height:1.45}
+.kvo{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
+.kvo button{text-align:left;background:#FFF8EE;border:2px solid #EADCC8;border-radius:14px;padding:9px 12px;font:inherit;color:#2B2540;cursor:pointer}
+.kvo button.ok{border-color:#2F5D50;background:#EEF5F0}.kvo button.no{opacity:.5;text-decoration:line-through}.kvo button.sel{border-color:#B5531C}
+.kvbg{margin:10px 0}
 </style>
 <script>
 /* =====================================================================
@@ -29657,6 +29664,29 @@ drStart=(function(old){return function(){var h=old.apply(this,arguments);try{var
  var re=/<section\b|<\/section>/g,d=0,m,e=-1;re.lastIndex=a;while((m=re.exec(h))){if(m[0]==="</section>"){d--;if(d===0){e=m.index+10;break;}}else d++;}
  if(e<0)return h;var tw=h.slice(a,e).replace('<section class="twhero','<section class="twhero twlow');var rest=h.slice(0,a)+h.slice(e);
  var i=rest.indexOf('<section class="entd">');if(i<0||i<a)return h;return rest.slice(0,i)+tw+rest.slice(i);}catch(x){}return h;};})(drStart);
+
+/* 1.1.2027 (Doreen: „Jetzt fehlt bloß noch die falsche Rede.“ / „Das muss der Fuchs ja auch feststellen, dass so ein Ereignis gar nicht angesprochen worden ist.“ / „Das wissen die aber nicht, dass es 86 Tschernobyl war.“)
+   Station im Raum „Neujahrsansprachen“: Kohls zwei Reden nebeneinander. Der Fuchs fragt, er urteilt nicht.
+   Belege: Silvester 1985: DIE WELT, 31.12.1985, S. 1 (Auszüge; archive.org „DieWelt1985GermanyGerman“, Ausgabe #303).
+   Silvester 1986: Bulletin der Bundesregierung (Neujahrsansprache 1987, Wortlaut; die Wörter Tschernobyl, Reaktor, Kernkraft, Strahlung, Rhein kommen nicht vor).
+   Panne: taz, 2.1.1987; Time, Januar 1987 (Steuerreform-Satz). Hintergrund 1986: Reaktorunfall Tschernobyl 26.4.1986; Bundesumweltministerium im Juni 1986 gegründet; Brand bei Sandoz in Basel 1.11.1986, Gift im Rhein. */
+var KV_S=[["Die Stimmung: Pessimismus ist vorbei, überall spürt man Zuversicht.",0],["Die Arbeitsplätze sind wieder sicher, eine halbe Million neue entstehen.",0],["Ab 1. Januar 1986 entlastet die erste Stufe der Steuerreform die Familien.",1],["„Wir wollen Frieden schaffen mit immer weniger Waffen!“",0]];
+function kvS(){var s=ld("kv",null);return s&&typeof s==="object"?s:{};}
+function kvHTML(){var S=kvS(),h='<h2 class="drsec">Zwei Reden nebeneinander</h2><p class="njsub">Was lief an Silvester 1986 in der ARD, und was hätte laufen sollen? Die alte Rede steht nicht im Netz, aber die Zeitung „Die Welt“ hat am 31. Dezember 1985 Auszüge gedruckt.</p>';
+ h+='<div class="kvw"><div class="kvc"><b>Silvester 1985</b><small>lief 1986 aus Versehen noch einmal</small><ul><li>Zuversicht statt Pessimismus</li><li>Arbeitsplätze, mit Zahlen</li><li>Preise, Staatsfinanzen, Steuerreform</li><li>Rentner</li><li>Umwelt</li><li>Frieden und Abrüstung</li><li>Landsleute in der DDR</li></ul></div>'
+  +'<div class="kvc"><b>Silvester 1986</b><small>die Rede, die laufen sollte</small><ul><li>Zuversicht für die Zukunft</li><li>Arbeitslose, ohne Zahlen</li><li>–</li><li>Ältere Mitbürger</li><li>Umwelt</li><li>Abrüstung</li><li>Landsleute in der DDR</li><li>Neu: Aufruf zur Bundestagswahl am 25. Januar</li></ul></div></div>';
+ h+='<p class="njf">🦊 Fast dieselbe Reihenfolge. Wer an Silvester 1986 die alte Rede hörte: Welcher Satz hätte dich stutzig machen müssen?</p><div class="kvo">'
+  +KV_S.map(function(x,i){var c=S.w===undefined?"":(x[1]?"ok":(S.w===i?"no":""));return '<button class="'+c+'" data-kv="w:'+i+'"'+(S.w!==undefined?" disabled":"")+'>'+esc(x[0])+'</button>';}).join("")+'</div>';
+ if(S.w!==undefined){h+='<p class="njr">'+(KV_S[S.w][1]?"Genau. ":"Der verräterische Satz ist ein anderer. ")+'Eine Steuerreform „ab 1. Januar 1986“ kündigt man nicht am Ende von 1986 an. Das Magazin Time hat genau diesen Satz 1987 aufgespießt. Die anderen Sätze hätten fast in jedes Jahr gepasst.</p>';
+  h+='<div class="njbox kvbg"><span>Was 1986 los war</span>Am 26. April 1986 explodierte im Kernkraftwerk Tschernobyl in der damaligen Sowjetunion ein Reaktor. Radioaktive Wolken zogen bis nach Deutschland. Eltern fragten sich, ob ihre Kinder noch im Sandkasten spielen dürfen. Im Juni gründete die Bundesregierung ein eigenes Umweltministerium. Und im November brannte in Basel eine Chemiefabrik, giftiges Löschwasser floss in den Rhein.</div>';
+  h+='<p class="njf">🦊 Jetzt die richtige Rede von 1986. Zur Umwelt sagt Kohl: Verschmutzung macht nicht an Grenzen halt, Deutschland in der Mitte Europas ist besonders betroffen. Und: „Umweltvergiftung vernichtet Zukunft.“ Das Wort Tschernobyl fällt nicht.</p>'
+   +'<div class="kvo">'+["Er meint Tschernobyl, auch ohne den Namen","Er meint etwas ganz anderes","Das kann ich nicht sicher sagen"].map(function(x,i){return '<button class="'+(S.t===i?"sel":"")+'" data-kv="t:'+i+'">'+esc(x)+'</button>';}).join("")+'</div>';
+  if(S.t!==undefined)h+='<p class="njr">🦊 Das entscheidest du. Eine Frage zum Weiterdenken: Warum nennt jemand in einer Rede das größte Ereignis des Jahres nicht beim Namen? Vielleicht, um keine Angst zu machen. Vielleicht, um bei der Zuversicht zu bleiben. Vielleicht aus einem Grund, der dir einfällt. Und was gewinnt eine Rede, wenn sie es doch tut?</p>';}
+ h+='<p class="small muted">Quellen: Die Welt, 31.12.1985, S. 1 (Auszüge); Bulletin der Bundesregierung, Neujahrsansprache 1986/87; taz, 2.1.1987; Time, Januar 1987.</p>';
+ return h;}
+viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{if(ST.tab!=="neujahr"||h.indexOf('class="kvw"')>=0)return h;var i=h.indexOf('<div class="njbox njpanne njcic">');if(i<0)return h;return h.slice(0,i)+kvHTML()+h.slice(i);}catch(e){return h;}};})(viewInfo);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-kv]");if(!b||ST.tab!=="neujahr")return;e.preventDefault();e.stopPropagation();var p=b.getAttribute("data-kv").split(":"),S=kvS();
+ if(p[0]==="w"&&S.w===undefined)S.w=+p[1];else if(p[0]==="t")S.t=+p[1];sv("kv",S);var y=window.scrollY;render();window.scrollTo(0,y);},true);
 
 
 </script></body></html>
