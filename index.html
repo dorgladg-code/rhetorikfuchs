@@ -29755,5 +29755,12 @@ viewInfo=(function(old){return function(){var h=old.apply(this,arguments);try{
  if(ST.tab==="thema"&&h.indexOf('class="arzur"')<0){var j=h.indexOf('<h1');if(j>=0)h=h.slice(0,j)+'<button class="rhlnk arzur" data-go="akt">‹ Teil der Aktuellen Runde</button>'+h.slice(j);}}catch(e){}return h;};})(viewInfo);
 render=(function(old){return function(){var r=old.apply(this,arguments);try{if(ST.tab==="akt"&&!document.querySelector(".arteil")){var h1=document.querySelector("main h1");if(h1){var d=document.createElement("div");d.innerHTML=arTeil();if(d.firstChild)h1.parentNode.insertBefore(d.firstChild,h1.nextSibling);}}}catch(e){}return r;};})(render);
 
+/* 1.1.2027 (Doreen: Eine Freundin hat „Mitmischen“ erst beim Erklären verstanden. Das Wort bleibt, aber ein Halbsatz macht klar: Es geht ums Sich-Einmischen, Teilhaben.)
+   Dazu im Menü „Lernen, üben, verstehen“ → „Lernen, entdecken, verstehen“ (kein Übungswort). */
+var MM_SUB="Sich einmischen: vor Ort, gemeinsam, im Museum";
+try{DR_T.drmischen[2]=MM_SUB;}catch(e){}
+try{MF_WEG.drmischen[2]=MM_SUB;MF_WEG.drdenken[2]="Lernen, entdecken, verstehen";}catch(e){}
+drStart=(function(old){return function(){var h=old.apply(this,arguments);try{h=h.split("<small>Vor Ort, gemeinsam, im Museum</small>").join("<small>"+MM_SUB+"</small>");}catch(e){}return h;};})(drStart);
+
 
 </script></body></html>
