@@ -28512,7 +28512,7 @@ function hutWechsel(){try{if(typeof saisonArt==="function"&&saisonArt()==="weih"
 render=(function(old){return function(){var r=old.apply(this,arguments);hutWechsel();return r;};})(render);
 setTimeout(hutWechsel,0);setTimeout(hutWechsel,80);setTimeout(hutWechsel,400);
 /* 30.12. spät (Doreen): Nur am 1. Januar beim Öffnen der App ein paar Glücksklee-Blätter, die sanft herunterschweben. Kein Pop-up, blockiert nichts, verschwindet nach wenigen Sekunden. */
-function kleeRegen(){try{var d=SAISON_TEST||new Date();if(!(d.getMonth()===0&&d.getDate()===1))return;
+function kleeRegen(){try{var d=SAISON_TEST||new Date();if(!(d.getMonth()===0&&d.getDate()<=4))return;
  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  if(document.getElementById("kleeregen"))return;
  var box=document.createElement("div");box.id="kleeregen";box.setAttribute("aria-hidden","true");
@@ -28522,6 +28522,7 @@ function kleeRegen(){try{var d=SAISON_TEST||new Date();if(!(d.getMonth()===0&&d.
   s.innerHTML=blatt;box.appendChild(s);}
  document.body.appendChild(box);setTimeout(function(){box.parentNode&&box.parentNode.removeChild(box);},7500);}catch(e){}}
 setTimeout(kleeRegen,700);
+/* 1.1. 19:55 (Doreen): Kleeregen bleibt bis einschließlich Montag 4.1., damit die Schüler ihn sehen. */
 
 /* 30.12.2026 spät (Doreen): „Streit mit dem Buch“. Die wichtigsten Thesen eines Buchs als Streitfragen, direkt an der Buchkarte.
    Regel: Thesen nur sinngemäß, kurz, mit Kapitelangabe; dazu eine Gegenstimme; keine Textstellen. Was es im Fuchs schon gibt, wird nur verlinkt.
