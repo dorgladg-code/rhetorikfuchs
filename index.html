@@ -10118,6 +10118,30 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .zbpl td,.zbpl th{font-size:.92em;vertical-align:top}
 .zbpl li{margin:4px 0}
 .fkview .fkz{font-weight:400;color:#7a6f8f;font-size:.8em;margin-left:4px}
+.smbild{margin:8px 0 14px}.smbild svg{width:100%;height:auto;display:block;max-width:560px;margin:0 auto}.smbild figcaption,.smfl figcaption{text-align:center;font-size:.92em;opacity:.8;margin-top:6px}
+.smlor,.smbox{background:#fff;border:1px solid #EADCC8;border-radius:18px;padding:12px 14px;margin:10px 0}
+.smlor svg,.smfl svg{width:100%;height:auto;display:block}
+.smfl{margin:12px 0}
+.smleg{font-size:.88em;margin:6px 0;display:flex;flex-wrap:wrap;gap:4px 14px}.smleg span{white-space:nowrap}
+.smdb,.smdo{display:inline-block;width:18px;height:3px;background:#3B5C86;border-radius:2px;vertical-align:middle}.smdo{background:#E0742A}
+.smdiff,.smsich{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.smdiff button,.smsich button{flex:1 1 0;min-width:0;font-size:.92em;border:1.5px solid #D9C9B2;background:#FFF8EE;border-radius:12px;padding:8px 6px;font:inherit;font-weight:700;color:#2B2540;cursor:pointer}
+.smdiff button small{display:block;font-weight:400;font-size:.8em;opacity:.8}
+.smdiff button.on,.smsich button.on{background:#3B5C86;border-color:#3B5C86;color:#fff}
+.smerg{margin:6px 0 0;font-weight:600}
+.smbox h3{margin:2px 0 6px;font-size:1.05em}.smz{margin:0;font-size:.82em;letter-spacing:.02em;color:#8B5A2B}
+.smnetz{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;touch-action:manipulation}
+.smn{cursor:pointer;outline:none}.smn:focus-visible circle{stroke:#E0742A;stroke-width:3}
+.smn.smsel circle:not(.smpuls){stroke:#E0742A;stroke-width:3.5}
+@media (prefers-reduced-motion:no-preference){.smpuls{animation:smp 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes smp{0%,100%{opacity:.35}50%{opacity:1}}}
+.smtxt{background:#FFF8EE;border-radius:14px;padding:10px 12px;margin:8px 0}.smtxt p{margin:4px 0}
+.smtk{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sms{font-size:.78em;border-radius:10px;padding:1px 8px;font-weight:700}.smsb{background:#3B5C86;color:#fff}.smsw{background:#7D93B5;color:#fff}.smsm{background:#fff;border:1px dashed #8B7E6E;color:#2B2540}
+.smhint{font-size:.9em;color:#8B5A2B}
+.smzahl{font-size:.88em;opacity:.8;margin:6px 0}
+.smres,.smgo{border:1.5px solid #D9C9B2;background:#fff;border-radius:12px;padding:8px 14px;font:inherit;font-weight:700;color:#2B2540;cursor:pointer;margin-top:6px}
+.smgo{background:#E0742A;border-color:#E0742A;color:#fff}
+.smown input{width:100%;box-sizing:border-box;margin:6px 0}
 </style>
 <script>
 /* =====================================================================
@@ -27452,17 +27476,18 @@ try{var WOJ={"stand": "2026-12-29", "h": [{"ic": "🌎", "t": "USA greifen Kuba 
 /* 29.12.2026 (Doreen): Statt fünf Formaten nebeneinander ein Thema der Woche mit einer Schlagzeile, „die sofort einen hochkochen lässt“,
    und vier Stationen: Worum geht's? · Wie berichten die Zeitungen? · Und du? · Wer hat dazu geredet?
    Nachtrag 30.12. spät: t-online (Jerry Moran, Republikaner, vor dem Angriff); Tagesspiegel-Liveblog (Brief von 18 US-Senatoren, Sondersitzung UN-Sicherheitsrat). Quellen: ORF (YouGov), ZDFheute, taz, Tagesspiegel, FOCUS, t-online, Al Jazeera, Wikipedia (Ablauf), jeweils 28.12.2026. Zeitungskommentare nur sinngemäß. */
-var TW={id:"kuba26",kw:"Thema der Woche · 29.12.2026",schlag:"Darf ein Präsident allein in den Krieg ziehen?",
- teaser:"In der Nacht zum 28. Dezember ließ Donald Trump Ziele im Hafen von Havanna bombardieren. Den Kongress hat er vorher nicht gefragt.",
+var TW={id:"kuba26",kw:"Thema der Woche · 29.12.2026 · ergänzt am 2.1.2027",schlag:"Darf ein Präsident allein in den Krieg ziehen?",
+ teaser:"In der Nacht zum 28. Dezember ließ Donald Trump Ziele im Hafen von Havanna bombardieren, ohne den Kongress zu fragen. In der Nacht zum 2. Januar griffen die USA und Israel erneut den Iran an.",
  fakten:["US-Kampfjets haben im Hafen von Havanna eine Militäranlage und eine Werft bombardiert. Die US-Regierung sagt, dort seien Kampfdrohnen gebaut worden.",
   "Unabhängig prüfbare Belege für eine Bedrohung der USA gibt es bisher nicht. Fachleute bezweifeln sie.",
-  "Kuba hat die diplomatischen Beziehungen zu den USA abgebrochen. Trump bietet zugleich Gespräche an und droht mit weiteren Angriffen."],
+  "Kuba hat die diplomatischen Beziehungen zu den USA abgebrochen. Trump bietet zugleich Gespräche an und droht mit weiteren Angriffen.",
+  "Neu am 2. Januar: Die USA und Israel starten eine neue Angriffswelle gegen den Iran, mit dem sie seit Ende Februar 2026 Krieg führen. Der Iran antwortet mit Gegenangriffen auf Israel und auf Einrichtungen in der Region."],
  regeln:[["Die Verfassung","Nur der Kongress darf einen Krieg erklären. Der Präsident ist Oberbefehlshaber der Streitkräfte."],
   ["Das Gesetz von 1973","Nach der War Powers Resolution muss der Präsident den Kongress binnen 48 Stunden informieren. Ohne Zustimmung muss ein Einsatz nach 60 Tagen enden, mit 30 Tagen für den Abzug."],
   ["Der Streit","Präsidenten beider Parteien haben oft ohne Kriegserklärung Angriffe befohlen. Ob das erlaubt ist, ist seit Jahrzehnten umstritten."]],
  pie:{t:"Umfrage in den USA: Gewalt, um in Kuba die Macht zu übernehmen?",teile:[["dagegen",53,"#3B5C86"],["dafür",17,"#E0742A"],["unentschlossen",30,"#E8DCCD"]],e:"von 100 Befragten"},
  pieq:"Mehr als zwei Drittel meinten außerdem: Vorher muss der Kongress zustimmen.",piesrc:"YouGov, laut ORF, 28.12.2026",
- zeit:[["Senat","18 US-Senatorinnen und Senatoren fordern Trump in einem Brief auf, ohne Zustimmung des Kongresses keine weiteren Angriffe zu befehlen. Kuba sei keine unmittelbare Bedrohung."],["UNO","Der UN-Sicherheitsrat setzt eine Sondersitzung an."],["Kongress","Am 3. Januar tritt der neue Kongress zusammen. Seit den Wahlen im November haben die Demokraten in beiden Kammern die Mehrheit."]],
+ zeit:[["Senat","18 US-Senatorinnen und Senatoren fordern Trump in einem Brief auf, ohne Zustimmung des Kongresses keine weiteren Angriffe zu befehlen. Kuba sei keine unmittelbare Bedrohung."],["UNO","Der UN-Sicherheitsrat setzt eine Sondersitzung an."],["Kongress","Am 3. Januar tritt der neue Kongress zusammen. Seit den Wahlen im November haben die Demokraten in beiden Kammern die Mehrheit. Der Demokrat Hakeem Jeffries kündigt ein Gesetz an, das den Krieg gegen den Iran beenden soll. Auch die Angriffe auf Kuba sollen in Anhörungen zur Sprache kommen."],["Deine Prognose","Was wird der Kongress tun, und was folgt daraus? Schreib deine Vermutung auf und prüfe sie in einer Woche."]],
  zeitungen:[
   {z:"taz",blick:"Das Recht",k:"Der Angriff bricht eindeutig das Völkerrecht. Keine von Trumps Begründungen erlaubt einen Militärschlag, auch nicht die, dass Kuba eine Diktatur ist.",m:"Freie Wahlen kann man nicht herbeibomben.",u:"https://taz.de/Angriff-auf-Kuba-ist-Voelkerrechtsbruch/!6241230/"},
   {z:"Tagesspiegel",blick:"Die Macht",k:"Dass die mächtigen USA das viel schwächere Kuba bombardieren, zeigt keine Stärke, sondern Schwäche. Die Regierung in Havanna wird dadurch nicht wanken.",m:"Ein Zeichen der Schwäche, das die Welt unsicherer macht.",u:"https://www.tagesspiegel.de/internationales/trumps-angriff-auf-kuba-ein-zeichen-der-schwache-das-die-welt-unsicherer-macht-16458334.html"},
@@ -27478,7 +27503,7 @@ var TW={id:"kuba26",kw:"Thema der Woche · 29.12.2026",schlag:"Darf ein Präside
   ["Jerry Moran","Republikaner, Senator aus Kansas, vor dem Angriff","Von Kuba gehe keine unmittelbare Bedrohung für die USA aus. Ein Angriff sei deshalb nicht gerechtfertigt.","Sachargument statt Parteitreue: Gibt es die Bedrohung?","Was ändert sich, wenn jemand aus Trumps eigener Partei schon vorher warnt?"],
   ["Der Fraktionschef der Demokraten im Senat","Senat","Trump habe ein Nachbarland angegriffen, ohne den geringsten Beleg für eine Bedrohung vorzulegen. Ab Januar werde der Kongress genauer hinschauen.","Beweislast umkehren: Wer angreift, muss belegen","Reicht ein Beleg, oder müsste der Kongress vorher zustimmen?"]],
  links:[["ZDFheute: Nachrichten zu Kuba","https://www.zdfheute.de"],["Al Jazeera: Reaktionen im Kongress (englisch)","https://www.aljazeera.com/news/2026/12/28/us-congress-reacts-to-trumps-military-attack-on-cuba"]],
- src:"ORF (YouGov), ZDFheute, taz, Tagesspiegel, FOCUS, t-online, Al Jazeera, Wikipedia, alle 28.12.2026. Zeitungskommentare und Reden sinngemäß."};
+ src:"ORF (YouGov), ZDFheute, taz, Tagesspiegel, FOCUS, t-online, Al Jazeera, Wikipedia, alle 28.12.2026; Iran: ORF, SRF, ZDFheute, 2.1.2027. Zeitungskommentare und Reden sinngemäß."};
 var TWS=(function(){try{var s=ld("thema",null);return s&&typeof s==="object"?s:{};}catch(e){return {};}})();
 function twSv(){try{sv("thema",TWS);}catch(e){}}
 function twHero(){return '<section class="twhero"><p class="twk">'+esc(TW.kw)+'</p><h2 class="twh">'+esc(TW.schlag)+'</h2><p class="twt">'+esc(TW.teaser)+'</p><div class="twst">'
@@ -27504,7 +27529,7 @@ function viewThema(){var T=TW,P=TWS[T.id]||{},h='<div class="drw twv"><button cl
  h+='<h2 class="drsec"><span class="twn">4</span> Wer hat dazu geredet?</h2><p class="drsub">Drei Stimmen vom 28. Dezember, sinngemäß. Der Fuchs stellt an jede dieselben Fragen: Was ist belegt? Welches Mittel wirkt?</p><div class="drparl">';
  T.reden.forEach(function(r){h+='<div class="drpr"><p class="drprf">'+esc(r[0])+' <small>'+esc(r[1])+'</small></p><p>'+esc(r[2])+'</p><p class="drprm"><b>Mittel:</b> '+esc(r[3])+'</p><p class="drprq"><b>Der Fuchs fragt:</b> '+esc(r[4])+'</p></div>';});
  h+='</div>';
- h+='<h2 class="drsec">Weiter</h2><div class="drlist"><button class="drli" data-go="akt"><b>Aktuelle Runde: USA und Kuba<small>Hintergründe, Reaktionen der Welt, García Márquez</small></b><i>›</i></button><button class="drli" data-go="dinge"><b>Wem gehören die Dinge im Museum?<small>Guatemala: Wer bestimmt von außen?</small></b><i>›</i></button>'
+ h+='<h2 class="drsec">Weiter</h2><div class="drlist"><button class="drli" data-go="akt"><b>Aktuelle Runde: USA und Kuba<small>Hintergründe, Reaktionen der Welt, García Márquez</small></b><i>›</i></button><button class="drli" data-go="schmetterling"><b>Die Schmetterlingsmaschine<small>Ein Ereignis, und was daraus alles folgen kann</small></b><i>›</i></button><button class="drli" data-go="dinge"><b>Wem gehören die Dinge im Museum?<small>Guatemala: Wer bestimmt von außen?</small></b><i>›</i></button>'
   +T.links.map(function(l){return '<a class="drli" href="'+l[1]+'" target="_blank" rel="noopener"><b>'+esc(l[0])+'</b><i>↗</i></a>';}).join("")+'</div>';
  h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du trennst, was belegt ist und was behauptet wird, vergleichst, wie Zeitungen dasselbe Ereignis deuten, und begründest, wer über Krieg entscheiden soll. Und du hältst die Gegenfrage aus.</p></div>';
  h+='<p class="uzsrc">Quellen: '+esc(T.src)+'</p>';
@@ -30470,6 +30495,147 @@ try{RFR.push({id:"formate",ic:"🧰",n:"Die Formatkiste: Wie wollen wir streiten
 try{SU_KW.formate="format formate formatkiste positionslinie meinungslinie podium podiumsdiskussion streitquartett fishbowl thesenrunde oxford abstimmung kreuzverhör spaßdebatte aula veranstaltung jugend debattiert dänische debatte opd disputation";}catch(e){}
 try{if(typeof LZ!=="undefined")LZ.formate="Wie wollen wir streiten?";}catch(e){}
 try{ENTD.unshift({t:"Die Formatkiste",x:"Podium, Fishbowl, Spaßdebatte: Wie wollen wir streiten?",go:'data-go="formate"',e:"🧰",c:"#6B4E2E",neu:"2027-01-15"});if(typeof ENTD_NEU!=="undefined")ENTD_NEU.formate="2027-01-15";}catch(e){}
+
+/* 2.1.2027 (Doreen): „Flügelschlag-Schmetterlingsraum … die Schüler geben ein Ereignis im Kleinen ein … wie so eine Schmetterlingsmaschine.“
+   „Der Fuchs soll das alles erfahrbar machen … keine Konfliktanalyse … ein Gefühl für die Vernetzung bekommen.“ Einstieg der Globalisierungsreihe.
+   Quellen Lorenz: Science News (Lorenz-Vortrag 1963, Möwe; Titel 1972), MIT Technology Review 2011 (0.506127 -> 0.506), WMO-Nachruf 2008 (Möwe statt Schmetterling),
+   Nature Geoscience 2008; Titel 1972 von Philip Merilees (arXiv-Übersicht). Gleichungen: Lorenz, Deterministic Nonperiodic Flow, J. Atmos. Sci. 20, 1963 (sigma 10, r 28, b 8/3).
+   Suez: Reuters/AFP (IOL 28.3.2021: >360 Schiffe, 11 Schiffe ~130.000 Tiere aus Rumänien, ~100 Ölschiffe, Ölpreis), NPR/KUOW (110 Container IKEA, 80 Tee, franz. Eiche),
+   Bloomberg via Farm Progress (Gaspreise Europa), Freitag (Ever Greet, 3.000 Seemeilen), Insurance Journal/Reuters 9.4.2021 (Rotterdam ~10 % mehr), SCMP (Container, Verspätung),
+   entrepreneur.com (IKEA: minor impact), web.de (ca. 12 % Welthandel).
+   Hormus: EIA 16.6.2025 (2024: 20 Mio. b/d ≈ 20 % des Verbrauchs), ZDFheute (ca. 50 km), Statista/EIA (Asien, Pipelines SA/VAE), Bundestag WD „Aktueller Begriff“ (LNG Katar/VAE),
+   ORF/t-online/ZDFheute 2.1.2027 (Angriffe, Begründung Hormus, Kongress). */
+var SM=ld("sm",{open:{},sel:{},own:null,d:0});
+function smSv(){sv("sm",SM);}
+var SM_F={b:1,w:0.7,m:0.45},SM_FN={b:"sicher",w:"wahrscheinlich",m:"möglich"};
+var SM_NETZE={
+ suez:{t:"Ein Windstoß im Suezkanal",z:"März 2021 · alles belegt",n:[
+  {k:"Wind am Kanal",x:"23. März 2021: Starker Wind und ein Sandsturm drücken das Containerschiff Ever Given schräg in den Suezkanal. Das Schiff ist 400 Meter lang, fast so lang wie vier Fußballfelder.",s:"b"},
+  {p:0,k:"Kanal dicht",x:"Sechs Tage lang kommt kein Schiff mehr durch. Sonst fährt hier rund ein Achtel des Welthandels.",s:"b"},
+  {p:1,k:"Schiffsstau",x:"Vor beiden Enden des Kanals stauen sich die Schiffe, am Ende mehr als 360.",s:"b"},
+  {p:2,k:"130.000 Tiere",x:"Auf elf Schiffen aus Rumänien warten rund 130.000 Tiere auf die Weiterfahrt.",s:"b"},
+  {p:2,k:"Ölpreis",x:"Rund 100 Schiffe mit Öl warten. Der Ölpreis springt hoch und fällt am nächsten Tag wieder.",s:"b"},
+  {p:2,k:"Gas in Europa",x:"Schiffe mit Flüssiggas für Europa kommen zu spät. In Europa steigen die Gaspreise.",s:"b"},
+  {p:1,k:"Ums Kap",x:"Das Schwesterschiff Ever Greet dreht um und fährt um die Südspitze Afrikas, rund 3.000 Seemeilen mehr.",s:"b"},
+  {p:0,k:"Fracht an Bord",x:"Auf der Ever Given und den wartenden Schiffen stecken unter anderem 110 Container mit IKEA-Möbeln, 80 Container Tee und Eichenholz, das aus China nach Frankreich zurückkommt.",s:"b"},
+  {p:7,k:"IKEA: kaum",x:"IKEA meldet, die Kundschaft werde davon kaum etwas merken. Nicht jeder Flügelschlag wird zum Sturm.",s:"b"},
+  {p:1,k:"Rotterdam",x:"Nach der Öffnung kommen alle auf einmal an. Rotterdam erwartet wochenlang rund zehn Prozent mehr Container pro Tag als sonst.",s:"b"},
+  {p:9,k:"Container fehlen",x:"Leere Container stecken in Europa fest und fehlen in Asien. Im April sind Schiffe von Shanghai nach Rotterdam rund eine Woche verspätet, im Vorjahr waren es knapp drei Tage.",s:"b"},
+  {p:10,k:"Regal in Berlin?",x:"Ob deshalb in Berlin ein Regal leer blieb, lässt sich nicht mehr sicher sagen. Zu viele andere Dinge spielen mit. Hier endet, was man belegen kann.",s:"m"}]},
+ hormus:{t:"Eine Nacht im Januar",z:"2. Januar 2027 · läuft gerade",n:[
+  {k:"Angriff",x:"In der Nacht auf den 2. Januar 2027 greifen die USA und Israel Ziele im Iran an. Als einen Grund nennt Trump Angriffe auf Frachtschiffe in der Straße von Hormus.",s:"b"},
+  {p:0,k:"Hormus",x:"Die Meerenge zwischen Iran und Oman ist an der engsten Stelle rund 50 Kilometer breit. 2024 fuhr hier Öl für rund ein Fünftel des Weltverbrauchs durch.",s:"b"},
+  {p:1,k:"Asien",x:"Der größte Teil dieses Öls fährt nach Asien, vor allem nach China, Indien, Japan und Südkorea.",s:"b"},
+  {p:1,k:"Kaum Umwege",x:"Nur Saudi-Arabien und die Vereinigten Arabischen Emirate haben Pipelines, die an der Meerenge vorbeiführen.",s:"b"},
+  {p:1,k:"Flüssiggas",x:"Auch das Flüssiggas aus Katar und den Emiraten muss hier durch.",s:"b"},
+  {p:1,k:"Ölpreis?",x:"Fachleute warnen: Schon eine kurze Störung kann den Ölpreis stark steigen lassen. Ob es so kommt, ist offen.",s:"w"},
+  {p:5,k:"Tanken",x:"Steigt der Ölpreis, wird meist auch das Tanken in Berlin teurer.",s:"w"},
+  {p:6,k:"Aufschwung?",x:"Teure Energie belastet Unternehmen und Haushalte. Was wird dann aus dem Aufschwung, den die Wirtschaftsverbände für dieses Jahr fordern?",s:"m"},
+  {p:0,k:"Kongress",x:"Am 3. Januar tritt der neue US-Kongress zusammen. Die Demokraten haben dort jetzt die Mehrheit und wollen den Krieg mit einem Gesetz beenden.",s:"b"},
+  {p:8,k:"Und dann?",x:"Wie es weitergeht, weiß niemand. Hier fängt das Netz an, das du selbst weiterdenkst.",s:"m"}]}};
+/* ---------- Lorenz ---------- */
+function smLorenz(x0,T){var s=10,r=28,b=8/3,dt=0.01,x=x0,y=1,z=1,o=[];
+ function f(x,y,z){return [s*(y-x),x*(r-z)-y,x*y-b*z];}
+ for(var i=0;i<=T/dt;i++){if(i%5===0)o.push([x,y,z]);var k1=f(x,y,z),k2=f(x+dt/2*k1[0],y+dt/2*k1[1],z+dt/2*k1[2]),k3=f(x+dt/2*k2[0],y+dt/2*k2[1],z+dt/2*k2[2]),k4=f(x+dt*k3[0],y+dt*k3[1],z+dt*k3[2]);
+  x+=dt/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);y+=dt/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);z+=dt/6*(k1[2]+2*k2[2]+2*k3[2]+k4[2]);}
+ return o;}
+var SM_DIFF=[["0,000127","Lorenz 1961",0.000127],["0,000001","hundertmal kleiner",0.000001],["0,000000001","eine Milliardstel",0.000000001]];
+function smLorenzHTML(){var D=SM_DIFF[SM.d]||SM_DIFF[0],T=40,a=smLorenz(0.506127,T),c=smLorenz(0.506127-D[2],T),W=360,H=170,n=a.length,ta=-1;
+ function pl(A){return A.map(function(p,i){return (i*W/(n-1)).toFixed(1)+","+(H/2-p[0]*H/44).toFixed(1);}).join(" ");}
+ for(var i=0;i<n;i++){if(Math.abs(a[i][0]-c[i][0])>3){ta=i;break;}}
+ var tx=ta<0?null:(ta*T/(n-1)),xs=ta<0?0:(ta*W/(n-1));
+ var h='<div class="smlor"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Zwei Kurven, die lange gleich laufen und sich dann trennen"><line x1="0" y1="'+H/2+'" x2="'+W+'" y2="'+H/2+'" stroke="#E8DCCD"/>'
+  +(ta>=0?'<line x1="'+xs.toFixed(1)+'" y1="0" x2="'+xs.toFixed(1)+'" y2="'+H+'" stroke="#B4541A" stroke-dasharray="4 4"/>':'')
+  +'<polyline fill="none" stroke="#3B5C86" stroke-width="2" points="'+pl(a)+'"/><polyline fill="none" stroke="#E0742A" stroke-width="2" stroke-dasharray="1 0" opacity=".85" points="'+pl(c)+'"/></svg>'
+  +'<p class="smleg"><span><i class="smdb"></i> Start 0,506127</span><span><i class="smdo"></i> Start um '+D[0]+' kleiner</span></p>'
+  +'<div class="smdiff" role="group" aria-label="Wie groß ist der Unterschied am Anfang?">'+SM_DIFF.map(function(d,i){return '<button data-smd="'+i+'"'+(i===SM.d?' class="on"':'')+'>'+d[0]+'<small>'+d[1]+'</small></button>';}).join("")+'</div>'
+  +'<p class="smerg">'+(tx===null?'In dieser Zeit laufen die Linien noch zusammen. Aber auch sie trennen sich, nur später.':'Die Linien laufen lange gleich. Ab etwa Zeitpunkt '+Math.round(tx)+' von '+T+' fliegen sie auseinander, obwohl der Unterschied am Anfang nur '+D[0]+' war.')+'</p></div>';
+ return h;}
+function smFluegelHTML(){var p=smLorenz(1,40),W=360,H=200;
+ var pts=p.slice(40).map(function(q){return (W/2+q[0]*7.2).toFixed(1)+","+(H-6-q[2]*3.6).toFixed(1);}).join(" ");
+ return '<figure class="smfl"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Die Bahn der Lorenz-Gleichungen, sie sieht aus wie zwei Flügel"><polyline fill="none" stroke="#3B5C86" stroke-width=".8" opacity=".8" points="'+pts+'"/></svg><figcaption>Dieselben Gleichungen, anders gezeichnet. Die Bahn kreist mal um den linken, mal um den rechten Flügel, und niemand kann lange vorhersagen, wann sie wechselt.</figcaption></figure>';}
+/* ---------- Netz ---------- */
+function smKids(N,i){var k=[];N.forEach(function(n,j){if(n.p===i)k.push(j);});return k;}
+function smLayout(N,vis){var pos={},row=0,md=0;
+ function walk(i,d){pos[i]=[22+d*46,24+row*46,d];row++;if(d>md)md=d;smKids(N,i).filter(function(j){return vis[j];}).forEach(function(j){walk(j,d+1);});}
+ walk(0,0);pos.W=360;pos.H=row*46+6;return pos;}
+function smAlpha(N,i){var a=1,g=0;while(i!=null&&g<20){a*=SM_F[N[i].s]||1;i=N[i].p;g++;}return a;}
+function smLabel(t){t=String(t);if(t.length<=13)return [t];var c=t.lastIndexOf(" ",13);if(c<4)c=13;return [t.slice(0,c),t.slice(c).trim().slice(0,13)];}
+function smSVG(id,N,vis,sel){var P=smLayout(N,vis),h='<svg class="smnetz" viewBox="0 0 '+P.W+' '+P.H+'" role="img" aria-label="Ein Netz aus Folgen, das beim Antippen wächst">';
+ N.forEach(function(n,i){if(!vis[i]||n.p==null||!P[n.p])return;var a=P[n.p],b=P[i];h+='<path d="M'+a[0]+' '+a[1]+'V'+b[1]+'H'+b[0]+'" fill="none" stroke="#8B7E6E" stroke-width="1.8" opacity="'+smAlpha(N,i).toFixed(2)+'"'+(n.s==="m"?' stroke-dasharray="4 4"':n.s==="w"?' stroke-dasharray="8 3"':'')+'/>';});
+ N.forEach(function(n,i){if(!vis[i])return;var p=P[i],al=smAlpha(N,i),zu=smKids(N,i).some(function(j){return !vis[j];}),r=i===0?12:9,t=String(n.k);if(t.length>26)t=t.slice(0,25)+"…";
+  h+='<g class="smn'+(i===sel?' smsel':'')+'" data-smn="'+id+':'+i+'" tabindex="0" role="button" aria-label="'+esc(n.k)+'" opacity="'+al.toFixed(2)+'">'
+   +'<rect x="'+(p[0]-r-4)+'" y="'+(p[1]-20)+'" width="'+(P.W-p[0]+r)+'" height="40" fill="transparent"/>'
+   +(zu?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r+6)+'" fill="none" stroke="#E0742A" stroke-width="2" stroke-dasharray="3 3" class="smpuls"/>':'')
+   +'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+(i===0?'#E0742A':n.s==="b"?'#3B5C86':n.s==="w"?'#7D93B5':'#FBF3E6')+'" stroke="#23223F" stroke-width="1.5"/>'
+   +'<text x="'+(p[0]+r+10)+'" y="'+(p[1]+5.5)+'" font-size="16" fill="#23223F"'+(i===sel?' font-weight="700"':'')+'>'+esc(t)+(zu?' <tspan fill="#B4541A">+'+smKids(N,i).filter(function(j){return !vis[j];}).length+'</tspan>':'')+'</text></g>';});
+ return h+'</svg>';}
+function smNetzHTML(id){var Z=SM_NETZE[id],N=Z.n,vis=SM.open[id]||{0:1},sel=SM.sel[id]==null?0:SM.sel[id],cnt=0;N.forEach(function(n,i){if(vis[i])cnt++;});
+ var n=N[sel]||N[0],zu=smKids(N,sel).filter(function(j){return !vis[j];}).length;
+ return '<div class="smbox"><p class="smz">'+esc(Z.z)+'</p><h3>'+esc(Z.t)+'</h3>'+smSVG(id,N,vis,sel)
+  +'<div class="smtxt"><p class="smtk"><b>'+esc(n.k)+'</b> <span class="sms sms'+n.s+'">'+SM_FN[n.s]+'</span></p><p>'+esc(n.x)+'</p>'
+  +(zu?'<p class="smhint">Tipp den Punkt noch einmal an: Hier hängen noch '+zu+' Folgen dran.</p>':'')+'</div>'
+  +'<p class="smzahl">'+cnt+' von '+N.length+' Punkten entdeckt'+(cnt<N.length?' · Die Zahl in Orange zeigt, wie viele Folgen noch dranhängen.':'')+'</p>'
+  +(cnt>1?'<button class="smres" data-smr="'+id+'">Netz zuklappen</button>':'')+'</div>';}
+/* ---------- eigenes Netz ---------- */
+function smOwnHTML(){var O=SM.own,h='<div class="smbox smown">';
+ if(!O){return h+'<p>Was ist dein kleines Ereignis? Etwas, das irgendwo auf der Welt passiert, heute oder früher.</p><input id="smroot" class="bgta" maxlength="40" placeholder="z. B. Eine Kaffeeernte in Brasilien fällt aus"><button class="smgo" data-sma="root">Netz beginnen ›</button></div>';}
+ var N=O.n,vis={},sel=O.sel||0;N.forEach(function(n,i){vis[i]=1;});
+ h+=smSVG("own",N,vis,sel)+'<div class="smtxt"><p class="smtk">Angetippt: <b>'+esc(N[sel].k)+'</b></p><p>Und deshalb …?</p>'
+  +'<input id="smneu" class="bgta" maxlength="40" placeholder="eine Folge davon"><div class="smsich" role="group" aria-label="Wie sicher ist diese Folge?">'
+  +['b','w','m'].map(function(s){return '<button data-sms="'+s+'"'+((O.s||"w")===s?' class="on"':'')+'>'+SM_FN[s]+'</button>';}).join("")+'</div><button class="smgo" data-sma="add">Anhängen ›</button></div>';
+ var tief=0;for(var i=0;i<N.length;i++){var d=0,j=i;while(N[j].p!=null&&d<20){j=N[j].p;d++;}if(d>tief)tief=d;}
+ var nm=N.filter(function(n){return n.s==="m";}).length;
+ var fq=N.length<3?"Tipp einen Punkt an und häng eine Folge daran. Das kann auch weit weg passieren.":
+  tief>=4?"Schau, wie blass die äußeren Punkte werden. Jedes „wahrscheinlich“ und jedes „möglich“ macht die Kette unsicherer. Genau das meinte Lorenz: Alles hängt zusammen, aber weit vorausschauen kann niemand.":
+  nm>=2?"Du hast schon mehrere Folgen als „möglich“ markiert. Welche davon würdest du in einer Rede als sicher verkaufen? Und wer würde dir widersprechen?":
+  "Kannst du auch einen zweiten Weg finden? Die meisten Ereignisse haben nicht nur eine Folge, sondern mehrere zugleich.";
+ h+=rdFig("fox",fq);
+ h+='<button class="smres" data-sma="weg">Neues Netz anfangen</button></div>';
+ return h;}
+function viewSchmetterling(){var h='<div class="view smview"><h1>Die Schmetterlingsmaschine</h1>'
+ +'<figure class="smbild"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="Eine Möwe sitzt auf einem Geländer, daneben flattert ein kleiner Schmetterling"><g fill="none" stroke="#23223F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'
+ +'<path d="M20 190H620M20 214H620"/><path d="M60 190v56M200 190v56M340 190v56M480 190v56M600 190v56"/>'
+ +'<path d="M232 188c4-22 24-40 52-44 20-3 38 2 50 12l20-6-10 14c2 10-2 18-12 22-24 10-66 10-100 2z" fill="#fff"/><circle cx="330" cy="156" r="3" fill="#23223F"/><path d="M262 160c14 6 34 6 52 0"/><path d="M262 188l-8 2M280 190v0"/><path d="M270 190v-6M292 190v-6"/>'
+ +'<path d="M470 90c-10-22-34-24-38-10-4 14 18 24 38 18zM470 90c10-22 34-24 38-10 4 14-18 24-38 18zM470 96c-6 14-22 22-28 14-4-6 10-14 28-14zM470 96c6 14 22 22 28 14 4-6-10-14-28-14z" fill="#FBF3E6"/><path d="M470 84v24M470 84l-6-10M470 84l6-10"/>'
+ +'<path d="M380 120c20-6 40-10 60-14" stroke="#B4541A" stroke-width="2" stroke-dasharray="3 6"/></g></svg>'
+ +'<figcaption>Gezeichnet: Erst war es eine Möwe, dann ein Schmetterling.</figcaption></figure>'
+ +'<p class="bglern"><b>Hier spürst du,</b> wie ein kleines Ereignis an einem Ort Folgen auf der ganzen Welt haben kann, und warum trotzdem niemand genau vorhersagen kann, welche.</p>';
+ h+='<h2 class="drsec">1 Ein Flügelschlag</h2><p>1972 hielt der Wetterforscher Edward Lorenz einen Vortrag mit der Frage im Titel: Kann der Flügelschlag eines Schmetterlings in Brasilien einen Tornado in Texas auslösen? Den Titel hatte sich ein Kollege ausgedacht. Lorenz selbst sprach zuerst von einer Möwe: Wenn seine Theorie stimme, könne schon ein einziger Flügelschlag einer Möwe das Wetter für immer verändern (sinngemäß).</p>'
+  +'<p>Gemeint war nicht, dass der Schmetterling den Sturm macht. Gemeint war: Winzige Unterschiede können sich so aufschaukeln, dass niemand das Wetter weit vorhersagen kann.</p>';
+ h+='<h2 class="drsec">2 Die Rechnung</h2><p>Lorenz rechnete 1961 ein Wettermodell auf einem Computer. Für einen zweiten Durchlauf tippte er einen Zwischenwert gerundet ein: 0,506 statt 0,506127. Nach kurzer Zeit kam ein völlig anderes Wetter heraus. Hier rechnet der Fuchs Lorenz’ drei Gleichungen von 1963 zweimal, mit fast demselben Anfang.</p>'+smLorenzHTML()
+  +rdFig("fox","Probier den kleinsten Unterschied. Trennen sich die Linien trotzdem? Was heißt das für jemanden, der sagt: „Ich weiß genau, was nächstes Jahr passiert“?")
+  +smFluegelHTML()
+  +'<p class="uzsrc">Hinweis: Die Rundung von 1961 geschah in einem größeren Modell mit zwölf Größen. Die Linien hier stammen aus dem kleineren Modell von 1963, gerechnet auf deinem Gerät.</p>';
+ h+='<h2 class="drsec">3 Ein Netz wächst</h2><p>Tipp auf einen Punkt, dann tipp ihn noch einmal an: Das Netz wächst. Volle Punkte sind belegt, helle nur möglich. Je unsicherer ein Weg, desto blasser wird er.</p>'+smNetzHTML("suez")
+  +rdFig("fox","Ein Windstoß in Ägypten, und in Rumänien warten Tiere, in Rotterdam stapeln sich Container. Welche Folge hättest du nicht erwartet?")
+  +smNetzHTML("hormus")
+  +rdFig("fox","Beim Suezkanal kennen wir das Ende. Hier nicht. Welcher Punkt in diesem Netz ist sicher, und welchen würden manche schon als sicher ausgeben?");
+ h+='<h2 class="drsec">4 Deine Schmetterlingsmaschine</h2><p>Jetzt bist du dran. Beginne mit einem kleinen Ereignis und hänge Folgen an. Bei jeder Folge entscheidest du: sicher, wahrscheinlich oder nur möglich?</p>'+smOwnHTML();
+ h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du siehst hinter einem Ereignis das Netz seiner Folgen, über Länder und Meere hinweg. Und du unterscheidest, was sicher folgt und was nur möglich ist. Das schützt vor Reden, die aus einem kleinen Anfang gleich eine Katastrophe machen, und vor denen, die sagen: Das betrifft uns nicht.</p></div>';
+ h+='<p class="uzsrc">Quellen: Science News, MIT Technology Review, WMO, Nature Geoscience (Lorenz); Reuters, AFP, NPR, Bloomberg, South China Morning Post, Der Freitag (Suezkanal 2021); U.S. Energy Information Administration, ZDFheute, ORF, t-online, Deutscher Bundestag (Straße von Hormus). Zitate sinngemäß.</p>';
+ return h+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="schmetterling")return viewSchmetterling();return old.apply(this,arguments);};})(viewInfo);
+function smRe(){var y=window.scrollY;render();window.scrollTo(0,y);}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-smn],[data-smd],[data-smr],[data-sma],[data-sms]");if(!t)return;e.preventDefault();
+ var a;
+ if((a=t.getAttribute("data-smn"))){var q=a.split(":"),id=q[0],i=+q[1];
+  if(id==="own"){SM.own.sel=i;}
+  else{var vis=SM.open[id]||{0:1};if(SM.sel[id]===i||(SM.sel[id]==null&&i===0)){smKids(SM_NETZE[id].n,i).forEach(function(j){vis[j]=1;});}SM.open[id]=vis;SM.sel[id]=i;}}
+ else if((a=t.getAttribute("data-smd"))!=null)SM.d=+a;
+ else if((a=t.getAttribute("data-smr"))){SM.open[a]={0:1};SM.sel[a]=0;}
+ else if((a=t.getAttribute("data-sms"))){if(SM.own)SM.own.s=a;}
+ else if((a=t.getAttribute("data-sma"))){
+  if(a==="root"){var v=(document.getElementById("smroot")||{}).value||"";v=v.trim();if(!v)return;SM.own={n:[{k:v,x:"",s:"b"}],sel:0,s:"w"};}
+  else if(a==="add"){var w=(document.getElementById("smneu")||{}).value||"";w=w.trim();if(!w||!SM.own)return;if(SM.own.n.length>=24)return;SM.own.n.push({p:SM.own.sel||0,k:w,x:"",s:SM.own.s||"w"});SM.own.sel=SM.own.n.length-1;}
+  else if(a==="weg"){SM.own=null;}}
+ smSv();smRe();},true);
+document.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-smn")){e.preventDefault();t.dispatchEvent(new MouseEvent("click",{bubbles:true}));}},true);
+try{RFR.push({id:"schmetterling",ic:"🦋",n:"Die Schmetterlingsmaschine",reg:"G",d:1,go:'data-go="schmetterling"',tab:"schmetterling",e:"Ein Windstoß im Suezkanal, und in Rotterdam stapeln sich Container. Sieh zu, wie ein kleines Ereignis ein Netz über die Welt spannt, und bau dein eigenes.",t:"Vernetzung spüren und Folgen einschätzen: sicher, wahrscheinlich oder nur möglich.",w:"Wenn jemand sagt: Das betrifft uns nicht."});}catch(e){}
+try{ENTD.unshift({t:"Die Schmetterlingsmaschine",x:"Ein Flügelschlag, und die Welt wackelt",go:'data-go="schmetterling"',e:"🦋",c:"#3B5C86",neu:"2027-01-13"});ENTD_NEU.schmetterling="2027-01-13";}catch(e){}
+try{DR_THEMEN.forEach(function(T){if(T[0].indexOf("Philosophie")===0&&T[2].indexOf("schmetterling")<0)T[2].unshift("schmetterling");if(T[0]==="Was gerade passiert"&&T[2].indexOf("schmetterling")<0)T[2].push("schmetterling");});}catch(e){}
+try{SU_KW.schmetterling="schmetterling schmetterlingseffekt flügelschlag möwe lorenz chaos chaostheorie vernetzung globalisierung folgen kette netz suezkanal ever given hormus welthandel lieferkette vorhersage";}catch(e){}
+try{if(typeof LZ!=="undefined")LZ.schmetterling="Ein Flügelschlag, und dann?";}catch(e){}
 
 
 </script></body></html>
