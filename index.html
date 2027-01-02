@@ -10097,6 +10097,9 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .srsessel .srfox{position:absolute;left:49%;top:38.5%;width:19%;pointer-events:none}.srsessel .srfox svg{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 /* 2.1.2027 Doreen: Tipp-Kästen mit Überschrift (Quintilian, Fuchstipp) liefen auf dem Handy in drei Spalten auseinander -> Überschrift oben, Text darunter */
 .njbox.mstipp{flex-direction:column;gap:4px;margin-left:0}.njbox.mstipp>span{font-size:1em}
+.srgr{border-top:1px solid rgba(0,0,0,.08);padding:10px 0}.srgr p{margin:0 0 8px}.srgb{display:flex;gap:8px;flex-wrap:wrap}.srgb .btn.sel{box-shadow:0 0 0 2px #23223F inset}
+.srgsub{margin:14px 0}.srgsub summary{cursor:pointer;font-weight:700;color:#B4541A}.srgsub ol{padding-left:20px}.srgsub li{margin:4px 0}
+.srgb.hv .btn:not(.sel){opacity:.4}
 .zbview .zbk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .zbview .zbk button{min-width:48px;background:#FFF8EE;border:2px solid #EADCC8;border-radius:12px;padding:6px 12px;font:inherit;font-weight:800;color:#2B2540;cursor:pointer}
 .zbview .zbk button.sel{border-color:#B5531C;color:#B5531C}
@@ -30247,6 +30250,7 @@ function viewSpreerecht(){var S=srS(),h='<div class="view faview srview"><h1>Gru
  h+='<div class="njbox"><b>Wer spricht da eigentlich? Der Fall des Affen</b><br>2015 klagte die Tierrechtsorganisation PETA in den USA im Namen eines Affen, der ein Selfie gemacht hatte. Dann einigte sich PETA mit dem Fotografen, ohne den Affen, der ja nicht gefragt werden konnte. Das Gericht machte trotzdem weiter und wies PETA 2018 deutlich zurecht: Die Organisation benutze den Affen offenbar als ahnungslose Schachfigur für ihre eigenen Ziele. <small>(Quelle: US Court of Appeals, Ninth Circuit, Naruto v. Slater, 23.4.2018, Fußnote 3)</small></div>'
   +'<p class="njf">🦊 Stell dir vor, die Spree darf klagen, gegen jede Brücke, jedes Fest am Ufer, jede Schiffsfahrt. Wer entscheidet dann, was die Spree will? Ein Verband, die Stadt, ein Unternehmen? Neuseeland hat dafür zwei Menschen bestimmt, die nur für den Fluss sprechen dürfen. Reicht das, oder wird es absurd?</p>'
   +'<p><button class="rhlnk" data-go="fundrede">Die ganze Geschichte des Affen in der Anekdotenkiste ›</button></p>';
+ h+=srGrenze();
  h+=(typeof IMG_SPREE_SESSEL!=="undefined"?'<figure class="frfig srfoto"><div class="srsessel"><img src="'+IMG_SPREE_SESSEL+'" alt="Ein leerer orangefarbener Sessel mit Kissen am Spreeufer, dahinter Wasser, eine Brücke und ein Hochhaus" loading="lazy"></div><figcaption>Ein leerer Sessel am Spreeufer. Er stand dort nur einen Sommer lang, als warte er auf eine Rednerin. Wer nimmt Platz und spricht für den Fluss? <small>Foto: privat</small></figcaption></figure>':'');
  h+='<div class="njbox"><b>Der leere Stuhl</b><br>Ein leerer Stuhl ist ein altes Zeichen für jemanden, der nicht selbst sprechen kann. Am 10. Dezember 2010 bekam der chinesische Bürgerrechtler Liu Xiaobo in Oslo den Friedensnobelpreis. Er saß im Gefängnis, und auch seine Familie durfte nicht anreisen. Also legte das Nobelkomitee Medaille und Urkunde auf einen leeren Stuhl. Zuletzt war ein Preis 1936 nicht übergeben worden, an Carl von Ossietzky. Der schottische PEN, eine Vereinigung von Schreibenden, schickte eigens einen Stuhl für Liu nach Oslo. <a class="lnk" href="https://www.nobelprize.org/prizes/peace/2010/xiaobo/prize-presentation/" target="_blank" rel="noopener">Die Verleihung am leeren Stuhl (nobelprize.org) ›</a> <small>(Quellen: nobelprize.org; Tagesspiegel und Abendzeitung, 10.12.2010; PEN America)</small></div>'
   +'<p class="njf">🦊 Die Spree hat auch keinen Platz am Tisch, an dem über sie entschieden wird. Wenn du für sie sprichst, setzt du dich auf ihren leeren Stuhl.</p>';
@@ -30274,6 +30278,27 @@ try{RFR.push({id:"spreerecht",ic:"⚖️",n:"Grundrechte für die Spree?",reg:"S
 try{SU_KW.spreerecht="spree rechte der natur grundrechte rechtsperson rechtssubjekt klage gericht mar menor whanganui atrato ecuador tiergarten linde reuter dicke marie eiche baum prosopopoiie personifikation lliuya rwe klimaklage umwelt";}catch(e){}
 try{if(typeof LZ!=="undefined")LZ.spreerecht="Darf ein Fluss klagen?";}catch(e){}
 try{ENTD.unshift({t:"Grundrechte für die Spree?",x:"Ein Fluss vor Gericht: abwegig oder folgerichtig?",go:'data-go="spreerecht"',e:"⚖️",c:"#2F4E6E",neu:"2027-01-09"});if(typeof ENTD_NEU!=="undefined")ENTD_NEU.spreerecht="2027-01-09";}catch(e){}
+
+/* 2.1.2027 (Doreen): Übung „Wo ist die Grenze?“ (Verhältnismäßigkeit) + für Interessierte: wie Juristen prüfen (Subsumtion, Gutachtenstil). Antworten nur lokal (rf10_srg). */
+var SRG_L=[["🛶","Ein Paddelboot fährt über die Spree."],["🚢","Ein Ausflugsdampfer mit 200 Gästen fährt jede Stunde vorbei."],["⛴️","Ein Frachtschiff bringt Baustoffe in die Stadt."],["🎆","Am Ufer gibt es ein Fest mit Feuerwerk."],["🌉","Über die Spree soll eine neue Brücke gebaut werden."],["🏭","Eine Fabrik leitet ungeklärtes Abwasser in den Fluss."]];
+var SRG_O=["Ja, klagen","Kommt drauf an","Nein"];
+function srgS(){var s=ld("srg",null);return s&&typeof s==="object"?s:{};}
+function srGrenze(){var S=srgS(),n=0,h='<h2 class="drsec">Wo ist die Grenze?</h2><p>Angenommen, die Spree hätte eigene Rechte. Darf sie dann gegen alles klagen, was auf ihr passiert? Entscheide bei jedem Fall.</p>';
+ SRG_L.forEach(function(x,i){var v=S[i];if(v!==undefined)n++;h+='<div class="srgr"><p><span aria-hidden="true">'+x[0]+'</span> '+esc(x[1])+'</p><div class="srgb'+(v!==undefined?' hv':'')+'">'+SRG_O.map(function(o,j){return '<button class="btn sm'+(v===j?' sel':'')+'" data-srg="'+i+':'+j+'">'+esc(o)+'</button>';}).join("")+'</div></div>';});
+ if(n===SRG_L.length){var c=[0,0,0];for(var k in S)if(S[k]>=0&&S[k]<3)c[S[k]]++;
+  h+='<div class="njbox"><b>Deine Grenze</b><br>'+c[0]+'-mal „Ja, klagen“, '+c[1]+'-mal „Kommt drauf an“, '+c[2]+'-mal „Nein“.</div><p class="njf">🦊 Wo genau hast du die Linie gezogen, und warum dort? Das ist dein Maßstab. Sag ihn in einem Satz, dann hast du den Kern deiner Rede.</p>';}
+ h+='<details class="srgsub"><summary>Für Interessierte: Wie prüfen Juristen, was verhältnismäßig ist?</summary>'
+  +'<p>In Deutschland muss jeder Eingriff verhältnismäßig sein. Gerichte prüfen das in vier Schritten:</p><ol>'
+  +'<li><b>Legitimer Zweck:</b> Verfolgt die Maßnahme ein erlaubtes Ziel?</li>'
+  +'<li><b>Geeignet:</b> Bringt sie dieses Ziel überhaupt voran?</li>'
+  +'<li><b>Erforderlich:</b> Gibt es ein milderes Mittel, das genauso gut wirkt?</li>'
+  +'<li><b>Angemessen:</b> Steht der Nutzen in einem vernünftigen Verhältnis zum Schaden?</li></ol>'
+  +'<p>Dabei arbeiten Juristen im Gutachtenstil: erst die Frage, dann die Regel, dann prüfen, ob der Fall die Regel erfüllt, dann das Ergebnis. Das Prüfen, ob ein Fall unter eine Regel fällt, heißt <b>Subsumtion</b>, von lateinisch „darunter nehmen“.</p>'
+  +'<div class="njbox"><b>Probier es am Feuerwerk</b><br>Zweck: Die Stadt will feiern, das ist erlaubt. Geeignet: ja. Erforderlich: Gäbe es ein milderes Mittel, zum Beispiel eine Lichtshow ohne Böller und Reste im Wasser? Angemessen: Wiegt eine Nacht Feier schwerer als der Schaden für Fische und Vögel? Dein Ergebnis?</div>'
+  +'<textarea class="bgta" rows="3" data-srgt="1" placeholder="Also ist das Feuerwerk … verhältnismäßig, weil …">'+esc(S.t||"")+'</textarea></details>';
+ return h;}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-srg]");if(!b)return;e.preventDefault();var q=b.getAttribute("data-srg").split(":"),S=srgS();S[q[0]]=+q[1];sv("srg",S);var y=window.scrollY;render();window.scrollTo(0,y);},true);
+document.addEventListener("input",function(e){if(e.target&&e.target.getAttribute&&e.target.getAttribute("data-srgt")){var S=srgS();S.t=e.target.value;sv("srg",S);}});
 
 /* 1.1.2027 (Doreen: „Diese Zahlenvergleiche … elf Fußballfelder … macht die Zahl zu einem Bild. Das sollten wir in den Fokus nehmen.“ / „Wie viele Bilder gibt es eigentlich für eine Zahl?“)
    Raum „Zahlen, die man sieht“ (tab zbild). Rhetorik: evidentia / „vor Augen stellen“. Auch Buchkapitel.
