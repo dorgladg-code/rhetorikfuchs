@@ -1,35 +1,35 @@
 {
- "stand": "2027-01-01",
+ "stand": "2027-01-02",
  "fragen": [
   {
-   "q": "Wie viel kostet das Deutschlandticket ab Januar 2027 im Monat?",
-   "a": ["66,80 Euro", "63,00 Euro", "69,00 Euro"],
-   "e": "Seit dem 1. Januar 2027 kostet das Deutschlandticket 66,80 Euro im Monat. Vorher waren es 63 Euro.",
-   "src": "ZDFheute, 28.12.2026"
+   "q": "Welche beiden Staaten haben in der Nacht zum 2. Januar 2027 nach eigenen Angaben Ziele im Iran angegriffen?",
+   "a": ["Die USA und Israel", "Großbritannien und Frankreich", "Israel und Saudi-Arabien"],
+   "e": "US-Präsident Trump schrieb, die USA hätten den Iran mit Raketen und Drohnen angegriffen; die israelische Armee sprach von einem gemeinsamen Einsatz. Das iranische Staatsfernsehen meldete Explosionen unter anderem in Teheran und Maschhad.",
+   "src": "ZDFheute, 02.01.2027"
   },
   {
-   "q": "Aus welchem Sender wurde zum 1. Januar 2027 „Info von ARD und ZDF“?",
-   "a": ["ZDFinfo", "tagesschau24", "ARD alpha"],
-   "e": "Nach der Reform der Öffentlich-Rechtlichen heißt ZDFinfo jetzt „Info von ARD und ZDF“. tagesschau24, ARD alpha und ONE werden dagegen eingestellt.",
-   "src": "ZDFheute, 30.12.2026"
+   "q": "Welches Handelsabkommen wird seit Jahresbeginn 2027 vorläufig angewendet?",
+   "a": ["Das Freihandelsabkommen zwischen der EU und Indonesien", "Ein Freihandelsabkommen zwischen der EU und China", "Ein Freihandelsabkommen zwischen Deutschland und den USA"],
+   "e": "Die EU und Indonesien wenden ihr Freihandelsabkommen seit dem Jahreswechsel vorläufig an. Indonesische Zölle von bis zu 50 Prozent auf europäische Autos sollen innerhalb von fünf Jahren wegfallen.",
+   "src": "ZDFheute, 01.01.2027"
   },
   {
-   "q": "In welchen Bereichen kündigte Bundeskanzler Friedrich Merz (Stand: 01.01.2027) in seiner Neujahrsansprache Reformen an?",
-   "a": ["Gesundheit, Pflege und Rente", "Schule, Hochschule und Ausbildung", "Verkehr, Bahn und Straßenbau"],
-   "e": "Merz sagte, ohne Reformen bei Gesundheit, Pflege und Rente sei der Sozialstaat für die nächste Generation nicht mehr bezahlbar. Zugleich rief er dazu auf, keine Spaltung im Land zuzulassen.",
-   "src": "taz und t-online (dpa), 31.12.2026"
+   "q": "Wie hat sich die Zahl der Menschen entwickelt, die 2026 in kleinen Booten über den Ärmelkanal nach Großbritannien kamen?",
+   "a": ["Sie sank um 38 Prozent auf den niedrigsten Stand seit 2020", "Sie stieg um 38 Prozent auf einen neuen Rekord", "Sie blieb ungefähr gleich wie 2025"],
+   "e": "Das britische Innenministerium zählte 2026 rund 25.600 Ankünfte in kleinen Booten, 38 Prozent weniger als 2025. Als Gründe gelten unter anderem mehr Polizeistreifen und Überwachung in Nordfrankreich.",
+   "src": "ZDFheute, 01.01.2027"
   },
   {
-   "q": "Wie viel kostet das Porto für einen Standardbrief ab 2027?",
-   "a": ["1,15 Euro", "95 Cent", "1,25 Euro"],
-   "e": "Der Standardbrief kostet jetzt 1,15 Euro statt 95 Cent. Die Bundesnetzagentur hat die Erhöhung vorläufig gebilligt.",
-   "src": "ZDFheute, 28.12.2026"
+   "q": "Wovor warnt das Bundesamt für Verfassungsschutz laut einem Bericht der „Bild“?",
+   "a": ["Vor mehr Cyberangriffen mit Hilfe von künstlicher Intelligenz", "Vor gefälschten Wahlzetteln bei Landtagswahlen", "Vor Stromausfällen durch Sonnenstürme"],
+   "e": "Das Amt sieht eine verschärfte Gefahr durch KI-gestützte Cyberangriffe auf Firmen, wichtige Infrastruktur und staatliche Stellen. KI ermögliche Angriffe in bisher unbekanntem Umfang und Tempo.",
+   "src": "ZDFheute (Bild), 01.01.2027"
   },
   {
-   "q": "Wie hoch ist die Zuzahlung für ein Medikament auf Rezept ab 2027?",
-   "a": ["Mindestens 7,50 und höchstens 15 Euro", "Mindestens 5 und höchstens 10 Euro", "Mindestens 10 und höchstens 20 Euro"],
-   "e": "Gesetzlich Versicherte zahlen für Medikamente nun mindestens 7,50 und höchstens 15 Euro dazu. Auch für Physiotherapie und Krankenhausaufenthalte steigen die Zuzahlungen.",
-   "src": "ZDFheute, 28.12.2026"
+   "q": "Was hat der Dartsspieler Martin Schindler nach der Weltmeisterschaft in London erreicht?",
+   "a": ["Er kommt als erster Deutscher in die Top 10 der Weltrangliste", "Er ist als erster Deutscher Weltmeister geworden", "Er hat seine Karriere beendet"],
+   "e": "Schindler schied im Achtelfinale aus, rückt aber als erster deutscher Spieler unter die besten zehn der Darts-Weltrangliste vor.",
+   "src": "ZDFheute, 01.01.2027"
   }
  ]
 }
