@@ -9051,6 +9051,7 @@ details.hmwgk[open]>summary b{color:#1F5E3A}
 .tdteams button{border:0;border-radius:12px;padding:12px 16px;font-weight:800;font-size:16px;background:#2E7D4F;color:#fff;cursor:pointer}
 .tdteams .tdnone{background:#8E8A86}
 .tdend{text-align:center}.tdwin{font-size:28px;font-weight:800}
+.rzbox span.rzhit{color:#B4541A}
 .stfwahl h2{margin:0 0 4px}
 .stfbtns{display:grid;gap:8px;margin-top:10px}
 .stfb{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid #E7DCCB;background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;color:#2B2540;font:inherit}
@@ -10103,6 +10104,7 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .zbview .zbw{display:flex;flex-direction:column;gap:8px;margin:8px 0}
 .zbview .zbw small{display:block;margin-top:2px;color:#5d5470;line-height:1.4}
 .zbview .zbaufg{margin:10px 0}.zbview .zbaufg textarea{display:block;width:100%;box-sizing:border-box;margin:4px 0;border:2px solid #EADCC8;border-radius:12px;padding:8px 10px;font:inherit}
+.zbsfd{margin-top:8px}.zbsfd summary{cursor:pointer;font-weight:700;color:#B4541A}.zbsfig svg{width:100%;height:auto;display:block;margin:8px 0}
 .fkview .fkz{font-weight:400;color:#7a6f8f;font-size:.8em;margin-left:4px}
 </style>
 <script>
@@ -25208,6 +25210,15 @@ viewInfo=(function(old){return function(){var h=old.apply(this,arguments);if(ST.
  function dazu(L,neu,a,b){neu.slice(a,b).forEach(function(r){if(!L.some(function(x){return x[0]===r[0]&&x[1]===r[1];}))L.push(r);});}
  dazu(BW_R[0],bw,0,6);dazu(BW_R[1],bw,6,12);dazu(UE_R[0],ue,0,6);dazu(UE_R[1],ue,6,12);})();
 
+/* 2.1.2027 (Doreen): Wie beim Galgenmännchen. Bei einem falschen Versuch erscheinen die Buchstaben deiner Eingabe, die im Lösungswort vorkommen, an ihrer Stelle. Neues Rätsel = leere Kästchen. */
+var RZ_HIT={k:"",h:{}};
+function rzHitKey(){try{var c=rzCur();return rzAns(c);}catch(e){return "";}}
+rzCheck=(function(old){return function(){old.apply(this,arguments);try{if(RTZ.st!=="no")return;var w=rzHitKey();if(RZ_HIT.k!==w){RZ_HIT.k=w;RZ_HIT.h={};}
+ var g=String(RTZ.inp||"").toUpperCase(),n=0;for(var k=0;k<w.length;k++){var ch=w.charAt(k).toUpperCase();if(ch.trim()&&g.indexOf(ch)>=0&&!RZ_HIT.h[k]){RZ_HIT.h[k]=1;n++;}}RTZ.neu=n;}catch(e){}};})(rzCheck);
+rzBoxes=(function(old){return function(w,show,tip){try{if(RZ_HIT.k!==w){RZ_HIT.k=w;RZ_HIT.h={};}
+ return '<div class="rzbox">'+w.split("").map(function(ch,k){var v=show||(tip&&k<tip)||RZ_HIT.h[k];return '<span'+(RZ_HIT.h[k]&&!show?' class="rzhit"':'')+'>'+(v?esc(ch):'')+'</span>';}).join("")+'</div>';}catch(e){return old.apply(this,arguments);}};})(rzBoxes);
+viewRaetsel=(function(old){return function(){var h=old.apply(this,arguments);try{if(RTZ.st==="no")h=h.replace('<p class="rzno">Noch nicht. Denk um die Ecke!</p>','<p class="rzno">Noch nicht. '+(RTZ.neu?(RTZ.neu===1?'Ein Buchstabe aus deinem Versuch steckt im Wort, er steht jetzt im Kästchen.':RTZ.neu+' Buchstaben aus deinem Versuch stecken im Wort, sie stehen jetzt in den Kästchen.'):'Keiner deiner Buchstaben steckt im Wort.')+' Denk um die Ecke!</p>');}catch(e){}return h;};})(viewRaetsel);
+
 /* 🚪 STUFE BEIM ERSTEN START (27.12.2026, Doreen: „super Idee“)
    Der Fuchs ist ab 12. Er fragt nie nach dem Alter, sondern einmal: Wie willst du einsteigen?
    🌱 Einstieg (etwa 12–14) · 🌿 Aufbau (etwa 14–17) · 🌳 Profi (etwa ab 17 und Erwachsene). Die Altersangaben stehen nur hier im Code.
@@ -30109,7 +30120,7 @@ try{FF_L.push({id:"zweilager",d:"2027-01-19",n:"Kaum da, schon zwei Lager",k:"Po
 
 /* 2.1.2027 (Doreen, Radio). Geprüft: Start Sept. 1977; ausgelegt auf fünf Jahre Betrieb (Jupiter, Saturn) (PCGH, NASA); 18.11.2026 ein Lichttag ≈ 26 Mrd. km (NASA/JPL, DLR); Befehl braucht einen Tag (futura-sciences);
    Golden Record: Auswahl-Komitee unter Carl Sagan, Grüße in 55 Sprachen, gedruckte Botschaften von Carter und Waldheim (NASA science.nasa.gov); Amoy-Gruß „Friends of space, how are you all? Have you eaten yet?“ (NASA). */
-try{FF_L.push({id:"voyager",d:"2027-01-05",n:"Fünf Jahre geplant, fast fünfzig unterwegs",k:"Wissenschaft",dq:"Wie redet man mit jemandem, den man gar nicht kennt?",w:['data-go="himmel"',"Was Voyager in fünfzig Jahren gefunden hat"],w2:['data-go="spreerecht"',"Zu Madame Spree: Wer spricht für die, die nicht antworten?"],
+try{FF_L.push({id:"voyager",d:"2027-01-20",n:"Fünf Jahre geplant, fast fünfzig unterwegs",k:"Wissenschaft",dq:"Wie redet man mit jemandem, den man gar nicht kennt?",w:['data-go="himmel"',"Was Voyager in fünfzig Jahren gefunden hat"],w2:['data-go="spreerecht"',"Zu Madame Spree: Wer spricht für die, die nicht antworten?"],
   s:["Im September 1977 startet die Raumsonde Voyager 1. Gebaut ist sie für ungefähr fünf Jahre: an Jupiter und Saturn vorbei, Fotos schicken, fertig.",
      "Sie fliegt bis heute. Am 18. November 2026 war sie zum ersten Mal einen ganzen Lichttag von der Erde entfernt, etwa 26 Milliarden Kilometer. Ein Funkbefehl von der Erde braucht jetzt einen Tag, bis er ankommt, und die Antwort noch einmal einen Tag.",
      "An Bord ist eine vergoldete Schallplatte für Zuhörer, die niemand kennt. Ein Team um den Astronomen Carl Sagan hat sie zusammengestellt: Musik, Geräusche der Erde, Bilder und gesprochene Grüße in 55 Sprachen.",
@@ -30117,7 +30128,7 @@ try{FF_L.push({id:"voyager",d:"2027-01-05",n:"Fünf Jahre geplant, fast fünfzig
   g:["Eine Rede an Unbekannte","Was nimmst du mit, wenn du nur eine Platte hast?","Wenn etwas viel länger hält als geplant"],
   f:"Du hast eine Minute auf der goldenen Platte. Was sagst du jemandem, der keine einzige deiner Wörter versteht?",
   q:"NASA/JPL, Voyager 1 erreicht einen Lichttag (18.11.2026); NASA Science, Golden Record Contents und Greetings in 55 Languages; DLR-Blog 2026."});
- WW_T["2027-01-05"]=[{t:"Gebaut für fünf Jahre, unterwegs seit fast fünfzig: Voyager 1 ist jetzt einen Lichttag von uns entfernt. Und an Bord liegt eine Platte mit Grüßen an Unbekannte.",b:"Fünf Jahre geplant, fast fünfzig unterwegs",go:'data-go="fundrede"'}];}catch(e){}
+ WW_T["2027-01-20"]=[{t:"Gebaut für fünf Jahre, unterwegs seit fast fünfzig: Voyager 1 ist jetzt einen Lichttag von uns entfernt. Und an Bord liegt eine Platte mit Grüßen an Unbekannte.",b:"Fünf Jahre geplant, fast fünfzig unterwegs",go:'data-go="fundrede"'}];}catch(e){}
 
 
 /* 2.1.2027 (Doreen): Zeichnung zum Affen-Selfie, eigene Zeichnung, nicht das echte Foto. */
@@ -30264,6 +30275,7 @@ var ZB_A=[["Eine Milliarde Sekunden","fast 32 Jahre. Wer am Tag der Deutschen Ei
 function zbS(){var s=ld("zb",null);return s&&typeof s==="object"?s:{};}
 function viewZbild(){var S=zbS(),k=S.k||"12",h='<div class="view faview zbview"><h1>Zahlen, die man sieht, hört und schmeckt</h1>'
  +'<div class="njhl"><b>Hier lernst du</b><span>Zahlen so zu zeigen, dass man sie vor sich sieht: mit einem Bild, einem Vergleich, einer Rechnung auf einen Menschen herunter. Und du prüfst, ob das Bild fair ist.</span></div>';
+ h+='<div class="njbox zbsf"><b>Wäre die Sonne ein Fußball, wie groß wäre die Erde?</b><br>Schätz erst, dann klapp auf.<details class="zbsfd"><summary>Die Auflösung</summary><figure class="zbsfig"><svg viewBox="0 0 640 190" role="img" aria-label="Gezeichnet: links ein Fußball als Sonne, rechts in 24 Metern Entfernung ein winziger Punkt als Erde"><g fill="none" stroke="#23223F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="80" r="58" fill="#F6C453"/><path d="M90 50l22 16-8 26H76l-8-26z" fill="#23223F" stroke="none" opacity=".85"/><path d="M90 22v28M148 80h-36M68 66l-34-12M76 92l-20 30M104 92l20 30"/><path d="M160 80h380" stroke-dasharray="6 10" opacity=".55"/><circle cx="566" cy="80" r="3" fill="#2F6FB0" stroke="#2F6FB0"/><circle cx="566" cy="80" r="16" stroke="#B4541A" stroke-width="2"/></g><g font-family="Georgia,serif" font-style="italic" font-size="30" fill="#23223F" text-anchor="middle"><text x="100" y="180">Sonne: 22 cm</text><text x="350" y="60">rund 24 m</text><text x="560" y="140">Erde: 2 mm</text></g></svg></figure><p>Die Erde wäre ein Pfefferkorn, etwa 2 Millimeter groß. Die Sonne ist rund 109-mal so breit wie die Erde: 22 Zentimeter geteilt durch 109 sind gut 2 Millimeter. Und das Pfefferkorn läge rund 24 Meter vom Fußball entfernt, fast eine ganze Schwimmbahn von 25 Metern.</p><p class="njf">🦊 Mikroskopisch klein ist die Erde also nicht, man sieht sie gerade noch. Aber ein einzelnes Pfefferkorn, 24 Meter weit weg: Das bleibt im Kopf.</p></details></div>';
  h+='<h2 class="drsec">Wie viel Sand passt ins Weltall?</h2><p>Vor über 2.200 Jahren schrieb Archimedes von Syrakus einen Brief an seinen König Gelon. Manche Leute, schrieb er sinngemäß, halten die Zahl der Sandkörner für unendlich. Archimedes rechnete nach: Wie viele Körner würden das ganze damalige Weltall füllen? Er kam auf eine Zahl mit 64 Stellen, riesig, aber nicht unendlich. Dafür musste er erst neue Namen für große Zahlen erfinden.</p>'
   +'<p class="njf">🦊 Archimedes hat eine unvorstellbare Zahl mit einem Bild greifbar gemacht, das jeder kennt: Sand. Welches Bild hättest du gewählt?</p>';
  h+='<h2 class="drsec">Eine Zahl, viele Bilder</h2><p>Für viele Zahlen haben wir schon fertige Bilder im Kopf. Wähl eine Zahl:</p><div class="zbk">'
