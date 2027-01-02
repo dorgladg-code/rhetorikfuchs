@@ -10142,6 +10142,29 @@ body[data-weg="mfd"] .drlic{background:#E3ECF6}body[data-weg="mfm"] .drlic{backg
 .smres,.smgo{border:1.5px solid #D9C9B2;background:#fff;border-radius:12px;padding:8px 14px;font:inherit;font-weight:700;color:#2B2540;cursor:pointer;margin-top:6px}
 .smgo{background:#E0742A;border-color:#E0742A;color:#fff}
 .smown input{width:100%;box-sizing:border-box;margin:6px 0}
+
+.smreg{margin:10px 0}.smreg label{display:block;font-size:.95em;margin-bottom:2px}.smreg input{width:100%;accent-color:#3B5C86}
+.smrl{display:flex;justify-content:space-between;font-size:.8em;opacity:.75}
+.smtrs{width:100%;height:auto;display:block;margin:10px 0 4px}
+@media (prefers-reduced-motion:no-preference){.smtl{animation:smtl .5s ease-out both}@keyframes smtl{from{opacity:0}to{opacity:.28}}}
+.smzon p{margin:4px 0;font-size:.95em}.smq{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.smsens{background:#FFF8EE;border-radius:14px;padding:10px 12px;margin:8px 0}.smsens p{margin:0 0 6px}
+.smsr{display:grid;grid-template-columns:1fr;gap:2px;margin:6px 0;font-size:.92em}.smsr i{display:block;height:8px;background:#2F8F4E;border-radius:4px}.smsr b{font-size:.85em;color:#2F8F4E}
+.smprog{background:#EEF2F8;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:.95em}
+.smtip{background:#FFF8EE;border-radius:14px;padding:8px 12px;margin:8px 0}.smtip p{margin:2px 0}
+.smwozu{background:#EEF6EF;border-radius:14px;padding:10px 12px;margin:10px 0}.smwozu summary{font-weight:800;cursor:pointer}.smwozu li{margin:6px 0}
+.smmeth{background:#fff;border:1.5px solid #D9C9B2;border-radius:14px;padding:10px 12px;margin:10px 0}.smmeth ol{padding-left:20px;margin:6px 0}.smmeth li{margin:5px 0}
+.smmit{background:#FFF8EE;border-radius:14px;padding:10px 12px;margin:10px 0}
+.smwl{display:block;font-size:.85em;margin-top:6px;color:#6E6254}.smwr{accent-color:#B4541A}
+.smprofi{background:#EEF2F8;border-radius:14px;padding:10px 12px;margin:10px 0}.smprofi p{margin:6px 0}
+.smwz{background:#fff;border:1.5px solid #D9C9B2;border-radius:14px;padding:10px 12px;margin:10px 0}
+.smwz{display:block!important}.smwz>*{float:none!important;width:auto!important;max-width:none!important}.smwz .drlist{display:grid!important;grid-template-columns:1fr!important}
+.smwzl{list-style:none;padding:0;margin:8px 0}.smwzl li{border-top:1px solid #EADCC8;padding:8px 0}.smwzl a{font-weight:800;color:#3B5C86;text-decoration:none;display:block}.smwzl span{display:block;font-size:.92em;margin-top:2px}
+.smzrs{width:100%;max-width:300px;height:auto;display:block;margin:0 auto 6px}.smzr p{margin:6px 0}
+.zwev{font-weight:700;margin:4px 0 8px}.zwl{list-style:none;padding:0;margin:8px 0}.zwl li{display:flex;gap:8px;align-items:flex-start;background:#FFF8EE;border-radius:10px;padding:6px 10px;margin:4px 0}.zwl li span{flex:1}
+.zwx{border:none;background:none;font-size:1.2em;cursor:pointer;color:#8B5A2B}
+.zwchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.zwchips button{border:1.5px solid #D9C9B2;background:#fff;border-radius:16px;padding:6px 10px;font:inherit;font-size:.9em;cursor:pointer;text-align:left}.zwchips button.on{background:#2F8F4E;border-color:#2F8F4E;color:#fff}
+.zwlab{display:block;font-weight:700;margin:10px 0 4px}.zwview input.bgta,.zwview textarea{width:100%;box-sizing:border-box;margin:6px 0}
 </style>
 <script>
 /* =====================================================================
@@ -27529,7 +27552,7 @@ function viewThema(){var T=TW,P=TWS[T.id]||{},h='<div class="drw twv"><button cl
  h+='<h2 class="drsec"><span class="twn">4</span> Wer hat dazu geredet?</h2><p class="drsub">Drei Stimmen vom 28. Dezember, sinngemäß. Der Fuchs stellt an jede dieselben Fragen: Was ist belegt? Welches Mittel wirkt?</p><div class="drparl">';
  T.reden.forEach(function(r){h+='<div class="drpr"><p class="drprf">'+esc(r[0])+' <small>'+esc(r[1])+'</small></p><p>'+esc(r[2])+'</p><p class="drprm"><b>Mittel:</b> '+esc(r[3])+'</p><p class="drprq"><b>Der Fuchs fragt:</b> '+esc(r[4])+'</p></div>';});
  h+='</div>';
- h+='<h2 class="drsec">Weiter</h2><div class="drlist"><button class="drli" data-go="akt"><b>Aktuelle Runde: USA und Kuba<small>Hintergründe, Reaktionen der Welt, García Márquez</small></b><i>›</i></button><button class="drli" data-go="schmetterling"><b>Die Schmetterlingsmaschine<small>Ein Ereignis, und was daraus alles folgen kann</small></b><i>›</i></button><button class="drli" data-go="dinge"><b>Wem gehören die Dinge im Museum?<small>Guatemala: Wer bestimmt von außen?</small></b><i>›</i></button>'
+ h+='<h2 class="drsec">Weiter</h2><div class="drlist"><button class="drli" data-go="akt"><b>Aktuelle Runde: USA und Kuba<small>Hintergründe, Reaktionen der Welt, García Márquez</small></b><i>›</i></button><button class="drli" data-go="schmetterling"><b>Die Schmetterlingsmaschine<small>Ein Ereignis, und was daraus alles folgen kann</small></b><i>›</i></button><button class="drli" data-go="zukunft"><b>Ab in die Zukunftswerkstatt<small>Was stört dich an dieser Nachricht, und was wäre dein Plan?</small></b><i>›</i></button><button class="drli" data-go="dinge"><b>Wem gehören die Dinge im Museum?<small>Guatemala: Wer bestimmt von außen?</small></b><i>›</i></button>'
   +T.links.map(function(l){return '<a class="drli" href="'+l[1]+'" target="_blank" rel="noopener"><b>'+esc(l[0])+'</b><i>↗</i></a>';}).join("")+'</div>';
  h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du trennst, was belegt ist und was behauptet wird, vergleichst, wie Zeitungen dasselbe Ereignis deuten, und begründest, wer über Krieg entscheiden soll. Und du hältst die Gegenfrage aus.</p></div>';
  h+='<p class="uzsrc">Quellen: '+esc(T.src)+'</p>';
@@ -30593,6 +30616,25 @@ function smOwnHTML(){var O=SM.own,h='<div class="smbox smown">';
  h+=rdFig("fox",fq);
  h+='<button class="smres" data-sma="weg">Neues Netz anfangen</button></div>';
  return h;}
+
+/* ---------- Zeitreise eines Dings (2.1.2027, Doreen: goldener Handschuh auf der Straße; „die müssen sehen, wie es vorher war“) ----------
+   Quellen: V&A Collections (Handschuhe 1600–1625: Status, Geschenk zur Verlobung, Gold-/Silberfaden), Metropolitan Museum (Rechnung Prinz Henry um 1608),
+   Musée dauphinois „Quand Grenoble gantait le monde“ + Ville de Grenoble/OpenAgenda (Welthauptstadt, Jouvin 1834, zehnfach), Atlas Obscura (Ziegen, Zickleder),
+   OEC (2022: Strickhandschuhe Welthandel 6,08 Mrd. $, China 3,35 Mrd. $, Deutschland drittgrößtes Ziel chinesischer Exporte mit 224 Mio. $). */
+var SM_ZR=[
+ {j:"um 1610",o:"England",t:"Ein Zeichen von Rang",x:["Handschuhe aus feinem Leder, die Stulpen dicht bestickt mit Seide, Gold- und Silberfaden, oft mit Perlen und Pailletten. Alles von Hand gemacht.","Viele waren nur zum Zeigen da: Man trug sie am Hut oder am Gürtel oder hielt sie in der Hand. Sie zeigten Reichtum und Stand. Man schenkte sie auch zur Verlobung.","In den Rechnungen des englischen Thronfolgers Henry stehen um 1608 vier Paar Handschuhe aus Hirschleder, parfümiert und mit Gold- und Silberfransen."],w:"Gemacht in der Nähe, für ganz wenige."},
+ {j:"um 1900",o:"Grenoble, Frankreich",t:"Die Welthauptstadt des Handschuhs",x:["In den Bergen um Grenoble hielten Bauern Ziegen. Aus dem Leder der jungen Ziegen wurden feine Handschuhe.","1834 erfand der Handschuhmacher Xavier Jouvin eine Stanzform, die „eiserne Hand“. Damit ließen sich Handschuhe zehnmal schneller und genauer zuschneiden.","Handschuhe aus Grenoble gingen in die ganze Welt. Zu einer vornehmen Garderobe gehörten sie unbedingt dazu."],w:"Gemacht in einer Stadt, für die Welt."},
+ {j:"heute",o:"vor allem China",t:"Für alle, fast überall her",x:["2022 wurden weltweit gestrickte Handschuhe für rund 6 Milliarden Dollar gehandelt. Mehr als die Hälfte davon kam aus China.","Weitere große Lieferländer sind Sri Lanka, Vietnam und Pakistan.","Deutschland gehört zu den größten Abnehmern chinesischer Handschuhe. Ein goldener Handschuh auf einer Berliner Straße ist also wahrscheinlich weit gereist."],w:"Gemacht weit weg, für alle."}];
+function smZeitHTML(){var i=SM.zr==null?0:SM.zr,Z=SM_ZR[i],h='<div class="smbox smzr"><svg class="smzrs" viewBox="0 0 360 150" role="img" aria-label="Gezeichnet: ein Handschuh mit bestickter Stulpe"><g fill="none" stroke="#23223F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'
+  +'<path d="M150 135V92c-14-8-22-26-20-44l4-22c1-7 11-7 12 0l2 30 4-42c1-8 12-8 12 0l1 42 6-46c1-8 12-8 12 0l-1 48 8-40c2-8 12-6 11 2l-6 52c8-6 18-6 22 0-12 14-22 28-32 38v34" fill="#FBF3E6"/>'
+  +'<path d="M146 112h58v30h-58z" fill="'+(i===0?'#E8C766':i===1?'#E8DCCD':'#F1D98A')+'"/>'+(i===0?'<path d="M154 120c6 6 10-6 16 0s10-6 16 0 10-6 14 0M154 132c6 6 10-6 16 0s10-6 16 0 10-6 14 0" stroke="#B4541A"/>':'')
+  +'</g></svg><div class="smsich" role="group" aria-label="Zeit wählen">'+SM_ZR.map(function(z,k){return '<button data-smzr="'+k+'"'+(k===i?' class="on"':'')+'>'+z.j+'</button>';}).join("")+'</div>'
+  +'<p class="smz">'+esc(Z.j)+' · '+esc(Z.o)+'</p><h3>'+esc(Z.t)+'</h3>'+Z.x.map(function(t){return '<p>'+esc(t)+'</p>';}).join("")+'<p class="smerg">'+esc(Z.w)+'</p></div>';
+ h+=rdFig("fox",i<2?"Tipp auf die nächste Zeit. Was ändert sich: wer den Handschuh trägt, woher er kommt und was er über seinen Besitzer verrät?":"Früher zeigte Gold am Handschuh, wer man ist. Heute kann fast jeder einen goldenen Handschuh tragen. Was zeigt er dann noch? Und wer hat ihn genäht?");
+ var D=SM.ding||[];h+='<div class="smbox"><p><b>Dein Ding auf Zeitreise:</b> Such dir etwas, das du gerade trägst oder dabeihast. Lies das Etikett: Wo wurde es gemacht?</p><input id="smding" class="bgta" maxlength="40" placeholder="Was? z. B. Pulli, Schal, Handy"><input id="smland" class="bgta" maxlength="40" placeholder="Made in …"><button class="smgo" data-sma="ding">Eintragen ›</button>'
+  +(D.length?'<ul class="zwl">'+D.map(function(d){return '<li><span><b>'+esc(d[0])+'</b> aus '+esc(d[1])+'</span></li>';}).join("")+'</ul>':'')+'</div>';
+ if(D.length)h+=rdFig("fox",D.length<3?"Sammelt im Kurs: Aus wie vielen Ländern kommen eure Dinge zusammen? Und wie wäre es um 1900 gewesen?":"Schon "+D.length+" Dinge aus "+D.map(function(d){return d[1].toLowerCase();}).filter(function(v,k,a){return a.indexOf(v)===k;}).length+" Ländern. Und jetzt stell dir vor, in einem davon steht die Fabrik still. Das ist der Flügelschlag, der gleich kommt.");
+ return h;}
 function viewSchmetterling(){var h='<div class="view smview"><h1>Die Schmetterlingsmaschine</h1>'
  +'<figure class="smbild"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="Eine Möwe sitzt auf einem Geländer, daneben flattert ein kleiner Schmetterling"><g fill="none" stroke="#23223F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'
  +'<path d="M20 190H620M20 214H620"/><path d="M60 190v56M200 190v56M340 190v56M480 190v56M600 190v56"/>'
@@ -30601,6 +30643,7 @@ function viewSchmetterling(){var h='<div class="view smview"><h1>Die Schmetterli
  +'<path d="M380 120c20-6 40-10 60-14" stroke="#B4541A" stroke-width="2" stroke-dasharray="3 6"/></g></svg>'
  +'<figcaption>Gezeichnet: Erst war es eine Möwe, dann ein Schmetterling.</figcaption></figure>'
  +'<p class="bglern"><b>Hier spürst du,</b> wie ein kleines Ereignis an einem Ort Folgen auf der ganzen Welt haben kann, und warum trotzdem niemand genau vorhersagen kann, welche.</p>';
+ h+='<h2 class="drsec">Vorweg: Ein Handschuh auf Zeitreise</h2><p>Auf einer Berliner Straße trägt jemand goldene Handschuhe. Was hätte so ein Handschuh früher bedeutet, und woher kommt er heute?</p>'+smZeitHTML();
  h+='<h2 class="drsec">1 Ein Flügelschlag</h2><p>1972 hielt der Wetterforscher Edward Lorenz einen Vortrag mit der Frage im Titel: Kann der Flügelschlag eines Schmetterlings in Brasilien einen Tornado in Texas auslösen? Den Titel hatte sich ein Kollege ausgedacht. Lorenz selbst sprach zuerst von einer Möwe: Wenn seine Theorie stimme, könne schon ein einziger Flügelschlag einer Möwe das Wetter für immer verändern (sinngemäß).</p>'
   +'<p>Gemeint war nicht, dass der Schmetterling den Sturm macht. Gemeint war: Winzige Unterschiede können sich so aufschaukeln, dass niemand das Wetter weit vorhersagen kann.</p>';
  h+='<h2 class="drsec">2 Die Rechnung</h2><p>Lorenz rechnete 1961 ein Wettermodell auf einem Computer. Für einen zweiten Durchlauf tippte er einen Zwischenwert gerundet ein: 0,506 statt 0,506127. Nach kurzer Zeit kam ein völlig anderes Wetter heraus. Hier rechnet der Fuchs Lorenz’ drei Gleichungen von 1963 zweimal, mit fast demselben Anfang.</p>'+smLorenzHTML()
@@ -30611,13 +30654,101 @@ function viewSchmetterling(){var h='<div class="view smview"><h1>Die Schmetterli
   +rdFig("fox","Ein Windstoß in Ägypten, und in Rumänien warten Tiere, in Rotterdam stapeln sich Container. Welche Folge hättest du nicht erwartet?")
   +smNetzHTML("hormus")
   +rdFig("fox","Beim Suezkanal kennen wir das Ende. Hier nicht. Welcher Punkt in diesem Netz ist sicher, und welchen würden manche schon als sicher ausgeben?");
- h+='<h2 class="drsec">4 Deine Schmetterlingsmaschine</h2><p>Jetzt bist du dran. Beginne mit einem kleinen Ereignis und hänge Folgen an. Bei jeder Folge entscheidest du: sicher, wahrscheinlich oder nur möglich?</p>'+smOwnHTML();
+ h+='<h2 class="drsec">4 Der Zukunftstrichter</h2><p>Ein Netz zeigt, was aus einem Ereignis folgen kann. Der Trichter zeigt, wie breit die Zukunft danach ist, und wovon es abhängt, wo sie landet.</p>'+smTrichterHTML();
+ h+='<h2 class="drsec">5 Deine Schmetterlingsmaschine</h2><p>Jetzt bist du dran. Beginne mit einem kleinen Ereignis und hänge Folgen an. Bei jeder Folge entscheidest du: sicher, wahrscheinlich oder nur möglich?</p>'+smOwnHTML();
+ h+='<div class="drlist"><button class="drli" data-go="zukunft"><b>Weiter in die Zukunftswerkstatt<small>Vom Ärger über eine Nachricht zum eigenen Plan</small></b><i>›</i></button></div>';
  h+='<div class="bgsec bgtrans"><p class="bgk">Das kannst du jetzt</p><p>Du siehst hinter einem Ereignis das Netz seiner Folgen, über Länder und Meere hinweg. Und du unterscheidest, was sicher folgt und was nur möglich ist. Das schützt vor Reden, die aus einem kleinen Anfang gleich eine Katastrophe machen, und vor denen, die sagen: Das betrifft uns nicht.</p></div>';
- h+='<p class="uzsrc">Quellen: Science News, MIT Technology Review, WMO, Nature Geoscience (Lorenz); Reuters, AFP, NPR, Bloomberg, South China Morning Post, Der Freitag (Suezkanal 2021); U.S. Energy Information Administration, ZDFheute, ORF, t-online, Deutscher Bundestag (Straße von Hormus). Zitate sinngemäß.</p>';
+ h+='<p class="uzsrc">Quellen: V&A, Metropolitan Museum, Musée dauphinois, Ville de Grenoble, OEC (Handschuhe); Science News, MIT Technology Review, WMO, Nature Geoscience (Lorenz); Reuters, AFP, NPR, Bloomberg, South China Morning Post, Der Freitag (Suezkanal 2021); U.S. Energy Information Administration, ZDFheute, ORF, t-online, Deutscher Bundestag (Straße von Hormus); Szenariotechnik nach Peter Weinbrenner (sowi-online); En-ROADS (MIT Sloan, Climate Interactive); Friederike Otto (taz, Tagesspiegel). Zitate sinngemäß.</p>';
  return h+'</div>';}
+
+
+function smWerkzeuge(){var W=[
+ ["En-ROADS","Klimasimulator von Climate Interactive und MIT Sloan: Regler für Energie, Wälder und Preise, Folgen bis 2100. Kostenlos, auch auf Deutsch.","https://www.climateinteractive.org/en-roads/"],
+ ["International Futures","Das große Zukunftsmodell der Universität Denver: Wirtschaft, Bildung, Gesundheit, Energie, Klima, Handel, Migration und Konflikte über lange Zeiträume. Kostenlos, englisch, für Fortgeschrittene.","https://korbel.du.edu/pardee/"],
+ ["Szenariowerkstatt der bpb","Fertige Szenarioübungen zu Klima und Energiemix bis 2050, zum Mitmachen in der Gruppe.","https://www.bpb.de/die-bpb/partner/teamglobal/67520/denken-in-alternativen-szenariowerkstatt-zur-zukunft-des-klimawandels-und-unseres-energiemix/"],
+ ["Climate Time Machine","Eine Zeitreise in die Klimazukunft, die mehrere gleichzeitig online spielen. Vorgestellt von der Heinrich-Böll-Stiftung.","https://www.boell.de/de/node/75115"],
+ ["Dekarbonisierungsrechner der ZHAW","Du legst den Energiemix für ein Zieljahr zwischen 2030 und 2050 selbst fest, am Beispiel der Schweiz.","https://www.zhaw.ch/de/lsfm/institute-zentren/iunr/oekotechnologien-energiesysteme/erneuerbare-energien/schweizer-energiesystem/dekarbonisierung-des-schweizer-energiesystems"],
+ ["World Weather Attribution","Das Team um Friederike Otto rechnet zurück: Wie viel Klimawandel steckt in einer Hitzewelle oder Flut? Englisch.","https://www.worldweatherattribution.org/"]];
+ return '<div class="smwz"><p class="bgk">Deine Werkzeugkiste für die Zukunft</p><p>Diese Werkzeuge nutzen Forschung, Politik und Unternehmen. Du kannst sie jetzt im Kurs ausprobieren und später für dich selbst, wann immer du wissen willst, wohin eine Entwicklung führen kann.</p><ul class="smwzl">'
+  +W.map(function(w){return '<li><a href="'+w[2]+'" target="_blank" rel="noopener">'+esc(w[0])+' ↗</a><span>'+esc(w[1])+'</span></li>';}).join("")+'</ul></div>';}
+/* ---------- Zukunftstrichter (2.1.2027, Doreen: „Ich will richtig Lust haben, das auszurechnen“; Regler inkl. EU; Prüftermin 10.1.) ----------
+   Spielmodell des Fuchses, keine Vorhersage: 12 Monate, Zufallsweg mit Drift aus den Reglern. Gewichte sind offene Annahmen. */
+var SM_TRR=[["usa","US-Regierung","Wie hart greift sie weiter an?","zurückhaltend","sehr hart",0.035],
+ ["iran","Iran","Wie stark schlägt er zurück, auch an der Straße von Hormus?","kaum","sehr stark",0.04],
+ ["kon","US-Kongress","Wie stark bremst er den Krieg?","gar nicht","stoppt ihn",-0.03],
+ ["kauf","Die Ölkäufer China und Indien","Wie stark drängen sie auf Frieden?","gar nicht","sehr stark",-0.02],
+ ["eu","Die EU","Wie geschlossen vermittelt sie?","gar nicht","sehr geschlossen",-0.02]];
+if(!SM.tr)SM.tr={usa:3,iran:3,kon:1,kauf:1,eu:1};if(!SM.trw)SM.trw={usa:2,iran:2,kon:2,kauf:2,eu:2};if(!SM.trz||[12,120,240].indexOf(SM.trz)<0)SM.trz=12;
+var SM_TRZ=[[12,"1 Jahr","Januar 2028"],[120,"10 Jahre","2037"],[240,"20 Jahre","2047"]];
+var SM_TRES=null;
+function smRng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function smGauss(r){var u=r()||1e-9,v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function smRun(V,n,seed,keep,G,M){G=G||SM.trw;M=M||SM.trz;var r=smRng(seed),K=M,st=Math.max(1,Math.round(K/24)),d=0.02,sig=0.30+0.03*V.iran-0.01*V.eu,out=[],z=[0,0,0];
+ SM_TRR.forEach(function(q){d+=(q[5]>0?1:-1)*0.018*G[q[0]]*(V[q[0]]-2);});
+ for(var i=0;i<n;i++){var y=0.8,w=[y];for(var m=1;m<=K;m++){y+=-0.15*(y-0.5)+d+sig*smGauss(r);if(y>3)y=3;if(y<-3)y=-3;if(m%st===0||m===K)w.push(y);}
+  z[y<-0.5?0:y>1.5?2:1]++;if(keep)out.push(w);}
+ return {w:out,z:z.map(function(c){return Math.round(100*c/n);})};}
+function smTrichterSVG(R){var W=360,H=230,NP=(R.w[0]||[0]).length-1,X=function(m){return 34+m*(W-44)/NP;},Y=function(y){return 14+(3-y)*(H-40)/6;},C=["#2F8F4E","#8B7E6E","#B4541A"];
+ var h='<svg class="smtrs" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="200 mögliche Verläufe über zwölf Monate, die sich wie ein Trichter öffnen">'
+  +'<rect x="34" y="'+Y(3)+'" width="'+(W-44)+'" height="'+(Y(1.5)-Y(3))+'" fill="#FBE9DD"/><rect x="34" y="'+Y(-0.5)+'" width="'+(W-44)+'" height="'+(Y(-3)-Y(-0.5))+'" fill="#E6F2E8"/>'
+  +'<text x="30" y="'+(Y(2.6))+'" font-size="11" text-anchor="end" fill="#B4541A">Krieg</text><text x="30" y="'+(Y(0.5))+'" font-size="11" text-anchor="end" fill="#6E6254">zäh</text><text x="30" y="'+(Y(-2.2))+'" font-size="11" text-anchor="end" fill="#2F8F4E">Ruhe</text>'
+  +'<text x="'+X(0)+'" y="'+(H-6)+'" font-size="11" fill="#6E6254">heute</text><text x="'+X(NP)+'" y="'+(H-6)+'" font-size="11" text-anchor="end" fill="#6E6254">'+esc((SM_TRZ.filter(function(z){return z[0]===SM.trz;})[0]||SM_TRZ[0])[2])+'</text>';
+ R.w.forEach(function(w,i){var e=w[w.length-1],c=C[e<-0.5?0:e>1.5?2:1];h+='<polyline class="smtl" style="animation-delay:'+(i%50*24)+'ms" fill="none" stroke="'+c+'" stroke-width="1.2" opacity=".28" points="'+w.map(function(y,m){return X(m).toFixed(1)+','+Y(y).toFixed(1);}).join(" ")+'"/>';});
+ h+='<circle cx="'+X(0)+'" cy="'+Y(0.8)+'" r="5" fill="#E0742A" stroke="#23223F" stroke-width="1.5"/></svg>';return h;}
+function smTrichterHTML(){var V=SM.tr,h='<div class="smbox smtr"><p class="smz">Spiel ab dem 2. Januar 2027</p><h3>Wie geht es mit dem Iran weiter?</h3><p>Stell ein, was die Beteiligten deiner Meinung nach tun. Dann rechnet der Fuchs 200 Zukünfte durch, jede mit kleinen Zufällen, wie bei Lorenz.</p>';
+ h+='<div class="smtip"><p><b>Dein Zeitraum:</b> Wie weit willst du in die Zukunft schauen?</p><div class="smsich">'+SM_TRZ.map(function(z){return '<button data-smtz="'+z[0]+'"'+(SM.trz===z[0]?' class="on"':'')+'>'+z[1]+'</button>';}).join("")+'</div></div>';
+ h+='<div class="smtip"><p><b>Erst dein Tipp:</b> Wie steht es am Ende deines Zeitraums?</p><div class="smsich">'+[["0","Ruhe"],["1","zäh"],["2","Krieg"]].map(function(x){return '<button data-smtip="'+x[0]+'"'+(String(SM.tip)===x[0]?' class="on"':'')+'>'+x[1]+'</button>';}).join("")+'</div></div>';
+ h+='<p class="smhint">Für jeden Beteiligten stellst du zwei Dinge ein: was er tut, und wie viel Einfluss er auf den Verlauf hat. Das Gewicht legst du fest, nicht der Fuchs.</p>';
+ SM_TRR.forEach(function(q){h+='<div class="smreg"><label for="smr_'+q[0]+'"><b>'+esc(q[1])+'</b> '+esc(q[2])+'</label><input type="range" min="0" max="4" step="1" id="smr_'+q[0]+'" data-smtr="'+q[0]+'" value="'+V[q[0]]+'"><div class="smrl"><span>'+esc(q[3])+'</span><span>'+esc(q[4])+'</span></div>'
+  +'<label class="smwl" for="smw_'+q[0]+'">Wie viel Einfluss hat '+(q[0]==="kauf"?"diese Gruppe":q[0]==="iran"||q[0]==="kon"?"er":"sie")+'?</label><input class="smwr" type="range" min="0" max="4" step="1" id="smw_'+q[0]+'" data-smtw="'+q[0]+'" value="'+SM.trw[q[0]]+'"><div class="smrl"><span>keinen</span><span>sehr großen</span></div></div>';});
+ h+='<button class="smgo" data-smt="run">200 Zukünfte rechnen ›</button>';
+ if(SM_TRES){var R=SM_TRES.r,Z=R.z;h+=smTrichterSVG(R)
+  +'<div class="smzon"><p><span class="smq" style="background:#2F8F4E"></span><b>'+Z[0]+' %</b> Ruhe: Waffenruhe, das Öl wird wieder billiger</p><p><span class="smq" style="background:#8B7E6E"></span><b>'+Z[1]+' %</b> zäh: der Konflikt schwelt, das Öl bleibt teuer</p><p><span class="smq" style="background:#B4541A"></span><b>'+Z[2]+' %</b> Krieg: die Meerenge wird gesperrt, das Öl steigt über 100 Dollar</p></div>';
+  if(SM.tip!=null)h+='<p class="smerg">Dein Tipp „'+["Ruhe","zäh","Krieg"][SM.tip]+'“ tritt in '+Z[SM.tip]+' von 100 Zukünften ein. In den anderen '+(100-Z[SM.tip])+' lagst du daneben.</p>';
+  var br=100-Math.max(Z[0],Z[1],Z[2]);
+  h+=rdFig("fox",br>=45?"Schau, wie breit der Trichter ist. Mit genau deinen Einstellungen ist fast alles möglich. Wer dir jetzt eine einzige sichere Zukunft verkauft, weiß mehr, als man wissen kann.":"Dein Trichter zeigt eine klare Richtung. Aber auch hier landen einige Zukünfte ganz woanders. Welche kleinen Zufälle könnten dich überraschen?");
+  h+='<button class="smres" data-smt="sens">Welcher Regler wirkt am stärksten? ›</button>';
+  if(SM_TRES.s){var S=SM_TRES.s;h+='<div class="smsens"><p>Wenn jeweils ein Beteiligter einen Schritt friedlicher wird, sinkt die Kriegsgefahr so stark:</p>'+S.map(function(x){return '<div class="smsr"><span>'+esc(x[0])+'</span><i style="width:'+Math.max(4,Math.min(100,x[1]*4))+'%"></i><b>'+(x[1]>0?"−":"±")+Math.abs(x[1])+' Pkt.</b></div>';}).join("")+'</div>'
+   +rdFig("fox","Wo würdest du eingreifen, wenn du könntest? Der längste Hebel hängt an deinen Gewichten. Würde deine Nachbarin der EU mehr Einfluss geben als du? Vergleicht eure Trichter.");}
+  h+='<button class="smres" data-smt="save">Als meine Prognose merken</button>';
+  h+='<details class="smwozu" open><summary>Wozu ist so ein Trichter gut?</summary><p>Ein einzelner Tipp liegt meistens daneben. Der Trichter verrät dir drei Dinge, die ein Tipp nicht kann:</p><ul>'
+   +'<li><b>Wie ein Wetterbericht:</b> „70 Prozent Regen“ heißt nicht, dass es sicher regnet. Aber du nimmst den Schirm mit. Wer mehrere Zukünfte kennt, ist auf mehrere vorbereitet.</li>'
+   +'<li><b>Der Hebel:</b> Du siehst, wer den Verlauf am stärksten verschiebt. Dort lohnt es sich hinzuschauen, zu verhandeln oder Druck zu machen.</li>'
+   +'<li><b>Die Weggabelungen:</b> Du weißt, worauf du achten musst. Am 3. Januar tritt der neue Kongress zusammen, am 10. Januar endet die Zollpause zwischen den USA und China. Jede Nachricht zeigt dir, in welche Richtung der Trichter kippt.</li></ul>'
+   +'<p>So liest du Nachrichten anders: nicht mehr „Was passiert jetzt?“, sondern „Was alles kann passieren, und wovon hängt es ab?“</p></details>'
+   +'<div class="smmeth"><p class="bgk">Was du gerade gemacht hast, heißt Szenariotechnik</p><ol>'
+   +'<li><b>Die Frage klären:</b> Wie geht es mit dem Iran weiter, und was heißt das für uns?</li>'
+   +'<li><b>Die Einflüsse finden:</b> Wer oder was bestimmt den Verlauf? Das sind deine Regler.</li>'
+   +'<li><b>Annahmen treffen:</b> Was tun die Beteiligten vermutlich? Das hast du eingestellt.</li>'
+   +'<li><b>Szenarien bilden:</b> Der Trichter öffnet sich zwischen dem besten Fall, dem schlimmsten Fall und dem wahrscheinlichen Verlauf in der Mitte.</li>'
+   +'<li><b>Störereignisse einplanen:</b> Ein Ereignis, mit dem keiner rechnet, kann alles umwerfen. Das ist der Flügelschlag.</li>'
+   +'<li><b>Handeln ableiten:</b> Wo ist der Hebel, und was sollte man jetzt tun, damit der gute Fall wahrscheinlicher wird?</li></ol>'
+   +'<p>Mit dieser Methode planen Unternehmen, Ministerien und Fachleute für Sicherheitspolitik. Du kannst sie auf jede Frage anwenden, ganz ohne Rechner: Frage, Einflüsse, drei Szenarien, Störereignis, Folgerungen.</p></div>'
+   +'<div class="smprofi"><p class="bgk">So rechnen die Profis</p>'
+   +'<p><b>Nach vorn:</b> Der Klimasimulator En-ROADS von Climate Interactive und dem MIT funktioniert wie dein Trichter, nur mit echten Klimadaten. Du schiebst Regler für Kohle, Strompreise oder Wälder und siehst sofort, wie warm es bis zum Jahr 2100 werden könnte. Kostenlos und auf Deutsch.</p>'
+   +'<p><b>Zurück:</b> Die Klimaforscherin Friederike Otto rechnet in die andere Richtung. Nach einer Hitzewelle oder Flut prüft ihr Team, wie viel Klimawandel darin steckt, zum Beispiel: Diese Hitze ist durch den Klimawandel viel wahrscheinlicher geworden. Davon erzählt ihr Buch „Wütendes Wetter“.</p>'
+   +'<p>Beides gehört zusammen: Wer zurückrechnet, findet die Ursachen. Wer nach vorn rechnet, findet die Hebel.</p>'
+   +'</div>'+smWerkzeuge()
+   +'<div class="smmit"><p class="bgk">Damit redest du mit</p><p>Wer Szenarien kennt, hat in jeder Diskussion einen starken Satz: „Ich sehe drei mögliche Wege. Welcher kommt, hängt vor allem davon ab, ob …“ Damit bist du nicht Prophet, sondern die Person, die die Lage durchschaut.</p>'
+   +'<div class="drlist"><button class="drli" data-go="thema"><b>Mitreden: Thema der Woche<small>Darf ein Präsident allein in den Krieg ziehen?</small></b><i>›</i></button><button class="drli" data-go="formate"><b>Mitdebattieren: Formate<small>Bring deinen Trichter in eine Debatte mit</small></b><i>›</i></button></div></div>';}
+ if(SM.prog){var P=SM.prog;h+='<div class="smprog"><b>Deine Prognose vom '+esc(P.d)+':</b> Ruhe '+P.z[0]+' %, zäh '+P.z[1]+' %, Krieg '+P.z[2]+' %. Prüfe sie am 10. Januar, wenn auch die Zollpause zwischen den USA und China endet: Was ist eingetreten, was hast du übersehen?</div>';}
+ h+='<details class="smwozu"><summary>So rechnet der Fuchs</summary><ul><li>Die Lage liegt auf einer Skala von Ruhe bis Krieg. Heute startet sie leicht im Bereich Eskalation.</li><li>Die Zeit läuft in Monaten. Jeden Monat schieben die Beteiligten, so stark, wie du ihr Handeln und ihren Einfluss eingestellt hast.</li><li>Ohne Anstoß pendelt sich ein Konflikt eher in der Mitte ein, im zähen Zustand.</li><li>Jeden Monat kommt ein kleiner Zufall dazu. Ein stark zurückschlagender Iran macht ihn größer, eine geschlossene EU etwas kleiner.</li><li>Das läuft 200 Mal, jedes Mal mit anderen Zufällen.</li></ul><p>Diese Regeln hat der Fuchs gesetzt, alles andere du. Es ist ein Spielmodell, keine Vorhersage. Und je weiter du schaust, desto mehr fehlt ihm: Über zehn oder zwanzig Jahre verändern neue Regierungen, neue Energie und Ereignisse, mit denen heute keiner rechnet, alles. Welche würdest du als Störereignis dazunehmen?</p></details></div>';
+ return h;}
+function smSens(){var V=SM.tr,base=smRun(V,600,7,false).z[2],o=[];
+ SM_TRR.forEach(function(q){var W={};for(var k in V)W[k]=V[k];var step=q[5]>0?-1:1;W[q[0]]=Math.max(0,Math.min(4,V[q[0]]+step));if(W[q[0]]===V[q[0]]){o.push([q[1],0]);return;}o.push([q[1],base-smRun(W,600,7,false).z[2]]);});
+ o.sort(function(a,b){return b[1]-a[1];});return o;}
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute("data-smtr"))return;SM.tr[t.getAttribute("data-smtr")]=+t.value;smSv();},true);
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute("data-smtw"))return;SM.trw[t.getAttribute("data-smtw")]=+t.value;smSv();},true);
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-smtz]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();SM.trz=+t.getAttribute("data-smtz");SM_TRES=null;smSv();smRe();},true);
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-smtip]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();SM.tip=+t.getAttribute("data-smtip");smSv();smRe();},true);
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-smt]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();var a=t.getAttribute("data-smt");
+ if(a==="run"){SM_TRES={r:smRun(SM.tr,200,Math.floor(Math.random()*1e9),true)};}
+ else if(a==="sens"&&SM_TRES){SM_TRES.s=smSens();}
+ else if(a==="save"&&SM_TRES){var d=new Date();SM.prog={d:d.getDate()+"."+(d.getMonth()+1)+"."+d.getFullYear(),z:SM_TRES.r.z,v:JSON.parse(JSON.stringify(SM.tr))};smSv();}
+ smRe();},true);
 viewInfo=(function(old){return function(){if(ST.tab==="schmetterling")return viewSchmetterling();return old.apply(this,arguments);};})(viewInfo);
 function smRe(){var y=window.scrollY;render();window.scrollTo(0,y);}
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-smn],[data-smd],[data-smr],[data-sma],[data-sms]");if(!t)return;e.preventDefault();
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-smn],[data-smd],[data-smr],[data-sma],[data-sms],[data-smzr]");if(!t)return;e.preventDefault();
  var a;
  if((a=t.getAttribute("data-smn"))){var q=a.split(":"),id=q[0],i=+q[1];
   if(id==="own"){SM.own.sel=i;}
@@ -30625,17 +30756,67 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
  else if((a=t.getAttribute("data-smd"))!=null)SM.d=+a;
  else if((a=t.getAttribute("data-smr"))){SM.open[a]={0:1};SM.sel[a]=0;}
  else if((a=t.getAttribute("data-sms"))){if(SM.own)SM.own.s=a;}
+ else if((a=t.getAttribute("data-smzr"))!=null){SM.zr=+a;}
+ else if((a=t.getAttribute("data-sma"))==="ding"){var dg=((document.getElementById("smding")||{}).value||"").trim(),dl=((document.getElementById("smland")||{}).value||"").trim();if(!dg||!dl)return;SM.ding=SM.ding||[];if(SM.ding.length<30)SM.ding.push([dg,dl]);}
  else if((a=t.getAttribute("data-sma"))){
   if(a==="root"){var v=(document.getElementById("smroot")||{}).value||"";v=v.trim();if(!v)return;SM.own={n:[{k:v,x:"",s:"b"}],sel:0,s:"w"};}
   else if(a==="add"){var w=(document.getElementById("smneu")||{}).value||"";w=w.trim();if(!w||!SM.own)return;if(SM.own.n.length>=24)return;SM.own.n.push({p:SM.own.sel||0,k:w,x:"",s:SM.own.s||"w"});SM.own.sel=SM.own.n.length-1;}
   else if(a==="weg"){SM.own=null;}}
  smSv();smRe();},true);
 document.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var t=e.target;if(t&&t.getAttribute&&t.getAttribute("data-smn")){e.preventDefault();t.dispatchEvent(new MouseEvent("click",{bubbles:true}));}},true);
-try{RFR.push({id:"schmetterling",ic:"🦋",n:"Die Schmetterlingsmaschine",reg:"G",d:1,go:'data-go="schmetterling"',tab:"schmetterling",e:"Ein Windstoß im Suezkanal, und in Rotterdam stapeln sich Container. Sieh zu, wie ein kleines Ereignis ein Netz über die Welt spannt, und bau dein eigenes.",t:"Vernetzung spüren und Folgen einschätzen: sicher, wahrscheinlich oder nur möglich.",w:"Wenn jemand sagt: Das betrifft uns nicht."});}catch(e){}
+try{RFR.push({id:"schmetterling",ic:"🦋",n:"Die Schmetterlingsmaschine",reg:"G",d:1,go:'data-go="schmetterling"',tab:"schmetterling",e:"Ein Windstoß im Suezkanal, und in Rotterdam stapeln sich Container. Sieh zu, wie ein Ereignis ein Netz über die Welt spannt, und rechne im Zukunftstrichter 200 Zukünfte durch.",t:"Vernetzung spüren und Folgen einschätzen: sicher, wahrscheinlich oder nur möglich.",w:"Wenn jemand sagt: Das betrifft uns nicht."});}catch(e){}
 try{ENTD.unshift({t:"Die Schmetterlingsmaschine",x:"Ein Flügelschlag, und die Welt wackelt",go:'data-go="schmetterling"',e:"🦋",c:"#3B5C86",neu:"2027-01-13"});ENTD_NEU.schmetterling="2027-01-13";}catch(e){}
 try{DR_THEMEN.forEach(function(T){if(T[0].indexOf("Philosophie")===0&&T[2].indexOf("schmetterling")<0)T[2].unshift("schmetterling");if(T[0]==="Was gerade passiert"&&T[2].indexOf("schmetterling")<0)T[2].push("schmetterling");});}catch(e){}
-try{SU_KW.schmetterling="schmetterling schmetterlingseffekt flügelschlag möwe lorenz chaos chaostheorie vernetzung globalisierung folgen kette netz suezkanal ever given hormus welthandel lieferkette vorhersage";}catch(e){}
+try{SU_KW.schmetterling="schmetterling schmetterlingseffekt flügelschlag möwe lorenz chaos chaostheorie vernetzung globalisierung folgen kette netz suezkanal ever given hormus welthandel lieferkette vorhersage szenario szenariotrichter zukunft trichter prognose iran handschuh zeitreise etikett made in werkzeugkiste werkzeuge simulator klimasimulator en-roads international futures zukunftsforschung";}catch(e){}
 try{if(typeof LZ!=="undefined")LZ.schmetterling="Ein Flügelschlag, und dann?";}catch(e){}
+
+/* 2.1.2027 (Doreen, Telefonat): „Zukunftswerkstatt … für das vierte Semester wichtig … soll sich mit der aktuellen Runde verknüpfen … oben einfach ein Ereignis eingeben.“
+   Methode nach Robert Jungk (mit Norbert R. Müllert, „Zukunftswerkstätten“, 1981): Kritikphase, Fantasiephase, Verwirklichungsphase. Kein „Klasse“, nur Kurs/Gruppe. */
+var ZW=ld("zw",{ev:"",k:[],f:[],pick:-1,wer:"",schritt:"",hind:""});
+function zwSv(){sv("zw",ZW);}
+function zwEv(){var t="";try{t=TW.schlag+" "+TW.teaser;}catch(e){}return ZW.ev||t;}
+function zwList(a,key){return '<ul class="zwl">'+a.map(function(x,i){return '<li><span>'+esc(x)+'</span><button class="zwx" data-zwdel="'+key+':'+i+'" aria-label="Entfernen">×</button></li>';}).join("")+'</ul>';}
+function viewZukunft(){var h='<div class="view zwview"><h1>Die Zukunftswerkstatt</h1>'
+ +'<p class="bglern"><b>Hier lernst du,</b> aus Ärger über eine Nachricht einen Plan zu machen: erst kritisieren, dann frei träumen, dann prüfen, was wirklich geht.</p>';
+ h+='<div class="smbox"><p class="smz">Das Ereignis</p><p class="zwev">'+esc(zwEv())+'</p>'
+  +(ZW.ev?'<button class="smres" data-zwa="evweg">Zurück zum Thema der Woche</button>':'<p class="smhint">Das ist das Thema der Woche aus der Aktuellen Runde. Du kannst auch ein eigenes Ereignis eintragen.</p>')
+  +'<input id="zwevin" class="bgta" maxlength="120" placeholder="Eigenes Ereignis, z. B. eine Nachricht von heute"><button class="smres" data-zwa="ev">Übernehmen</button></div>';
+ h+='<h2 class="drsec">1 Kritik: Was stört dich daran?</h2><p>Sammle alles, was dich ärgert, beunruhigt oder ungerecht vorkommt. Nur sammeln, noch nicht lösen.</p>'
+  +zwList(ZW.k,"k")+'<input id="zwk" class="bgta" maxlength="120" placeholder="Mich stört, dass …"><button class="smgo" data-zwa="k">Dazuschreiben ›</button>';
+ if(ZW.k.length)h+=rdFig("fox",ZW.k.length<3?"Gut. Fällt dir noch etwas ein? Auch Kleinigkeiten zählen, und auch das, was andere stören könnte.":"Das ist eine ordentliche Liste. Jetzt kommt der Teil, in dem alles erlaubt ist.");
+ h+='<h2 class="drsec">2 Fantasie: Wie wäre es, wenn alles möglich wäre?</h2><p>Keine Schere im Kopf: kein „Das geht doch nicht“, kein „Das bezahlt keiner“. Tipp eine Kritik an, dann dreht der Fuchs sie für dich um.</p>';
+ if(ZW.k.length)h+='<div class="zwchips">'+ZW.k.map(function(x,i){return '<button data-zwum="'+i+'">'+esc(x.length>40?x.slice(0,39)+"…":x)+'</button>';}).join("")+'</div>';
+ h+=zwList(ZW.f,"f")+'<input id="zwf" class="bgta" maxlength="140" placeholder="Stell dir vor, …"><button class="smgo" data-zwa="f">Dazuträumen ›</button>';
+ if(ZW.f.length){h+='<h2 class="drsec">3 Verwirklichung: Was davon geht wirklich?</h2><p>Such dir einen Traum aus, der dir am wichtigsten ist.</p><div class="zwchips">'+ZW.f.map(function(x,i){return '<button data-zwpick="'+i+'"'+(ZW.pick===i?' class="on"':'')+'>'+esc(x.length>50?x.slice(0,49)+"…":x)+'</button>';}).join("")+'</div>';
+  if(ZW.pick>=0&&ZW.f[ZW.pick]){h+='<div class="smbox"><p><b>Dein Plan:</b> '+esc(ZW.f[ZW.pick])+'</p>'
+   +'<label class="zwlab" for="zwwer">Wer müsste handeln? Staaten, Parlamente, Firmen, wir selbst?</label><textarea id="zwwer" class="bgta" rows="2" data-zwt="wer">'+esc(ZW.wer)+'</textarea>'
+   +'<label class="zwlab" for="zwhind">Was steht im Weg, und wer hätte etwas dagegen?</label><textarea id="zwhind" class="bgta" rows="2" data-zwt="hind">'+esc(ZW.hind)+'</textarea>'
+   +'<label class="zwlab" for="zwschritt">Ein erster Schritt, den du oder ihr selbst gehen könnt:</label><textarea id="zwschritt" class="bgta" rows="2" data-zwt="schritt">'+esc(ZW.schritt)+'</textarea></div>'
+   +rdFig("fox","Jetzt prüf deinen Plan im Zukunftstrichter: Welchen Regler würde er bewegen, und wie weit verschiebt das die Zukunft? Wenn sich fast nichts tut, brauchst du einen längeren Hebel.")
+   +'<div class="drlist"><button class="drli" data-go="schmetterling"><b>Plan im Zukunftstrichter prüfen<small>Die Schmetterlingsmaschine, Teil 4</small></b><i>›</i></button><button class="drli" data-go="einstieg"><b>Mitreden: Mach eine Rede aus deinem Plan<small>Ein Einstieg, der aufhorchen lässt</small></b><i>›</i></button></div>';}}
+ h+='<div class="smmeth"><p class="bgk">Was du gerade gemacht hast, heißt Zukunftswerkstatt</p><p>Der Zukunftsforscher Robert Jungk hat sie mitentwickelt, damit nicht nur Fachleute über die Zukunft entscheiden. Sie hat drei Phasen:</p><ol><li><b>Kritik:</b> Was stört uns?</li><li><b>Fantasie:</b> Wie wäre es ideal?</li><li><b>Verwirklichung:</b> Was davon setzen wir um, und wie?</li></ol>'
+  +'<p><b>Und der Unterschied zur Szenariotechnik?</b> Die Szenariotechnik fragt: Was kann kommen? Die Zukunftswerkstatt fragt: Was wollen wir, und wie kommen wir dahin? Zusammen ergeben sie einen Plan mit Realitätscheck.</p></div>';
+ h+=(typeof smWerkzeuge==="function"?smWerkzeuge():"");
+ h+='<button class="smres" data-zwa="neu">Neue Werkstatt beginnen</button><p class="uzsrc">Methode nach Robert Jungk und Norbert R. Müllert. Deine Einträge bleiben nur auf deinem Gerät.</p>';
+ return h+'</div>';}
+viewInfo=(function(old){return function(){if(ST.tab==="zukunft")return viewZukunft();return old.apply(this,arguments);};})(viewInfo);
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute("data-zwt"))return;ZW[t.getAttribute("data-zwt")]=t.value;zwSv();},true);
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-zwa],[data-zwdel],[data-zwum],[data-zwpick]");if(!t)return;e.preventDefault();e.stopImmediatePropagation();var a;
+ function val(id){var el=document.getElementById(id);return el?el.value.trim():"";}
+ if((a=t.getAttribute("data-zwa"))){
+  if(a==="ev"){var v=val("zwevin");if(!v)return;ZW.ev=v;}
+  else if(a==="evweg")ZW.ev="";
+  else if(a==="k"){var k=val("zwk");if(!k||ZW.k.length>=12)return;ZW.k.push(k);}
+  else if(a==="f"){var f=val("zwf");if(!f||ZW.f.length>=12)return;ZW.f.push(f);}
+  else if(a==="neu"){ZW={ev:"",k:[],f:[],pick:-1,wer:"",schritt:"",hind:""};}}
+ else if((a=t.getAttribute("data-zwdel"))){var q=a.split(":");ZW[q[0]].splice(+q[1],1);if(q[0]==="f")ZW.pick=-1;}
+ else if((a=t.getAttribute("data-zwum"))!=null){var x=ZW.k[+a]||"";x=x.replace(/^mich stört,?\s*dass\s*/i,"");var el=document.getElementById("zwf");if(el){el.value="Stell dir vor, es wäre umgekehrt: statt dass "+x+" … ";el.focus();}return;}
+ else if((a=t.getAttribute("data-zwpick"))!=null)ZW.pick=+a;
+ zwSv();var y=window.scrollY;render();window.scrollTo(0,y);},true);
+try{RFR.push({id:"zukunft",ic:"🛠️",n:"Die Zukunftswerkstatt",reg:"G",d:1,go:'data-go="zukunft"',tab:"zukunft",e:"Aus Ärger über eine Nachricht wird ein Plan: Kritik, Fantasie, Verwirklichung, mit dem Thema der Woche oder deinem eigenen Ereignis.",t:"Zukunft gestalten statt nur abwarten, Methode nach Robert Jungk.",w:"Wenn dich eine Nachricht wütend macht."});}catch(e){}
+try{ENTD.unshift({t:"Die Zukunftswerkstatt",x:"Vom Ärger zum Plan",go:'data-go="zukunft"',e:"🛠️",c:"#2F8F4E",neu:"2027-01-12"});ENTD_NEU.zukunft="2027-01-12";}catch(e){}
+try{DR_THEMEN.forEach(function(T){if(T[0].indexOf("Philosophie")===0&&T[2].indexOf("zukunft")<0){var i=T[2].indexOf("schmetterling");T[2].splice(i+1,0,"zukunft");}if(T[0]==="Was gerade passiert"&&T[2].indexOf("zukunft")<0)T[2].push("zukunft");});}catch(e){}
+try{SU_KW.zukunft="zukunftswerkstatt zukunft werkstatt jungk kritik fantasie verwirklichung plan utopie methode szenario handeln werkzeugkiste zukunftsforschung simulator";}catch(e){}
 
 
 </script></body></html>
