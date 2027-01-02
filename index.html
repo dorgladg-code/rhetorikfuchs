@@ -29818,6 +29818,15 @@ try{
  ENTD.forEach(function(k){if(!k.img&&M[k.go]&&!k.sv)k.sv=M[k.go];});
 }catch(e){}
 
+/* 2.1.2027 (Doreen): vier Karten ohne Bild. Formatkiste, Zahlen, Redethemen als Strichzeichnung; Spree-Recht mit Doreens Spree-Foto (Foto: privat). */
+try{
+ ENTD_SVG.kiste='<rect x="16" y="38" width="68" height="40" rx="6"/><path d="M16 50h68"/><path d="M38 38v-8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v8"/><path d="M44 50v8h12v-8"/><path d="M30 64h6M64 64h6"/>';
+ ENTD_SVG.zahlen='<path d="M50 18v56"/><path d="M22 30h56"/><path d="M22 30l-10 24h20z"/><path d="M78 30l-10 24h20z"/><path d="M36 80h28"/><circle cx="50" cy="18" r="3"/>';
+ ENTD_SVG.themen='<path d="M18 22h46a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H38l-12 10V56h-8a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z"/><path d="M26 34h30M26 44h20"/><path d="M76 42h6a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-4v8l-10-8H56"/>';
+ var M2={'data-go="formate"':"kiste",'data-go="zbild"':"zahlen",'data-go="redethemen"':"themen"};
+ entdHTML=(function(old){return function(){try{ENTD.forEach(function(k){if(!k.img&&M2[k.go]&&!k.sv)k.sv=M2[k.go];if(k.go==='data-go="spreerecht"'&&!k.img&&window.IMG_SPREE_NACHT)k.img="IMG_SPREE_NACHT";});}catch(e){}return old.apply(this,arguments);};})(entdHTML);
+}catch(e){}
+
 /* 1.1.2027 (Doreen: „Thema der Woche gehört in die Aktuelle Runde … der Aufreger darf ein Teilraum der Aktuellen Runde sein. Warum ein extra Raum? Das gehört alles zusammen.“)
    Die Aktuelle Runde ist das Zuhause für alles, was diese Woche passiert. Die Streitfrage der Woche (früher eigener Raum „Thema der Woche“) ist jetzt ein Teil davon:
    Die Karte auf der Startseite führt in die Aktuelle Runde, dort steht die Streitfrage oben als eigener Teil, und sie führt zurück. Kein Inhalt geht verloren.
